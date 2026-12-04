@@ -6,6 +6,10 @@
 //   site/api/packages/featured   all non-theme packages
 //   site/api/themes/featured     all themes
 //
+// Version history: the registry keeps every version that was ever published. Before building, the previously
+// deployed index is fetched (REGISTRY_PREVIOUS_URLS, default https://api.atomium.app/api then the github.io URL) and
+// its versions are merged with the current package.json versions. Tarballs of old versions stay in the Release.
+//
 // Tarballs are GitHub Release assets: https://github.com/<repo>/releases/download/packages/<name>-<version>.tgz
 // (upload them with `gh release upload packages dist/*.tgz`, see .github/workflows/build-publish.yml).
 //
@@ -18,7 +22,29 @@ const out = path.resolve(process.argv.includes('--out') ? process.argv[process.a
 const root = path.resolve(__dirname, '..', 'packages');
 const tarballUrl = (name, version) => `https://github.com/${repo}/releases/download/packages/${name}-${version}.tgz`;
 
+const semverKey = v => String(v).split(/[.+-]/).slice(0, 3).map(n => parseInt(n, 10) || 0);
+const cmp = (a, b) => { const x = semverKey(a), y = semverKey(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
+
+const [owner, repoName] = repo.split('/');
+const previousUrls = (process.env.REGISTRY_PREVIOUS_URLS || `https://api.atomium.app/api,https://${owner}.github.io/${repoName}/api`)
+  .split(',').map(s => s.trim().replace(/\/+$/, '')).filter(Boolean);
+
+// Previously deployed package document (null when no deployment has it or none is reachable).
+async function fetchPrevious(name) {
+  for (const base of previousUrls) {
+    try {
+      const res = await fetch(`${base}/packages/${encodeURIComponent(name)}`, {signal: AbortSignal.timeout(15000)});
+      if (!res.ok) continue;
+      const doc = await res.json();
+      if (doc && doc.name === name && doc.versions) return doc;
+    } catch (e) { /* try the next URL */ }
+  }
+  return null;
+}
+
+async function main() {
 const docs = [];
+let restored = 0;
 for (const folder of fs.readdirSync(root).sort()) {
   const pj = path.join(root, folder, 'package.json');
   if (!fs.existsSync(pj)) continue;
@@ -26,12 +52,17 @@ for (const folder of fs.readdirSync(root).sort()) {
   const readmeFile = fs.readdirSync(path.join(root, folder)).find(f => /^readme(\.(md|markdown|txt))?$/i.test(f));
   const version = meta.version;
   const versionMeta = {...meta, name: meta.name, version, dist: {tarball: tarballUrl(meta.name, version)}};
+  // history: older versions from the previous deployment; the current package.json wins for its own version
+  const previous = await fetchPrevious(meta.name);
+  const versions = {...(previous ? previous.versions : {}), [version]: versionMeta};
+  const latest = Object.keys(versions).sort(cmp).pop();
+  restored += Object.keys(versions).length - 1;
   docs.push({
     name: meta.name,
-    versions: {[version]: versionMeta},
-    releases: {latest: version},
-    metadata: versionMeta,
-    repository: meta.repository,
+    versions,
+    releases: {latest},
+    metadata: versions[latest],
+    repository: versions[latest].repository || meta.repository,
     readme: readmeFile ? fs.readFileSync(path.join(root, folder, readmeFile), 'utf8') : '',
     downloads: 0,
     stargazers_count: 0
@@ -46,9 +77,17 @@ const write = (rel, data) => {
 fs.rmSync(out, {recursive: true, force: true});
 for (const d of docs) write(`api/packages/${d.name}`, d);
 const isTheme = d => !!d.metadata.theme;
-write('api/packages/search', docs);
-write('api/packages/featured', docs.filter(d => !isTheme(d)));
-write('api/themes/featured', docs.filter(isTheme));
-fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html><title>Atomium packages</title><h1>Atomium packages</h1><p>${docs.length} packages. Registry for apm: <code>ATOM_API_URL=https://${repo.split('/')[0]}.github.io/${repo.split('/')[1]}/api</code></p>`);
+// listings carry only the latest version of each package (keeps them small); package documents have all versions
+const listed = docs.map(d => ({...d, versions: {[d.releases.latest]: d.versions[d.releases.latest]}}));
+write('api/packages/search', listed);
+write('api/packages/featured', listed.filter(d => !isTheme(d)));
+write('api/themes/featured', listed.filter(isTheme));
+const apiUrl = process.env.REGISTRY_PUBLIC_URL || previousUrls[0];
+fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html><title>Atomium packages</title><h1>Atomium packages</h1><p>${docs.length} packages. Registry for apm: <code>ATOM_API_URL=${apiUrl}</code></p>`);
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
-console.log(`registry: ${docs.length} packages -> ${out}`);
+// custom domain for GitHub Pages (without CNAME every deploy would reset it)
+if (process.env.PAGES_CNAME !== '') fs.writeFileSync(path.join(out, 'CNAME'), `${process.env.PAGES_CNAME || 'api.atomium.app'}\n`);
+console.log(`registry: ${docs.length} packages -> ${out} (${restored} older versions kept from previous deployment)`);
+}
+
+main().catch(e => { console.error(e); process.exit(1); });
