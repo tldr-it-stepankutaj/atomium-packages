@@ -1,7 +1,7 @@
 name: build-publish
 
 # push / pull request : check every package and pack it (dist/*.tgz)
-# push to main        : also upload new versions to the apm registry (needs secrets, see below)
+# push to main        : upload new tarballs to the Release "packages" and deploy the static apm registry to GitHub Pages
 # push to main        : also publishes to GitHub Packages (npm)
 # tag v*              : also attach all tarballs to a GitHub Release
 # Release a package by bumping "version" in its package.json.
@@ -29,28 +29,51 @@ jobs:
           name: package-tarballs
           path: dist/*.tgz
 
-  registry:
-    # Needs the repository secrets REGISTRY_RSYNC (user@host:/srv/registry/) and REGISTRY_SSH_KEY.
-    # Without them the job is skipped, not failed.
+  release-assets:
+    # Tarballs live in the rolling GitHub Release "packages" (the registry index points there).
+    # Existing assets are kept (--clobber is not used), so published versions stay immutable.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: pack
     runs-on: ubuntu-latest
-    env:
-      REGISTRY_RSYNC: ${{ secrets.REGISTRY_RSYNC }}
-      REGISTRY_SSH_KEY: ${{ secrets.REGISTRY_SSH_KEY }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: package-tarballs
+          path: dist
+      - name: Upload new tarballs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view packages --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create packages --repo "$GITHUB_REPOSITORY" --title "Packages" --notes "Package tarballs for apm (see the registry on GitHub Pages)." --latest=false
+          gh release view packages --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sort > have.txt
+          for f in dist/*.tgz; do
+            grep -qx "$(basename "$f")" have.txt || gh release upload packages "$f" --repo "$GITHUB_REPOSITORY"
+          done
+
+  pages:
+    # Static apm registry (no server): https://<owner>.github.io/<repo>/api
+    # Needs Settings > Pages > Source: "GitHub Actions" (one-time).
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: release-assets
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 26}
-      - name: Upload new versions to the registry
-        if: env.REGISTRY_RSYNC != '' && env.REGISTRY_SSH_KEY != ''
-        run: |
-          install -m 600 /dev/null "$RUNNER_TEMP/key"
-          printf '%s\n' "$REGISTRY_SSH_KEY" > "$RUNNER_TEMP/key"
-          RSYNC_RSH="ssh -i $RUNNER_TEMP/key -o StrictHostKeyChecking=accept-new" node script/publish-registry.js
-      - name: Skipped
-        if: env.REGISTRY_RSYNC == '' || env.REGISTRY_SSH_KEY == ''
-        run: echo "REGISTRY_RSYNC / REGISTRY_SSH_KEY secrets are not set - registry upload skipped."
+      - run: node script/build-registry.js --out site
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: site}
+      - id: deploy
+        uses: actions/deploy-pages@v4
 
   github-packages:
     # Publishes scoped copies (@<owner>/<name>) to GitHub Packages (npm.pkg.github.com).

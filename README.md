@@ -31,3 +31,12 @@ Use one from another project with an npm alias, so it keeps its plain name in `n
     //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}     # a token with read:packages
     # package.json
     "tree-view": "npm:@tldr-it-stepankutaj/tree-view@1.0.0"
+
+## Static apm registry (GitHub Pages + Releases, no server)
+
+CI (`build-publish.yml`, push to main) uploads new `dist/*.tgz` to the rolling Release `packages`
+and deploys `script/build-registry.js` output to GitHub Pages:
+`https://<owner>.github.io/atomium-packages/api` (`packages/<name>`, `packages/search`, `packages/featured`, `themes/featured`).
+apm uses it by default (`ATOM_API_URL` overrides). One-time setup: Settings > Pages > Source: **GitHub Actions**; repo must be public
+(or Pages available on the plan). Release a package by bumping `version` in its `package.json`; only the current
+version of each package is listed. Try locally: `node script/build-registry.js` (writes `site/`).
