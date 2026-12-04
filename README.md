@@ -44,26 +44,26 @@ Use one from another project with an npm alias, so it keeps its plain name in `n
     # package.json
     "tree-view": "npm:@tldr-it-stepankutaj/tree-view@1.0.0"
 
-## Static apm registry (GitHub Pages + Releases, no server)
+## Registry API: https://atomium.app/api
 
-CI (`build-publish.yml`, push to main) uploads new `dist/*.tgz` to the rolling Release `packages`
-and deploys `script/build-registry.js` output to GitHub Pages:
-`https://atomium.app/api` (served from Kubernetes, see below; the GitHub Pages copy `https://<owner>.github.io/atomium-packages/api` remains as the data source / fallback) (`packages/<name>`, `packages/search`, `packages/featured`, `themes/featured`).
-apm uses it by default (`ATOMIUM_API_URL` overrides). One-time setup: Settings > Pages > Source: **GitHub Actions**; repo must be public
-(or Pages available on the plan). Release a package by bumping `version` in its `package.json`; only the current
-version of each package is listed. Try locally: `node script/build-registry.js` (writes `site/`).
+apm gets packages from `https://atomium.app/api` (`packages?q=`, `packages/search?q=`, `packages/<name>`, `packages/featured`,
+`themes/featured`). It is `script/registry-server.js` (repo `apm`, image `ghcr.io/<owner>/atomium-registry`) running in the
+Kubernetes cluster (definition: repo `code-sentinel-aws`, `gitops/charts/atomium-registry`). The root of `atomium.app` is reserved
+for a future website.
+
+How a release flows (`build-publish.yml`, push to `main`):
+1. `release-assets` uploads new `dist/*.tgz` to the Release `packages` (existing assets are never overwritten or deleted),
+2. `registry-index` runs `node script/build-registry.js` and uploads `registry.json` to the same Release (`--clobber`),
+3. the API reloads `registry.json` every 5 minutes (`REGISTRY_REFRESH_SECONDS`) and redirects tarball downloads to the Release.
+
+Release a package by bumping `version` in its `package.json` and pushing to `main`.
 
 ### Version history
-The registry lists every version that was ever deployed, not just the current one. On each deploy
-`build-registry.js` fetches the previous index (`REGISTRY_PREVIOUS_URLS`, default `https://atomium.app/api`, then `api.atomium.app`, then the
-github.io URL) and merges its versions with the current `package.json` versions; `releases.latest` is the highest semver.
-`packages/search`, `featured` and `themes/featured` list only the latest version of each package. Old tarballs stay in the
-Release `packages` (never delete assets), so `apm install <name>@<old version>` keeps working. If no previous deployment is
-reachable the index is built from current versions only, so do not break the registry URL between deploys.
+`registry.json` lists every version that was ever published, not just the current one. Each run of `build-registry.js` fetches
+the previously published `registry.json` (`REGISTRY_PREVIOUS_URL`, default: the Release asset) and merges its versions with the
+current `package.json` versions; `releases.latest` is the highest semver. `packages?q=`, `search`, `featured` and `themes/featured`
+list only the latest version of each package, `packages/<name>` has all versions. Old tarballs stay in the Release, so
+`apm install <name>@<old version>` keeps working. Never delete Release assets. If the previous index is unreachable, history starts
+again from the current versions.
 
-### `atomium.app/api` (Kubernetes)
-The public registry is `https://atomium.app/api`, served by `registry-server.js` (repo `apm`, image `ghcr.io/<owner>/atomium-registry`)
-in the Kubernetes cluster. It loads `registry.json` (release asset of `packages`, uploaded by the `registry-index` job) and answers
-`?q=` filters on the server; tarballs are redirected to the GitHub Release. The root of `atomium.app` is reserved for a future website.
-GitHub Pages therefore must NOT use `atomium.app` / `api.atomium.app` as a custom domain (remove it in Settings > Pages) -
-the `github.io` URL keeps working. Set `PAGES_CNAME` only if you ever want a custom Pages domain again (writes `site/CNAME`).
+GitHub Pages are no longer used (no custom domain needed, Settings > Pages can be turned off).
