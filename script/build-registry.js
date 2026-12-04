@@ -7,7 +7,7 @@
 //   site/api/themes/featured     all themes
 //
 // Version history: the registry keeps every version that was ever published. Before building, the previously
-// deployed index is fetched (REGISTRY_PREVIOUS_URLS, default https://api.atomium.app/api then the github.io URL) and
+// deployed index is fetched (REGISTRY_PREVIOUS_URLS, default https://atomium.app/api, then api.atomium.app, then the github.io URL) and
 // its versions are merged with the current package.json versions. Tarballs of old versions stay in the Release.
 //
 // Tarballs are GitHub Release assets: https://github.com/<repo>/releases/download/packages/<name>-<version>.tgz
@@ -26,7 +26,7 @@ const semverKey = v => String(v).split(/[.+-]/).slice(0, 3).map(n => parseInt(n,
 const cmp = (a, b) => { const x = semverKey(a), y = semverKey(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
 
 const [owner, repoName] = repo.split('/');
-const previousUrls = (process.env.REGISTRY_PREVIOUS_URLS || `https://api.atomium.app/api,https://${owner}.github.io/${repoName}/api`)
+const previousUrls = (process.env.REGISTRY_PREVIOUS_URLS || `https://atomium.app/api,https://api.atomium.app/api,https://${owner}.github.io/${repoName}/api`)
   .split(',').map(s => s.trim().replace(/\/+$/, '')).filter(Boolean);
 
 // Previously deployed package document (null when no deployment has it or none is reachable).
@@ -79,14 +79,16 @@ for (const d of docs) write(`api/packages/${d.name}`, d);
 const isTheme = d => !!d.metadata.theme;
 // listings carry only the latest version of each package (keeps them small); package documents have all versions
 const listed = docs.map(d => ({...d, versions: {[d.releases.latest]: d.versions[d.releases.latest]}}));
+// full index (all versions of every package): source for the server-side registry in Kubernetes (REGISTRY_SOURCE_URL)
+write('registry.json', docs);
 write('api/packages/search', listed);
 write('api/packages/featured', listed.filter(d => !isTheme(d)));
 write('api/themes/featured', listed.filter(isTheme));
 const apiUrl = process.env.REGISTRY_PUBLIC_URL || previousUrls[0];
 fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html><title>Atomium packages</title><h1>Atomium packages</h1><p>${docs.length} packages. Registry for apm: <code>ATOM_API_URL=${apiUrl}</code></p>`);
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
-// custom domain for GitHub Pages (without CNAME every deploy would reset it)
-if (process.env.PAGES_CNAME !== '') fs.writeFileSync(path.join(out, 'CNAME'), `${process.env.PAGES_CNAME || 'api.atomium.app'}\n`);
+// optional custom domain for GitHub Pages (PAGES_CNAME); by default none: atomium.app/api is served from Kubernetes
+if (process.env.PAGES_CNAME) fs.writeFileSync(path.join(out, 'CNAME'), `${process.env.PAGES_CNAME}\n`);
 console.log(`registry: ${docs.length} packages -> ${out} (${restored} older versions kept from previous deployment)`);
 }
 
