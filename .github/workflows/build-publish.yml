@@ -49,9 +49,20 @@ jobs:
           gh release view packages --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
             || gh release create packages --repo "$GITHUB_REPOSITORY" --title "Packages" --notes "Package tarballs for apm (see the registry on GitHub Pages)." --latest=false
           gh release view packages --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sort > have.txt
+          # Uploading dozens of assets in a row trips GitHub's secondary rate limit (HTTP 403):
+          # pause between uploads and retry with a growing delay; re-running resumes (existing assets are skipped).
+          fail=0
           for f in dist/*.tgz; do
-            grep -qx "$(basename "$f")" have.txt || gh release upload packages "$f" --repo "$GITHUB_REPOSITORY"
+            grep -qx "$(basename "$f")" have.txt && continue
+            ok=0
+            for delay in 0 20 60 120; do
+              sleep "$delay"
+              if gh release upload packages "$f" --repo "$GITHUB_REPOSITORY"; then ok=1; break; fi
+            done
+            [ "$ok" = 1 ] || { echo "::error::upload failed: $f"; fail=1; }
+            sleep 2
           done
+          exit $fail
 
   pages:
     # Static apm registry (no server): https://<owner>.github.io/<repo>/api
