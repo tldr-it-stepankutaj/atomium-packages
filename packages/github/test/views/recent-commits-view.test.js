@@ -6,10 +6,10 @@ import CommitView from '../../lib/views/commit-view';
 import {commitBuilder} from '../builder/commit';
 
 describe('RecentCommitsView', function() {
-  let atomEnv, app;
+  let atomiumEnv, app;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
 
     app = (
       <RecentCommitsView
@@ -17,7 +17,7 @@ describe('RecentCommitsView', function() {
         clipboard={{}}
         isLoading={false}
         selectedCommitSha=""
-        commands={atomEnv.commands}
+        commands={atomiumEnv.commands}
         undoLastCommit={() => { }}
         openCommit={() => { }}
         selectNextCommit={() => { }}
@@ -27,7 +27,7 @@ describe('RecentCommitsView', function() {
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   it('shows a placeholder while commits are empty and loading', function() {
@@ -171,7 +171,7 @@ describe('RecentCommitsView', function() {
       const selectNextCommit = sinon.spy();
       const wrapper = mount(React.cloneElement(app, {selectNextCommit}));
 
-      atomEnv.commands.dispatch(wrapper.getDOMNode(), 'core:move-down');
+      atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'core:move-down');
 
       assert.isTrue(selectNextCommit.called);
     });
@@ -180,7 +180,7 @@ describe('RecentCommitsView', function() {
       const selectPreviousCommit = sinon.spy();
       const wrapper = mount(React.cloneElement(app, {selectPreviousCommit}));
 
-      atomEnv.commands.dispatch(wrapper.getDOMNode(), 'core:move-up');
+      atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'core:move-up');
 
       assert.isTrue(selectPreviousCommit.called);
     });
@@ -189,7 +189,7 @@ describe('RecentCommitsView', function() {
       const openCommit = sinon.spy();
       const wrapper = mount(React.cloneElement(app, {openCommit, selectedCommitSha: '1234'}));
 
-      atomEnv.commands.dispatch(wrapper.getDOMNode(), 'github:dive');
+      atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'github:dive');
 
       assert.isTrue(openCommit.calledWith({sha: '1234', preserveFocus: false}));
     });
@@ -239,14 +239,14 @@ describe('RecentCommitsView', function() {
 
     it('copies the commit sha on github:copy-commit-sha', function() {
       const commitNode = wrapper.find('.github-RecentCommit').at(1).getDOMNode();
-      atomEnv.commands.dispatch(commitNode, 'github:copy-commit-sha');
+      atomiumEnv.commands.dispatch(commitNode, 'github:copy-commit-sha');
       assert.isTrue(clipboard.write.called);
       assert.isTrue(clipboard.write.calledWith('1111'));
     });
 
     it('copies the commit subject on github:copy-commit-subject', function() {
       const commitNode = wrapper.find('.github-RecentCommit').at(1).getDOMNode();
-      atomEnv.commands.dispatch(commitNode, 'github:copy-commit-subject');
+      atomiumEnv.commands.dispatch(commitNode, 'github:copy-commit-subject');
       assert.isTrue(clipboard.write.called);
       assert.isTrue(clipboard.write.calledWith('subject 1'));
     });

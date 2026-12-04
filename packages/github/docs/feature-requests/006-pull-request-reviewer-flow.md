@@ -4,13 +4,13 @@
 
 ## :memo: Summary
 
-Provide code review to an existing pull request within Atom.
+Provide code review to an existing pull request within Atomium.
 
 *Note*: This RFC is an iteration of the [original RFC for Pull Request Review](./003-pull-request-review.md).
 
 ## :checkered_flag: Motivation
 
-We already have an innovative review-comments-in-dock (RCID) workflow built out for the receiving end of pull request reviews. In order to complete the full code review experience within Atom, we should also build out a workflow for users to author pull request reviews.
+We already have an innovative review-comments-in-dock (RCID) workflow built out for the receiving end of pull request reviews. In order to complete the full code review experience within Atomium, we should also build out a workflow for users to author pull request reviews.
 
 ## 🤯 Workflow Explanation
 
@@ -30,7 +30,7 @@ Once a pending review has been started, user can add more comments to it by:
 2. [Clicking "add comment" icon on the gutter](#add-comment-gutter-icon)
 
 #### 3. Submit a review
-The only way to submit a review within Atom is by using the ["Submit review" button in the Pending Review tab](#summary-section). After publishing the review, the Pending Review tab will be destroyed. User will be led back to the All Reviews tab, which will immediately reflect the just published review.
+The only way to submit a review within Atomium is by using the ["Submit review" button in the Pending Review tab](#summary-section). After publishing the review, the Pending Review tab will be destroyed. User will be led back to the All Reviews tab, which will immediately reflect the just published review.
 
 ## 🤯 Components Explanation
 
@@ -132,6 +132,6 @@ Since we have already decided and implemented review tab to _view_ PR review, it
 
 An "edit comment" functionality will be needed for this feature. It can be a standalone piece that gets tackled separately, before starting the PR review authoring experience.
 
-## :white_check_mark: Feature description for Atom release blog post
+## :white_check_mark: Feature description for Atomium release blog post
 
 TBD

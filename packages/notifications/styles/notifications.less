@@ -10,7 +10,7 @@
 @notification-gap: 2px;
 @font-family-monospace: Consolas, "Liberation Mono", Menlo, Courier, monospace;
 
-atom-notifications {
+atomium-notifications {
   display: block;
   z-index: 1000; // TODO: Have some convention about z-index stacking
   position: absolute;
@@ -26,13 +26,13 @@ atom-notifications {
     display: none;
   }
 
-  atom-notification {
+  atomium-notification {
     .close-all {
       display: none;
     }
   }
 
-  atom-notification:first-child {
+  atomium-notification:first-child {
     .close-all {
       display: block;
     }
@@ -41,7 +41,7 @@ atom-notifications {
     }
   }
 
-  atom-notification:only-child {
+  atomium-notification:only-child {
     .close-all {
       display: none;
     }
@@ -53,7 +53,7 @@ atom-notifications {
     }
   }
 
-  atom-notification {
+  atomium-notification {
     float: right;
     clear: right;
     position: relative;
@@ -229,24 +229,24 @@ atom-notifications {
 
 // Types -------------------------------
 
-atom-notifications {
-  atom-notification.fatal {
+atomium-notifications {
+  atomium-notification.fatal {
     .notification(@text-color-error; @background-color-error);
   }
 
-  atom-notification.error {
+  atomium-notification.error {
     .notification(@text-color-error; @background-color-error);
   }
 
-  atom-notification.warning {
+  atomium-notification.warning {
     .notification(@text-color-warning; @background-color-warning);
   }
 
-  atom-notification.info {
+  atomium-notification.info {
     .notification(@text-color-info; @background-color-info);
   }
 
-  atom-notification.success {
+  atomium-notification.success {
     .notification(@text-color-success; @background-color-success);
   }
 }
@@ -291,7 +291,7 @@ atom-notifications {
 
 // Animations -------------------------------
 
-atom-notifications atom-notification {
+atomium-notifications atomium-notification {
   -webkit-animation: notification-show .16s cubic-bezier(0.175, 0.885, 0.32, 1.27499);
 
   &[type="fatal"] {

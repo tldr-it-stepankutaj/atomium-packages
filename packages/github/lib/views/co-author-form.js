@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 import Author from '../models/author';
-import Commands, {Command} from '../atom/commands';
+import Commands, {Command} from '../atomium/commands';
 import {autobind} from '../helpers';
 
 export default class CoAuthorForm extends React.Component {

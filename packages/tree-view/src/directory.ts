@@ -1,7 +1,7 @@
 // @ts-nocheck
 const path = require('path')
 const _ = require('underscore-plus')
-const {CompositeDisposable, Emitter} = require('atom')
+const {CompositeDisposable, Emitter} = require('atomium')
 const fs = require('fs-plus')
 const PathWatcher = require('pathwatcher')
 const File = require('./file')
@@ -21,7 +21,7 @@ class Directory {
     this.emitter = new Emitter()
     this.subscriptions = new CompositeDisposable()
 
-    if (atom.config.get('tree-view.squashDirectoryNames') && !this.isRoot) {
+    if (atomium.config.get('tree-view.squashDirectoryNames') && !this.isRoot) {
       fullPath = this.squashDirectoryNames(fullPath)
     }
 
@@ -184,12 +184,12 @@ class Directory {
 
   // Is the given path ignored?
   isPathIgnored (filePath) {
-    if (atom.config.get('tree-view.hideVcsIgnoredFiles')) {
+    if (atomium.config.get('tree-view.hideVcsIgnoredFiles')) {
       const repo = repoForPath(this.path)
       if (repo && repo.isProjectAtRoot() && repo.isPathIgnored(filePath)) return true
     }
 
-    if (atom.config.get('tree-view.hideIgnoredNames')) {
+    if (atomium.config.get('tree-view.hideIgnoredNames')) {
       if (this.ignoredNames.matches(filePath)) return true
     }
 
@@ -207,7 +207,7 @@ class Directory {
 
   // Public: Does this directory contain the given path?
   //
-  // See atom.Directory::contains for more details.
+  // See atomium.Directory::contains for more details.
   contains (pathToCheck) {
     if (!pathToCheck) return false
 
@@ -341,7 +341,7 @@ class Directory {
   }
 
   sortEntries (combinedEntries) {
-    if (atom.config.get('tree-view.sortFoldersBeforeFiles')) {
+    if (atomium.config.get('tree-view.sortFoldersBeforeFiles')) {
       return combinedEntries
     } else {
       return combinedEntries.sort((first, second) => {

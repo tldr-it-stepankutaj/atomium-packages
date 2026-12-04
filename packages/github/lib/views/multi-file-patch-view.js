@@ -1,18 +1,18 @@
 import React, {Fragment} from 'react';
 import PropTypes from 'prop-types';
 import cx from 'classnames';
-import {Range} from 'atom';
+import {Range} from 'atomium';
 import {CompositeDisposable, Disposable} from 'event-kit';
 
 import {autobind, NBSP_CHARACTER, blankLabel} from '../helpers';
 import {addEvent} from '../reporter-proxy';
 import {RefHolderPropType, MultiFilePatchPropType, ItemTypePropType, EndpointPropType} from '../prop-types';
-import AtomTextEditor from '../atom/atom-text-editor';
-import Marker from '../atom/marker';
-import MarkerLayer from '../atom/marker-layer';
-import Decoration from '../atom/decoration';
-import Gutter from '../atom/gutter';
-import Commands, {Command} from '../atom/commands';
+import AtomiumTextEditor from '../atomium/atomium-text-editor';
+import Marker from '../atomium/marker';
+import MarkerLayer from '../atomium/marker-layer';
+import Decoration from '../atomium/decoration';
+import Gutter from '../atomium/gutter';
+import Commands, {Command} from '../atomium/commands';
 import FilePatchHeaderView from './file-patch-header-view';
 import FilePatchMetaView from './file-patch-meta-view';
 import HunkHeaderView from './hunk-header-view';
@@ -50,7 +50,7 @@ export default class MultiFilePatchView extends React.Component {
       comments: PropTypes.arrayOf(PropTypes.object).isRequired,
     })),
 
-    // Atom environment
+    // Atomium environment
     workspace: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,
     keymaps: PropTypes.object.isRequired,
@@ -188,7 +188,7 @@ export default class MultiFilePatchView extends React.Component {
 
     window.addEventListener('mouseup', this.didMouseUp);
     this.refEditor.map(editor => {
-      // this.props.multiFilePatch is guaranteed to contain at least one FilePatch if <AtomTextEditor> is rendered.
+      // this.props.multiFilePatch is guaranteed to contain at least one FilePatch if <AtomiumTextEditor> is rendered.
       const [firstPatch] = this.props.multiFilePatch.getFilePatches();
       const [firstHunk] = firstPatch.getHunks();
       if (!firstHunk) {
@@ -308,7 +308,7 @@ export default class MultiFilePatchView extends React.Component {
         <Command command="github:toggle-patch-selection-mode" callback={this.didToggleSelectionMode} />
         {stageModeCommand}
         {stageSymlinkCommand}
-        {/* istanbul ignore next */ atom.inDevMode() &&
+        {/* istanbul ignore next */ atomium.inDevMode() &&
           <Command command="github:inspect-patch" callback={() => {
             // eslint-disable-next-line no-console
             console.log(this.props.multiFilePatch.getPatchBuffer().inspect({
@@ -317,7 +317,7 @@ export default class MultiFilePatchView extends React.Component {
           }}
           />
         }
-        {/* istanbul ignore next */ atom.inDevMode() &&
+        {/* istanbul ignore next */ atomium.inDevMode() &&
           <Command command="github:inspect-regions" callback={() => {
             // eslint-disable-next-line no-console
             console.log(this.props.multiFilePatch.getPatchBuffer().inspect({
@@ -326,7 +326,7 @@ export default class MultiFilePatchView extends React.Component {
           }}
           />
         }
-        {/* istanbul ignore next */ atom.inDevMode() &&
+        {/* istanbul ignore next */ atomium.inDevMode() &&
           <Command command="github:inspect-mfp" callback={() => {
             // eslint-disable-next-line no-console
             console.log(this.props.multiFilePatch.inspect());
@@ -343,7 +343,7 @@ export default class MultiFilePatchView extends React.Component {
 
   renderNonEmptyPatch() {
     return (
-      <AtomTextEditor
+      <AtomiumTextEditor
         workspace={this.props.workspace}
 
         buffer={this.props.multiFilePatch.getBuffer()}
@@ -421,7 +421,7 @@ export default class MultiFilePatchView extends React.Component {
           {icon: true, line: true},
         )}
 
-      </AtomTextEditor>
+      </AtomiumTextEditor>
     );
   }
 

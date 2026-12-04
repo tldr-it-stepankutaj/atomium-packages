@@ -5,14 +5,14 @@ import FilePatchMetaView from '../../lib/views/file-patch-meta-view';
 import CommitDetailItem from '../../lib/items/commit-detail-item';
 
 describe('FilePatchMetaView', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(overrideProps = {}, children = <div />) {

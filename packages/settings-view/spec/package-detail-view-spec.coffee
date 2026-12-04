@@ -5,7 +5,7 @@ path = require 'path'
 PackageDetailView = require '../lib/package-detail-view'
 PackageManager = require '../lib/package-manager'
 SettingsView = require '../lib/settings-view'
-AtomIoClient = require '../lib/atom-io-client'
+AtomiumIoClient = require '../lib/atomium-io-client'
 SnippetsProvider =
   getSnippets: -> {}
 
@@ -40,22 +40,22 @@ describe "PackageDetailView", ->
     view.beforeShow(opts)
 
   it "renders a package when provided in `initialize`", ->
-    atom.packages.loadPackage(path.join(__dirname, 'fixtures', 'package-with-config'))
-    pack = atom.packages.getLoadedPackage('package-with-config')
+    atomium.packages.loadPackage(path.join(__dirname, 'fixtures', 'package-with-config'))
+    pack = atomium.packages.getLoadedPackage('package-with-config')
     view = new PackageDetailView(pack, new SettingsView(), packageManager, SnippetsProvider)
 
     # Perhaps there are more things to assert here.
     expect(view.refs.title.textContent).toBe('Package With Config')
 
-  it "does not call the atom.io api for package metadata when present", ->
+  it "does not call the atomium.app api for package metadata when present", ->
     packageManager.client = createClientSpy()
     view = new PackageDetailView({name: 'package-with-config'}, new SettingsView(), packageManager, SnippetsProvider)
 
-    # PackageCard is a subview, and it calls AtomIoClient::package once to load
+    # PackageCard is a subview, and it calls AtomiumIoClient::package once to load
     # metadata from the cache.
     expect(packageManager.client.package.callCount).toBe(1)
 
-  it "shows a loading message and calls out to atom.io when package metadata is missing", ->
+  it "shows a loading message and calls out to atomium.app when package metadata is missing", ->
     loadPackageFromRemote('package-with-readme')
     expect(view.refs.loadingMessage).not.toBe(null)
     expect(view.refs.loadingMessage.classList.contains('hidden')).not.toBe(true)
@@ -76,20 +76,20 @@ describe "PackageDetailView", ->
   it "shows an error when package metadata cannot be loaded from the cache and the network is unavailable", ->
     localStorage.removeItem('settings-view:packages/some-package')
 
-    spyOn(AtomIoClient.prototype, 'online').andReturn(false)
-    spyOn(AtomIoClient.prototype, 'request').andCallFake (path, callback) ->
-      callback(new Error('getaddrinfo ENOENT atom.io:443'))
-    spyOn(AtomIoClient.prototype, 'fetchFromCache').andCallThrough()
+    spyOn(AtomiumIoClient.prototype, 'online').andReturn(false)
+    spyOn(AtomiumIoClient.prototype, 'request').andCallFake (path, callback) ->
+      callback(new Error('getaddrinfo ENOENT atomium.app:443'))
+    spyOn(AtomiumIoClient.prototype, 'fetchFromCache').andCallThrough()
 
     view = new PackageDetailView({name: 'some-package'}, new SettingsView(), packageManager, SnippetsProvider)
 
-    expect(AtomIoClient.prototype.fetchFromCache).toHaveBeenCalled()
+    expect(AtomiumIoClient.prototype.fetchFromCache).toHaveBeenCalled()
 
     expect(view.refs.errorMessage.classList.contains('hidden')).not.toBe(true)
     expect(view.refs.loadingMessage.classList.contains('hidden')).toBe(true)
     expect(view.element.querySelectorAll('.package-card').length).toBe(0)
 
-  it "renders the README successfully after a call to the atom.io api", ->
+  it "renders the README successfully after a call to the atomium.app api", ->
     loadPackageFromRemote('package-with-readme')
     expect(view.packageCard).toBeDefined()
     expect(view.packageCard.refs.packageName.textContent).toBe('package-with-readme')
@@ -105,8 +105,8 @@ describe "PackageDetailView", ->
     expect(view.element.querySelector('img[alt="Base64Image"]').getAttribute('src')).toBe('data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==')
 
   it "renders the README when the package path is undefined", ->
-    atom.packages.loadPackage(path.join(__dirname, 'fixtures', 'package-with-readme'))
-    pack = atom.packages.getLoadedPackage('package-with-readme')
+    atomium.packages.loadPackage(path.join(__dirname, 'fixtures', 'package-with-readme'))
+    pack = atomium.packages.getLoadedPackage('package-with-readme')
     delete pack.path
     view = new PackageDetailView(pack, new SettingsView(), packageManager, SnippetsProvider)
 

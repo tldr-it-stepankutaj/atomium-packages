@@ -6,8 +6,8 @@ import path from 'path';
 
 import EditorCommentDecorationsController from './editor-comment-decorations-controller';
 import ReviewsItem from '../items/reviews-item';
-import Gutter from '../atom/gutter';
-import Commands, {Command} from '../atom/commands';
+import Gutter from '../atomium/gutter';
+import Commands, {Command} from '../atomium/commands';
 import {EndpointPropType, BranchSetPropType, RemoteSetPropType, RemotePropType} from '../prop-types';
 import {toNativePathSep} from '../helpers';
 
@@ -38,7 +38,7 @@ export class BareCommentDecorationsController extends React.Component {
     owner: PropTypes.string.isRequired,
     repo: PropTypes.string.isRequired,
 
-    // Atom environment
+    // Atomium environment
     workspace: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,
 
@@ -125,7 +125,7 @@ export class BareCommentDecorationsController extends React.Component {
     const openEditorsWithCommentThreads = this.getOpenEditorsWithCommentThreads(threadDataByPath);
     return (
       <Fragment>
-        <Commands registry={this.props.commands} target="atom-workspace">
+        <Commands registry={this.props.commands} target="atomium-workspace">
           <Command command="github:open-reviews-tab" callback={this.openReviewsTab} />
         </Commands>
         {openEditorsWithCommentThreads.map(editor => {

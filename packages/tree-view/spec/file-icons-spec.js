@@ -5,7 +5,7 @@
  */
 const DefaultFileIcons = require('../lib/default-file-icons');
 const getIconServices = require('../lib/get-icon-services');
-const {Disposable} = require('atom');
+const {Disposable} = require('atomium');
 
 describe('IconServices', function() {
   afterEach(function() {

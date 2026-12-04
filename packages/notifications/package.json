@@ -2,11 +2,15 @@
   "name": "notifications",
   "main": "./lib/main",
   "version": "1.0.0",
-  "description": "A tidy way to display Atom notifications.",
-  "repository": "https://github.com/atom/notifications",
+  "description": "A tidy way to display Atomium notifications.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/notifications"
+  },
   "license": "MIT",
   "engines": {
-    "atom": ">0.50.0"
+    "atomium": ">0.50.0"
   },
   "dependencies": {
     "dompurify": "^1.0.3",
@@ -24,7 +28,7 @@
     "showErrorsInDevMode": {
       "type": "boolean",
       "default": false,
-      "description": "Show notifications for uncaught exceptions even if Atom is running in dev mode. If this config setting is disabled, uncaught exceptions will trigger the dev tools to open and be logged in the console tab."
+      "description": "Show notifications for uncaught exceptions even if Atomium is running in dev mode. If this config setting is disabled, uncaught exceptions will trigger the dev tools to open and be logged in the console tab."
     },
     "defaultTimeout": {
       "type": "integer",

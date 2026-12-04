@@ -4,7 +4,7 @@ import {emojify} from 'node-emoji';
 import moment from 'moment';
 
 import MultiFilePatchController from '../controllers/multi-file-patch-controller';
-import Commands, {Command} from '../atom/commands';
+import Commands, {Command} from '../atomium/commands';
 import RefHolder from '../models/ref-holder';
 
 export default class CommitDetailView extends React.Component {
@@ -16,7 +16,7 @@ export default class CommitDetailView extends React.Component {
     isCommitPushed: PropTypes.bool.isRequired,
     itemType: PropTypes.func.isRequired,
 
-    // Atom environment
+    // Atomium environment
     workspace: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,
     keymaps: PropTypes.object.isRequired,

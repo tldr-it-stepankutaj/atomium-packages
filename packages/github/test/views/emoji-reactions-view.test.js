@@ -8,14 +8,14 @@ import {issueBuilder} from '../builder/graphql/issue';
 import reactableQuery from '../../lib/views/__generated__/emojiReactionsView_reactable.graphql';
 
 describe('EmojiReactionsView', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {
@@ -24,7 +24,7 @@ describe('EmojiReactionsView', function() {
         reactable={issueBuilder(reactableQuery).build()}
         addReaction={() => {}}
         removeReaction={() => {}}
-        tooltips={atomEnv.tooltips}
+        tooltips={atomiumEnv.tooltips}
         {...override}
       />
     );

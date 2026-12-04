@@ -9,7 +9,7 @@ class SnippetsProvider {
     this.showIcon = true
     this.snippetsSource = {
       snippetsForScopes(scopeDescriptor) {
-        return atom.config.get('snippets', {scope: scopeDescriptor})
+        return atomium.config.get('snippets', {scope: scopeDescriptor})
       }
     }
   }
@@ -52,7 +52,7 @@ class SnippetsProvider {
   }
 
   onDidInsertSuggestion({editor}) {
-    return atom.commands.dispatch(atom.views.getView(editor), 'snippets:expand')
+    return atomium.commands.dispatch(atomium.views.getView(editor), 'snippets:expand')
   }
 }
 

@@ -19,16 +19,16 @@ import {repositoryBuilder} from '../builder/graphql/repository';
 import repositoryQuery from '../../lib/controllers/__generated__/issueishDetailController_repository.graphql';
 
 describe('IssueishDetailController', function() {
-  let atomEnv, localRepository;
+  let atomiumEnv, localRepository;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
-    registerGitHubOpener(atomEnv);
+    atomiumEnv = global.buildAtomiumEnvironment();
+    registerGitHubOpener(atomiumEnv);
     localRepository = await buildRepository(await cloneRepository());
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {
@@ -55,11 +55,11 @@ describe('IssueishDetailController', function() {
       endpoint: getEndpoint('github.com'),
       token: '1234',
 
-      workspace: atomEnv.workspace,
-      commands: atomEnv.commands,
-      keymaps: atomEnv.keymaps,
-      tooltips: atomEnv.tooltips,
-      config: atomEnv.config,
+      workspace: atomiumEnv.workspace,
+      commands: atomiumEnv.commands,
+      keymaps: atomiumEnv.keymaps,
+      tooltips: atomiumEnv.tooltips,
+      config: atomiumEnv.config,
 
       onTitleChange: () => {},
       switchToIssueish: () => {},
@@ -166,7 +166,7 @@ describe('IssueishDetailController', function() {
 
     it('opens a CommitDetailItem in the workspace', function() {
       assert.include(
-        atomEnv.workspace.getPaneItems().map(item => item.getURI()),
+        atomiumEnv.workspace.getPaneItems().map(item => item.getURI()),
         CommitDetailItem.buildURI(__dirname, '1234'),
       );
     });
@@ -200,7 +200,7 @@ describe('IssueishDetailController', function() {
       await checkoutWrapper.find(PullRequestDetailView).prop('openReviews')();
 
       assert.include(
-        atomEnv.workspace.getPaneItems().map(item => item.getURI()),
+        atomiumEnv.workspace.getPaneItems().map(item => item.getURI()),
         ReviewsItem.buildURI({
           host: 'github.enterprise.horse',
           owner: 'me',
@@ -230,7 +230,7 @@ describe('IssueishDetailController', function() {
       await checkoutWrapper.find(PullRequestDetailView).prop('openReviews')();
 
       assert.include(
-        atomEnv.workspace.getPaneItems().map(item => item.getURI()),
+        atomiumEnv.workspace.getPaneItems().map(item => item.getURI()),
         ReviewsItem.buildURI({
           host: 'github.enterprise.horse',
           owner: 'me',

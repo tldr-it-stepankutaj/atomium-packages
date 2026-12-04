@@ -1,6 +1,6 @@
 /** @babel */
 
-import {CompositeDisposable, Disposable} from 'atom'
+import {CompositeDisposable, Disposable} from 'atomium'
 
 import FileView from './file-view'
 import getIconServices from './get-icon-services'

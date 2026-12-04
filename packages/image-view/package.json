@@ -3,10 +3,14 @@
   "version": "1.0.0",
   "description": "Open images in an editor",
   "main": "./lib/main",
-  "repository": "https://github.com/atom/image-view",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/image-view"
+  },
   "license": "MIT",
   "engines": {
-    "atom": "*"
+    "atomium": "*"
   },
   "dependencies": {
     "bytes": "^3.0.0",
@@ -22,19 +26,5 @@
   },
   "deserializers": {
     "ImageEditor": "deserialize"
-  },
-  "devDependencies": {
-    "standard": "^10.0.3"
-  },
-  "standard": {
-    "env": {
-      "atomtest": true,
-      "browser": true,
-      "jasmine": true,
-      "node": true
-    },
-    "globals": [
-      "atom"
-    ]
   }
 }

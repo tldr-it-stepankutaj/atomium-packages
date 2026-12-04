@@ -1,4 +1,4 @@
-{CompositeDisposable, Disposable, TextBuffer} = require 'atom'
+{CompositeDisposable, Disposable, TextBuffer} = require 'atomium'
 
 SelectNext = require './select-next'
 {History, HistoryCycler} = require './history'
@@ -16,11 +16,11 @@ metricsReporter = new ReporterProxy()
 module.exports =
   activate: ({findOptions, findHistory, replaceHistory, pathsHistory}={}) ->
     # Convert old config setting for backward compatibility.
-    if atom.config.get('find-and-replace.openProjectFindResultsInRightPane')
-      atom.config.set('find-and-replace.projectSearchResultsPaneSplitDirection', 'right')
-    atom.config.unset('find-and-replace.openProjectFindResultsInRightPane')
+    if atomium.config.get('find-and-replace.openProjectFindResultsInRightPane')
+      atomium.config.set('find-and-replace.projectSearchResultsPaneSplitDirection', 'right')
+    atomium.config.unset('find-and-replace.openProjectFindResultsInRightPane')
 
-    atom.workspace.addOpener (filePath) ->
+    atomium.workspace.addOpener (filePath) ->
       new ResultsPaneView() if filePath.indexOf(ResultsPaneView.URI) isnt -1
 
     @subscriptions = new CompositeDisposable
@@ -33,15 +33,15 @@ module.exports =
     @findModel = new BufferSearch(@findOptions)
     @resultsModel = new ResultsModel(@findOptions, metricsReporter)
 
-    @subscriptions.add atom.workspace.getCenter().observeActivePaneItem (paneItem) =>
+    @subscriptions.add atomium.workspace.getCenter().observeActivePaneItem (paneItem) =>
       @subscriptions.delete @currentItemSub
       @currentItemSub.dispose()
 
-      if atom.workspace.isTextEditor(paneItem)
+      if atomium.workspace.isTextEditor(paneItem)
         @findModel.setEditor(paneItem)
       else if paneItem?.observeEmbeddedTextEditor?
         @currentItemSub = paneItem.observeEmbeddedTextEditor (editor) =>
-          if atom.workspace.getCenter().getActivePaneItem() is paneItem
+          if atomium.workspace.getCenter().getActivePaneItem() is paneItem
             @findModel.setEditor(editor)
         @subscriptions.add @currentItemSub
       else if paneItem?.getEmbeddedTextEditor?
@@ -49,56 +49,56 @@ module.exports =
       else
         @findModel.setEditor(null)
 
-    @subscriptions.add atom.commands.add '.find-and-replace, .project-find', 'window:focus-next-pane', ->
-      atom.views.getView(atom.workspace).focus()
+    @subscriptions.add atomium.commands.add '.find-and-replace, .project-find', 'window:focus-next-pane', ->
+      atomium.views.getView(atomium.workspace).focus()
 
-    @subscriptions.add atom.commands.add 'atom-workspace', 'project-find:show', =>
+    @subscriptions.add atomium.commands.add 'atomium-workspace', 'project-find:show', =>
       @createViews()
       showPanel @projectFindPanel, @findPanel, => @projectFindView.focusFindElement()
 
-    @subscriptions.add atom.commands.add 'atom-workspace', 'project-find:toggle', =>
+    @subscriptions.add atomium.commands.add 'atomium-workspace', 'project-find:toggle', =>
       @createViews()
       togglePanel @projectFindPanel, @findPanel, => @projectFindView.focusFindElement()
 
-    @subscriptions.add atom.commands.add 'atom-workspace', 'project-find:show-in-current-directory', ({target}) =>
+    @subscriptions.add atomium.commands.add 'atomium-workspace', 'project-find:show-in-current-directory', ({target}) =>
       @createViews()
       @findPanel.hide()
       @projectFindPanel.show()
       @projectFindView.focusFindElement()
       @projectFindView.findInCurrentlySelectedDirectory(target)
 
-    @subscriptions.add atom.commands.add 'atom-workspace', 'find-and-replace:use-selection-as-find-pattern', =>
+    @subscriptions.add atomium.commands.add 'atomium-workspace', 'find-and-replace:use-selection-as-find-pattern', =>
       return if @projectFindPanel?.isVisible() or @findPanel?.isVisible()
       @createViews()
 
-    @subscriptions.add atom.commands.add 'atom-workspace', 'find-and-replace:use-selection-as-replace-pattern', =>
+    @subscriptions.add atomium.commands.add 'atomium-workspace', 'find-and-replace:use-selection-as-replace-pattern', =>
       return if @projectFindPanel?.isVisible() or @findPanel?.isVisible()
       @createViews()
 
-    @subscriptions.add atom.commands.add 'atom-workspace', 'find-and-replace:toggle', =>
+    @subscriptions.add atomium.commands.add 'atomium-workspace', 'find-and-replace:toggle', =>
       @createViews()
       togglePanel @findPanel, @projectFindPanel, => @findView.focusFindEditor()
 
-    @subscriptions.add atom.commands.add 'atom-workspace', 'find-and-replace:show', =>
+    @subscriptions.add atomium.commands.add 'atomium-workspace', 'find-and-replace:show', =>
       @createViews()
       showPanel @findPanel, @projectFindPanel, => @findView.focusFindEditor()
 
-    @subscriptions.add atom.commands.add 'atom-workspace', 'find-and-replace:show-replace', =>
+    @subscriptions.add atomium.commands.add 'atomium-workspace', 'find-and-replace:show-replace', =>
       @createViews()
       showPanel @findPanel, @projectFindPanel, => @findView.focusReplaceEditor()
 
-    @subscriptions.add atom.commands.add 'atom-workspace', 'find-and-replace:clear-history', =>
+    @subscriptions.add atomium.commands.add 'atomium-workspace', 'find-and-replace:clear-history', =>
       @findHistory.clear()
       @replaceHistory.clear()
 
     # Handling cancel in the workspace + code editors
     handleEditorCancel = ({target}) =>
-      isMiniEditor = target.tagName is 'ATOM-TEXT-EDITOR' and target.hasAttribute('mini')
+      isMiniEditor = target.tagName is 'ATOMIUM-TEXT-EDITOR' and target.hasAttribute('mini')
       unless isMiniEditor
         @findPanel?.hide()
         @projectFindPanel?.hide()
 
-    @subscriptions.add atom.commands.add 'atom-workspace',
+    @subscriptions.add atomium.commands.add 'atomium-workspace',
       'core:cancel': handleEditorCancel
       'core:close': handleEditorCancel
 
@@ -125,7 +125,7 @@ module.exports =
         panelToToggle.show()
         postToggleAction?()
 
-    @subscriptions.add atom.commands.add '.editor:not(.mini)',
+    @subscriptions.add atomium.commands.add '.editor:not(.mini)',
       'find-and-replace:select-next': (event) ->
         selectNextObjectForEditorElement(this).findAndSelectNext()
       'find-and-replace:select-all': (event) ->
@@ -163,7 +163,7 @@ module.exports =
 
   consumeAutocompleteWatchEditor: (watchEditor) ->
     @autocompleteWatchEditor = watchEditor
-    atom.config.observe(
+    atomium.config.observe(
       'find-and-replace.autocompleteSearches',
       (value) => @toggleAutocompletions(value))
     new Disposable =>
@@ -190,8 +190,8 @@ module.exports =
 
     @projectFindView = new ProjectFindView(@resultsModel, options)
 
-    @findPanel = atom.workspace.addBottomPanel(item: @findView, visible: false, className: 'tool-panel panel-bottom')
-    @projectFindPanel = atom.workspace.addBottomPanel(item: @projectFindView, visible: false, className: 'tool-panel panel-bottom')
+    @findPanel = atomium.workspace.addBottomPanel(item: @findView, visible: false, className: 'tool-panel panel-bottom')
+    @projectFindPanel = atomium.workspace.addBottomPanel(item: @projectFindView, visible: false, className: 'tool-panel panel-bottom')
 
     @findView.setPanel(@findPanel)
     @projectFindView.setPanel(@projectFindPanel)
@@ -214,7 +214,7 @@ module.exports =
     # but most recent pane view and projectFindView do
     ResultsPaneView.projectFindView = @projectFindView
 
-    @toggleAutocompletions atom.config.get('find-and-replace.autocompleteSearches')
+    @toggleAutocompletions atomium.config.get('find-and-replace.autocompleteSearches')
 
   deactivate: ->
     @findPanel?.destroy()

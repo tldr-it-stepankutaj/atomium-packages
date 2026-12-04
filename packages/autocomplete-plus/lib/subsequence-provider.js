@@ -1,4 +1,4 @@
-const { CompositeDisposable, TextBuffer } = require('atom')
+const { CompositeDisposable, TextBuffer } = require('atomium')
 const ProviderConfig = require('./provider-config')
 const getAdditionalWordCharacters = require('./get-additional-word-characters')
 
@@ -11,16 +11,16 @@ class SubsequenceProvider {
     this.subscriptions = new CompositeDisposable()
     this.watchedBuffers = new Map()
 
-    if (options.atomConfig) {
-      this.atomConfig = options.atomConfig
+    if (options.atomiumConfig) {
+      this.atomiumConfig = options.atomiumConfig
     }
 
-    if (options.atomWorkspace) {
-      this.atomWorkspace = options.atomWorkspace
+    if (options.atomiumWorkspace) {
+      this.atomiumWorkspace = options.atomiumWorkspace
     }
 
     this.providerConfig = new ProviderConfig({
-      atomConfig: this.atomConfig
+      atomiumConfig: this.atomiumConfig
     })
 
     // make this.X available where X is the autocomplete-plus.X setting
@@ -32,12 +32,12 @@ class SubsequenceProvider {
       'autocomplete-plus.strictMatching'
     ]
     settings.forEach(property => {
-      this.subscriptions.add(this.atomConfig.observe(property, val => {
+      this.subscriptions.add(this.atomiumConfig.observe(property, val => {
         this[property.split('.')[1]] = val
       }))
     })
 
-    this.subscriptions.add(this.atomWorkspace.observeTextEditors((e) => {
+    this.subscriptions.add(this.atomiumWorkspace.observeTextEditors((e) => {
       this.watchBuffer(e)
     }))
 
@@ -49,8 +49,8 @@ class SubsequenceProvider {
   }
 
   defaults () {
-    this.atomConfig = atom.config
-    this.atomWorkspace = atom.workspace
+    this.atomiumConfig = atomium.config
+    this.atomiumWorkspace = atomium.workspace
 
     this.possibleWordCharacters = '/\\()"\':,.;<>~!@#$%^&*|+=[]{}`?_-…'.split('')
     this.enableExtendedUnicodeSupport = false

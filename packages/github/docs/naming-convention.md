@@ -1,7 +1,7 @@
 # CSS Naming Convention
 
 
-This is Atom's naming convention for creating UI in Atom and Atom packages. It's close to [BEM/SUIT](https://github.com/suitcss/suit/blob/master/doc/naming-conventions.md), but slightly customized for Atom's use case.
+This is Atomium's naming convention for creating UI in Atomium and Atomium packages. It's close to [BEM/SUIT](https://github.com/suitcss/suit/blob/master/doc/naming-conventions.md), but slightly customized for Atomium's use case.
 
 
 ## Example
@@ -68,11 +68,11 @@ And now let's break it down into all the different parts.
 
 `github`-CommitBox
 
-Every class starts with a namespace, in Atom's case it's the __package name__. Since packages are unique (well, at least for all the packages published on atom.io), it avoids style conflicts. Using a namespace like this makes sure that no styles __leak out__. And even more importantly that no styles __leak in__.
+Every class starts with a namespace, in Atomium's case it's the __package name__. Since packages are unique (well, at least for all the packages published on atomium.app), it avoids style conflicts. Using a namespace like this makes sure that no styles __leak out__. And even more importantly that no styles __leak in__.
 
-The namespace for Atom core ([atom/atom](https://github.com/atom/atom-ui)) is `core`-ComponentName.
+The namespace for Atomium core ([atom/atom](https://github.com/atom/atom-ui)) is `core`-ComponentName.
 
-Atom's [UI library](https://github.com/atom/atom-ui) is the only exception that doesn't use a namespace. All components start with the `ComponentName`. For example `Button`, `Checkbox`.
+Atomium's [UI library](https://github.com/atom/atom-ui) is the only exception that doesn't use a namespace. All components start with the `ComponentName`. For example `Button`, `Checkbox`.
 
 > Note: If multiple words are needed, camelCase is used: `myPackage`-Component.
 

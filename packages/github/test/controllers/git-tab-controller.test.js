@@ -14,27 +14,27 @@ import ResolutionProgress from '../../lib/models/conflicts/resolution-progress';
 import {GitError} from '../../lib/git-shell-out-strategy';
 
 describe('GitTabController', function() {
-  let atomEnvironment, workspace, workspaceElement, commands, notificationManager;
+  let atomiumEnvironment, workspace, workspaceElement, commands, notificationManager;
   let resolutionProgress, refreshResolutionProgress;
 
   beforeEach(function() {
-    atomEnvironment = global.buildAtomEnvironment();
-    workspace = atomEnvironment.workspace;
-    commands = atomEnvironment.commands;
-    notificationManager = atomEnvironment.notifications;
+    atomiumEnvironment = global.buildAtomiumEnvironment();
+    workspace = atomiumEnvironment.workspace;
+    commands = atomiumEnvironment.commands;
+    notificationManager = atomiumEnvironment.notifications;
 
-    workspaceElement = atomEnvironment.views.getView(workspace);
+    workspaceElement = atomiumEnvironment.views.getView(workspace);
 
     resolutionProgress = new ResolutionProgress();
     refreshResolutionProgress = sinon.spy();
   });
 
   afterEach(function() {
-    atomEnvironment.destroy();
+    atomiumEnvironment.destroy();
   });
 
   async function buildApp(repository, overrides = {}) {
-    const props = await gitTabControllerProps(atomEnvironment, repository, {
+    const props = await gitTabControllerProps(atomiumEnvironment, repository, {
       resolutionProgress,
       refreshResolutionProgress,
       ...overrides,
@@ -44,7 +44,7 @@ describe('GitTabController', function() {
 
   async function updateWrapper(repository, wrapper, overrides = {}) {
     repository.refresh();
-    const props = await gitTabControllerProps(atomEnvironment, repository, {
+    const props = await gitTabControllerProps(atomiumEnvironment, repository, {
       resolutionProgress,
       refreshResolutionProgress,
       ...overrides,
@@ -417,7 +417,7 @@ describe('GitTabController', function() {
       const repository = await buildRepository(await cloneRepository());
       const wrapper = mount(await buildApp(repository));
       const view = wrapper.instance().refView.get();
-      const editorElement = wrapper.find('AtomTextEditor').getDOMNode().querySelector('atom-text-editor');
+      const editorElement = wrapper.find('AtomiumTextEditor').getDOMNode().querySelector('atomium-text-editor');
       const commitElement = wrapper.find('.github-CommitView-commit').getDOMNode();
 
       wrapper.instance().rememberLastFocus({target: editorElement});
@@ -512,7 +512,7 @@ describe('GitTabController', function() {
       assert.lengthOf(stagingView.props.unstagedChanges, 1);
       assert.lengthOf(stagingView.props.stagedChanges, 1);
 
-      commitView.find('AtomTextEditor').instance().getModel().setText('Make it so');
+      commitView.find('AtomiumTextEditor').instance().getModel().setText('Make it so');
       commitView.find('.github-CommitView-commit').simulate('click');
 
       await assert.async.strictEqual((await repository.getLastCommit()).getMessageSubject(), 'Make it so');

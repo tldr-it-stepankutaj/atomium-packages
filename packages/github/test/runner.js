@@ -13,7 +13,7 @@ global.assert = chai.assert;
 // Give tests that rely on filesystem event delivery lots of breathing room.
 until.setDefaultTimeout(parseInt(process.env.UNTIL_TIMEOUT || '3000', 10));
 
-if (process.env.ATOM_GITHUB_BABEL_ENV === 'coverage' && !process.env.NYC_CONFIG) {
+if (process.env.ATOMIUM_GITHUB_BABEL_ENV === 'coverage' && !process.env.NYC_CONFIG) {
   // Set up Istanbul in this process.
   // This mimics the argument parsing and setup performed in:
   //   https://github.com/istanbuljs/nyc/blob/v13.0.0/bin/nyc.js
@@ -75,7 +75,7 @@ if (process.env.ATOM_GITHUB_BABEL_ENV === 'coverage' && !process.env.NYC_CONFIG)
   global._nyc.wrap();
 }
 
-const testSuffixes = process.env.ATOM_GITHUB_TEST_SUITE === 'snapshot' ? ['snapshot.js'] : ['test.js'];
+const testSuffixes = process.env.ATOMIUM_GITHUB_TEST_SUITE === 'snapshot' ? ['snapshot.js'] : ['test.js'];
 
 module.exports = createRunner({
   htmlTitle: `GitHub Package Tests - pid ${process.pid}`,
@@ -83,18 +83,18 @@ module.exports = createRunner({
   overrideTestPaths: [/spec$/, /test/],
   testSuffixes,
 }, (mocha, {terminate}) => {
-  // Ensure that we expect to be deployable to this version of Atom.
-  const engineRange = require('../package.json').engines.atom;
-  const atomEnv = global.buildAtomEnvironment();
-  const atomVersion = atomEnv.getVersion();
-  const atomReleaseChannel = atomEnv.getReleaseChannel();
-  atomEnv.destroy();
+  // Ensure that we expect to be deployable to this version of Atomium.
+  const engineRange = require('../package.json').engines.atomium;
+  const atomiumEnv = global.buildAtomiumEnvironment();
+  const atomiumVersion = atomiumEnv.getVersion();
+  const atomiumReleaseChannel = atomiumEnv.getReleaseChannel();
+  atomiumEnv.destroy();
 
-  if (!semver.satisfies(semver.coerce(atomVersion), engineRange)) {
+  if (!semver.satisfies(semver.coerce(atomiumVersion), engineRange)) {
     process.stderr.write(
-      `Atom version ${atomVersion} does not satisfy the range "${engineRange}" specified in package.json.\n` +
-      `This version of atom/github is currently incompatible with the ${atomReleaseChannel} ` +
-      'Atom release channel.\n',
+      `Atomium version ${atomiumVersion} does not satisfy the range "${engineRange}" specified in package.json.\n` +
+      `This version of atom/github is currently incompatible with the ${atomiumReleaseChannel} ` +
+      'Atomium release channel.\n',
     );
 
     terminate(0);

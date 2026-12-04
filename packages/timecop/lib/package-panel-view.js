@@ -1,7 +1,7 @@
 /** @babel */
 /** @jsx etch.dom */
 
-import {Disposable} from 'atom'
+import {Disposable} from 'atomium'
 import etch from 'etch'
 
 export default class PackagePanelView {
@@ -12,7 +12,7 @@ export default class PackagePanelView {
     const clickHandler = (event) => {
       const target = event.target.closest('a.package')
       if (target) {
-        atom.workspace.open(`atom://config/packages/${target.dataset.package}`)
+        atomium.workspace.open(`atomium://config/packages/${target.dataset.package}`)
       }
     }
     this.element.addEventListener('click', clickHandler)

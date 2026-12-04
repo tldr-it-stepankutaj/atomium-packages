@@ -1,5 +1,5 @@
 # Autosave package
-[![OS X Build Status](https://travis-ci.org/atom/autosave.svg?branch=master)](https://travis-ci.org/atom/autosave) [![Windows Build Status](https://ci.appveyor.com/api/projects/status/3aktr9updp722fqx/branch/master?svg=true)](https://ci.appveyor.com/project/Atom/autosave/branch/master) [![Dependency Status](https://david-dm.org/atom/autosave.svg)](https://david-dm.org/atom/autosave)
+[![OS X Build Status](https://travis-ci.org/atomium/autosave.svg?branch=master)](https://travis-ci.org/atomium/autosave) [![Windows Build Status](https://ci.appveyor.com/api/projects/status/3aktr9updp722fqx/branch/master?svg=true)](https://ci.appveyor.com/project/Atomium/autosave/branch/master) [![Dependency Status](https://david-dm.org/atomium/autosave.svg)](https://david-dm.org/atomium/autosave)
 
 Autosaves editor when they lose focus, are destroyed, or when the window is closed.
 

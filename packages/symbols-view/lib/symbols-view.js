@@ -1,7 +1,7 @@
 /** @babel */
 
 import path from 'path';
-import { Point } from 'atom';
+import { Point } from 'atomium';
 import SelectListView from 'atom-select-list';
 import fs from 'fs-plus';
 import { match } from 'fuzzaldrin';
@@ -63,7 +63,7 @@ export default class SymbolsView {
     });
     this.element = this.selectListView.element;
     this.element.classList.add('symbols-view');
-    this.panel = atom.workspace.addModalPanel({item: this, visible: false});
+    this.panel = atomium.workspace.addModalPanel({item: this, visible: false});
   }
 
   async destroy() {
@@ -80,7 +80,7 @@ export default class SymbolsView {
     // Style matched characters in search results
     const matches = match(name, this.selectListView.getFilterQuery());
 
-    if (atom.project.getPaths().length > 1) {
+    if (atomium.project.getPaths().length > 1) {
       file = path.join(path.basename(directory), file);
     }
 
@@ -142,7 +142,7 @@ export default class SymbolsView {
   }
 
   openTag(tag) {
-    const editor = atom.workspace.getActiveTextEditor();
+    const editor = atomium.workspace.getActiveTextEditor();
     let previous;
     if (editor) {
       previous = {
@@ -155,7 +155,7 @@ export default class SymbolsView {
     let {position} = tag;
     if (!position) { position = this.getTagLine(tag); }
     if (tag.file) {
-      atom.workspace.open(path.join(tag.directory, tag.file)).then(() => {
+      atomium.workspace.open(path.join(tag.directory, tag.file)).then(() => {
         if (position) {
           return this.moveToPosition(position);
         }
@@ -169,7 +169,7 @@ export default class SymbolsView {
   }
 
   moveToPosition(position, beginningOfLine) {
-    const editor = atom.workspace.getActiveTextEditor();
+    const editor = atomium.workspace.getActiveTextEditor();
     if (beginningOfLine == null) {
       beginningOfLine = true;
     }

@@ -6,10 +6,10 @@ import getRepoPipelineManager from '../../lib/get-repo-pipeline-manager';
 import OperationStateObserver, {PUSH, FETCH} from '../../lib/models/operation-state-observer';
 
 describe('OperationStateObserver', function() {
-  let atomEnv, repository, observer, subs, handler;
+  let atomiumEnv, repository, observer, subs, handler;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
 
     handler = sinon.stub();
 
@@ -17,8 +17,8 @@ describe('OperationStateObserver', function() {
     repository = new Repository(localRepoPath, null, {
       pipelineManager: getRepoPipelineManager({
         confirm: () => true,
-        notificationManager: atomEnv.notifications,
-        workspace: atomEnv.workspace,
+        notificationManager: atomiumEnv.notifications,
+        workspace: atomiumEnv.workspace,
       }),
     });
     await repository.getLoadPromise();
@@ -29,7 +29,7 @@ describe('OperationStateObserver', function() {
   afterEach(function() {
     observer && observer.dispose();
     subs.dispose();
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   it('triggers an update event when the observed repository completes an operation', async function() {

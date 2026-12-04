@@ -1,4 +1,4 @@
-const {CompositeDisposable} = require('atom')
+const {CompositeDisposable} = require('atomium')
 const SnippetParser = require('./snippet-parser')
 const {isString} = require('./type-helpers')
 const fuzzaldrinPlus = require('fuzzaldrin-plus')
@@ -77,16 +77,16 @@ module.exports = class SuggestionListElement {
     this.subscriptions.add(this.model.onDidconfirmSelectionIfNonDefault(this.confirmSelectionIfNonDefault.bind(this)))
     this.subscriptions.add(this.model.onDidDispose(this.dispose.bind(this)))
 
-    this.subscriptions.add(atom.config.observe('autocomplete-plus.suggestionListFollows', suggestionListFollows => {
+    this.subscriptions.add(atomium.config.observe('autocomplete-plus.suggestionListFollows', suggestionListFollows => {
       this.suggestionListFollows = suggestionListFollows
     }))
-    this.subscriptions.add(atom.config.observe('autocomplete-plus.maxVisibleSuggestions', maxVisibleSuggestions => {
+    this.subscriptions.add(atomium.config.observe('autocomplete-plus.maxVisibleSuggestions', maxVisibleSuggestions => {
       this.maxVisibleSuggestions = maxVisibleSuggestions
     }))
-    this.subscriptions.add(atom.config.observe('autocomplete-plus.useAlternateScoring', useAlternateScoring => {
+    this.subscriptions.add(atomium.config.observe('autocomplete-plus.useAlternateScoring', useAlternateScoring => {
       this.useAlternateScoring = useAlternateScoring
     }))
-    this.subscriptions.add(atom.config.observe('autocomplete-plus.moveToCancel', moveToCancel => {
+    this.subscriptions.add(atomium.config.observe('autocomplete-plus.moveToCancel', moveToCancel => {
       this.moveToCancel = moveToCancel
     }))
 
@@ -116,7 +116,7 @@ module.exports = class SuggestionListElement {
   }
 
   onScroll (event) {
-    atom.views.updateDocument(this.renderExtraItems.bind(this))
+    atomium.views.updateDocument(this.renderExtraItems.bind(this))
   }
 
   findItem (event) {
@@ -165,15 +165,15 @@ module.exports = class SuggestionListElement {
   }
 
   itemChanged ({suggestion, index}) {
-    atom.views.updateDocument(this.renderItem.bind(this, suggestion, index))
-    atom.views.updateDocument(this.updateDescription.bind(this))
+    atomium.views.updateDocument(this.renderItem.bind(this, suggestion, index))
+    atomium.views.updateDocument(this.updateDescription.bind(this))
   }
 
   itemsChanged () {
     if (this.model && this.model.items && this.model.items.length) {
       return this.render()
     } else {
-      return atom.views.updateDocument(this.returnItemsToPool.bind(this, 0))
+      return atomium.views.updateDocument(this.returnItemsToPool.bind(this, 0))
     }
   }
 
@@ -181,12 +181,12 @@ module.exports = class SuggestionListElement {
     this.nonDefaultIndex = false
     this.selectedIndex = 0
     this.model.select(this.getSelectedItem())
-    if (atom.views.pollAfterNextUpdate) {
-      atom.views.pollAfterNextUpdate()
+    if (atomium.views.pollAfterNextUpdate) {
+      atomium.views.pollAfterNextUpdate()
     }
 
-    atom.views.updateDocument(this.renderItems.bind(this))
-    atom.views.readDocument(this.readUIPropsFromDOM.bind(this))
+    atomium.views.updateDocument(this.renderItems.bind(this))
+    atomium.views.readDocument(this.readUIPropsFromDOM.bind(this))
   }
 
   moveSelectionUp () {
@@ -265,10 +265,10 @@ module.exports = class SuggestionListElement {
     this.model.select(this.getSelectedItem())
 
     if (index > this.maxVisibleSuggestions + 1) {
-      atom.views.updateDocument(this.renderExtraItems.bind(this))
+      atomium.views.updateDocument(this.renderExtraItems.bind(this))
     }
 
-    return atom.views.updateDocument(this.renderSelectedItem.bind(this))
+    return atomium.views.updateDocument(this.renderSelectedItem.bind(this))
   }
 
   visibleItems () {
@@ -334,7 +334,7 @@ module.exports = class SuggestionListElement {
     }
 
     this.updateDescription(items[longestDescIndex])
-    return atom.views.updateDocument(this.returnItemsToPool.bind(this, items.length))
+    return atomium.views.updateDocument(this.returnItemsToPool.bind(this, items.length))
   }
 
   renderExtraItems () {

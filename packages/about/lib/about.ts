@@ -1,5 +1,5 @@
 // @ts-nocheck
-const { CompositeDisposable, Emitter } = require('atom');
+const { CompositeDisposable, Emitter } = require('atomium');
 const AboutView = require('./components/about-view');
 
 // Deferred requires
@@ -16,7 +16,7 @@ module.exports = class About {
     };
 
     this.subscriptions.add(
-      atom.workspace.addOpener(uriToOpen => {
+      atomium.workspace.addOpener(uriToOpen => {
         if (uriToOpen === this.state.uri) {
           return this.deserialize();
         }
@@ -24,7 +24,7 @@ module.exports = class About {
     );
 
     this.subscriptions.add(
-      atom.commands.add('atom-workspace', 'about:view-release-notes', () => {
+      atomium.commands.add('atomium-workspace', 'about:view-release-notes', () => {
         shell = shell || require('electron').shell;
         shell.openExternal(
           this.state.updateManager.getReleaseNotesURLForCurrentVersion()
@@ -67,7 +67,7 @@ module.exports = class About {
       this.views.aboutView = new AboutView({
         uri: this.state.uri,
         updateManager: this.state.updateManager,
-        currentAtomVersion: this.state.currentAtomVersion,
+        currentAtomiumVersion: this.state.currentAtomiumVersion,
         currentElectronVersion: this.state.currentElectronVersion,
         currentChromeVersion: this.state.currentChromeVersion,
         currentNodeVersion: this.state.currentNodeVersion,
@@ -84,7 +84,7 @@ module.exports = class About {
       if (this.views.aboutView) {
         this.views.aboutView.update({
           updateManager: this.state.updateManager,
-          currentAtomVersion: this.state.currentAtomVersion,
+          currentAtomiumVersion: this.state.currentAtomiumVersion,
           currentElectronVersion: this.state.currentElectronVersion,
           currentChromeVersion: this.state.currentChromeVersion,
           currentNodeVersion: this.state.currentNodeVersion,

@@ -1,4 +1,4 @@
-const { Range, CompositeDisposable, Disposable } = require('atom');
+const { Range, CompositeDisposable, Disposable } = require('atomium');
 const ResultRowView = require('./result-row-view');
 const {
   LeadingContextRow,
@@ -65,14 +65,14 @@ class ResultsView {
     this.element.addEventListener('mousedown', this.handleClick.bind(this));
 
     this.subscriptions = new CompositeDisposable(
-      atom.config.observe('editor.fontFamily', this.fontFamilyChanged.bind(this)),
+      atomium.config.observe('editor.fontFamily', this.fontFamilyChanged.bind(this)),
       this.model.onDidAddResult(this.didAddResult.bind(this)),
       this.model.onDidSetResult(this.didSetResult.bind(this)),
       this.model.onDidRemoveResult(this.didRemoveResult.bind(this)),
       this.model.onDidClearSearchState(this.didClearSearchState.bind(this)),
       this.model.getFindOptions().onDidChangeReplacePattern(() => etch.update(this)),
 
-      atom.commands.add(this.element, {
+      atomium.commands.add(this.element, {
         'core:move-up': this.moveUp.bind(this),
         'core:move-down': this.moveDown.bind(this),
         'core:move-left': this.collapseResult.bind(this),
@@ -483,10 +483,10 @@ class ResultsView {
     if (selectedRow instanceof MatchRow) {
       this.currentScrollTop = this.getScrollTop();
       const match = selectedRow.data.matches[0]
-      const editor = await atom.workspace.open(selectedRow.group.result.filePath, {
+      const editor = await atomium.workspace.open(selectedRow.group.result.filePath, {
         pending,
         searchAllPanes: true,
-        split: reverseDirections[atom.config.get('find-and-replace.projectSearchResultsPaneSplitDirection')]
+        split: reverseDirections[atomium.config.get('find-and-replace.projectSearchResultsPaneSplitDirection')]
       })
       editor.unfoldBufferRow(match.range.start.selectedRow)
       editor.setSelectedBufferRange(match.range, {flash: true})
@@ -508,7 +508,7 @@ class ResultsView {
       // TODO - If row has multiple matches, copy them all, using the same
       // algorithm as `Selection.copy`; ideally, that algorithm should be
       // isolated for D.R.Y. purposes
-      atom.clipboard.write(selectedRow.data.matches[0].lineText);
+      atomium.clipboard.write(selectedRow.data.matches[0].lineText);
     }
   }
 
@@ -518,11 +518,11 @@ class ResultsView {
     }
 
     const {filePath} = this.selectedRow().group.result
-    let [projectPath, relativePath] = atom.project.relativizePath(filePath);
-    if (projectPath && atom.project.getDirectories().length > 1) {
+    let [projectPath, relativePath] = atomium.project.relativizePath(filePath);
+    if (projectPath && atomium.project.getDirectories().length > 1) {
       relativePath = path.join(path.basename(projectPath), relativePath);
     }
-    atom.clipboard.write(relativePath);
+    atomium.clipboard.write(relativePath);
   }
 
   async openInNewTab() {
@@ -531,18 +531,18 @@ class ResultsView {
 
       if (result) {
         let editor;
-        const editors = atom.workspace.getTextEditors();
+        const editors = atomium.workspace.getTextEditors();
         const filepath = result.group.result.filePath;
         const exists = _.some(editors, (editor) => editor.getPath() == filepath);
 
         if (!exists) {
-          editor = await atom.workspace.open(filepath, {
+          editor = await atomium.workspace.open(filepath, {
                                              activatePane: false,
                                              activateItem: false
           });
         }
         else {
-          editor = await atom.workspace.open(filepath);
+          editor = await atomium.workspace.open(filepath);
         }
         if (result.data.matches) {
           const match = result.data.matches[0];
@@ -599,7 +599,7 @@ class ResultsView {
       this.model.getFindOptions().leadingContextLineCount = 0;
       return this.contextLinesChanged();
     } else {
-      const searchContextLineCountBefore = atom.config.get('find-and-replace.searchContextLineCountBefore');
+      const searchContextLineCountBefore = atomium.config.get('find-and-replace.searchContextLineCountBefore');
       if (this.model.getFindOptions().leadingContextLineCount < searchContextLineCountBefore) {
         this.model.getFindOptions().leadingContextLineCount = searchContextLineCountBefore;
         return this.contextLinesChanged();
@@ -608,7 +608,7 @@ class ResultsView {
   }
 
   incrementLeadingContextLines() {
-    const searchContextLineCountBefore = atom.config.get('find-and-replace.searchContextLineCountBefore');
+    const searchContextLineCountBefore = atomium.config.get('find-and-replace.searchContextLineCountBefore');
     if (this.model.getFindOptions().leadingContextLineCount < searchContextLineCountBefore) {
       this.model.getFindOptions().leadingContextLineCount++;
       return this.contextLinesChanged();
@@ -627,7 +627,7 @@ class ResultsView {
       this.model.getFindOptions().trailingContextLineCount = 0;
       return this.contextLinesChanged();
     } else {
-      const searchContextLineCountAfter = atom.config.get('find-and-replace.searchContextLineCountAfter');
+      const searchContextLineCountAfter = atomium.config.get('find-and-replace.searchContextLineCountAfter');
       if (this.model.getFindOptions().trailingContextLineCount < searchContextLineCountAfter) {
         this.model.getFindOptions().trailingContextLineCount = searchContextLineCountAfter;
         return this.contextLinesChanged();
@@ -636,7 +636,7 @@ class ResultsView {
   }
 
   incrementTrailingContextLines() {
-    const searchContextLineCountAfter = atom.config.get('find-and-replace.searchContextLineCountAfter');
+    const searchContextLineCountAfter = atomium.config.get('find-and-replace.searchContextLineCountAfter');
     if (this.model.getFindOptions().trailingContextLineCount < searchContextLineCountAfter) {
       this.model.getFindOptions().trailingContextLineCount++;
       return this.contextLinesChanged();

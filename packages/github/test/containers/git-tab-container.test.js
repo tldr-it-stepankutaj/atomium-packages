@@ -7,14 +7,14 @@ import {gitTabContainerProps} from '../fixtures/props/git-tab-props.js';
 import {cloneRepository, buildRepository} from '../helpers';
 
 describe('GitTabContainer', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   describe('while the repository is loading', function() {
@@ -23,7 +23,7 @@ describe('GitTabContainer', function() {
     beforeEach(async function() {
       const workdirPath = await cloneRepository();
       const loadingRepository = new Repository(workdirPath);
-      const props = gitTabContainerProps(atomEnv, loadingRepository);
+      const props = gitTabContainerProps(atomiumEnv, loadingRepository);
 
       wrapper = mount(<GitTabContainer {...props} />);
     });
@@ -47,7 +47,7 @@ describe('GitTabContainer', function() {
     });
 
     it('passes them as props', async function() {
-      const props = gitTabContainerProps(atomEnv, loadedRepository);
+      const props = gitTabContainerProps(atomiumEnv, loadedRepository);
       const wrapper = mount(<GitTabContainer {...props} />);
       await assert.async.isFalse(wrapper.update().find('GitTabController').prop('fetchInProgress'));
 
@@ -61,7 +61,7 @@ describe('GitTabContainer', function() {
 
     it('passes other props through', async function() {
       const extraProp = Symbol('extra');
-      const props = gitTabContainerProps(atomEnv, loadedRepository, {extraProp});
+      const props = gitTabContainerProps(atomiumEnv, loadedRepository, {extraProp});
       const wrapper = mount(<GitTabContainer {...props} />);
       await assert.async.isFalse(wrapper.update().find('GitTabController').prop('fetchInProgress'));
 

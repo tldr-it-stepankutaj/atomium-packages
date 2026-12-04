@@ -1,4 +1,4 @@
-const { CompositeDisposable } = require('atom');
+const { CompositeDisposable } = require('atomium');
 
 let SpellCheckView = null;
 let spellCheckViews = {};
@@ -9,7 +9,7 @@ let log = (str) => {};
 
 module.exports = {
     activate() {
-        if (atom.config.get('spell-check.enableDebug')) {
+        if (atomium.config.get('spell-check.enableDebug')) {
             debug = require('debug');
             log = debug('spell-check');
         }
@@ -23,16 +23,16 @@ module.exports = {
         // the object with the parameters and resend it to the task.
         this.globalArgs = {
             // These are the settings that are part of the main `spell-check` package.
-            locales: atom.config.get('spell-check.locales'),
-            localePaths: atom.config.get('spell-check.localePaths'),
-            useSystem: atom.config.get('spell-check.useSystem'),
-            useLocales: atom.config.get('spell-check.useLocales'),
-            knownWords: atom.config.get('spell-check.knownWords'),
-            addKnownWords: atom.config.get('spell-check.addKnownWords'),
+            locales: atomium.config.get('spell-check.locales'),
+            localePaths: atomium.config.get('spell-check.localePaths'),
+            useSystem: atomium.config.get('spell-check.useSystem'),
+            useLocales: atomium.config.get('spell-check.useLocales'),
+            knownWords: atomium.config.get('spell-check.knownWords'),
+            addKnownWords: atomium.config.get('spell-check.addKnownWords'),
 
             // Collection of all the absolute paths to checkers which will be
             // `require` on the process side to load the checker. We have to do this
-            // because we can't pass the actual objects from the main Atom process to
+            // because we can't pass the actual objects from the main Atomium process to
             // the background safely.
             checkerPaths: [],
         };
@@ -42,7 +42,7 @@ module.exports = {
         // Hook up changes to the configuration settings.
         this.excludedScopeRegexLists = [];
         this.subs.add(
-            atom.config.observe(
+            atomium.config.observe(
                 'spell-check.excludedScopes',
                 (excludedScopes) => {
                     this.excludedScopeRegexLists = excludedScopes.map(
@@ -62,7 +62,7 @@ module.exports = {
         );
 
         this.subs.add(
-            atom.config.onDidChange(
+            atomium.config.onDidChange(
                 'spell-check.locales',
                 ({ newValue, oldValue }) => {
                     this.globalArgs.locales = newValue;
@@ -71,7 +71,7 @@ module.exports = {
             )
         );
         this.subs.add(
-            atom.config.onDidChange(
+            atomium.config.onDidChange(
                 'spell-check.localePaths',
                 ({ newValue, oldValue }) => {
                     this.globalArgs.localePaths = newValue;
@@ -80,7 +80,7 @@ module.exports = {
             )
         );
         this.subs.add(
-            atom.config.onDidChange(
+            atomium.config.onDidChange(
                 'spell-check.useSystem',
                 ({ newValue, oldValue }) => {
                     this.globalArgs.useSystem = newValue;
@@ -89,7 +89,7 @@ module.exports = {
             )
         );
         this.subs.add(
-            atom.config.onDidChange(
+            atomium.config.onDidChange(
                 'spell-check.useLocales',
                 ({ newValue, oldValue }) => {
                     this.globalArgs.useLocales = newValue;
@@ -98,7 +98,7 @@ module.exports = {
             )
         );
         this.subs.add(
-            atom.config.onDidChange(
+            atomium.config.onDidChange(
                 'spell-check.knownWords',
                 ({ newValue, oldValue }) => {
                     this.globalArgs.knownWords = newValue;
@@ -107,7 +107,7 @@ module.exports = {
             )
         );
         this.subs.add(
-            atom.config.onDidChange(
+            atomium.config.onDidChange(
                 'spell-check.addKnownWords',
                 ({ newValue, oldValue }) => {
                     this.globalArgs.addKnownWords = newValue;
@@ -118,14 +118,14 @@ module.exports = {
 
         // Hook up the UI and processing.
         this.subs.add(
-            atom.commands.add('atom-workspace', {
+            atomium.commands.add('atomium-workspace', {
                 'spell-check:toggle': () => this.toggle(),
             })
         );
         this.viewsByEditor = new WeakMap();
         this.contextMenuEntries = [];
         return this.subs.add(
-            atom.workspace.observeTextEditors((editor) => {
+            atomium.workspace.observeTextEditors((editor) => {
                 if (this.viewsByEditor.has(editor)) {
                     return;
                 }
@@ -136,7 +136,7 @@ module.exports = {
                 }
 
                 // Defer loading the spell check view if we actually need it. This also
-                // avoids slowing down Atom's startup by getting it loaded on demand.
+                // avoids slowing down Atomium's startup by getting it loaded on demand.
                 if (SpellCheckView == null) {
                     SpellCheckView = require('./spell-check-view');
                 }
@@ -198,7 +198,7 @@ module.exports = {
         return this.subs.dispose();
     },
 
-    // Registers any Atom packages that provide our service.
+    // Registers any Atomium packages that provide our service.
     consumeSpellCheckers(checkerPaths) {
         // Normalize it so we always have an array.
         if (!(checkerPaths instanceof Array)) {
@@ -258,10 +258,10 @@ module.exports = {
 
     // Internal: Toggles the spell-check activation state.
     toggle() {
-        if (!atom.workspace.getActiveTextEditor()) {
+        if (!atomium.workspace.getActiveTextEditor()) {
             return;
         }
-        const editorId = atom.workspace.getActiveTextEditor().id;
+        const editorId = atomium.workspace.getActiveTextEditor().id;
 
         if (!spellCheckViews.hasOwnProperty(editorId)) {
             // The editor was never registered with a view, ignore it

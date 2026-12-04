@@ -5,14 +5,14 @@ import * as reporterProxy from '../../lib/reporter-proxy';
 import ReviewsFooterView from '../../lib/views/reviews-footer-view';
 
 describe('ReviewsFooterView', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {

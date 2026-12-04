@@ -1,5 +1,5 @@
 const path = require('path')
-const {Emitter, Disposable, CompositeDisposable, File} = require('atom')
+const {Emitter, Disposable, CompositeDisposable, File} = require('atomium')
 const _ = require('underscore-plus')
 const async = require('async')
 const CSON = require('season')
@@ -30,9 +30,9 @@ module.exports = {
     this.disabledSnippetsScopedPropertyStore = new ScopedPropertyStore
 
     this.subscriptions = new CompositeDisposable
-    this.subscriptions.add(atom.workspace.addOpener(uri => {
-      if (uri === 'atom://.atom/snippets') {
-        return atom.workspace.openTextFile(this.getUserSnippetsPath())
+    this.subscriptions.add(atomium.workspace.addOpener(uri => {
+      if (uri === 'atomium://.atomium/snippets') {
+        return atomium.workspace.openTextFile(this.getUserSnippetsPath())
       }
     }))
 
@@ -41,13 +41,13 @@ module.exports = {
       this.subscriptions.add(watchDisposable)
     })
 
-    this.subscriptions.add(atom.config.onDidChange('core.packagesWithSnippetsDisabled', ({newValue, oldValue}) => {
+    this.subscriptions.add(atomium.config.onDidChange('core.packagesWithSnippetsDisabled', ({newValue, oldValue}) => {
        this.handleDisabledPackagesDidChange(newValue, oldValue)
     }))
 
     const snippets = this
 
-    this.subscriptions.add(atom.commands.add('atom-text-editor', {
+    this.subscriptions.add(atomium.commands.add('atomium-text-editor', {
       'snippets:expand'(event) {
         const editor = this.getModel()
         if (snippets.snippetToExpandUnderCursor(editor)) {
@@ -83,14 +83,14 @@ module.exports = {
     }
     this.emitter = null
     this.editorSnippetExpansions = null
-    atom.config.transact(() => this.subscriptions.dispose())
+    atomium.config.transact(() => this.subscriptions.dispose())
   },
 
   getUserSnippetsPath () {
     if (this.userSnippetsPath != null) { return this.userSnippetsPath }
 
-    this.userSnippetsPath = CSON.resolve(path.join(atom.getConfigDirPath(), 'snippets'))
-    if (this.userSnippetsPath == null) { this.userSnippetsPath = path.join(atom.getConfigDirPath(), 'snippets.cson') }
+    this.userSnippetsPath = CSON.resolve(path.join(atomium.getConfigDirPath(), 'snippets'))
+    if (this.userSnippetsPath == null) { this.userSnippetsPath = path.join(atomium.getConfigDirPath(), 'snippets.cson') }
     return this.userSnippetsPath
   },
 
@@ -98,7 +98,7 @@ module.exports = {
     this.loadBundledSnippets(bundledSnippets => {
       this.loadPackageSnippets(packageSnippets => {
         this.loadUserSnippets(userSnippets => {
-          atom.config.transact(() => {
+          atomium.config.transact(() => {
             for (const snippetSet of [bundledSnippets, packageSnippets, userSnippets]) {
               for (const filepath in snippetSet) {
                 const snippetsBySelector = snippetSet[filepath]
@@ -149,13 +149,13 @@ module.exports = {
         } catch (e) {
           const message = `\
           Unable to watch path: \`snippets.cson\`. Make sure you have permissions
-          to the \`~/.atom\` directory and \`${userSnippetsPath}\`.
+          to the \`~/.atomium\` directory and \`${userSnippetsPath}\`.
 
           On linux there are currently problems with watch sizes. See
           [this document][watches] for more info.
           [watches]:https://github.com/atom/atom/blob/master/docs/build-instructions/linux.md#typeerror-unable-to-watch-path\
           `
-          atom.notifications.addError(message, {dismissable: true})
+          atomium.notifications.addError(message, {dismissable: true})
         }
 
         callback(userSnippetsFileDisposable)
@@ -169,7 +169,7 @@ module.exports = {
   // can immediately re-process the snippets it contains.
   handleUserSnippetsDidChange () {
     const userSnippetsPath = this.getUserSnippetsPath()
-    atom.config.transact(() => {
+    atomium.config.transact(() => {
       this.clearSnippetsForPath(userSnippetsPath)
       this.loadSnippetsFile(userSnippetsPath, result => {
         this.add(userSnippetsPath, result)
@@ -190,7 +190,7 @@ module.exports = {
       if (!oldDisabledPackages.includes(p)) { packagesToRemove.push(p) }
     }
 
-    atom.config.transact(() => {
+    atomium.config.transact(() => {
       for (const p of packagesToRemove) { this.removeSnippetsForPackage(p) }
       for (const p of packagesToAdd) { this.addSnippetsForPackage(p) }
     })
@@ -216,8 +216,8 @@ module.exports = {
   },
 
   loadPackageSnippets (callback) {
-    const disabledPackageNames = atom.config.get('core.packagesWithSnippetsDisabled') || []
-    const packages = atom.packages.getLoadedPackages().sort((pack, _) => {
+    const disabledPackageNames = atomium.config.get('core.packagesWithSnippetsDisabled') || []
+    const packages = atomium.packages.getLoadedPackages().sort((pack, _) => {
       return /\/node_modules\//.test(pack.path) ? -1 : 1
     })
 
@@ -304,7 +304,7 @@ module.exports = {
     CSON.readFile(filePath, {allowDuplicateKeys: false}, (error, object = {}) => {
       if (error != null) {
         console.warn(`Error reading snippets file '${filePath}': ${error.stack != null ? error.stack : error}`)
-        atom.notifications.addError(`Failed to load snippets from '${filePath}'`, {detail: error.message, dismissable: true})
+        atomium.notifications.addError(`Failed to load snippets from '${filePath}'`, {detail: error.message, dismissable: true})
       }
       callback(object)
     })
@@ -380,8 +380,8 @@ module.exports = {
       "snippets"
     )
 
-    const legacyScopeDescriptor = atom.config.getLegacyScopeDescriptorForNewScopeDescriptor
-      ? atom.config.getLegacyScopeDescriptorForNewScopeDescriptor(scopeDescriptor)
+    const legacyScopeDescriptor = atomium.config.getLegacyScopeDescriptorForNewScopeDescriptor
+      ? atomium.config.getLegacyScopeDescriptorForNewScopeDescriptor(scopeDescriptor)
       : undefined
 
     if (legacyScopeDescriptor) {
@@ -620,7 +620,7 @@ module.exports = {
   },
 
   insert (snippet, editor, cursor) {
-    if (editor == null) { editor = atom.workspace.getActiveTextEditor() }
+    if (editor == null) { editor = atomium.workspace.getActiveTextEditor() }
     if (cursor == null) { cursor = editor.getLastCursor() }
     if (typeof snippet === 'string') {
       const bodyTree = this.getBodyParser().parse(snippet)

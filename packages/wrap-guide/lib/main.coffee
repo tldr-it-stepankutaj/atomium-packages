@@ -1,4 +1,4 @@
-{CompositeDisposable} = require 'atom'
+{CompositeDisposable} = require 'atomium'
 WrapGuideElement = require './wrap-guide-element'
 
 module.exports =
@@ -6,10 +6,10 @@ module.exports =
     @subscriptions = new CompositeDisposable()
     @wrapGuides = new Map()
 
-    @subscriptions.add atom.workspace.observeTextEditors (editor) =>
+    @subscriptions.add atomium.workspace.observeTextEditors (editor) =>
       return if @wrapGuides.has(editor)
 
-      editorElement = atom.views.getView(editor)
+      editorElement = atomium.views.getView(editor)
       wrapGuideElement = new WrapGuideElement(editor, editorElement)
 
       @wrapGuides.set(editor, wrapGuideElement)

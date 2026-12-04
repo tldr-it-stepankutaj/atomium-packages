@@ -157,7 +157,7 @@ This is a high-level overview of the structure of the React component tree that 
 >
 > > [`<StatusBarTileController>`](/lib/controllers/status-bar-tile-controller.js)
 > >
-> > Add the git and GitHub-related tiles to Atom's status bar.
+> > Add the git and GitHub-related tiles to Atomium's status bar.
 > >
 > > > [`<BranchView>`](/lib/views/branch-view.js)
 > > >
@@ -184,25 +184,25 @@ This is a high-level overview of the structure of the React component tree that 
 ## `MultiFilePatchView` Atlas
 
 > [`<MultiFilePatchView>`](/lib/views/multi-file-patch-view.js)
-> > [`<AtomTextEditor>`](lib/atom/atom-text-editor.js)
+> > [`<AtomiumTextEditor>`](lib/atomium/atomium-text-editor.js)
 > >
-> > React wrapper of an [Atom TextEditor](https://atom.io/docs/api/latest/TextEditor). Each `MultiFilePatchView` contains one `AtomTextEditor`, regardless of the number of file patch.
+> > React wrapper of an [Atomium TextEditor](https://atomium.app/docs/api/latest/TextEditor). Each `MultiFilePatchView` contains one `AtomiumTextEditor`, regardless of the number of file patch.
 > >
-> > > [`<Gutter>`](lib/atom/gutter.js)
+> > > [`<Gutter>`](lib/atomium/gutter.js)
 > > >
-> > > React wrapper of Atom's [Gutter](https://atom.io/docs/api/latest/Gutter) class.
+> > > React wrapper of Atomium's [Gutter](https://atomium.app/docs/api/latest/Gutter) class.
 > >
-> > > [`<MarkerLayer>`](lib/atom/marker-layer.js)
+> > > [`<MarkerLayer>`](lib/atomium/marker-layer.js)
 > > > >
-> > > > React wrapper of Atom's [MarkerLayer](https://atom.io/docs/api/latest/MarkerLayer) class.
+> > > > React wrapper of Atomium's [MarkerLayer](https://atomium.app/docs/api/latest/MarkerLayer) class.
 > > > >
-> > > > [`<Marker>`](lib/atom/marker.js)
+> > > > [`<Marker>`](lib/atomium/marker.js)
 > > > >
-> > > > React wrapper of Atom's [DisplayMarker](https://atom.io/docs/api/latest/DisplayMarker) class.
+> > > > React wrapper of Atomium's [DisplayMarker](https://atomium.app/docs/api/latest/DisplayMarker) class.
 > > > >
-> > > > > [`<Decoration>`](lib/atom/decoration.js)
+> > > > > [`<Decoration>`](lib/atomium/decoration.js)
 > > > > >
-> > > > > React wrapper of Atom's [Decoration](https://atom.io/docs/api/latest/Decoration) class.
+> > > > > React wrapper of Atomium's [Decoration](https://atomium.app/docs/api/latest/Decoration) class.
 > > > > >
 > > > > > > [`<FilePatchHeaderView>`](lib/views/file-patch-header-view.js)
 > > > > > >

@@ -121,5 +121,5 @@ For a concrete example:
 
 In addition to these strategies, we can take advantage of other technologies to help us feel connected in an ambient way.
 
-* We all open [Teletype](https://teletype.atom.io/) portals as we work, even when not actively pairing, and share the URL in Slack. We join each other's portals in a window on a separate Atom window and watch each other's progress as a background process.
+* We all open [Teletype](https://teletype.atomium.app/) portals as we work, even when not actively pairing, and share the URL in Slack. We join each other's portals in a window on a separate Atomium window and watch each other's progress as a background process.
 * We stream to the world on [Twitch](https://twitch.tv) as we work. We sometimes jump into each other's streams to chat or catch up.

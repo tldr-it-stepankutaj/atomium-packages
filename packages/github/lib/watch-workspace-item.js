@@ -1,6 +1,6 @@
-import {CompositeDisposable} from 'atom';
+import {CompositeDisposable} from 'atomium';
 
-import URIPattern from './atom/uri-pattern';
+import URIPattern from './atomium/uri-pattern';
 
 class ItemWatcher {
   constructor(workspace, pattern, component, stateKey) {

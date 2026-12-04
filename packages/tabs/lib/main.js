@@ -1,4 +1,4 @@
-const {CompositeDisposable, Disposable} = require('atom')
+const {CompositeDisposable, Disposable} = require('atomium')
 const getIconServices = require('./get-icon-services')
 const layout = require('./layout')
 const TabBarView = require('./tab-bar-view')
@@ -17,7 +17,7 @@ module.exports = {
 
     this.updateTraversalKeybinds = () => {
       // We don't modify keybindings based on our setting if the user has already tweaked them.
-      let bindings = atom.keymaps.findKeyBindings({
+      let bindings = atomium.keymaps.findKeyBindings({
         target: document.body,
         keystrokes: 'ctrl-tab'
       })
@@ -26,7 +26,7 @@ module.exports = {
         return
       }
 
-      bindings = atom.keymaps.findKeyBindings({
+      bindings = atomium.keymaps.findKeyBindings({
         target: document.body,
         keystrokes: 'ctrl-shift-tab'
       })
@@ -35,8 +35,8 @@ module.exports = {
         return
       }
 
-      if (atom.config.get(enableMruConfigKey)) {
-        atom.keymaps.removeBindingsFromSource(keyBindSource)
+      if (atomium.config.get(enableMruConfigKey)) {
+        atomium.keymaps.removeBindingsFromSource(keyBindSource)
       } else {
         const disabledBindings = {
           'body': {
@@ -46,16 +46,16 @@ module.exports = {
             'ctrl-shift-tab ^ctrl': 'unset!'
           }
         }
-        atom.keymaps.add(keyBindSource, disabledBindings, 0)
+        atomium.keymaps.add(keyBindSource, disabledBindings, 0)
       }
     }
 
-    this.subscriptions.add(atom.config.observe(enableMruConfigKey, () => this.updateTraversalKeybinds()))
-    this.subscriptions.add(atom.keymaps.onDidLoadUserKeymap(() => this.updateTraversalKeybinds()))
+    this.subscriptions.add(atomium.config.observe(enableMruConfigKey, () => this.updateTraversalKeybinds()))
+    this.subscriptions.add(atomium.keymaps.onDidLoadUserKeymap(() => this.updateTraversalKeybinds()))
 
     // If the command bubbles up without being handled by a particular pane,
     // close all tabs in all panes
-    this.subscriptions.add(atom.commands.add('atom-workspace', {
+    this.subscriptions.add(atomium.commands.add('atomium-workspace', {
       'tabs:close-all-tabs': () => {
         // We loop backwards because the panes are
         // removed from the array as we go
@@ -66,10 +66,10 @@ module.exports = {
     }))
 
     const paneContainers = {
-      center: atom.workspace.getCenter(),
-      left: atom.workspace.getLeftDock(),
-      right: atom.workspace.getRightDock(),
-      bottom: atom.workspace.getBottomDock()
+      center: atomium.workspace.getCenter(),
+      left: atomium.workspace.getLeftDock(),
+      right: atomium.workspace.getRightDock(),
+      bottom: atomium.workspace.getBottomDock()
     }
 
     Object.keys(paneContainers).forEach(location => {

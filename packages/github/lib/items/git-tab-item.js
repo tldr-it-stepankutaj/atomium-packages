@@ -9,7 +9,7 @@ export default class GitTabItem extends React.Component {
     repository: PropTypes.object.isRequired,
   }
 
-  static uriPattern = 'atom-github://dock-item/git'
+  static uriPattern = 'atomium-github://dock-item/git'
 
   static buildURI() {
     return this.uriPattern;

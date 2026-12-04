@@ -9,9 +9,9 @@
 const {execFile} = require('child_process');
 const fs = require('fs');
 
-if (typeof atom === 'undefined') {
-  global.atom = {
-    inSpecMode() { return !!process.env.ATOM_GITHUB_SPEC_MODE; },
+if (typeof atomium === 'undefined') {
+  global.atomium = {
+    inSpecMode() { return !!process.env.ATOMIUM_GITHUB_SPEC_MODE; },
     inDevMode() { return false; }
   };
 }
@@ -32,7 +32,7 @@ class KeytarStrategy {
 
   static async isValid() {
     // Allow for disabling Keytar on problematic CI environments
-    if (process.env.ATOM_GITHUB_DISABLE_KEYTAR) {
+    if (process.env.ATOMIUM_GITHUB_DISABLE_KEYTAR) {
       return false;
     }
 
@@ -40,10 +40,10 @@ class KeytarStrategy {
 
     try {
       const rand = Math.floor(Math.random() * 10e20).toString(16);
-      await keytar.setPassword('atom-test-service', rand, rand);
-      const pass = await keytar.getPassword('atom-test-service', rand);
+      await keytar.setPassword('atomium-test-service', rand, rand);
+      const pass = await keytar.getPassword('atomium-test-service', rand);
       const success = pass === rand;
-      keytar.deletePassword('atom-test-service', rand);
+      keytar.deletePassword('atomium-test-service', rand);
       return success;
     } catch (err) {
       return false;
@@ -102,7 +102,7 @@ class InMemoryStrategy {
   }
 
   constructor() {
-    if (!atom.inSpecMode()) {
+    if (!atomium.inSpecMode()) {
       // eslint-disable-next-line no-console
       console.warn(
         'Using an InMemoryStrategy strategy for storing tokens. ' +
@@ -134,23 +134,23 @@ class InMemoryStrategy {
 
 class FileStrategy {
   static isValid() {
-    if (!atom.inSpecMode() && !atom.inDevMode()) {
+    if (!atomium.inSpecMode() && !atomium.inDevMode()) {
       return false;
     }
 
-    return Boolean(process.env.ATOM_GITHUB_KEYTAR_FILE);
+    return Boolean(process.env.ATOMIUM_GITHUB_KEYTAR_FILE);
   }
 
   constructor() {
-    this.filePath = process.env.ATOM_GITHUB_KEYTAR_FILE;
+    this.filePath = process.env.ATOMIUM_GITHUB_KEYTAR_FILE;
 
-    if (!atom.inSpecMode()) {
+    if (!atomium.inSpecMode()) {
       // eslint-disable-next-line no-console
       console.warn(
         'Using a FileStrategy strategy for storing tokens. ' +
         'The tokens will be stored %cin the clear%c in a file at %s. ' +
         "You probably shouldn't use real credentials while this strategy is in use. " +
-        'Unset ATOM_GITHUB_KEYTAR_FILE_STRATEGY to disable it.',
+        'Unset ATOMIUM_GITHUB_KEYTAR_FILE_STRATEGY to disable it.',
         'color: red; font-weight: bold; font-style: italic',
         'color: black; font-weight: normal; font-style: normal',
         this.filePath

@@ -4,7 +4,7 @@ import path from 'path';
 import {setup, teardown} from './helpers';
 
 describe('integration: opening and closing tabs', function() {
-  let context, wrapper, atomEnv, commands, workspaceElement;
+  let context, wrapper, atomiumEnv, commands, workspaceElement;
 
   beforeEach(async function() {
     context = await setup({
@@ -14,10 +14,10 @@ describe('integration: opening and closing tabs', function() {
     });
 
     wrapper = context.wrapper;
-    atomEnv = context.atomEnv;
-    commands = atomEnv.commands;
+    atomiumEnv = context.atomiumEnv;
+    commands = atomiumEnv.commands;
 
-    workspaceElement = atomEnv.views.getView(atomEnv.workspace);
+    workspaceElement = atomiumEnv.views.getView(atomiumEnv.workspace);
   });
 
   afterEach(async function() {
@@ -25,8 +25,8 @@ describe('integration: opening and closing tabs', function() {
   });
 
   it('opens but does not focus the git tab on github:toggle-git-tab', async function() {
-    atomEnv.workspace.getCenter().activate();
-    await atomEnv.workspace.open(__filename);
+    atomiumEnv.workspace.getCenter().activate();
+    await atomiumEnv.workspace.open(__filename);
     assert.isFalse(wrapper.find('.github-Git').exists());
 
     const previousFocus = document.activeElement;
@@ -37,13 +37,13 @@ describe('integration: opening and closing tabs', function() {
     assert.isTrue(wrapper.find('.github-Git').exists());
 
     // Don't use assert.async.strictEqual() because it times out Mocha's failure diffing <_<
-    await assert.async.isTrue(atomEnv.workspace.getRightDock().isVisible());
+    await assert.async.isTrue(atomiumEnv.workspace.getRightDock().isVisible());
     await assert.async.isTrue(previousFocus === document.activeElement);
   });
 
   it('reveals an open but hidden git tab on github:toggle-git-tab', async function() {
     await commands.dispatch(workspaceElement, 'github:toggle-git-tab');
-    atomEnv.workspace.getRightDock().hide();
+    atomiumEnv.workspace.getRightDock().hide();
     wrapper.update();
     assert.isTrue(wrapper.find('.github-Git').exists());
 
@@ -51,7 +51,7 @@ describe('integration: opening and closing tabs', function() {
     wrapper.update();
 
     assert.isTrue(wrapper.find('.github-Git').exists());
-    assert.isTrue(atomEnv.workspace.getRightDock().isVisible());
+    assert.isTrue(atomiumEnv.workspace.getRightDock().isVisible());
   });
 
   it('hides an open git tab on github:toggle-git-tab', async function() {
@@ -59,23 +59,23 @@ describe('integration: opening and closing tabs', function() {
     wrapper.update();
 
     assert.isTrue(wrapper.find('.github-Git').exists());
-    assert.isTrue(atomEnv.workspace.getRightDock().isVisible());
+    assert.isTrue(atomiumEnv.workspace.getRightDock().isVisible());
 
     await commands.dispatch(workspaceElement, 'github:toggle-git-tab');
     wrapper.update();
 
     assert.isTrue(wrapper.find('.github-Git').exists());
-    assert.isFalse(atomEnv.workspace.getRightDock().isVisible());
+    assert.isFalse(atomiumEnv.workspace.getRightDock().isVisible());
   });
 
   it('opens and focuses the git tab on github:toggle-git-tab-focus', async function() {
-    await atomEnv.workspace.open(__filename);
+    await atomiumEnv.workspace.open(__filename);
 
     await commands.dispatch(workspaceElement, 'github:toggle-git-tab-focus');
     wrapper.update();
 
     assert.isTrue(wrapper.find('.github-Git').exists());
-    assert.isTrue(atomEnv.workspace.getRightDock().isVisible());
+    assert.isTrue(atomiumEnv.workspace.getRightDock().isVisible());
     assert.isTrue(wrapper.find('.github-Git[tabIndex]').getDOMNode().contains(document.activeElement));
   });
 
@@ -84,7 +84,7 @@ describe('integration: opening and closing tabs', function() {
     wrapper.update();
 
     assert.isTrue(wrapper.find('.github-Git').exists());
-    assert.isTrue(atomEnv.workspace.getRightDock().isVisible());
+    assert.isTrue(atomiumEnv.workspace.getRightDock().isVisible());
     await assert.async.isFalse(wrapper.find('.github-Git[tabIndex]').getDOMNode().contains(document.activeElement));
 
     await commands.dispatch(workspaceElement, 'github:toggle-git-tab-focus');
@@ -94,21 +94,21 @@ describe('integration: opening and closing tabs', function() {
   });
 
   it('blurs an open and focused git tab on github:toggle-git-tab-focus', async function() {
-    const editor = await atomEnv.workspace.open(__filename);
+    const editor = await atomiumEnv.workspace.open(__filename);
 
     await commands.dispatch(workspaceElement, 'github:toggle-git-tab-focus');
     wrapper.update();
 
-    assert.isTrue(atomEnv.workspace.getRightDock().isVisible());
+    assert.isTrue(atomiumEnv.workspace.getRightDock().isVisible());
     assert.isTrue(wrapper.find('.github-StagingView').getDOMNode().contains(document.activeElement));
 
     await commands.dispatch(workspaceElement, 'github:toggle-git-tab-focus');
     wrapper.update();
 
-    assert.isTrue(atomEnv.workspace.getRightDock().isVisible());
+    assert.isTrue(atomiumEnv.workspace.getRightDock().isVisible());
     assert.isTrue(wrapper.find('.github-StagingView').exists());
     assert.isFalse(wrapper.find('.github-StagingView').getDOMNode().contains(document.activeElement));
-    assert.strictEqual(atomEnv.workspace.getActivePaneItem(), editor);
+    assert.strictEqual(atomiumEnv.workspace.getActivePaneItem(), editor);
   });
 
 });

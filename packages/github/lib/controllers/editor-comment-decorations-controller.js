@@ -1,11 +1,11 @@
 import React, {Fragment} from 'react';
 import PropTypes from 'prop-types';
-import {Range} from 'atom';
+import {Range} from 'atomium';
 
 import {EndpointPropType} from '../prop-types';
 import {addEvent} from '../reporter-proxy';
-import Marker from '../atom/marker';
-import Decoration from '../atom/decoration';
+import Marker from '../atomium/marker';
+import Decoration from '../atomium/decoration';
 import ReviewsItem from '../items/reviews-item';
 import CommentGutterDecorationController from '../controllers/comment-gutter-decoration-controller';
 
@@ -63,7 +63,7 @@ export default class EditorCommentDecorationsController extends React.Component 
 
           <Decoration type="block" editor={this.props.editor} className="github-EditorComment-omitted">
             <p>
-              This file has review comments, but its patch is too large for Atom to load.
+              This file has review comments, but its patch is too large for Atomium to load.
             </p>
             <p>
               Review comments may still be viewed within

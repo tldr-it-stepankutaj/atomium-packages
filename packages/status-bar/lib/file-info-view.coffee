@@ -1,4 +1,4 @@
-{Disposable} = require 'atom'
+{Disposable} = require 'atomium'
 url = require 'url'
 fs = require 'fs-plus'
 
@@ -15,7 +15,7 @@ class FileInfoView
 
     @element.getActiveItem = @getActiveItem.bind(this)
 
-    @activeItemSubscription = atom.workspace.getCenter().onDidChangeActivePaneItem =>
+    @activeItemSubscription = atomium.workspace.getCenter().onDidChangeActivePaneItem =>
       @subscribeToActiveItem()
     @subscribeToActiveItem()
 
@@ -24,7 +24,7 @@ class FileInfoView
       isShiftClick = event.shiftKey
       @showCopiedTooltip(isShiftClick)
       text = @getActiveItemCopyText(isShiftClick)
-      atom.clipboard.write(text)
+      atomium.clipboard.write(text)
       setTimeout =>
         @clearCopiedTooltip()
       , 2000
@@ -33,7 +33,7 @@ class FileInfoView
     @clickSubscription = new Disposable => @element.removeEventListener('click', clickHandler)
 
   registerTooltip: ->
-    @tooltip = atom.tooltips.add(@element, title: ->
+    @tooltip = atomium.tooltips.add(@element, title: ->
       "Click to copy absolute file path (Shift + Click to copy relative path)")
 
   clearCopiedTooltip: ->
@@ -44,7 +44,7 @@ class FileInfoView
     @tooltip?.dispose()
     @copiedTooltip?.dispose()
     text = @getActiveItemCopyText(copyRelativePath)
-    @copiedTooltip = atom.tooltips.add @element,
+    @copiedTooltip = atomium.tooltips.add @element,
       title: "Copied: #{text}"
       trigger: 'manual'
       delay:
@@ -57,7 +57,7 @@ class FileInfoView
 
     # Make sure we try to relativize before parsing URLs.
     if copyRelativePath
-      relativized = atom.project.relativize(path)
+      relativized = atomium.project.relativize(path)
       if relativized isnt path
         return relativized
 
@@ -94,7 +94,7 @@ class FileInfoView
     @tooltip?.dispose()
 
   getActiveItem: ->
-    atom.workspace.getCenter().getActivePaneItem()
+    atomium.workspace.getCenter().getActivePaneItem()
 
   update: ->
     @updatePathText()
@@ -110,7 +110,7 @@ class FileInfoView
 
   updatePathText: ->
     if path = @getActiveItem()?.getPath?()
-      relativized = atom.project.relativize(path)
+      relativized = atomium.project.relativize(path)
       @currentPath.textContent = if relativized? then fs.tildify(relativized) else path
     else if title = @getActiveItem()?.getTitle?()
       @currentPath.textContent = title

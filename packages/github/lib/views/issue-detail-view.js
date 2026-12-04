@@ -5,7 +5,7 @@ import cx from 'classnames';
 
 import IssueTimelineController from '../controllers/issue-timeline-controller';
 import EmojiReactionsController from '../controllers/emoji-reactions-controller';
-import Octicon from '../atom/octicon';
+import Octicon from '../atomium/octicon';
 import IssueishBadge from '../views/issueish-badge';
 import GithubDotcomMarkdown from '../views/github-dotcom-markdown';
 import PeriodicRefresher from '../periodic-refresher';
@@ -51,7 +51,7 @@ export class BareIssueDetailView extends React.Component {
       ).isRequired,
     }).isRequired,
 
-    // Atom environment
+    // Atomium environment
     tooltips: PropTypes.object.isRequired,
 
     // Action methods

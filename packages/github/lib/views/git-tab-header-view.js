@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import path from 'path';
 
 import {AuthorPropType} from '../prop-types';
-import Octicon from '../atom/octicon';
+import Octicon from '../atomium/octicon';
 
 export default class GitTabHeaderView extends React.Component {
   static propTypes = {
@@ -63,7 +63,7 @@ export default class GitTabHeaderView extends React.Component {
     return (
       <button className="github-Project-avatarBtn" onClick={this.props.handleAvatarClick}>
         <img className="github-Project-avatar"
-          src={avatarUrl || 'atom://github/img/avatar.svg'}
+          src={avatarUrl || 'atomium://github/img/avatar.svg'}
           title={`${name} ${email}`}
           alt={`${name}'s avatar`}
         />

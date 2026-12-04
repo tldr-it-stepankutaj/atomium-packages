@@ -1,5 +1,5 @@
 // @ts-nocheck
-const { CompositeDisposable } = require('atom');
+const { CompositeDisposable } = require('atomium');
 const etch = require('etch');
 const EtchComponent = require('../etch-component');
 
@@ -11,7 +11,7 @@ module.exports = class AboutStatusBar extends EtchComponent {
     this.subscriptions = new CompositeDisposable();
 
     this.subscriptions.add(
-      atom.tooltips.add(this.element, {
+      atomium.tooltips.add(this.element, {
         title:
           'An update will be installed the next time Atomium is relaunched.<br/><br/>Click the squirrel icon for more information.'
       })
@@ -19,7 +19,7 @@ module.exports = class AboutStatusBar extends EtchComponent {
   }
 
   handleClick() {
-    atom.workspace.open('atom://about');
+    atomium.workspace.open('atomium://about');
   }
 
   render() {

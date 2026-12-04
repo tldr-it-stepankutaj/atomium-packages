@@ -5,10 +5,10 @@ import TabGroup from '../lib/tab-group';
 import {TabbableInput} from '../lib/views/tabbable';
 
 describe('TabGroup', function() {
-  let atomEnv, root;
+  let atomiumEnv, root;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
 
     root = document.createElement('div');
     document.body.appendChild(root);
@@ -16,7 +16,7 @@ describe('TabGroup', function() {
 
   afterEach(function() {
     root.remove();
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   describe('with tabbable elements', function() {
@@ -27,9 +27,9 @@ describe('TabGroup', function() {
 
       mount(
         <div>
-          <TabbableInput tabGroup={group} commands={atomEnv.commands} type="text" id="zero" />
-          <TabbableInput tabGroup={group} commands={atomEnv.commands} type="text" id="one" />
-          <TabbableInput tabGroup={group} commands={atomEnv.commands} type="text" id="two" />
+          <TabbableInput tabGroup={group} commands={atomiumEnv.commands} type="text" id="zero" />
+          <TabbableInput tabGroup={group} commands={atomiumEnv.commands} type="text" id="one" />
+          <TabbableInput tabGroup={group} commands={atomiumEnv.commands} type="text" id="two" />
         </div>,
         {attachTo: root},
       );
@@ -194,11 +194,11 @@ describe('TabGroup', function() {
 
       mount(
         <div>
-          <TabbableInput tabGroup={group} commands={atomEnv.commands} type="text" id="zero" />
-          {false && <TabbableInput tabGroup={group} commands={atomEnv.commands} autofocus type="text" id="missing" />}
-          <TabbableInput tabGroup={group} commands={atomEnv.commands} type="text" id="one" />
-          <TabbableInput tabGroup={group} commands={atomEnv.commands} autofocus type="text" id="two" />
-          <TabbableInput tabGroup={group} commands={atomEnv.commands} autofocus type="text" id="three" />
+          <TabbableInput tabGroup={group} commands={atomiumEnv.commands} type="text" id="zero" />
+          {false && <TabbableInput tabGroup={group} commands={atomiumEnv.commands} autofocus type="text" id="missing" />}
+          <TabbableInput tabGroup={group} commands={atomiumEnv.commands} type="text" id="one" />
+          <TabbableInput tabGroup={group} commands={atomiumEnv.commands} autofocus type="text" id="two" />
+          <TabbableInput tabGroup={group} commands={atomiumEnv.commands} autofocus type="text" id="three" />
         </div>,
         {attachTo: root},
       );
@@ -221,8 +221,8 @@ describe('TabGroup', function() {
 
       mount(
         <div>
-          <TabbableInput tabGroup={group} commands={atomEnv.commands} type="text" id="zero" />
-          <TabbableInput tabGroup={group} commands={atomEnv.commands} type="text" id="one" />
+          <TabbableInput tabGroup={group} commands={atomiumEnv.commands} type="text" id="zero" />
+          <TabbableInput tabGroup={group} commands={atomiumEnv.commands} type="text" id="one" />
         </div>,
         {attachTo: root},
       );

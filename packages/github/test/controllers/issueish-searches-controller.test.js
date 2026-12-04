@@ -14,17 +14,17 @@ import * as reporterProxy from '../../lib/reporter-proxy';
 import remoteContainerQuery from '../../lib/containers/__generated__/remoteContainerQuery.graphql';
 
 describe('IssueishSearchesController', function() {
-  let atomEnv;
+  let atomiumEnv;
   const origin = new Remote('origin', 'git@github.com:atom/github.git');
   const upstreamMaster = Branch.createRemoteTracking('origin/master', 'origin', 'refs/heads/master');
   const master = new Branch('master', upstreamMaster);
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(overloadProps = {}) {
@@ -38,7 +38,7 @@ describe('IssueishSearchesController', function() {
         repository={queryBuilder(remoteContainerQuery).build().repository}
 
         workingDirectory={__dirname}
-        workspace={atomEnv.workspace}
+        workspace={atomiumEnv.workspace}
         remote={origin}
         remotes={new RemoteSet([origin])}
         branches={branches}
@@ -89,7 +89,7 @@ describe('IssueishSearchesController', function() {
   });
 
   it('passes a handler to open an issueish pane and reports an event', async function() {
-    sinon.spy(atomEnv.workspace, 'open');
+    sinon.spy(atomiumEnv.workspace, 'open');
 
     const wrapper = shallow(buildApp());
     const container = wrapper.find('IssueishSearchContainer').at(0);
@@ -106,8 +106,8 @@ describe('IssueishSearchesController', function() {
     sinon.stub(reporterProxy, 'addEvent');
     await container.prop('onOpenIssueish')(issueish);
     assert.isTrue(
-      atomEnv.workspace.open.calledWith(
-        `atom-github://issueish/github.com/atom/github/123?workdir=${encodeURIComponent(__dirname)}`,
+      atomiumEnv.workspace.open.calledWith(
+        `atomium-github://issueish/github.com/atom/github/123?workdir=${encodeURIComponent(__dirname)}`,
         {pending: true, searchAllPanes: true},
       ),
     );
@@ -115,7 +115,7 @@ describe('IssueishSearchesController', function() {
   });
 
   it('passes a handler to open reviews and reports an event', async function() {
-    sinon.spy(atomEnv.workspace, 'open');
+    sinon.spy(atomiumEnv.workspace, 'open');
 
     const wrapper = shallow(buildApp());
     const container = wrapper.find('IssueishSearchContainer').at(0);
@@ -132,8 +132,8 @@ describe('IssueishSearchesController', function() {
     sinon.stub(reporterProxy, 'addEvent');
     await container.prop('onOpenReviews')(issueish);
     assert.isTrue(
-      atomEnv.workspace.open.calledWith(
-        `atom-github://reviews/github.com/atom/github/2084?workdir=${encodeURIComponent(__dirname)}`,
+      atomiumEnv.workspace.open.calledWith(
+        `atomium-github://reviews/github.com/atom/github/2084?workdir=${encodeURIComponent(__dirname)}`,
       ),
     );
     assert.isTrue(reporterProxy.addEvent.calledWith('open-reviews-tab', {package: 'github', from: 'IssueishSearchesController'}));

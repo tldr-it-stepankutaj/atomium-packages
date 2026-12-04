@@ -2,7 +2,7 @@
 'name': 'XML'
 'fileTypes': [
   'aiml'
-  'atom'
+  'atomium'
   'axml'
   'bpmn'
   'config'

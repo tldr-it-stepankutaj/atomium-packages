@@ -1,5 +1,5 @@
 '.source.json':
-  'Atom Snippet':
+  'Atomium Snippet':
     prefix: 'snip'
     body: """
       {
@@ -12,7 +12,7 @@
       }$5
     """
 
-  'Atom Snippet With No Selector':
+  'Atomium Snippet With No Selector':
     prefix: 'snipns'
     body: """
       "${1:Snippet Name}": {
@@ -21,7 +21,7 @@
       }$4
     """
 
-  'Atom Keymap':
+  'Atomium Keymap':
     prefix: 'key'
     body: """
       {
@@ -32,7 +32,7 @@
     """
 
 '.source.coffee':
-  'Atom Snippet':
+  'Atomium Snippet':
     prefix: 'snip'
     body: """
       '${1:.source.js}':
@@ -41,7 +41,7 @@
           'body': '${4:Hello World!}'$5
     """
 
-  'Atom Snippet With No Selector':
+  'Atomium Snippet With No Selector':
     prefix: 'snipns'
     body: """
       '${1:Snippet Name}':
@@ -49,7 +49,7 @@
         'body': '${3:Hello World!}'$4
     """
 
-  'Atom Keymap':
+  'Atomium Keymap':
     prefix: 'key'
     body: """
       '${1:body}':

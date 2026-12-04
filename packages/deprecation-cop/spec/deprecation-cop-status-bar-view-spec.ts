@@ -21,10 +21,10 @@ describe("DeprecationCopStatusBarView", function() {
 
     jasmine.snapshotDeprecations();
 
-    workspaceElement = atom.views.getView(atom.workspace);
+    workspaceElement = atomium.views.getView(atomium.workspace);
     jasmine.attachToDOM(workspaceElement);
-    waitsForPromise(() => atom.packages.activatePackage('status-bar'));
-    waitsForPromise(() => atom.packages.activatePackage('deprecation-cop'));
+    waitsForPromise(() => atomium.packages.activatePackage('status-bar'));
+    waitsForPromise(() => atomium.packages.activatePackage('deprecation-cop'));
 
     return waitsFor(() => statusBarView = workspaceElement.querySelector('.deprecation-cop-status'));
   });
@@ -57,15 +57,15 @@ describe("DeprecationCopStatusBarView", function() {
   });
 
   // TODO: Remove conditional when the new StyleManager deprecation APIs reach stable.
-  if (atom.styles.getDeprecations != null) {
+  if (atomium.styles.getDeprecations != null) {
     it("increments when there are deprecated selectors", function() {
-      atom.styles.addStyleSheet(`\
-atom-text-editor::shadow { color: red; }\
+      atomium.styles.addStyleSheet(`\
+atomium-text-editor::shadow { color: red; }\
 `, {sourcePath: 'file-1'});
       expect(statusBarView.textContent).toBe('1 deprecation');
       expect(statusBarView).toBeVisible();
-      atom.styles.addStyleSheet(`\
-atom-text-editor::shadow { color: blue; }\
+      atomium.styles.addStyleSheet(`\
+atomium-text-editor::shadow { color: blue; }\
 `, {sourcePath: 'file-2'});
       expect(statusBarView.textContent).toBe('2 deprecations');
       return expect(statusBarView).toBeVisible();
@@ -73,10 +73,10 @@ atom-text-editor::shadow { color: blue; }\
   }
 
   return it('opens deprecation cop tab when clicked', function() {
-    expect(atom.workspace.getActivePane().getActiveItem()).not.toExist();
+    expect(atomium.workspace.getActivePane().getActiveItem()).not.toExist();
 
     return waitsFor(function(done) {
-      atom.workspace.onDidOpen(function({item}) {
+      atomium.workspace.onDidOpen(function({item}) {
         expect(item instanceof DeprecationCopView).toBe(true);
         return done();
       });

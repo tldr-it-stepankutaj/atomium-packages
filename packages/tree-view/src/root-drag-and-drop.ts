@@ -46,7 +46,7 @@ module.exports =
     if (!this.treeView.list.contains(e.target)) { return; }
 
     this.prevDropTargetIndex = null;
-    e.dataTransfer.setData('atom-tree-view-root-event', 'true');
+    e.dataTransfer.setData('atomium-tree-view-root-event', 'true');
     const projectRoot = e.target.closest('.project-root');
     const {
       directory
@@ -80,14 +80,14 @@ module.exports =
 
   onDragEnter(e) {
     if (!this.treeView.list.contains(e.target)) { return; }
-    if (!this.isAtomTreeViewEvent(e)) { return; }
+    if (!this.isAtomiumTreeViewEvent(e)) { return; }
 
     return e.stopPropagation();
   }
 
   onDragLeave(e) {
     if (!this.treeView.list.contains(e.target)) { return; }
-    if (!this.isAtomTreeViewEvent(e)) { return; }
+    if (!this.isAtomiumTreeViewEvent(e)) { return; }
 
     e.stopPropagation();
     if (e.target === e.currentTarget) { return this.removePlaceholder(); }
@@ -95,7 +95,7 @@ module.exports =
 
   onDragEnd(e) {
     if (!e.target.matches('.project-root-header')) { return; }
-    if (!this.isAtomTreeViewEvent(e)) { return; }
+    if (!this.isAtomiumTreeViewEvent(e)) { return; }
 
     e.stopPropagation();
     return this.clearDropTarget();
@@ -104,7 +104,7 @@ module.exports =
   onDragOver(e) {
     let element;
     if (!this.treeView.list.contains(e.target)) { return; }
-    if (!this.isAtomTreeViewEvent(e)) { return; }
+    if (!this.isAtomiumTreeViewEvent(e)) { return; }
 
     e.preventDefault();
     e.stopPropagation();
@@ -135,9 +135,9 @@ module.exports =
   }
 
   onDropOnOtherWindow(e, fromItemIndex) {
-    const paths = atom.project.getPaths();
+    const paths = atomium.project.getPaths();
     paths.splice(fromItemIndex, 1);
-    atom.project.setPaths(paths);
+    atomium.project.setPaths(paths);
 
     return this.clearDropTarget();
   }
@@ -156,7 +156,7 @@ module.exports =
   onDrop(e) {
     let projectPaths;
     if (!this.treeView.list.contains(e.target)) { return; }
-    if (!this.isAtomTreeViewEvent(e)) { return; }
+    if (!this.isAtomiumTreeViewEvent(e)) { return; }
 
     e.preventDefault();
     e.stopPropagation();
@@ -174,16 +174,16 @@ module.exports =
 
     if (fromWindowId === this.getWindowId()) {
       if (fromIndex !== toIndex) {
-        projectPaths = atom.project.getPaths();
+        projectPaths = atomium.project.getPaths();
         projectPaths.splice(fromIndex, 1);
         if (toIndex > fromIndex) { toIndex -= 1; }
         projectPaths.splice(toIndex, 0, fromRootPath);
-        return atom.project.setPaths(projectPaths);
+        return atomium.project.setPaths(projectPaths);
       }
     } else {
-      projectPaths = atom.project.getPaths();
+      projectPaths = atomium.project.getPaths();
       projectPaths.splice(toIndex, 0, fromRootPath);
-      atom.project.setPaths(projectPaths);
+      atomium.project.setPaths(projectPaths);
 
       if (!isNaN(fromWindowId)) {
         // Let the window where the drag started know that the tab was dropped
@@ -227,9 +227,9 @@ module.exports =
     return false;
   }
 
-  isAtomTreeViewEvent(e) {
+  isAtomiumTreeViewEvent(e) {
     for (var item of Array.from(e.dataTransfer.items)) {
-      if (item.type === 'atom-tree-view-root-event') {
+      if (item.type === 'atomium-tree-view-root-event') {
         return true;
       }
     }
@@ -257,6 +257,6 @@ module.exports =
   }
 
   getWindowId() {
-    return this.processId != null ? this.processId : (this.processId = atom.getCurrentWindow().id);
+    return this.processId != null ? this.processId : (this.processId = atomium.getCurrentWindow().id);
   }
 });

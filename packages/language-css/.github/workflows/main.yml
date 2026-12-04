@@ -24,4 +24,4 @@ jobs:
     - name: Install dependencies
       run: npm i
     - name: Run tests
-      run: atom --test spec
+      run: atomium --test spec

@@ -1,4 +1,4 @@
-{CompositeDisposable, Emitter} = require 'atom'
+{CompositeDisposable, Emitter} = require 'atomium'
 Grim = require 'grim'
 StatusBarView = require './status-bar-view'
 FileInfoView = require './file-info-view'
@@ -15,22 +15,22 @@ module.exports =
     @statusBar = new StatusBarView()
     @attachStatusBar()
 
-    @subscriptions.add atom.config.onDidChange 'status-bar.fullWidth', =>
+    @subscriptions.add atomium.config.onDidChange 'status-bar.fullWidth', =>
       @attachStatusBar()
 
     @updateStatusBarVisibility()
 
     @statusBarVisibilitySubscription =
-      atom.config.observe 'status-bar.isVisible', =>
+      atomium.config.observe 'status-bar.isVisible', =>
         @updateStatusBarVisibility()
 
-    atom.commands.add 'atom-workspace', 'status-bar:toggle', =>
+    atomium.commands.add 'atomium-workspace', 'status-bar:toggle', =>
       if @statusBarPanel.isVisible()
-        atom.config.set 'status-bar.isVisible', false
+        atomium.config.set 'status-bar.isVisible', false
       else
-        atom.config.set 'status-bar.isVisible', true
+        atomium.config.set 'status-bar.isVisible', true
 
-    {safeMode, devMode} = atom.getLoadSettings()
+    {safeMode, devMode} = atomium.getLoadSettings()
     if safeMode or devMode
       launchModeView = new LaunchModeView({safeMode, devMode})
       @statusBar.addLeftTile(item: launchModeView.element, priority: -1)
@@ -75,10 +75,10 @@ module.exports =
     @emitters?.dispose()
     @emitters = null
 
-    delete atom.__workspaceView.statusBar if atom.__workspaceView?
+    delete atomium.__workspaceView.statusBar if atomium.__workspaceView?
 
   updateStatusBarVisibility: ->
-    if atom.config.get 'status-bar.isVisible'
+    if atomium.config.get 'status-bar.isVisible'
       @statusBarPanel.show()
     else
       @statusBarPanel.hide()
@@ -94,10 +94,10 @@ module.exports =
     @statusBarPanel.destroy() if @statusBarPanel?
 
     panelArgs = {item: @statusBar, priority: 0}
-    if atom.config.get('status-bar.fullWidth')
-      @statusBarPanel = atom.workspace.addFooterPanel panelArgs
+    if atomium.config.get('status-bar.fullWidth')
+      @statusBarPanel = atomium.workspace.addFooterPanel panelArgs
     else
-      @statusBarPanel = atom.workspace.addBottomPanel panelArgs
+      @statusBarPanel = atomium.workspace.addBottomPanel panelArgs
 
   # Deprecated
   #

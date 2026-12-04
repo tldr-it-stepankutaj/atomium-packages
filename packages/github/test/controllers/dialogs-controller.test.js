@@ -6,14 +6,14 @@ import GithubLoginModel from '../../lib/models/github-login-model';
 import {InMemoryStrategy} from '../../lib/shared/keytar-strategy';
 
 describe('DialogsController', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(overrides = {}) {
@@ -22,10 +22,10 @@ describe('DialogsController', function() {
         loginModel={new GithubLoginModel(InMemoryStrategy)}
         request={dialogRequests.null}
         inProgress={false}
-        currentWindow={atomEnv.getCurrentWindow()}
-        workspace={atomEnv.workspace}
-        commands={atomEnv.commands}
-        config={atomEnv.config}
+        currentWindow={atomiumEnv.getCurrentWindow()}
+        workspace={atomiumEnv.workspace}
+        commands={atomiumEnv.commands}
+        config={atomiumEnv.config}
         {...overrides}
       />
     );
@@ -115,7 +115,7 @@ describe('DialogsController', function() {
 
       const wrapper = shallow(buildApp({request}));
       const dialog = wrapper.find('InitDialog');
-      assert.strictEqual(dialog.prop('commands'), atomEnv.commands);
+      assert.strictEqual(dialog.prop('commands'), atomiumEnv.commands);
 
       const req = dialog.prop('request');
 
@@ -137,8 +137,8 @@ describe('DialogsController', function() {
 
       const wrapper = shallow(buildApp({request}));
       const dialog = wrapper.find('CloneDialog');
-      assert.strictEqual(dialog.prop('config'), atomEnv.config);
-      assert.strictEqual(dialog.prop('commands'), atomEnv.commands);
+      assert.strictEqual(dialog.prop('config'), atomiumEnv.config);
+      assert.strictEqual(dialog.prop('commands'), atomiumEnv.commands);
 
       const req = dialog.prop('request');
 
@@ -165,7 +165,7 @@ describe('DialogsController', function() {
 
       const wrapper = shallow(buildApp({request}));
       const dialog = wrapper.find('CredentialDialog');
-      assert.strictEqual(dialog.prop('commands'), atomEnv.commands);
+      assert.strictEqual(dialog.prop('commands'), atomiumEnv.commands);
 
       const req = dialog.prop('request');
 
@@ -189,7 +189,7 @@ describe('DialogsController', function() {
 
       const wrapper = shallow(buildApp({request}));
       const dialog = wrapper.find('OpenIssueishDialog');
-      assert.strictEqual(dialog.prop('commands'), atomEnv.commands);
+      assert.strictEqual(dialog.prop('commands'), atomiumEnv.commands);
 
       const req = dialog.prop('request');
 
@@ -209,7 +209,7 @@ describe('DialogsController', function() {
 
       const wrapper = shallow(buildApp({request}));
       const dialog = wrapper.find('OpenCommitDialog');
-      assert.strictEqual(dialog.prop('commands'), atomEnv.commands);
+      assert.strictEqual(dialog.prop('commands'), atomiumEnv.commands);
 
       const req = dialog.prop('request');
 
@@ -232,10 +232,10 @@ describe('DialogsController', function() {
       const wrapper = shallow(buildApp({request, loginModel}));
       const dialog = wrapper.find('CreateDialog');
       assert.strictEqual(dialog.prop('loginModel'), loginModel);
-      assert.strictEqual(dialog.prop('currentWindow'), atomEnv.getCurrentWindow());
-      assert.strictEqual(dialog.prop('workspace'), atomEnv.workspace);
-      assert.strictEqual(dialog.prop('commands'), atomEnv.commands);
-      assert.strictEqual(dialog.prop('config'), atomEnv.config);
+      assert.strictEqual(dialog.prop('currentWindow'), atomiumEnv.getCurrentWindow());
+      assert.strictEqual(dialog.prop('workspace'), atomiumEnv.workspace);
+      assert.strictEqual(dialog.prop('commands'), atomiumEnv.commands);
+      assert.strictEqual(dialog.prop('config'), atomiumEnv.config);
 
       const req = dialog.prop('request');
 
@@ -258,10 +258,10 @@ describe('DialogsController', function() {
       const wrapper = shallow(buildApp({request, loginModel}));
       const dialog = wrapper.find('CreateDialog');
       assert.strictEqual(dialog.prop('loginModel'), loginModel);
-      assert.strictEqual(dialog.prop('currentWindow'), atomEnv.getCurrentWindow());
-      assert.strictEqual(dialog.prop('workspace'), atomEnv.workspace);
-      assert.strictEqual(dialog.prop('commands'), atomEnv.commands);
-      assert.strictEqual(dialog.prop('config'), atomEnv.config);
+      assert.strictEqual(dialog.prop('currentWindow'), atomiumEnv.getCurrentWindow());
+      assert.strictEqual(dialog.prop('workspace'), atomiumEnv.workspace);
+      assert.strictEqual(dialog.prop('commands'), atomiumEnv.commands);
+      assert.strictEqual(dialog.prop('config'), atomiumEnv.config);
 
       const req = dialog.prop('request');
 

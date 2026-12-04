@@ -6,10 +6,10 @@ import ActionableReviewView from '../../lib/views/actionable-review-view';
 import * as reporterProxy from '../../lib/reporter-proxy';
 
 describe('ActionableReviewView', function() {
-  let atomEnv, mockEvent, mockMenu;
+  let atomiumEnv, mockEvent, mockMenu;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
 
     mockEvent = {
       preventDefault: sinon.spy(),
@@ -24,14 +24,14 @@ describe('ActionableReviewView', function() {
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {
     const props = {
       originalContent: {body: 'original'},
       isPosting: false,
-      commands: atomEnv.commands,
+      commands: atomiumEnv.commands,
       confirm: () => {},
       contentUpdater: () => {},
       render: () => <div />,
@@ -162,7 +162,7 @@ describe('ActionableReviewView', function() {
         originalContent: {body: 'this is what it said before'},
       });
 
-      const editor = wrapper.find('AtomTextEditor');
+      const editor = wrapper.find('AtomiumTextEditor');
       assert.strictEqual(editor.prop('buffer').getText(), 'this is what it said before');
       assert.isFalse(editor.prop('readOnly'));
 
@@ -178,7 +178,7 @@ describe('ActionableReviewView', function() {
       });
 
       assert.strictEqual(
-        wrapper.find('AtomTextEditor').prop('buffer').getText(),
+        wrapper.find('AtomiumTextEditor').prop('buffer').getText(),
         'this is what it said before',
       );
       assert.strictEqual(mockEditorElement.focus.callCount, 1);
@@ -186,7 +186,7 @@ describe('ActionableReviewView', function() {
       wrapper.setProps({originalContent: {body: 'nope'}});
 
       assert.strictEqual(
-        wrapper.find('AtomTextEditor').prop('buffer').getText(),
+        wrapper.find('AtomiumTextEditor').prop('buffer').getText(),
         'this is what it said before',
       );
       assert.strictEqual(mockEditorElement.focus.callCount, 1);
@@ -196,7 +196,7 @@ describe('ActionableReviewView', function() {
       const wrapper = shallowEditMode({isPosting: true});
 
       assert.isTrue(wrapper.exists('.github-Review-editable--disabled'));
-      assert.isTrue(wrapper.find('AtomTextEditor').prop('readOnly'));
+      assert.isTrue(wrapper.find('AtomiumTextEditor').prop('readOnly'));
       assert.isTrue(wrapper.find('.github-Review-editableCancelButton').prop('disabled'));
       assert.isTrue(wrapper.find('.github-Review-updateCommentButton').prop('disabled'));
     });
@@ -225,7 +225,7 @@ describe('ActionableReviewView', function() {
           render: () => <div className="non-editable" />,
         });
 
-        wrapper.find('AtomTextEditor').prop('buffer').setText('');
+        wrapper.find('AtomiumTextEditor').prop('buffer').setText('');
         await wrapper.find('.github-Review-updateCommentButton').prop('onClick')();
         assert.isFalse(contentUpdater.called);
         assert.isTrue(wrapper.exists('.non-editable'));
@@ -240,7 +240,7 @@ describe('ActionableReviewView', function() {
           render: () => <div className="non-editable" />,
         });
 
-        wrapper.find('AtomTextEditor').prop('buffer').setText('different');
+        wrapper.find('AtomiumTextEditor').prop('buffer').setText('different');
         await wrapper.find('.github-Review-updateCommentButton').prop('onClick')();
         assert.isTrue(contentUpdater.calledWith('id-0', 'different'));
 
@@ -256,11 +256,11 @@ describe('ActionableReviewView', function() {
           render: () => <div className="non-editable" />,
         });
 
-        wrapper.find('AtomTextEditor').prop('buffer').setText('different');
+        wrapper.find('AtomiumTextEditor').prop('buffer').setText('different');
         await wrapper.find('.github-Review-updateCommentButton').prop('onClick')();
         assert.isTrue(contentUpdater.calledWith('id-0', 'different'));
 
-        assert.strictEqual(wrapper.find('AtomTextEditor').prop('buffer').getText(), 'different');
+        assert.strictEqual(wrapper.find('AtomiumTextEditor').prop('buffer').getText(), 'different');
       });
     });
 
@@ -291,7 +291,7 @@ describe('ActionableReviewView', function() {
             render: () => <div className="original" />,
           });
 
-          wrapper.find('AtomTextEditor').prop('buffer').setText('new text');
+          wrapper.find('AtomiumTextEditor').prop('buffer').setText('new text');
           await wrapper.find('.github-Review-editableCancelButton').prop('onClick')();
           assert.isTrue(confirm.called);
           assert.isFalse(contentUpdater.called);
@@ -308,7 +308,7 @@ describe('ActionableReviewView', function() {
             render: () => <div className="original" />,
           });
 
-          wrapper.find('AtomTextEditor').prop('buffer').setText('new text');
+          wrapper.find('AtomiumTextEditor').prop('buffer').setText('new text');
           await wrapper.find('.github-Review-editableCancelButton').prop('onClick')();
           assert.isTrue(confirm.called);
           assert.isTrue(wrapper.exists('.github-Review-editable'));

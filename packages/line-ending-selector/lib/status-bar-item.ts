@@ -1,5 +1,5 @@
 // @ts-nocheck
-const { Emitter } = require('atom');
+const { Emitter } = require('atomium');
 
 module.exports = class StatusBarItem {
   constructor() {

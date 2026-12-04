@@ -47,7 +47,7 @@ export default class CorrectionsView {
                             [
                                 projectPath,
                                 relativePath,
-                            ] = atom.project.relativizePath(
+                            ] = atomium.project.relativizePath(
                                 this.editor.buffer.file.path
                             );
                         }
@@ -82,7 +82,7 @@ export default class CorrectionsView {
             item: this.selectListView,
         });
         process.nextTick(() => {
-            atom.views.readDocument(() => {
+            atomium.views.readDocument(() => {
                 this.selectListView.focus();
             });
         });

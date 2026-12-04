@@ -2,11 +2,15 @@
   "name": "metrics",
   "main": "./lib/metrics",
   "version": "1.0.0",
-  "description": "Help improve Atom by sending usage statistics, exceptions and deprecations to the team",
-  "repository": "https://github.com/atom/metrics",
+  "description": "Help improve Atomium by sending usage statistics, exceptions and deprecations to the team",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/metrics"
+  },
   "license": "MIT",
   "engines": {
-    "atom": ">0.50.0"
+    "atomium": ">0.50.0"
   },
   "providedServices": {
     "metrics-reporter": {
@@ -21,24 +25,12 @@
     "telemetry-github": "0.1.1"
   },
   "devDependencies": {
-    "standard": "^11.0.1",
     "temp": "^0.8.3"
-  },
-  "standard": {
-    "env": [
-      "browser",
-      "node",
-      "atomtest",
-      "jasmine"
-    ],
-    "globals": [
-      "atom"
-    ]
   },
   "configSchema": {
     "dev": {
       "title": "Development Settings",
-      "description": "Please refresh the Atom window after modifying any setting in this section.",
+      "description": "Please refresh the Atomium window after modifying any setting in this section.",
       "type": "object",
       "properties": {
         "verboseMode": {
@@ -52,14 +44,14 @@
           "title": "Send metrics in Dev mode",
           "type": "boolean",
           "default": false,
-          "description": "By default, Atom does not log anything in Dev mode. Set this param to `true` to log events in dev mode.",
+          "description": "By default, Atomium does not log anything in Dev mode. Set this param to `true` to log events in dev mode.",
           "order": 2
         },
         "reportingFrequency": {
           "title": "Reporting frequency",
           "type": "number",
           "default": 1440,
-          "description": "How often does Atom send metrics to GitHub (in minutes). By default it's once a day.",
+          "description": "How often does Atomium send metrics to GitHub (in minutes). By default it's once a day.",
           "order": 3
         }
       }

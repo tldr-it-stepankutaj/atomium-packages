@@ -1,6 +1,6 @@
 const path = require('path')
-const CompileCache = require(path.join(atom.getLoadSettings().resourcePath, 'src', 'compile-cache'))
-const CSON = require(path.join(atom.getLoadSettings().resourcePath, 'node_modules', 'season'))
+const CompileCache = require(path.join(atomium.getLoadSettings().resourcePath, 'src', 'compile-cache'))
+const CSON = require(path.join(atomium.getLoadSettings().resourcePath, 'node_modules', 'season'))
 
 const {it, fit, ffit, beforeEach, afterEach} = require('./async-spec-helpers') // eslint-disable-line no-unused-vars
 
@@ -14,9 +14,9 @@ describe('Timecop', () => {
 
     spyOn(CSON, 'getCacheMisses').andReturn(10)
 
-    atom.themes.lessCache.cache.stats.misses = 12
+    atomium.themes.lessCache.cache.stats.misses = 12
 
-    await atom.packages.activatePackage('timecop')
+    await atomium.packages.activatePackage('timecop')
   })
 
   describe('the Timecop view', () => {
@@ -46,15 +46,15 @@ describe('Timecop', () => {
         })
       ]
 
-      spyOn(atom.packages, 'getLoadedPackages').andReturn(packages)
-      spyOn(atom.packages, 'getActivePackages').andReturn(packages)
-      spyOn(atom.packages, 'hasLoadedInitialPackages').andReturn(true)
-      spyOn(atom.packages, 'hasActivatedInitialPackages').andReturn(true)
+      spyOn(atomium.packages, 'getLoadedPackages').andReturn(packages)
+      spyOn(atomium.packages, 'getActivePackages').andReturn(packages)
+      spyOn(atomium.packages, 'hasLoadedInitialPackages').andReturn(true)
+      spyOn(atomium.packages, 'hasActivatedInitialPackages').andReturn(true)
 
-      timecopView = await atom.workspace.open('atom://timecop')
+      timecopView = await atomium.workspace.open('atomium://timecop')
     })
 
-    afterEach(() => jasmine.unspy(atom.packages, 'getLoadedPackages'))
+    afterEach(() => jasmine.unspy(atomium.packages, 'getLoadedPackages'))
 
     it('shows the packages that loaded slowly', () => {
       const loadingPanel = timecopView.refs.packageLoadingPanel

@@ -1,7 +1,7 @@
 /** @babel */
 /** @jsx etch.dom */
 
-import {CompositeDisposable, TextEditor} from 'atom'
+import {CompositeDisposable, TextEditor} from 'atomium'
 import etch from 'etch'
 import _ from 'underscore-plus'
 import path from 'path'
@@ -10,7 +10,7 @@ export default class KeybindingsPanel {
   constructor () {
     etch.initialize(this)
     this.disposables = new CompositeDisposable()
-    this.disposables.add(atom.commands.add(this.element, {
+    this.disposables.add(atomium.commands.add(this.element, {
       'core:move-up': () => { this.scrollUp() },
       'core:move-down': () => { this.scrollDown() },
       'core:page-up': () => { this.pageUp() },
@@ -25,8 +25,8 @@ export default class KeybindingsPanel {
       this.filterKeyBindings(this.keyBindings, this.refs.searchEditor.getText())
     }))
 
-    this.disposables.add(atom.keymaps.onDidReloadKeymap(() => { this.loadKeyBindings() }))
-    this.disposables.add(atom.keymaps.onDidUnloadKeymap(() => { this.loadKeyBindings() }))
+    this.disposables.add(atomium.keymaps.onDidReloadKeymap(() => { this.loadKeyBindings() }))
+    this.disposables.add(atomium.keymaps.onDidUnloadKeymap(() => { this.loadKeyBindings() }))
     this.loadKeyBindings()
   }
 
@@ -76,7 +76,7 @@ export default class KeybindingsPanel {
 
   loadKeyBindings () {
     this.refs.keybindingRows.innerHTML = ''
-    this.keyBindings = _.sortBy(atom.keymaps.getKeyBindings(), 'keystrokes')
+    this.keyBindings = _.sortBy(atomium.keymaps.getKeyBindings(), 'keystrokes')
     this.appendKeyBindings(this.keyBindings)
     this.filterKeyBindings(this.keyBindings, this.refs.searchEditor.getText())
   }
@@ -149,7 +149,7 @@ export default class KeybindingsPanel {
     copyIcon.classList.add('icon', 'icon-clippy', 'copy-icon')
     copyIcon.onclick = () => {
       let content
-      const keymapExtension = path.extname(atom.keymaps.getUserKeymapPath())
+      const keymapExtension = path.extname(atomium.keymaps.getUserKeymapPath())
 
       const escapeCSON = (input) => {
         return JSON.stringify(input)
@@ -163,7 +163,7 @@ export default class KeybindingsPanel {
       } else {
         content = `${JSON.stringify(selector)}: {\n  ${JSON.stringify(keystrokes)}: ${JSON.stringify(command)}\n}`
       }
-      return atom.clipboard.write(content)
+      return atomium.clipboard.write(content)
     }
     keystrokeTd.appendChild(copyIcon)
 
@@ -192,7 +192,7 @@ export default class KeybindingsPanel {
 
   didClickOpenKeymapFile (e) {
     e.preventDefault()
-    atom.commands.dispatch(atom.views.getView(atom.workspace), 'application:open-your-keymap')
+    atomium.commands.dispatch(atomium.views.getView(atomium.workspace), 'application:open-your-keymap')
   }
 
   scrollUp () {
@@ -235,9 +235,9 @@ export default class KeybindingsPanel {
       return 'Unknown'
     }
 
-    if (filePath.indexOf(path.join(atom.getLoadSettings().resourcePath, 'keymaps')) === 0) {
+    if (filePath.indexOf(path.join(atomium.getLoadSettings().resourcePath, 'keymaps')) === 0) {
       return 'Core'
-    } else if (filePath === atom.keymaps.getUserKeymapPath()) {
+    } else if (filePath === atomium.keymaps.getUserKeymapPath()) {
       return 'User'
     } else {
       const pathParts = filePath.split(path.sep)

@@ -1,4 +1,4 @@
-## Focus in Atom, how does it work?
+## Focus in Atomium, how does it work?
 
 ### As a user, how do I navigate with my keyboard?
 
@@ -15,7 +15,7 @@ function focusTracer (event) {
   console.log('window.focus =', event.target)
 }
 
-atom.commands.add('atom-workspace', {
+atomium.commands.add('atomium-workspace', {
   'me:trace-focus': () => window.addEventListener('focusin', focusTracer),
   'me:untrace-focus': () => window.removeEventListener('focusin', focusTracer),
 })
@@ -24,7 +24,7 @@ Opening the developer tools pane changes what's in focus, so the focusTracer hel
 
 ### Lifecycle of a focus event
 
-We move focus around by registering Atom commands.
+We move focus around by registering Atomium commands.
 
 For example, in `GitTabView`:
 

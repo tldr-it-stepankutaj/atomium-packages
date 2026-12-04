@@ -25,7 +25,7 @@ export default class IssueishSearchesController extends React.Component {
     endpoint: EndpointPropType.isRequired,
     token: PropTypes.string.isRequired,
 
-    // Atom environment
+    // Atomium environment
     workspace: PropTypes.object.isRequired,
 
     // Repository model attributes

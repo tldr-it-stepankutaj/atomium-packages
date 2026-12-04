@@ -6,7 +6,7 @@ Accepted
 
 ## Summary
 
-Give and receive code reviews on pull requests within Atom.
+Give and receive code reviews on pull requests within Atomium.
 
 ## Motivation
 
@@ -205,7 +205,7 @@ It was a great improvement, but filtering the diff with radio buttons and checkb
 
 Long comments can disrupt the code editing experience.  Our third iteration keeps the review comments in a dock, a la Google Docs.  This helps code authors more easily address comments, because they can see the comments and also get them out of the way.
 
-Since this approach different from previous approaches, we performed a series of [usability studies](https://github.com/github/pe-editor-tools/blob/master/community/usability-testing/atom_rcid_research_summary.md) to validate that users would find this approach useful.
+Since this approach different from previous approaches, we performed a series of [usability studies](https://github.com/github/pe-editor-tools/blob/master/community/usability-testing/atomium_rcid_research_summary.md) to validate that users would find this approach useful.
 
 We may at some point want to migrate the entire PullRequestDetailView from the pane item to the dock, so as not to duplicate information.  However, in the interest of getting code review in the editor shipped, we'll keep the pane item around in the short term.
 
@@ -214,7 +214,7 @@ We may at some point want to migrate the entire PullRequestDetailView from the p
 
 ### Questions I expect to address before this is merged
 
-* Can we access "draft" reviews from the GitHub API, to unify them between Atom and GitHub?
+* Can we access "draft" reviews from the GitHub API, to unify them between Atomium and GitHub?
   * _Yes, the `reviews` object includes it in a `PENDING` state._
 * How do we represent the resolution of a comment thread? Where can we reveal this progress through each review, and of all required reviews?
   * _We'll show a progress bar in the footer of the `PullRequestDetailItem`._

@@ -4,22 +4,22 @@ let pack;
 const entry = {
   initialize() {
     pack = new GithubPackage({
-      workspace: atom.workspace,
-      project: atom.project,
-      commands: atom.commands,
-      notificationManager: atom.notifications,
-      tooltips: atom.tooltips,
-      styles: atom.styles,
-      keymaps: atom.keymaps,
-      grammars: atom.grammars,
-      config: atom.config,
-      deserializers: atom.deserializers,
+      workspace: atomium.workspace,
+      project: atomium.project,
+      commands: atomium.commands,
+      notificationManager: atomium.notifications,
+      tooltips: atomium.tooltips,
+      styles: atomium.styles,
+      keymaps: atomium.keymaps,
+      grammars: atomium.grammars,
+      config: atomium.config,
+      deserializers: atomium.deserializers,
 
-      confirm: atom.confirm.bind(atom),
-      getLoadSettings: atom.getLoadSettings.bind(atom),
-      currentWindow: atom.getCurrentWindow(),
+      confirm: atomium.confirm.bind(atomium),
+      getLoadSettings: atomium.getLoadSettings.bind(atomium),
+      currentWindow: atomium.getCurrentWindow(),
 
-      configDirPath: atom.getConfigDirPath(),
+      configDirPath: atomium.getConfigDirPath(),
     });
   },
 };

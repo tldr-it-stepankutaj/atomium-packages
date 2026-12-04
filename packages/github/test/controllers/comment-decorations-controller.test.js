@@ -16,15 +16,15 @@ import Remote from '../../lib/models/remote';
 import RemoteSet from '../../lib/models/remote-set';
 
 describe('CommentDecorationsController', function() {
-  let atomEnv, relayEnv;
+  let atomiumEnv, relayEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
     relayEnv = RelayNetworkLayerManager.getEnvironmentForHost(getEndpoint('github.com'), '1234');
   });
 
   afterEach(async function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
     await fs.remove(path.join(__dirname, 'file0.txt'));
   });
 
@@ -62,8 +62,8 @@ describe('CommentDecorationsController', function() {
       endpoint: getEndpoint('github.com'),
       owner: 'owner',
       repo: 'repo',
-      commands: atomEnv.commands,
-      workspace: atomEnv.workspace,
+      commands: atomiumEnv.commands,
+      workspace: atomiumEnv.workspace,
       repoData: {
         branches: new BranchSet([branch]),
         remotes: new RemoteSet([origin]),
@@ -83,9 +83,9 @@ describe('CommentDecorationsController', function() {
     let editor0, editor1, editor2, wrapper;
 
     beforeEach(async function() {
-      editor0 = await atomEnv.workspace.open(path.join(__dirname, 'file0.txt'));
-      editor1 = await atomEnv.workspace.open(path.join(__dirname, 'another-unrelated-file.txt'));
-      editor2 = await atomEnv.workspace.open(path.join(__dirname, 'file1.txt'));
+      editor0 = await atomiumEnv.workspace.open(path.join(__dirname, 'file0.txt'));
+      editor1 = await atomiumEnv.workspace.open(path.join(__dirname, 'another-unrelated-file.txt'));
+      editor2 = await atomiumEnv.workspace.open(path.join(__dirname, 'file1.txt'));
       wrapper = mount(buildApp());
     });
 
@@ -97,7 +97,7 @@ describe('CommentDecorationsController', function() {
     });
 
     it('updates its EditorCommentDecorationsController and Gutter children as editor panes get created', async function() {
-      editor2 = await atomEnv.workspace.open(path.join(__dirname, 'file2.txt'));
+      editor2 = await atomiumEnv.workspace.open(path.join(__dirname, 'file2.txt'));
       wrapper.update();
 
       assert.strictEqual(wrapper.find('EditorCommentDecorationsController').length, 3);
@@ -106,7 +106,7 @@ describe('CommentDecorationsController', function() {
 
     it('updates its EditorCommentDecorationsController and Gutter children as editor panes get destroyed', async function() {
       assert.strictEqual(wrapper.find('EditorCommentDecorationsController').length, 2);
-      await atomEnv.workspace.getActivePaneItem().destroy();
+      await atomiumEnv.workspace.getActivePaneItem().destroy();
       wrapper.update();
 
       assert.strictEqual(wrapper.find('EditorCommentDecorationsController').length, 1);
@@ -117,7 +117,7 @@ describe('CommentDecorationsController', function() {
 
   describe('returns empty render', function() {
     it('when PR is not checked out', async function() {
-      await atomEnv.workspace.open(path.join(__dirname, 'file0.txt'));
+      await atomiumEnv.workspace.open(path.join(__dirname, 'file0.txt'));
       const pr = pullRequestBuilder(pullRequestsQuery)
         .headRefName('wrongBranch')
         .build();
@@ -126,7 +126,7 @@ describe('CommentDecorationsController', function() {
     });
 
     it('when a repository has been deleted', async function() {
-      await atomEnv.workspace.open(path.join(__dirname, 'file0.txt'));
+      await atomiumEnv.workspace.open(path.join(__dirname, 'file0.txt'));
       const pr = pullRequestBuilder(pullRequestsQuery)
         .headRefName('featureBranch')
         .build();
@@ -136,7 +136,7 @@ describe('CommentDecorationsController', function() {
     });
 
     it('when there is no PR', async function() {
-      await atomEnv.workspace.open(path.join(__dirname, 'file0.txt'));
+      await atomiumEnv.workspace.open(path.join(__dirname, 'file0.txt'));
       const wrapper = mount(buildApp({pullRequests: []}));
       assert.isTrue(wrapper.isEmptyRender());
     });
@@ -152,8 +152,8 @@ describe('CommentDecorationsController', function() {
         t.addComment(c => c.id('1').path('file1.txt').position(15).bodyHTML('three'));
       })
       .build();
-    await atomEnv.workspace.open(path.join(__dirname, 'file0.txt'));
-    await atomEnv.workspace.open(path.join(__dirname, 'file1.txt'));
+    await atomiumEnv.workspace.open(path.join(__dirname, 'file0.txt'));
+    await atomiumEnv.workspace.open(path.join(__dirname, 'file1.txt'));
     const wrapper = mount(buildApp({commentThreads}));
     assert.lengthOf(wrapper.find('EditorCommentDecorationsController'), 1);
     assert.strictEqual(
@@ -164,7 +164,7 @@ describe('CommentDecorationsController', function() {
 
   describe('opening the reviews tab with a command', function() {
     it('opens the correct tab', function() {
-      sinon.stub(atomEnv.workspace, 'open').returns();
+      sinon.stub(atomiumEnv.workspace, 'open').returns();
 
       const wrapper = shallow(buildApp({
         endpoint: getEndpoint('github.enterprise.horse'),
@@ -175,7 +175,7 @@ describe('CommentDecorationsController', function() {
       const command = wrapper.find('Command[command="github:open-reviews-tab"]');
       command.prop('callback')();
 
-      assert.isTrue(atomEnv.workspace.open.calledWith(
+      assert.isTrue(atomiumEnv.workspace.open.calledWith(
         ReviewsItem.buildURI({
           host: 'github.enterprise.horse',
           owner: 'me',

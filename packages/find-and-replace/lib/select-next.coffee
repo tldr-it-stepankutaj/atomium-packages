@@ -1,5 +1,5 @@
 _ = require 'underscore-plus'
-{CompositeDisposable, Range} = require 'atom'
+{CompositeDisposable, Range} = require 'atomium'
 
 # Find and select the next occurrence of the currently selected text.
 #
@@ -88,7 +88,7 @@ class SelectNext
     text = _.escapeRegExp(selection.getText())
 
     if @wordSelected
-      nonWordCharacters = atom.config.get('editor.nonWordCharacters')
+      nonWordCharacters = atomium.config.get('editor.nonWordCharacters')
       text = "(^|[ \t#{_.escapeRegExp(nonWordCharacters)}]+)#{text}(?=$|[\\s#{_.escapeRegExp(nonWordCharacters)}]+)"
 
     @editor.scanInBufferRange new RegExp(text, 'g'), range, (result) ->
@@ -107,7 +107,7 @@ class SelectNext
       @selectionRanges.push selectionRange
 
   isNonWordCharacter: (character) ->
-    nonWordCharacters = atom.config.get('editor.nonWordCharacters')
+    nonWordCharacters = atomium.config.get('editor.nonWordCharacters')
     new RegExp("[ \t#{_.escapeRegExp(nonWordCharacters)}]").test(character)
 
   isNonWordCharacterToTheLeft: (selection) ->

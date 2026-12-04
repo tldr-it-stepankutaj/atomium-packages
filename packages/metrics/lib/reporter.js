@@ -12,7 +12,7 @@ const extend = function (target, ...propertyMaps) {
 }
 
 const getReleaseChannel = function () {
-  const version = atom.getVersion()
+  const version = atomium.getVersion()
   const match = version.match(/\d+\.\d+\.\d+(-([a-z]+)(\d+|-\w{4,})?)?$/)
   if (!match) {
     return 'unrecognized'
@@ -71,7 +71,7 @@ class Reporter {
     const params = {
       t: eventType,
       exd: description,
-      exf: atom.inDevMode() ? '0' : '1'
+      exf: atomium.inDevMode() ? '0' : '1'
     }
     this.addCustomEvent(eventType, params)
   }
@@ -112,17 +112,17 @@ class Reporter {
   static getStore () {
     if (!store) {
       store = new telemetry.StatsStore(
-        'atom',
-        atom.getVersion(),
-        atom.inDevMode(),
+        'atomium',
+        atomium.getVersion(),
+        atomium.inDevMode(),
         () => {},
         {
-          logInDevMode: atom.config.get('metrics.dev.sendMetricsInDevMode'),
-          reportingFrequency: atom.config.get('metrics.dev.reportingFrequency') * 60 * 1000,
-          verboseMode: atom.config.get('metrics.dev.verboseMode')
+          logInDevMode: atomium.config.get('metrics.dev.sendMetricsInDevMode'),
+          reportingFrequency: atomium.config.get('metrics.dev.reportingFrequency') * 60 * 1000,
+          verboseMode: atomium.config.get('metrics.dev.verboseMode')
         }
       )
-      const notOptedIn = atom.config.get('core.telemetryConsent') !== 'limited'
+      const notOptedIn = atomium.config.get('core.telemetryConsent') !== 'limited'
       store.setOptOut(notOptedIn)
     }
     return store
@@ -130,7 +130,7 @@ class Reporter {
 
   // Private
   static consented () {
-    return atom.config.get('core.telemetryConsent') === 'limited'
+    return atomium.config.get('core.telemetryConsent') === 'limited'
   }
 
   // Private
@@ -158,7 +158,7 @@ class Reporter {
     let name = (item.getViewClass && item.getViewClass().name) || item.constructor.name
     const itemPath = item.getPath && item.getPath()
 
-    if ((itemPath == null) || (path.dirname(itemPath) !== atom.getConfigDirPath())) { return name }
+    if ((itemPath == null) || (path.dirname(itemPath) !== atomium.getConfigDirPath())) { return name }
 
     const extension = path.extname(itemPath)
     switch (path.basename(itemPath, extension)) {

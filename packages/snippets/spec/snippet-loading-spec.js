@@ -6,27 +6,27 @@ describe("Snippet Loading", () => {
   let configDirPath, snippetsService;
 
   beforeEach(() => {
-    configDirPath = temp.mkdirSync('atom-config-dir-');
-    spyOn(atom, 'getConfigDirPath').andReturn(configDirPath);
+    configDirPath = temp.mkdirSync('atomium-config-dir-');
+    spyOn(atomium, 'getConfigDirPath').andReturn(configDirPath);
 
     spyOn(console, 'warn');
-    if (atom.notifications != null) { spyOn(atom.notifications, 'addError'); }
+    if (atomium.notifications != null) { spyOn(atomium.notifications, 'addError'); }
 
-    spyOn(atom.packages, 'getLoadedPackages').andReturn([
-      atom.packages.loadPackage(path.join(__dirname, 'fixtures', 'package-with-snippets')),
-      atom.packages.loadPackage(path.join(__dirname, 'fixtures', 'package-with-broken-snippets')),
+    spyOn(atomium.packages, 'getLoadedPackages').andReturn([
+      atomium.packages.loadPackage(path.join(__dirname, 'fixtures', 'package-with-snippets')),
+      atomium.packages.loadPackage(path.join(__dirname, 'fixtures', 'package-with-broken-snippets')),
     ]);
   });
 
   afterEach(() => {
-    waitsForPromise(() => Promise.resolve(atom.packages.deactivatePackages('snippets')));
+    waitsForPromise(() => Promise.resolve(atomium.packages.deactivatePackages('snippets')));
     runs(() => {
-      jasmine.unspy(atom.packages, 'getLoadedPackages');
+      jasmine.unspy(atomium.packages, 'getLoadedPackages');
     });
   });
 
   const activateSnippetsPackage = () => {
-    waitsForPromise(() => atom.packages.activatePackage("snippets").then(({mainModule}) => {
+    waitsForPromise(() => atomium.packages.activatePackage("snippets").then(({mainModule}) => {
       snippetsService = mainModule.provideSnippets();
       mainModule.loaded = false;
     }));
@@ -39,14 +39,14 @@ describe("Snippet Loading", () => {
 
     runs(() => {
       const jsonSnippet = snippetsService.snippetsForScopes(['.source.json'])['snip'];
-      expect(jsonSnippet.name).toBe('Atom Snippet');
+      expect(jsonSnippet.name).toBe('Atomium Snippet');
       expect(jsonSnippet.prefix).toBe('snip');
       expect(jsonSnippet.body).toContain('"prefix":');
       expect(jsonSnippet.body).toContain('"body":');
       expect(jsonSnippet.tabStopList.length).toBeGreaterThan(0);
 
       const csonSnippet = snippetsService.snippetsForScopes(['.source.coffee'])['snip'];
-      expect(csonSnippet.name).toBe('Atom Snippet');
+      expect(csonSnippet.name).toBe('Atomium Snippet');
       expect(csonSnippet.prefix).toBe('snip');
       expect(csonSnippet.body).toContain("'prefix':");
       expect(csonSnippet.body).toContain("'body':");
@@ -54,7 +54,7 @@ describe("Snippet Loading", () => {
     });
   });
 
-  it("loads non-hidden snippet files from atom packages with snippets directories", () => {
+  it("loads non-hidden snippet files from atomium packages with snippets directories", () => {
     activateSnippetsPackage();
 
     runs(() => {
@@ -93,14 +93,14 @@ describe("Snippet Loading", () => {
 
   describe("::loadPackageSnippets(callback)", () => {
     beforeEach(() => { // simulate a list of packages where the javascript core package is returned at the end
-       atom.packages.getLoadedPackages.andReturn([
-        atom.packages.loadPackage(path.join(__dirname, 'fixtures', 'package-with-snippets')),
-        atom.packages.loadPackage('language-javascript')
+       atomium.packages.getLoadedPackages.andReturn([
+        atomium.packages.loadPackage(path.join(__dirname, 'fixtures', 'package-with-snippets')),
+        atomium.packages.loadPackage('language-javascript')
       ])
     });
 
     it("allows other packages to override core packages' snippets", () => {
-      waitsForPromise(() => atom.packages.activatePackage("language-javascript"));
+      waitsForPromise(() => atomium.packages.activatePackage("language-javascript"));
 
       activateSnippetsPackage();
 
@@ -115,7 +115,7 @@ describe("Snippet Loading", () => {
     it("invokes listeners when all snippets are loaded", () => {
       let loadedCallback = null;
 
-      waitsFor("package to activate", done => atom.packages.activatePackage("snippets").then(({mainModule}) => {
+      waitsFor("package to activate", done => atomium.packages.activatePackage("snippets").then(({mainModule}) => {
         mainModule.onDidLoadSnippets(loadedCallback = jasmine.createSpy('onDidLoadSnippets callback'));
         done();
       }));
@@ -124,7 +124,7 @@ describe("Snippet Loading", () => {
     });
   });
 
-  describe("when ~/.atom/snippets.json exists", () => {
+  describe("when ~/.atomium/snippets.json exists", () => {
     beforeEach(() => {
       fs.writeFileSync(path.join(configDirPath, 'snippets.json'), `\
 {
@@ -180,7 +180,7 @@ describe("Snippet Loading", () => {
     });
   });
 
-  describe("when ~/.atom/snippets.cson exists", () => {
+  describe("when ~/.atomium/snippets.cson exists", () => {
     beforeEach(() => {
       fs.writeFileSync(path.join(configDirPath, 'snippets.cson'), `\
 ".foo":
@@ -238,54 +238,54 @@ describe("Snippet Loading", () => {
 
     runs(() => {
       expect(console.warn).toHaveBeenCalled();
-      if (atom.notifications != null) {
-        expect(atom.notifications.addError).toHaveBeenCalled();
+      if (atomium.notifications != null) {
+        expect(atomium.notifications.addError).toHaveBeenCalled();
       }
     });
   });
 
   describe("packages-with-snippets-disabled feature", () => {
     it("disables no snippets if the config option is empty", () => {
-      const originalConfig = atom.config.get('core.packagesWithSnippetsDisabled');
-      atom.config.set('core.packagesWithSnippetsDisabled', []);
+      const originalConfig = atomium.config.get('core.packagesWithSnippetsDisabled');
+      atomium.config.set('core.packagesWithSnippetsDisabled', []);
 
       activateSnippetsPackage();
       runs(() => {
         const snippets = snippetsService.snippetsForScopes(['.package-with-snippets-unique-scope']);
         expect(Object.keys(snippets).length).toBe(1);
-        atom.config.set('core.packagesWithSnippetsDisabled', originalConfig);
+        atomium.config.set('core.packagesWithSnippetsDisabled', originalConfig);
       });
     });
 
     it("still includes a disabled package's snippets in the list of unparsed snippets", () => {
-      let originalConfig = atom.config.get('core.packagesWithSnippetsDisabled');
-      atom.config.set('core.packagesWithSnippetsDisabled', []);
+      let originalConfig = atomium.config.get('core.packagesWithSnippetsDisabled');
+      atomium.config.set('core.packagesWithSnippetsDisabled', []);
 
       activateSnippetsPackage();
       runs(() => {
-        atom.config.set('core.packagesWithSnippetsDisabled', ['package-with-snippets']);
+        atomium.config.set('core.packagesWithSnippetsDisabled', ['package-with-snippets']);
         const allSnippets = snippetsService.getUnparsedSnippets();
         const scopedSnippet = allSnippets.find(s => s.selectorString === '.package-with-snippets-unique-scope');
         expect(scopedSnippet).not.toBe(undefined);
-        atom.config.set('core.packagesWithSnippetsDisabled', originalConfig);
+        atomium.config.set('core.packagesWithSnippetsDisabled', originalConfig);
       });
     });
 
     it("never loads a package's snippets when that package is disabled in config", () => {
-      const originalConfig = atom.config.get('core.packagesWithSnippetsDisabled');
-      atom.config.set('core.packagesWithSnippetsDisabled', ['package-with-snippets']);
+      const originalConfig = atomium.config.get('core.packagesWithSnippetsDisabled');
+      atomium.config.set('core.packagesWithSnippetsDisabled', ['package-with-snippets']);
 
       activateSnippetsPackage();
       runs(() => {
         const snippets = snippetsService.snippetsForScopes(['.package-with-snippets-unique-scope']);
         expect(Object.keys(snippets).length).toBe(0);
-        atom.config.set('core.packagesWithSnippetsDisabled', originalConfig);
+        atomium.config.set('core.packagesWithSnippetsDisabled', originalConfig);
       });
     });
 
     it("unloads and/or reloads snippets from a package if the config option is changed after activation", () => {
-      const originalConfig = atom.config.get('core.packagesWithSnippetsDisabled');
-      atom.config.set('core.packagesWithSnippetsDisabled', []);
+      const originalConfig = atomium.config.get('core.packagesWithSnippetsDisabled');
+      atomium.config.set('core.packagesWithSnippetsDisabled', []);
 
       activateSnippetsPackage();
       runs(() => {
@@ -293,16 +293,16 @@ describe("Snippet Loading", () => {
         expect(Object.keys(snippets).length).toBe(1);
 
         // Disable it.
-        atom.config.set('core.packagesWithSnippetsDisabled', ['package-with-snippets']);
+        atomium.config.set('core.packagesWithSnippetsDisabled', ['package-with-snippets']);
         snippets = snippetsService.snippetsForScopes(['.package-with-snippets-unique-scope']);
         expect(Object.keys(snippets).length).toBe(0);
 
         // Re-enable it.
-        atom.config.set('core.packagesWithSnippetsDisabled', []);
+        atomium.config.set('core.packagesWithSnippetsDisabled', []);
         snippets = snippetsService.snippetsForScopes(['.package-with-snippets-unique-scope']);
         expect(Object.keys(snippets).length).toBe(1);
 
-        atom.config.set('core.packagesWithSnippetsDisabled', originalConfig);
+        atomium.config.set('core.packagesWithSnippetsDisabled', originalConfig);
       });
     });
   });

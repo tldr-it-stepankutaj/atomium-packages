@@ -1,5 +1,5 @@
 _ = require "underscore-plus"
-{CompositeDisposable, GitRepositoryAsync} = require "atom"
+{CompositeDisposable, GitRepositoryAsync} = require "atomium"
 
 module.exports =
 class GitView
@@ -11,9 +11,9 @@ class GitView
     @createCommitsArea()
     @createStatusArea()
 
-    @activeItemSubscription = atom.workspace.getCenter().onDidChangeActivePaneItem =>
+    @activeItemSubscription = atomium.workspace.getCenter().onDidChangeActivePaneItem =>
       @subscribeToActiveItem()
-    @projectPathSubscription = atom.project.onDidChangePaths =>
+    @projectPathSubscription = atomium.project.onDidChangePaths =>
       @subscribeToRepositories()
     @subscribeToRepositories()
     @subscribeToActiveItem()
@@ -68,7 +68,7 @@ class GitView
     @repositorySubscriptions?.dispose()
     @repositorySubscriptions = new CompositeDisposable
 
-    for repo in atom.project.getRepositories() when repo?
+    for repo in atomium.project.getRepositories() when repo?
       @repositorySubscriptions.add repo.onDidChangeStatus ({path, status}) =>
         @update() if path is @getActiveItemPath()
       @repositorySubscriptions.add repo.onDidChangeStatuses =>
@@ -88,16 +88,16 @@ class GitView
     @getActiveItem()?.getPath?()
 
   getRepositoryForActiveItem: ->
-    [rootDir] = atom.project.relativizePath(@getActiveItemPath())
-    rootDirIndex = atom.project.getPaths().indexOf(rootDir)
+    [rootDir] = atomium.project.relativizePath(@getActiveItemPath())
+    rootDirIndex = atomium.project.getPaths().indexOf(rootDir)
     if rootDirIndex >= 0
-      atom.project.getRepositories()[rootDirIndex]
+      atomium.project.getRepositories()[rootDirIndex]
     else
-      for repo in atom.project.getRepositories() when repo
+      for repo in atomium.project.getRepositories() when repo
         return repo
 
   getActiveItem: ->
-    atom.workspace.getCenter().getActivePaneItem()
+    atomium.workspace.getCenter().getActivePaneItem()
 
   update: ->
     repo = @getRepositoryForActiveItem()
@@ -111,7 +111,7 @@ class GitView
       @branchLabel.textContent = head
       @branchArea.style.display = '' if head
       @branchTooltipDisposable?.dispose()
-      @branchTooltipDisposable = atom.tooltips.add @branchArea, title: "On branch #{head}"
+      @branchTooltipDisposable = atomium.tooltips.add @branchArea, title: "On branch #{head}"
     else
       @branchArea.style.display = 'none'
 
@@ -119,7 +119,7 @@ class GitView
     return false unless repo?
 
     if itemPath = @getActiveItemPath()
-      atom.project.contains(itemPath)
+      atomium.project.contains(itemPath)
     else
       not @getActiveItem()?
 
@@ -134,7 +134,7 @@ class GitView
       @commitsAhead.textContent = ahead
       @commitsAhead.style.display = ''
       @commitsAheadTooltipDisposable?.dispose()
-      @commitsAheadTooltipDisposable = atom.tooltips.add @commitsAhead, title: "#{_.pluralize(ahead, 'commit')} ahead of upstream"
+      @commitsAheadTooltipDisposable = atomium.tooltips.add @commitsAhead, title: "#{_.pluralize(ahead, 'commit')} ahead of upstream"
     else
       @commitsAhead.style.display = 'none'
 
@@ -142,7 +142,7 @@ class GitView
       @commitsBehind.textContent = behind
       @commitsBehind.style.display = ''
       @commitsBehindTooltipDisposable?.dispose()
-      @commitsBehindTooltipDisposable = atom.tooltips.add @commitsBehind, title: "#{_.pluralize(behind, 'commit')} behind upstream"
+      @commitsBehindTooltipDisposable = atomium.tooltips.add @commitsBehind, title: "#{_.pluralize(behind, 'commit')} behind upstream"
     else
       @commitsBehind.style.display = 'none'
 
@@ -158,7 +158,7 @@ class GitView
     @clearStatus()
 
     @gitStatusIcon.classList.add('icon-diff-added', 'status-added')
-    if textEditor = atom.workspace.getActiveTextEditor()
+    if textEditor = atomium.workspace.getActiveTextEditor()
       @gitStatusIcon.textContent = "+#{textEditor.getLineCount()}"
       @updateTooltipText("#{_.pluralize(textEditor.getLineCount(), 'line')} in this new file not yet committed")
     else
@@ -198,7 +198,7 @@ class GitView
   updateTooltipText: (text) ->
     @statusTooltipDisposable?.dispose()
     if text
-      @statusTooltipDisposable = atom.tooltips.add @gitStatusIcon, title: text
+      @statusTooltipDisposable = atomium.tooltips.add @gitStatusIcon, title: text
 
   updateStatusText: (repo) ->
     hideStatus = =>

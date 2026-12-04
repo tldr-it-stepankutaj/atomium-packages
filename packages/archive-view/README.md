@@ -1,8 +1,8 @@
 # Archive view package
-[![macOS build status](https://travis-ci.org/atom/archive-view.svg?branch=master)](https://travis-ci.org/atom/archive-view)
-[![Windows build status](https://ci.appveyor.com/api/projects/status/u3qfgaod4lhriqlj/branch/master?svg=true)](https://ci.appveyor.com/project/Atom/archive-view/branch/master)  [![Dependency status](https://david-dm.org/atom/archive-view.svg)](https://david-dm.org/atom/archive-view)
+[![macOS build status](https://travis-ci.org/atomium/archive-view.svg?branch=master)](https://travis-ci.org/atomium/archive-view)
+[![Windows build status](https://ci.appveyor.com/api/projects/status/u3qfgaod4lhriqlj/branch/master?svg=true)](https://ci.appveyor.com/project/Atomium/archive-view/branch/master)  [![Dependency status](https://david-dm.org/atomium/archive-view.svg)](https://david-dm.org/atomium/archive-view)
 
-Adds support for browsing archive files in Atom with the following extensions:
+Adds support for browsing archive files in Atomium with the following extensions:
 
 * `.egg`
 * `.epub`

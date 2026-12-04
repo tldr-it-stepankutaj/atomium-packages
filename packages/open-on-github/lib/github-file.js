@@ -1,7 +1,7 @@
 /** @babel */
 
 import {shell} from 'electron'
-import {Range} from 'atom'
+import {Range} from 'atomium'
 import {parse as parseURL} from 'url'
 import path from 'path'
 
@@ -13,11 +13,11 @@ export default class GitHubFile {
 
   constructor (filePath) {
     this.filePath = filePath
-    const [rootDir] = atom.project.relativizePath(this.filePath)
+    const [rootDir] = atomium.project.relativizePath(this.filePath)
 
     if (rootDir != null) {
-      const rootDirIndex = atom.project.getPaths().indexOf(rootDir)
-      this.repo = atom.project.getRepositories()[rootDirIndex]
+      const rootDirIndex = atomium.project.getPaths().indexOf(rootDir)
+      this.repo = atomium.project.getRepositories()[rootDirIndex]
       this.type = 'none'
       if (this.repo && this.gitURL()) {
         if (this.isGitHubWikiURL(this.githubRepoURL())) {
@@ -51,7 +51,7 @@ export default class GitHubFile {
       if (this.type === 'repo') {
         this.openURLInBrowser(this.blameURL() + this.getLineRangeSuffix(lineRange))
       } else {
-        atom.notifications.addWarning(`Blames do not exist for ${this.type}s`)
+        atomium.notifications.addWarning(`Blames do not exist for ${this.type}s`)
       }
     }
   }
@@ -64,7 +64,7 @@ export default class GitHubFile {
 
   copyURL (lineRange) {
     if (this.validateRepo()) {
-      atom.clipboard.write(this.shaURL() + this.getLineRangeSuffix(lineRange))
+      atomium.clipboard.write(this.shaURL() + this.getLineRangeSuffix(lineRange))
     }
   }
 
@@ -73,7 +73,7 @@ export default class GitHubFile {
       if (this.type === 'repo') {
         this.openURLInBrowser(this.branchCompareURL())
       } else {
-        atom.notifications.addWarning(`Branches do not exist for ${this.type}s`)
+        atomium.notifications.addWarning(`Branches do not exist for ${this.type}s`)
       }
     }
   }
@@ -83,7 +83,7 @@ export default class GitHubFile {
       if (this.type === 'repo') {
         this.openURLInBrowser(this.issuesURL())
       } else {
-        atom.notifications.addWarning(`Issues do not exist for ${this.type}s`)
+        atomium.notifications.addWarning(`Issues do not exist for ${this.type}s`)
       }
     }
   }
@@ -93,7 +93,7 @@ export default class GitHubFile {
       if (this.type === 'repo') {
         this.openURLInBrowser(this.pullRequestsURL())
       } else {
-        atom.notifications.addWarning(`Pull requests do not exist for ${this.type}s`)
+        atomium.notifications.addWarning(`Pull requests do not exist for ${this.type}s`)
       }
     }
   }
@@ -105,7 +105,7 @@ export default class GitHubFile {
   }
 
   getLineRangeSuffix (lineRange) {
-    if (lineRange && this.type !== 'wiki' && atom.config.get('open-on-github.includeLineNumbersInUrls')) {
+    if (lineRange && this.type !== 'wiki' && atomium.config.get('open-on-github.includeLineNumbersInUrls')) {
       lineRange = Range.fromObject(lineRange)
       const startRow = lineRange.start.row + 1
       const endRow = lineRange.end.row + 1
@@ -131,13 +131,13 @@ export default class GitHubFile {
   // Internal
   validateRepo () {
     if (!this.repo) {
-      atom.notifications.addWarning(`No repository found for path: ${this.filePath}.`)
+      atomium.notifications.addWarning(`No repository found for path: ${this.filePath}.`)
       return false
     } else if (!this.gitURL()) {
-      atom.notifications.addWarning(`No URL defined for remote: ${this.remoteName()}`)
+      atomium.notifications.addWarning(`No URL defined for remote: ${this.remoteName()}`)
       return false
     } else if (!this.githubRepoURL()) {
-      atom.notifications.addWarning(`Remote URL is not hosted on GitHub: ${this.gitURL()}`)
+      atomium.notifications.addWarning(`Remote URL is not hosted on GitHub: ${this.gitURL()}`)
       return false
     }
     return true
@@ -302,7 +302,7 @@ export default class GitHubFile {
 
   // Internal
   remoteName () {
-    const gitConfigRemote = this.repo.getConfigValue('atom.open-on-github.remote', this.filePath)
+    const gitConfigRemote = this.repo.getConfigValue('atomium.open-on-github.remote', this.filePath)
 
     if (gitConfigRemote) {
       return gitConfigRemote
@@ -350,7 +350,7 @@ export default class GitHubFile {
 
   // Internal
   remoteBranchName () {
-    const gitConfigBranch = this.repo.getConfigValue('atom.open-on-github.branch', this.filePath)
+    const gitConfigBranch = this.repo.getConfigValue('atomium.open-on-github.branch', this.filePath)
 
     if (gitConfigBranch) {
       return gitConfigBranch

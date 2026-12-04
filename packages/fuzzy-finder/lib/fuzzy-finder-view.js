@@ -1,9 +1,9 @@
-const {Point, CompositeDisposable} = require('atom')
+const {Point, CompositeDisposable} = require('atomium')
 const {renderExperimentPrompt, shouldShowPrompt} = require('./experiment-prompt')
 const fs = require('fs-plus')
 const fuzzaldrin = require('fuzzaldrin')
 const fuzzaldrinPlus = require('fuzzaldrin-plus')
-const NativeFuzzy = require('@atom/fuzzy-native')
+const NativeFuzzy = require('@atomium/fuzzy-native')
 const SCORING_SYSTEMS = require('./scoring-systems')
 
 const path = require('path')
@@ -40,7 +40,7 @@ module.exports = class FuzzyFinderView {
       },
       didCancelSelection: () => { this.cancel() },
       didConfirmSelection: (item) => {
-        this.confirm(item, {searchAllPanes: atom.config.get('fuzzy-finder.searchAllPanes')})
+        this.confirm(item, {searchAllPanes: atomium.config.get('fuzzy-finder.searchAllPanes')})
       },
       didConfirmEmptySelection: () => {
         this.confirm()
@@ -122,7 +122,7 @@ module.exports = class FuzzyFinderView {
     const splitRight = () => { this.splitOpenPath((pane) => pane.splitRight.bind(pane)) }
     const splitUp = () => { this.splitOpenPath((pane) => pane.splitUp.bind(pane)) }
     const splitDown = () => { this.splitOpenPath((pane) => pane.splitDown.bind(pane)) }
-    atom.commands.add(this.selectListView.element, {
+    atomium.commands.add(this.selectListView.element, {
       'pane:split-left': splitLeft,
       'pane:split-left-and-copy-active-item': splitLeft,
       'pane:split-left-and-move-active-item': splitLeft,
@@ -138,14 +138,14 @@ module.exports = class FuzzyFinderView {
       'fuzzy-finder:invert-confirm': () => {
         this.confirm(
           this.selectListView.getSelectedItem(),
-          {searchAllPanes: !atom.config.get('fuzzy-finder.searchAllPanes')}
+          {searchAllPanes: !atomium.config.get('fuzzy-finder.searchAllPanes')}
         )
       }
     })
 
     this.subscriptions = new CompositeDisposable()
     this.subscriptions.add(
-      atom.config.observe('fuzzy-finder.scoringSystem', (newValue) => {
+      atomium.config.observe('fuzzy-finder.scoringSystem', (newValue) => {
         this.scoringSystem = newValue
 
         if (this.scoringSystem === SCORING_SYSTEMS.STANDARD) {
@@ -191,7 +191,7 @@ module.exports = class FuzzyFinderView {
   }
 
   cancel () {
-    if (atom.config.get('fuzzy-finder.preserveLastSearch')) {
+    if (atomium.config.get('fuzzy-finder.preserveLastSearch')) {
       this.selectListView.refs.queryEditor.selectAll()
     } else {
       this.selectListView.reset()
@@ -201,7 +201,7 @@ module.exports = class FuzzyFinderView {
   }
 
   confirm ({uri} = {}, openOptions) {
-    if (atom.workspace.getActiveTextEditor() && this.isQueryALineJump()) {
+    if (atomium.workspace.getActiveTextEditor() && this.isQueryALineJump()) {
       const caretPosition = this.getCaretPosition()
       this.cancel()
       this.moveToCaretPosition(caretPosition)
@@ -218,7 +218,7 @@ module.exports = class FuzzyFinderView {
   }
 
   getEditorSelection () {
-    const editor = atom.workspace.getActiveTextEditor()
+    const editor = atomium.workspace.getActiveTextEditor()
     if (!editor) {
       return
     }
@@ -241,10 +241,10 @@ module.exports = class FuzzyFinderView {
   show () {
     this.previouslyFocusedElement = document.activeElement
     if (!this.panel) {
-      this.panel = atom.workspace.addModalPanel({item: this})
+      this.panel = atomium.workspace.addModalPanel({item: this})
     }
     this.panel.show()
-    if (atom.config.get('fuzzy-finder.prefillFromSelection') === true) {
+    if (atomium.config.get('fuzzy-finder.prefillFromSelection') === true) {
       this.prefillQueryFromSelection()
     }
     this.selectListView.focus()
@@ -263,13 +263,13 @@ module.exports = class FuzzyFinderView {
 
   async openURI (uri, caretPosition, openOptions) {
     if (uri) {
-      await atom.workspace.open(uri, openOptions)
+      await atomium.workspace.open(uri, openOptions)
       this.moveToCaretPosition(caretPosition)
     }
   }
 
   moveToCaretPosition (caretPosition) {
-    const editor = atom.workspace.getActiveTextEditor()
+    const editor = atomium.workspace.getActiveTextEditor()
     if (editor && caretPosition.row >= 0) {
       editor.unfoldBufferRow(caretPosition.row)
       editor.setCursorBufferPosition(caretPosition)
@@ -284,8 +284,8 @@ module.exports = class FuzzyFinderView {
   splitOpenPath (splitFn) {
     const {uri} = this.selectListView.getSelectedItem() || {}
     const caretPosition = this.getCaretPosition()
-    const editor = atom.workspace.getActiveTextEditor()
-    const activePane = atom.workspace.getActivePane()
+    const editor = atomium.workspace.getActiveTextEditor()
+    const activePane = atomium.workspace.getActivePane()
 
     if (this.isQueryALineJump() && editor) {
       this.previouslyFocusedElement = null
@@ -387,9 +387,9 @@ module.exports = class FuzzyFinderView {
   }
 
   convertPathToSelectViewObject (filePath) {
-    const projectHasMultipleDirectories = atom.project.getDirectories().length > 1
+    const projectHasMultipleDirectories = atomium.project.getDirectories().length > 1
 
-    const [rootPath, projectRelativePath] = atom.project.relativizePath(filePath)
+    const [rootPath, projectRelativePath] = atomium.project.relativizePath(filePath)
     const label =
       rootPath && projectHasMultipleDirectories
         ? path.join(path.basename(rootPath), projectRelativePath)

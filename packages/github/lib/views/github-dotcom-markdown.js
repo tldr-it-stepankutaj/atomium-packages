@@ -30,7 +30,7 @@ export class BareGithubDotcomMarkdown extends React.Component {
   }
 
   componentDidMount() {
-    this.commandSubscriptions = atom.commands.add(ReactDom.findDOMNode(this), {
+    this.commandSubscriptions = atomium.commands.add(ReactDom.findDOMNode(this), {
       'github:open-link-in-new-tab': this.openLinkInNewTab,
       'github:open-link-in-browser': this.openLinkInBrowser,
       'github:open-link-in-this-tab': this.openLinkInThisTab,
@@ -58,7 +58,7 @@ export class BareGithubDotcomMarkdown extends React.Component {
     this.tooltipSubscriptions = new CompositeDisposable();
     this.component.querySelectorAll('.user-mention').forEach(node => {
       const item = new UserMentionTooltipItem(node.textContent, this.props.relayEnvironment);
-      this.tooltipSubscriptions.add(atom.tooltips.add(node, {
+      this.tooltipSubscriptions.add(atomium.tooltips.add(node, {
         trigger: 'hover',
         delay: 0,
         class: 'github-Popover',
@@ -68,7 +68,7 @@ export class BareGithubDotcomMarkdown extends React.Component {
     });
     this.component.querySelectorAll('.issue-link').forEach(node => {
       const item = new IssueishTooltipItem(node.getAttribute('href'), this.props.relayEnvironment);
-      this.tooltipSubscriptions.add(atom.tooltips.add(node, {
+      this.tooltipSubscriptions.add(atomium.tooltips.add(node, {
         trigger: 'hover',
         delay: 0,
         class: 'github-Popover',

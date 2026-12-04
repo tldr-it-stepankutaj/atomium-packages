@@ -16,7 +16,7 @@ export default class CredentialDialog extends React.Component {
     inProgress: PropTypes.bool,
     error: PropTypes.instanceOf(Error),
 
-    // Atom environment
+    // Atomium environment
     workspace: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,
   }

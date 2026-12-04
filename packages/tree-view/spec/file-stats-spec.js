@@ -24,14 +24,14 @@ describe("FileStats", function() {
       fs.makeTreeSync(subdirPath);
       fs.writeFileSync(filePath1, file1Data);
       fs.writeFileSync(filePath2, file2Data);
-      atom.project.setPaths([rootDirPath]);
+      atomium.project.setPaths([rootDirPath]);
 
       waitsFor(function(done) {
-        atom.workspace.onDidOpen(done);
-        return atom.packages.activatePackage("tree-view");
+        atomium.workspace.onDidOpen(done);
+        return atomium.packages.activatePackage("tree-view");
       });
 
-      return runs(() => treeView = atom.workspace.getLeftDock().getActivePaneItem());
+      return runs(() => treeView = atomium.workspace.getLeftDock().getActivePaneItem());
     });
 
     it("passes stats to File instances", function() {
@@ -84,12 +84,12 @@ describe("FileStats", function() {
 
   return describe("virtual filepaths", function() {
     beforeEach(function() {
-      atom.project.setPaths([]);
+      atomium.project.setPaths([]);
       return waitsForPromise(() => Promise.all([
-        atom.packages.activatePackage("tree-view"),
-        atom.packages.activatePackage("about")
+        atomium.packages.activatePackage("tree-view"),
+        atomium.packages.activatePackage("about")
       ]));});
 
-    return it("doesn't throw an exception when accessing virtual filepaths", () => atom.project.setPaths(["atom://about"]));
+    return it("doesn't throw an exception when accessing virtual filepaths", () => atomium.project.setPaths(["atomium://about"]));
   });
 });

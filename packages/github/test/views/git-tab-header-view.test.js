@@ -116,7 +116,7 @@ describe('GitTabHeaderView', function() {
     });
 
     it('renders an avatar placeholder', function() {
-      assert.strictEqual(wrapper.find('img.github-Project-avatar').prop('src'), 'atom://github/img/avatar.svg');
+      assert.strictEqual(wrapper.find('img.github-Project-avatar').prop('src'), 'atomium://github/img/avatar.svg');
     });
   });
 });

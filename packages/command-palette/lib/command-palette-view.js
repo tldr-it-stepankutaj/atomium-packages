@@ -98,7 +98,7 @@ export default class CommandPaletteView {
 
   async show (showHiddenCommands = false) {
     if (!this.panel) {
-      this.panel = atom.workspace.addModalPanel({item: this.selectListView})
+      this.panel = atomium.workspace.addModalPanel({item: this.selectListView})
     }
 
     if (!this.preserveLastSearch) {
@@ -107,9 +107,9 @@ export default class CommandPaletteView {
       this.selectListView.refs.queryEditor.selectAll()
     }
 
-    this.activeElement = (document.activeElement === document.body) ? atom.views.getView(atom.workspace) : document.activeElement
-    this.keyBindingsForActiveElement = atom.keymaps.findKeyBindings({target: this.activeElement})
-    const commandsForActiveElement = atom.commands
+    this.activeElement = (document.activeElement === document.body) ? atomium.views.getView(atomium.workspace) : document.activeElement
+    this.keyBindingsForActiveElement = atomium.keymaps.findKeyBindings({target: this.activeElement})
+    const commandsForActiveElement = atomium.commands
         .findCommands({target: this.activeElement})
         .filter(command => showHiddenCommands === !!command.hiddenInCommandPalette)
     commandsForActiveElement.sort((a, b) => a.displayName.localeCompare(b.displayName))

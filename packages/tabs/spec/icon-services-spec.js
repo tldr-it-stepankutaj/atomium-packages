@@ -2,7 +2,7 @@
 /* global waitsForPromise */
 
 const path = require('path')
-const {Disposable} = require('atom')
+const {Disposable} = require('atomium')
 
 const DefaultFileIcons = require('../lib/default-file-icons')
 const getIconServices = require('../lib/get-icon-services')
@@ -13,12 +13,12 @@ describe('icon services', () => {
   beforeEach(() => {
     iconServices = getIconServices()
 
-    waitsForPromise(() => atom.workspace.open(path.join(__dirname, 'fixtures', 'sample.js')))
+    waitsForPromise(() => atomium.workspace.open(path.join(__dirname, 'fixtures', 'sample.js')))
 
-    waitsForPromise(() => atom.packages.activatePackage('tabs'))
+    waitsForPromise(() => atomium.packages.activatePackage('tabs'))
 
     runs(() => {
-      tab = atom.workspace.getElement().querySelector('.tab')
+      tab = atomium.workspace.getElement().querySelector('.tab')
       expect(tab.itemTitle.className).toBe('title')
     })
   })
@@ -28,7 +28,7 @@ describe('icon services', () => {
     iconServices.resetFileIcons()
   })
 
-  describe('atom.file-icons', () => {
+  describe('atomium.file-icons', () => {
     it('has a default handler', () => {
       expect(iconServices.fileIcons).toBe(DefaultFileIcons)
     })
@@ -44,7 +44,7 @@ describe('icon services', () => {
 
     it('allows a service to replace the default', () => {
       const provider = {iconClassForPath: () => 'foo bar'}
-      const disposable = atom.packages.serviceHub.provide('atom.file-icons', '1.0.0', provider)
+      const disposable = atomium.packages.serviceHub.provide('atomium.file-icons', '1.0.0', provider)
       expect(iconServices.fileIcons).toBe(provider)
       expect(tab.itemTitle.className).toBe('title icon foo bar')
       disposable.dispose()
@@ -54,7 +54,7 @@ describe('icon services', () => {
 
     it('accepts an array of strings as icon-classes', () => {
       const provider = {iconClassForPath: () => ['foo', 'bar']}
-      const disposable = atom.packages.serviceHub.provide('atom.file-icons', '1.0.0', provider)
+      const disposable = atomium.packages.serviceHub.provide('atomium.file-icons', '1.0.0', provider)
       expect(iconServices.fileIcons).toBe(provider)
       expect(tab.itemTitle.className).toBe('title icon foo bar')
       disposable.dispose()
@@ -75,7 +75,7 @@ describe('icon services', () => {
           element.classList.remove('foo', 'bar', 'icon')
         })
       }
-      const disposable = atom.packages.serviceHub.provide('file-icons.element-icons', '1.0.0', provider)
+      const disposable = atomium.packages.serviceHub.provide('file-icons.element-icons', '1.0.0', provider)
       expect(iconServices.elementIcons).toBe(provider)
       expect(tab.itemTitle.className).toBe('title icon foo bar')
       disposable.dispose()
@@ -92,8 +92,8 @@ describe('icon services', () => {
           element.classList.remove('bar')
         })
       }
-      atom.packages.serviceHub.provide('atom.file-icons', '1.0.0', basicProvider)
-      atom.packages.serviceHub.provide('file-icons.element-icons', '1.0.0', elementProvider)
+      atomium.packages.serviceHub.provide('atomium.file-icons', '1.0.0', basicProvider)
+      atomium.packages.serviceHub.provide('file-icons.element-icons', '1.0.0', elementProvider)
       expect(iconServices.fileIcons).toBe(basicProvider)
       expect(iconServices.elementIcons).toBe(elementProvider)
       expect(tab.itemTitle.className).toBe('title icon bar')

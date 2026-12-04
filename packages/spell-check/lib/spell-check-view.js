@@ -1,6 +1,6 @@
 let SpellCheckView;
 const _ = require('underscore-plus');
-const { CompositeDisposable } = require('atom');
+const { CompositeDisposable } = require('atomium');
 const SpellCheckTask = require('./spell-check-task');
 
 let CorrectionsView = null;
@@ -17,8 +17,8 @@ module.exports = SpellCheckView = class SpellCheckView {
 
         this.taskWrapper = new SpellCheckTask(this.manager);
 
-        this.correctMisspellingCommand = atom.commands.add(
-            atom.views.getView(this.editor),
+        this.correctMisspellingCommand = atomium.commands.add(
+            atomium.views.getView(this.editor),
             'spell-check:correct-misspelling',
             () => {
                 let marker;
@@ -45,7 +45,7 @@ module.exports = SpellCheckView = class SpellCheckView {
             }
         );
 
-        atom.views
+        atomium.views
             .getView(this.editor)
             .addEventListener('contextmenu', this.addContextMenuEntries);
 
@@ -62,13 +62,13 @@ module.exports = SpellCheckView = class SpellCheckView {
         );
 
         this.disposables.add(
-            atom.config.onDidChange('editor.fontSize', () => {
+            atomium.config.onDidChange('editor.fontSize', () => {
                 return this.subscribeToBuffer();
             })
         );
 
         this.disposables.add(
-            atom.config.onDidChange('spell-check.grammars', () => {
+            atomium.config.onDidChange('spell-check.grammars', () => {
                 return this.subscribeToBuffer();
             })
         );
@@ -131,7 +131,7 @@ module.exports = SpellCheckView = class SpellCheckView {
 
     spellCheckCurrentGrammar() {
         const grammar = this.editor.getGrammar().scopeName;
-        return _.contains(atom.config.get('spell-check.grammars'), grammar);
+        return _.contains(atomium.config.get('spell-check.grammars'), grammar);
     }
 
     destroyMarkers() {
@@ -176,7 +176,7 @@ module.exports = SpellCheckView = class SpellCheckView {
         let relativePath = null;
 
         if (this.buffer != null && this.buffer.file && this.buffer.file.path) {
-            [projectPath, relativePath] = atom.project.relativizePath(
+            [projectPath, relativePath] = atomium.project.relativizePath(
                 this.buffer.file.path
             );
         }
@@ -199,7 +199,7 @@ module.exports = SpellCheckView = class SpellCheckView {
         // Get buffer position of the right click event. If the click happens outside
         // the boundaries of any text, the method defaults to the buffer position of
         // the last character in the editor.
-        const currentScreenPosition = atom.views
+        const currentScreenPosition = atomium.views
             .getView(this.editor)
             .component.screenPositionForMouseEvent(mouseEvent);
         const currentBufferPosition = this.editor.bufferPositionForScreenPosition(
@@ -215,8 +215,8 @@ module.exports = SpellCheckView = class SpellCheckView {
             const corrections = this.getCorrections(marker);
             if (corrections.length > 0) {
                 this.spellCheckModule.contextMenuEntries.push({
-                    menuItem: atom.contextMenu.add({
-                        'atom-text-editor': [{ type: 'separator' }],
+                    menuItem: atomium.contextMenu.add({
+                        'atomium-text-editor': [{ type: 'separator' }],
                     }),
                 });
 
@@ -230,8 +230,8 @@ module.exports = SpellCheckView = class SpellCheckView {
                         correction,
                         contextMenuEntry
                     ) => {
-                        return atom.commands.add(
-                            atom.views.getView(this.editor),
+                        return atomium.commands.add(
+                            atomium.views.getView(this.editor),
                             commandName,
                             () => {
                                 this.makeCorrection(correction, marker);
@@ -241,8 +241,8 @@ module.exports = SpellCheckView = class SpellCheckView {
                     })(correction, contextMenuEntry);
 
                     // Add new menu item for correction.
-                    contextMenuEntry.menuItem = atom.contextMenu.add({
-                        'atom-text-editor': [
+                    contextMenuEntry.menuItem = atomium.contextMenu.add({
+                        'atomium-text-editor': [
                             { label: correction.label, command: commandName },
                         ],
                     });
@@ -253,8 +253,8 @@ module.exports = SpellCheckView = class SpellCheckView {
                 }
 
                 return this.spellCheckModule.contextMenuEntries.push({
-                    menuItem: atom.contextMenu.add({
-                        'atom-text-editor': [{ type: 'separator' }],
+                    menuItem: atomium.contextMenu.add({
+                        'atomium-text-editor': [{ type: 'separator' }],
                     }),
                 });
             }
@@ -276,7 +276,7 @@ module.exports = SpellCheckView = class SpellCheckView {
                 this.editor.buffer.file &&
                 this.editor.buffer.file.path
             ) {
-                [projectPath, relativePath] = atom.project.relativizePath(
+                [projectPath, relativePath] = atomium.project.relativizePath(
                     this.editor.buffer.file.path
                 );
             }

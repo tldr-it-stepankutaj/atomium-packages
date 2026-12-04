@@ -1,20 +1,20 @@
 import React from 'react';
 import {shallow} from 'enzyme';
-import {TextBuffer} from 'atom';
+import {TextBuffer} from 'atomium';
 
 import CreateDialogView from '../../lib/views/create-dialog-view';
 import RepositoryHomeSelectionView from '../../lib/views/repository-home-selection-view';
 import {dialogRequests} from '../../lib/controllers/dialogs-controller';
 
 describe('CreateDialogView', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {
@@ -34,10 +34,10 @@ describe('CreateDialogView', function() {
         didChangeProtocol={() => {}}
         acceptEnabled={true}
         accept={() => {}}
-        currentWindow={atomEnv.getCurrentWindow()}
-        workspace={atomEnv.workspace}
-        commands={atomEnv.commands}
-        config={atomEnv.config}
+        currentWindow={atomiumEnv.getCurrentWindow()}
+        workspace={atomiumEnv.workspace}
+        commands={atomiumEnv.commands}
+        config={atomiumEnv.config}
         {...override}
       />
     );

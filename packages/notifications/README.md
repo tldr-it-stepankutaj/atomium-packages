@@ -5,5 +5,5 @@
 
 ### Docs
 
-Notifications are available for use in your Atom packages via the `atom.notifications` `NotificationManager` object. See
-https://atom.io/docs/api/latest/NotificationManager and https://atom.io/docs/api/latest/Notification for documentation.
+Notifications are available for use in your Atomium packages via the `atomium.notifications` `NotificationManager` object. See
+https://atomium.app/docs/api/latest/NotificationManager and https://atomium.app/docs/api/latest/Notification for documentation.

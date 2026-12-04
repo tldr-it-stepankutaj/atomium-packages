@@ -1,5 +1,5 @@
 # Autocomplete+ package
-[![macOS Build Status](https://travis-ci.org/atom/autocomplete-plus.svg?branch=master)](https://travis-ci.org/atom/autocomplete-plus) [![Windows Build status](https://ci.appveyor.com/api/projects/status/9bpokrud2apgqsq0/branch/master?svg=true)](https://ci.appveyor.com/project/Atom/autocomplete-plus/branch/master) [![Dependency Status](https://david-dm.org/atom/autocomplete-plus.svg)](https://david-dm.org/atom/autocomplete-plus)
+[![macOS Build Status](https://travis-ci.org/atomium/autocomplete-plus.svg?branch=master)](https://travis-ci.org/atomium/autocomplete-plus) [![Windows Build status](https://ci.appveyor.com/api/projects/status/9bpokrud2apgqsq0/branch/master?svg=true)](https://ci.appveyor.com/project/Atomium/autocomplete-plus/branch/master) [![Dependency Status](https://david-dm.org/atomium/autocomplete-plus.svg)](https://david-dm.org/atomium/autocomplete-plus)
 
 Displays possible autocomplete suggestions on keystroke (or manually by typing `ctrl-space`) and inserts a suggestion in the editor if confirmed.
 
@@ -9,7 +9,7 @@ Displays possible autocomplete suggestions on keystroke (or manually by typing `
 
 ## Installation
 
-`autocomplete+` is bundled with Atom. You don't have to do anything to install it.
+`autocomplete+` is bundled with Atomium. You don't have to do anything to install it.
 
 ## Providers
 
@@ -27,7 +27,7 @@ Press `UP` and `DOWN` to select another suggestion, press `TAB` or `ENTER` to co
 Additionally, the confirm keymap can be customized in your keymap.cson:
 
 ```coffeescript
-'atom-text-editor.autocomplete-active':
+'atomium-text-editor.autocomplete-active':
   'tab': 'unset!'
   'ctrl-shift-a': 'autocomplete-plus:confirm'
 ```
@@ -53,7 +53,7 @@ Or by adding this to your config file:
 Then add these to your keymap file:
 
 ```coffeescript
-'body atom-text-editor.autocomplete-active':
+'body atomium-text-editor.autocomplete-active':
   'ctrl-p': 'autocomplete-plus:move-up'
   'ctrl-n': 'autocomplete-plus:move-down'
   'pageup': 'autocomplete-plus:page-up'
@@ -86,7 +86,7 @@ If the default `SymbolProvider` is missing useful information for the language /
 
 ## The `watchEditor` API
 
-The `watchEditor` method on the `AutocompleteManager` object is exposed as a [provided service](http://flight-manual.atom.io/behind-atom/sections/interacting-with-other-packages-via-services/), named `autocomplete.watchEditor`. The method allows external editors to register for autocompletions from providers with a given set of labels. Disposing the returned object will undo this request. External packages can access this service with the following code.
+The `watchEditor` method on the `AutocompleteManager` object is exposed as a [provided service](http://flight-manual.atomium.app/behind-atomium/sections/interacting-with-other-packages-via-services/), named `autocomplete.watchEditor`. The method allows external editors to register for autocompletions from providers with a given set of labels. Disposing the returned object will undo this request. External packages can access this service with the following code.
 
 In `package.json`:
 ```

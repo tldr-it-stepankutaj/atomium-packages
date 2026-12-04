@@ -13,19 +13,19 @@ describe('git-diff:toggle-diff-list', () => {
       path.join(projectPath, 'git.git'),
       path.join(projectPath, '.git')
     );
-    atom.project.setPaths([projectPath]);
+    atomium.project.setPaths([projectPath]);
 
-    jasmine.attachToDOM(atom.workspace.getElement());
+    jasmine.attachToDOM(atomium.workspace.getElement());
 
-    waitsForPromise(() => atom.packages.activatePackage('git-diff'));
+    waitsForPromise(() => atomium.packages.activatePackage('git-diff'));
 
-    waitsForPromise(() => atom.workspace.open('sample.js'));
+    waitsForPromise(() => atomium.workspace.open('sample.js'));
 
     runs(() => {
-      editor = atom.workspace.getActiveTextEditor();
+      editor = atomium.workspace.getActiveTextEditor();
       editor.setCursorBufferPosition([8, 30]);
       editor.insertText('a');
-      atom.commands.dispatch(editor.getElement(), 'git-diff:toggle-diff-list');
+      atomium.commands.dispatch(editor.getElement(), 'git-diff:toggle-diff-list');
     });
 
     waitsFor(() => {
@@ -43,7 +43,7 @@ describe('git-diff:toggle-diff-list', () => {
 
   it('moves the cursor to the selected hunk', () => {
     editor.setCursorBufferPosition([0, 0]);
-    atom.commands.dispatch(
+    atomium.commands.dispatch(
       document.querySelector('.diff-list-view'),
       'core:confirm'
     );

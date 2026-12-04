@@ -3,10 +3,14 @@
   "version": "1.0.0",
   "main": "./lib/main",
   "description": "Marks lines in the editor gutter that have been added, edited, or deleted since the last commit.",
-  "repository": "https://github.com/atom/atom",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/git-diff"
+  },
   "license": "MIT",
   "engines": {
-    "atom": "*"
+    "atomium": "*"
   },
   "dependencies": {
     "atom-select-list": "^0.8.1"

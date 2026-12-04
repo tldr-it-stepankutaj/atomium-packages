@@ -90,7 +90,7 @@ export default class GitHubTabController extends React.Component {
 
   handleRemoteSelect = (e, remote) => {
     e.preventDefault();
-    return this.props.repository.setConfig('atomGithub.currentRemote', remote.getName());
+    return this.props.repository.setConfig('atomiumGithub.currentRemote', remote.getName());
   }
 
   openBoundPublishDialog = () => this.props.openPublishDialog(this.props.repository);

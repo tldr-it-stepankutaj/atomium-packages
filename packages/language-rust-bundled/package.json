@@ -8,12 +8,16 @@
     "rust"
   ],
   "main": "lib/main",
-  "repository": "https://github.com/atom/atom",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/language-rust-bundled"
+  },
   "license": "MIT",
   "dependencies": {
     "tree-sitter-rust": "^0.24.0"
   },
   "engines": {
-    "atom": ">=1.0.0 <2.0.0"
+    "atomium": ">=1.0.0 <2.0.0"
   }
 }

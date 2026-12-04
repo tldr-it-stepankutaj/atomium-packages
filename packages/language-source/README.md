@@ -1,9 +1,9 @@
-# Source code support in Atom
+# Source code support in Atomium
 
 Adds basic comment, indent, and outdent patterns used as a fallback by all
-source files in Atom.
+source files in Atomium.
 
-Originally [converted](http://atom.io/docs/latest/converting-a-text-mate-bundle)
+Originally [converted](http://atomium.app/docs/latest/converting-a-text-mate-bundle)
 from the [Source TextMate bundle](https://github.com/textmate/source.tmbundle).
 
 Contributions are greatly appreciated. Please fork this repository and open a

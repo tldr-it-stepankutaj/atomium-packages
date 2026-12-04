@@ -3,10 +3,14 @@
   "main": "./lib/autocomplete-snippets",
   "version": "1.0.0",
   "description": "Adds snippets to autocomplete+ suggestions",
-  "repository": "https://github.com/atom/autocomplete-snippets",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/autocomplete-snippets"
+  },
   "license": "MIT",
   "engines": {
-    "atom": ">=0.174.0 <2.0.0"
+    "atomium": ">=0.174.0 <2.0.0"
   },
   "dependencies": {},
   "devDependencies": {

@@ -1,4 +1,4 @@
-import {TextBuffer, Range} from 'atom';
+import {TextBuffer, Range} from 'atomium';
 
 import Hunk from './hunk';
 import {Unchanged, Addition, Deletion, NoNewline} from './region';

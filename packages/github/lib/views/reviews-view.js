@@ -5,9 +5,9 @@ import cx from 'classnames';
 import {CompositeDisposable} from 'event-kit';
 
 import {EnableableOperationPropType} from '../prop-types';
-import Tooltip from '../atom/tooltip';
-import Commands, {Command} from '../atom/commands';
-import AtomTextEditor from '../atom/atom-text-editor';
+import Tooltip from '../atomium/tooltip';
+import Commands, {Command} from '../atomium/commands';
+import AtomiumTextEditor from '../atomium/atomium-text-editor';
 import {getDataFromGithubUrl} from './issueish-link';
 import EmojiReactionsController from '../controllers/emoji-reactions-controller';
 import {checkoutStates} from '../controllers/pr-checkout-controller';
@@ -16,7 +16,7 @@ import PatchPreviewView from './patch-preview-view';
 import ReviewCommentView from './review-comment-view';
 import ActionableReviewView from './actionable-review-view';
 import CheckoutButton from './checkout-button';
-import Octicon from '../atom/octicon';
+import Octicon from '../atomium/octicon';
 import Timeago from './timeago';
 import RefHolder from '../models/ref-holder';
 import {toNativePathSep, GHOST_USER} from '../helpers';
@@ -75,7 +75,7 @@ export default class ReviewsView extends React.Component {
     owner: PropTypes.string.isRequired,
     workdir: PropTypes.string.isRequired,
 
-    // Atom environment
+    // Atomium environment
     workspace: PropTypes.object.isRequired,
     config: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,
@@ -203,11 +203,11 @@ export default class ReviewsView extends React.Component {
 
   renderEmptyState() {
     const {number, repo, owner} = this.props;
-    // todo: make this open the review flow in Atom instead of dotcom
+    // todo: make this open the review flow in Atomium instead of dotcom
     const pullRequestURL = `https://www.github.com/${owner}/${repo}/pull/${number}/files/`;
     return (
       <div className="github-Reviews-emptyState">
-        <img src="atom://github/img/mona.svg" alt="Mona the octocat in spaaaccee" className="github-Reviews-emptyImg" />
+        <img src="atomium://github/img/mona.svg" alt="Mona the octocat in spaaaccee" className="github-Reviews-emptyImg" />
         <div className="github-Reviews-emptyText">
           This pull request has no reviews
         </div>
@@ -504,7 +504,7 @@ export default class ReviewsView extends React.Component {
             className={cx('github-Review-reply', {'github-Review-reply--disabled': isPosting})}
             data-thread-id={thread.id}>
 
-            <AtomTextEditor
+            <AtomiumTextEditor
               placeholderText="Reply..."
               lineNumberGutterVisible={false}
               softWrapped={true}

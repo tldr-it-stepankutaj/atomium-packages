@@ -11,6 +11,13 @@ fs.mkdirSync(dist, {recursive: true});
 let n = 0;
 for (const d of fs.readdirSync(root)) {
   if (!fs.existsSync(path.join(root, d, 'package.json'))) continue;
+  // `npm pack --ignore-scripts` skips `prepare`, so build generated output (e.g. tree-view/lib) here.
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, d, 'package.json'), 'utf8'));
+  if (pkg.scripts && pkg.scripts.build) {
+    const cwd = path.join(root, d);
+    execFileSync('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', '--silent'], {cwd, stdio: 'inherit'});
+    execFileSync('npm', ['run', 'build', '--silent'], {cwd, stdio: 'inherit'});
+  }
   execFileSync('npm', ['pack', path.join(root, d), '--ignore-scripts', '--silent', '--pack-destination', dist], {stdio: ['ignore', 'ignore', 'inherit']});
   n++;
 }

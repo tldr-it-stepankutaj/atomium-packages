@@ -22,7 +22,7 @@ describe('IncompatiblePackagesComponent', () => {
         getBuildFailureOutput() {
           return null;
         },
-        path: '/Users/joe/.atom/packages/incompatible-1',
+        path: '/Users/joe/.atomium/packages/incompatible-1',
         metadata: {
           repository: 'https://github.com/atom/incompatible-1',
           version: '1.0.0'
@@ -43,7 +43,7 @@ describe('IncompatiblePackagesComponent', () => {
         getBuildFailureOutput() {
           return null;
         },
-        path: '/Users/joe/.atom/packages/incompatible-2',
+        path: '/Users/joe/.atomium/packages/incompatible-2',
         metadata: {
           repository: 'https://github.com/atom/incompatible-2',
           version: '1.0.0'
@@ -63,7 +63,7 @@ describe('IncompatiblePackagesComponent', () => {
         getBuildFailureOutput() {
           return null;
         },
-        path: '/Users/joe/.atom/packages/b',
+        path: '/Users/joe/.atomium/packages/b',
         metadata: {
           repository: 'https://github.com/atom/b',
           version: '1.0.0'
@@ -227,7 +227,7 @@ describe('IncompatiblePackagesComponent', () => {
         });
       });
 
-      it('displays a prompt to reload Atom when the packages finish rebuilding', () => {
+      it('displays a prompt to reload Atomium when the packages finish rebuilding', () => {
         waitsForPromise(async () => {
           let component = new IncompatiblePackagesComponent({
             getActivePackages: () => packages,
@@ -249,11 +249,11 @@ describe('IncompatiblePackagesComponent', () => {
           expect(component.refs.reloadButton).toBeDefined();
           expect(element.querySelector('.alert').textContent).toMatch(/2 of 2/);
 
-          spyOn(atom, 'reload');
+          spyOn(atomium, 'reload');
           component.refs.reloadButton.dispatchEvent(
             new CustomEvent('click', { bubbles: true })
           );
-          expect(atom.reload).toHaveBeenCalled();
+          expect(atomium.reload).toHaveBeenCalled();
         });
       });
     });
@@ -270,12 +270,12 @@ describe('IncompatiblePackagesComponent', () => {
 
           await etchScheduler.getNextUpdatePromise();
 
-          spyOn(atom.workspace, 'open');
+          spyOn(atomium.workspace, 'open');
           element
             .querySelector('.incompatible-package:nth-child(2) button')
             .dispatchEvent(new CustomEvent('click', { bubbles: true }));
-          expect(atom.workspace.open).toHaveBeenCalledWith(
-            'atom://config/packages/incompatible-2'
+          expect(atomium.workspace.open).toHaveBeenCalledWith(
+            'atomium://config/packages/incompatible-2'
           );
         });
       });

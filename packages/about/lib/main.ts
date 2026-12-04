@@ -1,5 +1,5 @@
 // @ts-nocheck
-const { CompositeDisposable } = require('atom');
+const { CompositeDisposable } = require('atomium');
 const semver = require('semver');
 const UpdateManager = require('./update-manager');
 const About = require('./about');
@@ -8,7 +8,7 @@ let updateManager;
 
 // The local storage key for the available update version.
 const AvailableUpdateVersion = 'about:version-available';
-const AboutURI = 'atom://about';
+const AboutURI = 'atomium://about';
 
 module.exports = {
   activate() {
@@ -18,8 +18,8 @@ module.exports = {
 
     let availableVersion = window.localStorage.getItem(AvailableUpdateVersion);
     if (
-      atom.getReleaseChannel() === 'dev' ||
-      (availableVersion && semver.lte(availableVersion, atom.getVersion()))
+      atomium.getReleaseChannel() === 'dev' ||
+      (availableVersion && semver.lte(availableVersion, atomium.getVersion()))
     ) {
       this.clearUpdateState();
     }
@@ -40,7 +40,7 @@ module.exports = {
     );
 
     this.subscriptions.add(
-      atom.commands.add('atom-workspace', 'about:clear-update-state', () => {
+      atomium.commands.add('atomium-workspace', 'about:clear-update-state', () => {
         this.clearUpdateState();
       })
     );
@@ -78,7 +78,7 @@ module.exports = {
 
     this.model = new About({
       uri: AboutURI,
-      currentAtomVersion: atom.getVersion(),
+      currentAtomiumVersion: atomium.getVersion(),
       currentElectronVersion: process.versions.electron,
       currentChromeVersion: process.versions.chrome,
       currentNodeVersion: process.version,
@@ -88,7 +88,7 @@ module.exports = {
 
   isUpdateAvailable() {
     let availableVersion = window.localStorage.getItem(AvailableUpdateVersion);
-    return availableVersion && semver.gt(availableVersion, atom.getVersion());
+    return availableVersion && semver.gt(availableVersion, atomium.getVersion());
   },
 
   showStatusBarIfNeeded() {

@@ -2,7 +2,7 @@ import React from 'react';
 import {graphql, createFragmentContainer} from 'react-relay';
 import PropTypes from 'prop-types';
 
-import Octicon from '../../atom/octicon';
+import Octicon from '../../atomium/octicon';
 import Timeago from '../timeago';
 import GithubDotcomMarkdown from '../github-dotcom-markdown';
 import {GHOST_USER} from '../../helpers';

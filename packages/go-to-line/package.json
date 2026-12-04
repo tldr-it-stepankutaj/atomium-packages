@@ -5,27 +5,23 @@
   "description": "Jump to a specific editor line number with `ctrl-g`.",
   "license": "MIT",
   "scripts": {
-    "lint": "standard"
+    "typecheck": "tsc -p ."
   },
   "activationCommands": {
-    "atom-text-editor": [
+    "atomium-text-editor": [
       "go-to-line:toggle"
     ]
   },
-  "repository": "https://github.com/atom/atom",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/go-to-line"
+  },
   "engines": {
-    "atom": "*"
+    "atomium": "*"
   },
   "devDependencies": {
-    "standard": "^17.1.2"
-  },
-  "standard": {
-    "globals": [
-      "atom",
-      "waitsForPromise"
-    ],
-    "ignore": [
-      "spec/fixtures"
-    ]
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
   }
 }

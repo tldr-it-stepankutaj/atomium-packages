@@ -7,7 +7,7 @@ import transpiler from '@atom/babel7-transpiler';
 import React from 'react';
 import ReactDom from 'react-dom';
 import sinon from 'sinon';
-import {Directory} from 'atom';
+import {Directory} from 'atomium';
 import {Emitter, CompositeDisposable, Disposable} from 'event-kit';
 
 import Repository from '../lib/models/repository';
@@ -262,14 +262,14 @@ class UnwatchedDirectory extends Directory {
   }
 }
 
-export async function disableFilesystemWatchers(atomEnv) {
-  atomEnv.packages.serviceHub.provide('atom.directory-provider', '0.1.0', {
+export async function disableFilesystemWatchers(atomiumEnv) {
+  atomiumEnv.packages.serviceHub.provide('atomium.directory-provider', '0.1.0', {
     directoryForURISync(uri) {
       return new UnwatchedDirectory(uri);
     },
   });
 
-  await until('directoryProvider is available', () => atomEnv.project.directoryProviders.length > 0);
+  await until('directoryProvider is available', () => atomiumEnv.project.directoryProviders.length > 0);
 }
 
 const packageRoot = path.resolve(__dirname, '..');
@@ -361,7 +361,7 @@ afterEach(function() {
 
 // eslint-disable-next-line jasmine/no-global-setup
 after(() => {
-  if (!process.env.ATOM_GITHUB_SHOW_RENDERER_WINDOW) {
+  if (!process.env.ATOMIUM_GITHUB_SHOW_RENDERER_WINDOW) {
     WorkerManager.reset(true);
   }
 
@@ -451,19 +451,19 @@ export function expectEvents(repository, ...suffixes) {
   });
 }
 
-// Atom environment utilities
+// Atomium environment utilities
 
-// Ensure the Workspace doesn't mangle atom-github://... URIs.
+// Ensure the Workspace doesn't mangle atomium-github://... URIs.
 // If you don't have an opener registered for a non-standard URI protocol, the Workspace coerces it into a file URI
 // and tries to open it with a TextEditor. In the process, the URI gets mangled:
 //
-// atom.workspace.open('atom-github://unknown/whatever').then(item => console.log(item.getURI()))
-// > 'atom-github:/unknown/whatever'
+// atomium.workspace.open('atomium-github://unknown/whatever').then(item => console.log(item.getURI()))
+// > 'atomium-github:/unknown/whatever'
 //
 // Adding an opener that creates fake items prevents it from doing this and keeps the URIs unchanged.
-export function registerGitHubOpener(atomEnv) {
-  atomEnv.workspace.addOpener(uri => {
-    if (uri.startsWith('atom-github://')) {
+export function registerGitHubOpener(atomiumEnv) {
+  atomiumEnv.workspace.addOpener(uri => {
+    if (uri.startsWith('atomium-github://')) {
       return {
         getURI() { return uri; },
 

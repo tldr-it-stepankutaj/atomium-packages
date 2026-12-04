@@ -40,7 +40,7 @@ export default class GoToView extends SymbolsView {
   }
 
   async populate() {
-    let editor = atom.workspace.getActiveTextEditor();
+    let editor = atomium.workspace.getActiveTextEditor();
     if (!editor) {
       return;
     }

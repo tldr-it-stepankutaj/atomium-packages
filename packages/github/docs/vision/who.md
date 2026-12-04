@@ -14,7 +14,7 @@ As a tool, command-line git is very punishing to those who attempt to learn it "
 
 We can help by providing a _gentler introduction to git_ to increase the intuitiveness of those early days. Ideally, someone with no git experience should be able to make a contribution to a project without having to take a class or read a book first. Furthermore, we can _set learners up for future success_ by providing hints and nudges and using terminology that will click later.
 
-My dream is to make an answer to "so, how do I use git" be "oh, just use Atom to get started".
+My dream is to make an answer to "so, how do I use git" be "oh, just use Atomium to get started".
 
 ### Experienced git users
 

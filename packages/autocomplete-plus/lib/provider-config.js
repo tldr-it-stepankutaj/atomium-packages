@@ -4,7 +4,7 @@ const {selectorsMatchScopeChain} = require('./scope-helpers')
 module.exports =
 class ProviderConfig {
   constructor (options = {}) {
-    this.atomConfig = options.atomConfig || atom.config
+    this.atomiumConfig = options.atomiumConfig || atomium.config
 
     this.config = {}
 
@@ -157,7 +157,7 @@ class ProviderConfig {
   }
 
   settingsForScopeDescriptor (scopeDescriptor, keyPath) {
-    const config = this.atomConfig.getAll(keyPath, {scope: scopeDescriptor})
+    const config = this.atomiumConfig.getAll(keyPath, {scope: scopeDescriptor})
 
     return config
   }

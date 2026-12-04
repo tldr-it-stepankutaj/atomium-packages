@@ -1,5 +1,5 @@
 // @ts-nocheck
-const {CompositeDisposable} = require('atom')
+const {CompositeDisposable} = require('atomium')
 const getIconServices = require('./get-icon-services')
 
 module.exports =

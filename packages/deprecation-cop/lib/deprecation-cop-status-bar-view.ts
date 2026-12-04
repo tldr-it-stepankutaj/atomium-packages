@@ -7,7 +7,7 @@
  * Full docs: https://github.com/decaffeinate/decaffeinate/blob/main/docs/suggestions.md
  */
 let DeprecationCopStatusBarView;
-const {CompositeDisposable, Disposable} = require('atom');
+const {CompositeDisposable, Disposable} = require('atomium');
 const _ = require('underscore-plus');
 const Grim = require('grim');
 
@@ -37,8 +37,8 @@ module.exports =
       this.element.appendChild(this.deprecationNumber);
 
       const clickHandler = function() {
-        const workspaceElement = atom.views.getView(atom.workspace);
-        return atom.commands.dispatch(workspaceElement, 'deprecation-cop:view');
+        const workspaceElement = atomium.views.getView(atomium.workspace);
+        return atomium.commands.dispatch(workspaceElement, 'deprecation-cop:view');
       };
       this.element.addEventListener('click', clickHandler);
       this.subscriptions.add(new Disposable(() => this.element.removeEventListener('click', clickHandler)));
@@ -49,8 +49,8 @@ module.exports =
 
       this.subscriptions.add(Grim.on('updated', this.update));
       // TODO: Remove conditional when the new StyleManager deprecation APIs reach stable.
-      if (atom.styles.onDidUpdateDeprecations != null) {
-        this.subscriptions.add(atom.styles.onDidUpdateDeprecations(debouncedUpdateDeprecatedSelectorCount));
+      if (atomium.styles.onDidUpdateDeprecations != null) {
+        this.subscriptions.add(atomium.styles.onDidUpdateDeprecations(debouncedUpdateDeprecatedSelectorCount));
       }
     }
 
@@ -65,8 +65,8 @@ module.exports =
 
     getDeprecatedStyleSheetsCount() {
       // TODO: Remove conditional when the new StyleManager deprecation APIs reach stable.
-      if (atom.styles.getDeprecations != null) {
-        return Object.keys(atom.styles.getDeprecations()).length;
+      if (atomium.styles.getDeprecations != null) {
+        return Object.keys(atomium.styles.getDeprecations()).length;
       } else {
         return 0;
       }
@@ -82,7 +82,7 @@ module.exports =
       if (this.toolTipDisposable != null) {
         this.toolTipDisposable.dispose();
       }
-      this.toolTipDisposable = atom.tooltips.add(this.element, {title: `${_.pluralize(length, 'call')} to deprecated methods`});
+      this.toolTipDisposable = atomium.tooltips.add(this.element, {title: `${_.pluralize(length, 'call')} to deprecated methods`});
 
       if (length === 0) {
         return this.element.style.display = 'none';

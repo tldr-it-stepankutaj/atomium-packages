@@ -15,7 +15,7 @@ export default class CreateDialog extends React.Component {
     error: PropTypes.instanceOf(Error),
     inProgress: PropTypes.bool.isRequired,
 
-    // Atom environment
+    // Atomium environment
     currentWindow: PropTypes.object.isRequired,
     workspace: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,

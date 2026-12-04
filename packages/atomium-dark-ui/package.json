@@ -1,0 +1,15 @@
+{
+  "name": "atomium-dark-ui",
+  "theme": "ui",
+  "version": "1.0.0",
+  "description": "A dark UI theme for Atomium",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-dark-ui"
+  },
+  "engines": {
+    "atomium": ">0.40.0"
+  }
+}

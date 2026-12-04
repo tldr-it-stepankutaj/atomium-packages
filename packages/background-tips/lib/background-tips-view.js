@@ -1,5 +1,5 @@
 const _ = require('underscore-plus')
-const {CompositeDisposable, Disposable} = require('atom')
+const {CompositeDisposable, Disposable} = require('atomium')
 const Tips = require('./tips')
 
 const TEMPLATE = `\
@@ -13,7 +13,7 @@ class BackgroundTipsElement {
   constructor () {
     this.element = document.createElement('background-tips')
     this.index = -1
-    this.workspaceCenter = atom.workspace.getCenter()
+    this.workspaceCenter = atomium.workspace.getCenter()
 
     this.startDelay = 1000
     this.displayDuration = 10000
@@ -27,11 +27,11 @@ class BackgroundTipsElement {
     this.disposables.add(this.workspaceCenter.onDidDestroyPane(visibilityCallback))
     this.disposables.add(this.workspaceCenter.onDidChangeActivePaneItem(visibilityCallback))
 
-    atom.getCurrentWindow().on('blur', visibilityCallback)
-    atom.getCurrentWindow().on('focus', visibilityCallback)
+    atomium.getCurrentWindow().on('blur', visibilityCallback)
+    atomium.getCurrentWindow().on('focus', visibilityCallback)
 
-    this.disposables.add(new Disposable(() => atom.getCurrentWindow().removeListener('blur', visibilityCallback)))
-    this.disposables.add(new Disposable(() => atom.getCurrentWindow().removeListener('focus', visibilityCallback)))
+    this.disposables.add(new Disposable(() => atomium.getCurrentWindow().removeListener('blur', visibilityCallback)))
+    this.disposables.add(new Disposable(() => atomium.getCurrentWindow().removeListener('focus', visibilityCallback)))
 
     this.startTimeout = setTimeout(() => this.start(), this.startDelay)
   }
@@ -45,7 +45,7 @@ class BackgroundTipsElement {
     this.element.innerHTML = TEMPLATE
     this.message = this.element.querySelector('.message')
 
-    const paneView = atom.views.getView(this.workspaceCenter.getActivePane())
+    const paneView = atomium.views.getView(this.workspaceCenter.getActivePane())
     const itemViews = paneView.querySelector('.item-views')
     let top = 0
     if (itemViews && itemViews.offsetTop) {
@@ -71,7 +71,7 @@ class BackgroundTipsElement {
   shouldBeAttached () {
     return this.workspaceCenter.getPanes().length === 1 &&
     this.workspaceCenter.getActivePaneItem() == null &&
-    atom.getCurrentWindow().isFocused()
+    atomium.getCurrentWindow().isFocused()
   }
 
   start () {
@@ -124,7 +124,7 @@ class BackgroundTipsElement {
       if (scopeAndCommand.length > 1) {
         [scope, command] = scopeAndCommand
       }
-      const bindings = atom.keymaps.findKeyBindings({command: command.trim()})
+      const bindings = atomium.keymaps.findKeyBindings({command: command.trim()})
 
       if (scope) {
         for (binding of bindings) {

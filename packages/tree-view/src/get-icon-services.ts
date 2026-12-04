@@ -1,6 +1,6 @@
 // @ts-nocheck
 const DefaultFileIcons = require('./default-file-icons')
-const {Emitter, CompositeDisposable} = require('atom')
+const {Emitter, CompositeDisposable} = require('atomium')
 const {repoForPath} = require('./helpers')
 
 let iconServices

@@ -14,6 +14,6 @@ The primary purposes of the GitHub integration are:
 
 This package should _not_ attempt to replicate the design of github.com within your editor. It turns out that github.com already exists! Also, a much larger number of people are working on it than are working on this package, so trying to stay up to date with it is... unrealistic.
 
-Instead, we want to prioritize features that are _enhanced by the state and context that are uniquely available within Atom_. The package can take advantage of its knowledge of the repository, branch, file, and so on that you're looking at :sparkles: right now :sparkles: to save you time.
+Instead, we want to prioritize features that are _enhanced by the state and context that are uniquely available within Atomium_. The package can take advantage of its knowledge of the repository, branch, file, and so on that you're looking at :sparkles: right now :sparkles: to save you time.
 
 We will also consider functionality that allows you to _defer and stage actions to complete in more detail later with the full browser experience_. By allowing you to batch actions that should naturally occur on the website into longer sessions, we can help provide longer sessions focused on your code within the editor.

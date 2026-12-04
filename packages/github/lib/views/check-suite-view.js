@@ -2,7 +2,7 @@ import React, {Fragment} from 'react';
 import PropTypes from 'prop-types';
 import {graphql, createFragmentContainer} from 'react-relay';
 
-import Octicon from '../atom/octicon';
+import Octicon from '../atomium/octicon';
 import CheckRunView from './check-run-view';
 import {buildStatusFromCheckResult} from '../models/build-status';
 

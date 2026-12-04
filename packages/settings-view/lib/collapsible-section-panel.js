@@ -1,6 +1,6 @@
 /** @babel */
 
-import {Disposable} from 'atom'
+import {Disposable} from 'atomium'
 
 export default class CollapsibleSectionPanel {
   notHiddenCardsLength (sectionElement) {

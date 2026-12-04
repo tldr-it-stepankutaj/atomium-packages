@@ -21,7 +21,7 @@ class LocaleChecker {
         this.enabled = true;
         this.hasSystemChecker = hasSystemChecker;
         this.inferredLocale = inferredLocale;
-        if (atom.config.get('spell-check.enableDebug')) {
+        if (atomium.config.get('spell-check.enableDebug')) {
             debug = require('debug');
             this.log = debug('spell-check:locale-checker').extend(locale);
         } else {
@@ -201,19 +201,19 @@ class LocaleChecker {
                 '\n\nThe plugin tried to use the system dictionaries to find the locale.';
         }
 
-        const noticesMode = atom.config.get('spell-check.noticesMode');
+        const noticesMode = atomium.config.get('spell-check.noticesMode');
 
         if (noticesMode === 'console' || noticesMode === 'both') {
             console.log(this.getId(), message + searches);
         }
         if (noticesMode === 'popup' || noticesMode === 'both') {
-            return atom.notifications.addWarning(message, {
+            return atomium.notifications.addWarning(message, {
                 buttons: [
                     {
                         className: 'btn',
                         onDidClick() {
-                            return atom.workspace.open(
-                                'atom://config/packages/spell-check'
+                            return atomium.workspace.open(
+                                'atomium://config/packages/spell-check'
                             );
                         },
                         text: 'Settings',

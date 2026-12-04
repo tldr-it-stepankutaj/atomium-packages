@@ -30,8 +30,8 @@ for (const {folder, meta} of packages) {
   const issues = [];
   if (meta.name !== folder) issues.push(`name "${meta.name}" != folder`);
   if (!meta.version) issues.push('no version');
-  if (!meta.engines || !meta.engines.atom) issues.push('no engines.atom');
-  else if (/>=?\s*1\.(?!0\.0)\d/.test(meta.engines.atom) || /[>=^~]+\s*[2-9]\./.test(meta.engines.atom)) issues.push(`engines.atom ${meta.engines.atom} excludes Atomium 1.0.0`);
+  if (!meta.engines || !meta.engines.atomium) issues.push('no engines.atomium');
+  else if (/>=?\s*1\.(?!0\.0)\d/.test(meta.engines.atomium) || /[>=^~]+\s*[2-9]\./.test(meta.engines.atomium)) issues.push(`engines.atomium ${meta.engines.atomium} excludes Atomium 1.0.0`);
   if (flags.has('--list')) console.log(`${folder.padEnd(32)} ${meta.version}`);
   if (issues.length) { problems++; console.log(`! ${folder}: ${issues.join(', ')}`); }
 }

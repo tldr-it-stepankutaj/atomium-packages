@@ -17,11 +17,11 @@ import ChangedFileItem from '../../lib/items/changed-file-item';
 import IssueishDetailItem from '../../lib/items/issueish-detail-item';
 
 describe('MultiFilePatchView', function() {
-  let atomEnv, workspace, repository, filePatches;
+  let atomiumEnv, workspace, repository, filePatches;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
-    workspace = atomEnv.workspace;
+    atomiumEnv = global.buildAtomiumEnvironment();
+    workspace = atomiumEnv.workspace;
 
     const workdirPath = await cloneRepository();
     repository = await buildRepository(workdirPath);
@@ -43,7 +43,7 @@ describe('MultiFilePatchView', function() {
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(overrideProps = {}) {
@@ -60,10 +60,10 @@ describe('MultiFilePatchView', function() {
       isActive: true,
 
       workspace,
-      config: atomEnv.config,
-      commands: atomEnv.commands,
-      keymaps: atomEnv.keymaps,
-      tooltips: atomEnv.tooltips,
+      config: atomiumEnv.config,
+      commands: atomiumEnv.commands,
+      keymaps: atomiumEnv.keymaps,
+      tooltips: atomiumEnv.tooltips,
 
       selectedRowsChanged: () => {},
       switchToIssueish: () => {},
@@ -405,7 +405,7 @@ describe('MultiFilePatchView', function() {
   it('renders the file patch within an editor', function() {
     const wrapper = mount(buildApp());
 
-    const editor = wrapper.find('AtomTextEditor');
+    const editor = wrapper.find('AtomiumTextEditor');
     assert.strictEqual(editor.instance().getModel().getText(), filePatches.getBuffer().getText());
   });
 
@@ -422,7 +422,7 @@ describe('MultiFilePatchView', function() {
         .addFilePatch(fp => fp.empty())
         .build();
       const wrapper = mount(buildApp({multiFilePatch}));
-      const editor = wrapper.find('AtomTextEditor').instance().getModel();
+      const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
 
       assert.deepEqual(editor.getSelectedBufferRanges().map(r => r.serialize()), [[[0, 0], [0, 0]]]);
     });
@@ -440,7 +440,7 @@ describe('MultiFilePatchView', function() {
         })
         .build();
       const wrapper = mount(buildApp({multiFilePatch}));
-      const editor = wrapper.find('AtomTextEditor').instance().getModel();
+      const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
 
       assert.deepEqual(editor.getSelectedBufferRanges().map(r => r.serialize()), [[[0, 0], [4, 1]]]);
     });
@@ -482,7 +482,7 @@ describe('MultiFilePatchView', function() {
     assert.sameMembers(Array.from(selectedRowsChanged.lastCall.args[0]), [3]);
     assert.strictEqual(selectedRowsChanged.lastCall.args[1], 'line');
 
-    const editor = wrapper.find('AtomTextEditor').instance().getModel();
+    const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
     assert.deepEqual(editor.getSelectedBufferRanges().map(r => r.serialize()), [
       [[3, 0], [3, 4]],
     ]);
@@ -557,7 +557,7 @@ describe('MultiFilePatchView', function() {
 
     assert.sameMembers(Array.from(selectedRowsChanged.lastCall.args[0]), [6, 7]);
     assert.strictEqual(selectedRowsChanged.lastCall.args[1], 'hunk');
-    const editor = wrapper.find('AtomTextEditor').instance().getModel();
+    const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
     assert.deepEqual(editor.getSelectedBufferRanges().map(r => r.serialize()), [
       [[5, 0], [8, 4]],
     ]);
@@ -629,7 +629,7 @@ describe('MultiFilePatchView', function() {
       assert.sameMembers(Array.from(selectedRowsChanged.lastCall.args[0]), [6]);
       assert.strictEqual(selectedRowsChanged.lastCall.args[1], 'line');
 
-      const editor = wrapper.find('AtomTextEditor').instance().getModel();
+      const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
       assert.deepEqual(editor.getSelectedBufferRanges().map(r => r.serialize()), [
         [[6, 0], [6, 4]],
       ]);
@@ -659,14 +659,14 @@ describe('MultiFilePatchView', function() {
       assert.isFalse(refInitialFocus.isEmpty());
       assert.strictEqual(
         refInitialFocus.get(),
-        wrapper.find('AtomTextEditor').getDOMNode().querySelector('atom-text-editor'),
+        wrapper.find('AtomiumTextEditor').getDOMNode().querySelector('atomium-text-editor'),
       );
     });
 
     it('may be swapped out for a new RefHolder', function() {
       const refInitialFocus0 = new RefHolder();
       const wrapper = mount(buildApp({refInitialFocus: refInitialFocus0}));
-      const editorElement = wrapper.find('AtomTextEditor').getDOMNode().querySelector('atom-text-editor');
+      const editorElement = wrapper.find('AtomiumTextEditor').getDOMNode().querySelector('atomium-text-editor');
 
       assert.strictEqual(refInitialFocus0.getOr(null), editorElement);
 
@@ -979,7 +979,7 @@ describe('MultiFilePatchView', function() {
     beforeEach(function() {
       wrapper = mount(buildApp());
       instance = wrapper.instance();
-      editor = wrapper.find('AtomTextEditor').instance().getModel();
+      editor = wrapper.find('AtomiumTextEditor').instance().getModel();
     });
 
     it('computes the old line number for a buffer row', function() {
@@ -1005,7 +1005,7 @@ describe('MultiFilePatchView', function() {
     });
 
     it('renders diff region scope characters when the config option is enabled', function() {
-      atomEnv.config.set('github.showDiffIconGutter', true);
+      atomiumEnv.config.set('github.showDiffIconGutter', true);
 
       wrapper.update();
       const gutter = wrapper.find('Gutter[name="diff-icons"]');
@@ -1020,7 +1020,7 @@ describe('MultiFilePatchView', function() {
       assertLayerDecorated(filePatches.getAdditionLayer());
       assertLayerDecorated(filePatches.getDeletionLayer());
 
-      atomEnv.config.set('github.showDiffIconGutter', false);
+      atomiumEnv.config.set('github.showDiffIconGutter', false);
       wrapper.update();
       assert.isFalse(wrapper.find('Gutter[name="diff-icons"]').exists());
     });
@@ -1291,7 +1291,7 @@ describe('MultiFilePatchView', function() {
     it('notifies a callback when the selected rows change', function() {
       const selectedRowsChanged = sinon.spy();
       const wrapper = mount(buildApp({multiFilePatch, selectedRowsChanged}));
-      const editor = wrapper.find('AtomTextEditor').instance().getModel();
+      const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
 
       selectedRowsChanged.resetHistory();
 
@@ -1327,7 +1327,7 @@ describe('MultiFilePatchView', function() {
     it('notifies a callback when cursors span multiple files', function() {
       const selectedRowsChanged = sinon.spy();
       const wrapper = mount(buildApp({multiFilePatch, selectedRowsChanged}));
-      const editor = wrapper.find('AtomTextEditor').instance().getModel();
+      const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
 
       selectedRowsChanged.resetHistory();
       editor.setSelectedBufferRanges([
@@ -1355,7 +1355,7 @@ describe('MultiFilePatchView', function() {
     });
   });
 
-  describe('registers Atom commands', function() {
+  describe('registers Atomium commands', function() {
     it('toggles all mode changes', function() {
       function tenLineHunk(builder) {
         builder.addHunk(h => {
@@ -1392,13 +1392,13 @@ describe('MultiFilePatchView', function() {
       const toggleModeChange = sinon.spy();
       const wrapper = mount(buildApp({toggleModeChange, multiFilePatch}));
 
-      const editor = wrapper.find('AtomTextEditor').instance().getModel();
+      const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
       editor.setSelectedBufferRanges([
         [[5, 0], [5, 2]],
         [[37, 0], [42, 0]],
       ]);
 
-      atomEnv.commands.dispatch(wrapper.getDOMNode(), 'github:stage-file-mode-change');
+      atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'github:stage-file-mode-change');
 
       const [fp0, fp1, fp2, fp3, fp4] = multiFilePatch.getFilePatches();
 
@@ -1458,14 +1458,14 @@ describe('MultiFilePatchView', function() {
       const toggleSymlinkChange = sinon.spy();
       const wrapper = mount(buildApp({toggleSymlinkChange, multiFilePatch}));
 
-      const editor = wrapper.find('AtomTextEditor').instance().getModel();
+      const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
       editor.setSelectedBufferRanges([
         [[0, 0], [2, 2]],
         [[5, 1], [6, 2]],
         [[37, 0], [37, 0]],
       ]);
 
-      atomEnv.commands.dispatch(wrapper.getDOMNode(), 'github:stage-symlink-change');
+      atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'github:stage-symlink-change');
 
       const [fp0, fp1, fp2, fp3, fp4] = multiFilePatch.getFilePatches();
 
@@ -1515,7 +1515,7 @@ describe('MultiFilePatchView', function() {
       const toggleRows = sinon.spy();
       const wrapper = mount(buildApp({toggleRows}));
 
-      atomEnv.commands.dispatch(wrapper.getDOMNode(), 'core:confirm');
+      atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'core:confirm');
 
       assert.isTrue(toggleRows.called);
     });
@@ -1524,7 +1524,7 @@ describe('MultiFilePatchView', function() {
       const undoLastDiscard = sinon.spy();
       const wrapper = mount(buildApp({undoLastDiscard, hasUndoHistory: true, itemType: ChangedFileItem}));
 
-      atomEnv.commands.dispatch(wrapper.getDOMNode(), 'core:undo');
+      atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'core:undo');
 
       const [filePatch] = filePatches.getFilePatches();
       assert.isTrue(undoLastDiscard.calledWith(filePatch, {eventSource: {command: 'core:undo'}}));
@@ -1534,7 +1534,7 @@ describe('MultiFilePatchView', function() {
       const undoLastDiscard = sinon.spy();
       const wrapper = mount(buildApp({undoLastDiscard, hasUndoHistory: false}));
 
-      atomEnv.commands.dispatch(wrapper.getDOMNode(), 'core:undo');
+      atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'core:undo');
 
       assert.isFalse(undoLastDiscard.called);
     });
@@ -1543,7 +1543,7 @@ describe('MultiFilePatchView', function() {
       const discardRows = sinon.spy();
       const wrapper = mount(buildApp({discardRows, selectedRows: new Set([1, 2]), selectionMode: 'line'}));
 
-      atomEnv.commands.dispatch(wrapper.getDOMNode(), 'github:discard-selected-lines');
+      atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'github:discard-selected-lines');
 
       assert.isTrue(discardRows.called);
       assert.sameMembers(Array.from(discardRows.lastCall.args[0]), [1, 2]);
@@ -1555,11 +1555,11 @@ describe('MultiFilePatchView', function() {
       const selectedRowsChanged = sinon.spy();
       const selectedRows = new Set([2]);
       const wrapper = mount(buildApp({selectedRowsChanged, selectedRows, selectionMode: 'line'}));
-      const editor = wrapper.find('AtomTextEditor').instance().getModel();
+      const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
       editor.setSelectedBufferRanges([[[2, 0], [2, 0]]]);
 
       selectedRowsChanged.resetHistory();
-      atomEnv.commands.dispatch(wrapper.getDOMNode(), 'github:toggle-patch-selection-mode');
+      atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'github:toggle-patch-selection-mode');
 
       assert.isTrue(selectedRowsChanged.called);
       assert.sameMembers(Array.from(selectedRowsChanged.lastCall.args[0]), [1, 2, 3]);
@@ -1570,11 +1570,11 @@ describe('MultiFilePatchView', function() {
       const selectedRowsChanged = sinon.spy();
       const selectedRows = new Set([]);
       const wrapper = mount(buildApp({selectedRowsChanged, selectedRows, selectionMode: 'line'}));
-      const editor = wrapper.find('AtomTextEditor').instance().getModel();
+      const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
       editor.setSelectedBufferRanges([[[5, 0], [5, 2]]]);
 
       selectedRowsChanged.resetHistory();
-      atomEnv.commands.dispatch(wrapper.getDOMNode(), 'github:toggle-patch-selection-mode');
+      atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'github:toggle-patch-selection-mode');
 
       assert.isTrue(selectedRowsChanged.called);
       assert.sameMembers(Array.from(selectedRowsChanged.lastCall.args[0]), [6, 7]);
@@ -1585,12 +1585,12 @@ describe('MultiFilePatchView', function() {
       const selectedRowsChanged = sinon.spy();
       const selectedRows = new Set([6, 7]);
       const wrapper = mount(buildApp({selectedRowsChanged, selectedRows, selectionMode: 'hunk'}));
-      const editor = wrapper.find('AtomTextEditor').instance().getModel();
+      const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
       editor.setSelectedBufferRanges([[[5, 0], [8, 4]]]);
 
       selectedRowsChanged.resetHistory();
 
-      atomEnv.commands.dispatch(wrapper.getDOMNode(), 'github:toggle-patch-selection-mode');
+      atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'github:toggle-patch-selection-mode');
 
       assert.isTrue(selectedRowsChanged.called);
       assert.sameMembers(Array.from(selectedRowsChanged.lastCall.args[0]), [6]);
@@ -1601,7 +1601,7 @@ describe('MultiFilePatchView', function() {
       const surface = sinon.spy();
       const wrapper = mount(buildApp({surface}));
 
-      atomEnv.commands.dispatch(wrapper.getDOMNode(), 'github:surface');
+      atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'github:surface');
       assert.isTrue(surface.called);
     });
 
@@ -1639,7 +1639,7 @@ describe('MultiFilePatchView', function() {
         const selectedRowsChanged = sinon.spy();
         const selectedRows = new Set([1, 7, 10]);
         const wrapper = mount(buildApp({multiFilePatch: mfp, selectedRowsChanged, selectedRows, selectionMode: 'hunk'}));
-        const editor = wrapper.find('AtomTextEditor').instance().getModel();
+        const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
         editor.setSelectedBufferRanges([
           [[0, 0], [2, 4]], // hunk 0
           [[6, 0], [8, 4]], // hunk 2
@@ -1647,7 +1647,7 @@ describe('MultiFilePatchView', function() {
         ]);
 
         selectedRowsChanged.resetHistory();
-        atomEnv.commands.dispatch(wrapper.getDOMNode(), 'github:select-next-hunk');
+        atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'github:select-next-hunk');
 
         assert.isTrue(selectedRowsChanged.called);
         assert.sameMembers(Array.from(selectedRowsChanged.lastCall.args[0]), [4, 10, 13, 14]);
@@ -1663,14 +1663,14 @@ describe('MultiFilePatchView', function() {
         const selectedRowsChanged = sinon.spy();
         const selectedRows = new Set([4, 13, 14]);
         const wrapper = mount(buildApp({multiFilePatch: mfp, selectedRowsChanged, selectedRows, selectionMode: 'hunk'}));
-        const editor = wrapper.find('AtomTextEditor').instance().getModel();
+        const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
         editor.setSelectedBufferRanges([
           [[3, 0], [5, 4]], // hunk 1
           [[12, 0], [15, 4]], // hunk 4
         ]);
 
         selectedRowsChanged.resetHistory();
-        atomEnv.commands.dispatch(wrapper.getDOMNode(), 'github:select-next-hunk');
+        atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'github:select-next-hunk');
 
         assert.isTrue(selectedRowsChanged.called);
         assert.sameMembers(Array.from(selectedRowsChanged.lastCall.args[0]), [7, 13, 14]);
@@ -1685,7 +1685,7 @@ describe('MultiFilePatchView', function() {
         const selectedRowsChanged = sinon.spy();
         const selectedRows = new Set([4, 10, 13, 14]);
         const wrapper = mount(buildApp({multiFilePatch: mfp, selectedRowsChanged, selectedRows, selectionMode: 'hunk'}));
-        const editor = wrapper.find('AtomTextEditor').instance().getModel();
+        const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
         editor.setSelectedBufferRanges([
           [[3, 0], [5, 4]], // hunk 1
           [[9, 0], [11, 4]], // hunk 3
@@ -1693,7 +1693,7 @@ describe('MultiFilePatchView', function() {
         ]);
 
         selectedRowsChanged.resetHistory();
-        atomEnv.commands.dispatch(wrapper.getDOMNode(), 'github:select-previous-hunk');
+        atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'github:select-previous-hunk');
 
         assert.isTrue(selectedRowsChanged.called);
         assert.sameMembers(Array.from(selectedRowsChanged.lastCall.args[0]), [1, 7, 10]);
@@ -1709,14 +1709,14 @@ describe('MultiFilePatchView', function() {
         const selectedRowsChanged = sinon.spy();
         const selectedRows = new Set([4, 10, 13, 14]);
         const wrapper = mount(buildApp({multiFilePatch: mfp, selectedRowsChanged, selectedRows, selectionMode: 'hunk'}));
-        const editor = wrapper.find('AtomTextEditor').instance().getModel();
+        const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
         editor.setSelectedBufferRanges([
           [[0, 0], [2, 4]], // hunk 0
           [[12, 0], [15, 4]], // hunk 4
         ]);
 
         selectedRowsChanged.resetHistory();
-        atomEnv.commands.dispatch(wrapper.getDOMNode(), 'github:select-previous-hunk');
+        atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'github:select-previous-hunk');
 
         assert.isTrue(selectedRowsChanged.called);
         assert.sameMembers(Array.from(selectedRowsChanged.lastCall.args[0]), [1, 10]);
@@ -1761,10 +1761,10 @@ describe('MultiFilePatchView', function() {
         const openFile = sinon.spy();
         const wrapper = mount(buildApp({multiFilePatch: mfp, openFile}));
 
-        const editor = wrapper.find('AtomTextEditor').instance().getModel();
+        const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
         editor.setCursorBufferPosition([7, 2]);
 
-        atomEnv.commands.dispatch(wrapper.getDOMNode(), 'github:jump-to-file');
+        atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'github:jump-to-file');
         assert.isTrue(openFile.calledWith(fp, [[13, 2]], true));
       });
 
@@ -1772,10 +1772,10 @@ describe('MultiFilePatchView', function() {
         const openFile = sinon.spy();
         const wrapper = mount(buildApp({multiFilePatch: mfp, openFile}));
 
-        const editor = wrapper.find('AtomTextEditor').instance().getModel();
+        const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
         editor.setCursorBufferPosition([8, 3]);
 
-        atomEnv.commands.dispatch(wrapper.getDOMNode(), 'github:jump-to-file');
+        atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'github:jump-to-file');
 
         assert.isTrue(openFile.calledWith(fp, [[14, 3]], true));
       });
@@ -1784,10 +1784,10 @@ describe('MultiFilePatchView', function() {
         const openFile = sinon.spy();
         const wrapper = mount(buildApp({multiFilePatch: mfp, openFile}));
 
-        const editor = wrapper.find('AtomTextEditor').instance().getModel();
+        const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
         editor.setCursorBufferPosition([9, 2]);
 
-        atomEnv.commands.dispatch(wrapper.getDOMNode(), 'github:jump-to-file');
+        atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'github:jump-to-file');
 
         assert.isTrue(openFile.calledWith(fp, [[15, 0]], true));
       });
@@ -1796,7 +1796,7 @@ describe('MultiFilePatchView', function() {
         const openFile = sinon.spy();
         const wrapper = mount(buildApp({multiFilePatch: mfp, openFile}));
 
-        const editor = wrapper.find('AtomTextEditor').instance().getModel();
+        const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
         editor.setCursorBufferPosition([3, 2]);
         editor.addCursorAtBufferPosition([4, 2]);
         editor.addCursorAtBufferPosition([1, 3]);
@@ -1805,7 +1805,7 @@ describe('MultiFilePatchView', function() {
 
         // [9, 2] and [9, 3] should be collapsed into a single cursor at [15, 0]
 
-        atomEnv.commands.dispatch(wrapper.getDOMNode(), 'github:jump-to-file');
+        atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'github:jump-to-file');
 
         assert.isTrue(openFile.calledWith(fp, [
           [10, 2],
@@ -1819,13 +1819,13 @@ describe('MultiFilePatchView', function() {
         const openFile = sinon.spy();
         const wrapper = mount(buildApp({multiFilePatch: mfp, openFile}));
 
-        const editor = wrapper.find('AtomTextEditor').instance().getModel();
+        const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
         editor.setSelectedBufferRanges([
           [[4, 0], [4, 0]],
           [[12, 0], [12, 0]],
         ]);
 
-        atomEnv.commands.dispatch(wrapper.getDOMNode(), 'github:jump-to-file');
+        atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'github:jump-to-file');
 
         assert.isTrue(openFile.calledWith(mfp.getFilePatches()[0], [[11, 0]], false));
         assert.isTrue(openFile.calledWith(mfp.getFilePatches()[1], [[10, 0]], false));
@@ -1837,7 +1837,7 @@ describe('MultiFilePatchView', function() {
             const openFile = sinon.spy();
             const wrapper = mount(buildApp({multiFilePatch: mfp, openFile}));
 
-            const editor = wrapper.find('AtomTextEditor').instance().getModel();
+            const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
             editor.setSelectedBufferRanges([
               [[4, 0], [4, 0]], // cursor in first file patch
             ]);
@@ -1854,7 +1854,7 @@ describe('MultiFilePatchView', function() {
             const openFile = sinon.spy();
             const wrapper = mount(buildApp({multiFilePatch: mfp, openFile}));
 
-            const editor = wrapper.find('AtomTextEditor').instance().getModel();
+            const editor = wrapper.find('AtomiumTextEditor').instance().getModel();
             editor.setSelectedBufferRanges([
               [[4, 0], [4, 0]], // cursor in first file patch
             ]);

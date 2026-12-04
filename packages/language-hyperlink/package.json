@@ -1,19 +1,20 @@
 {
   "name": "language-hyperlink",
   "version": "1.0.0",
-  "description": "Hyperlink colorization in Atom",
+  "description": "Hyperlink colorization in Atomium",
   "engines": {
-    "atom": "*",
+    "atomium": "*",
     "node": "*"
   },
-  "homepage": "http://atom.github.io/language-hyperlink",
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/language-hyperlink#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/atom/language-hyperlink.git"
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/language-hyperlink"
   },
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/atom/language-hyperlink/issues"
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
   },
   "devDependencies": {
     "coffeelint": "^1.10.1"

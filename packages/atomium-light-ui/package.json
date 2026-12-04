@@ -1,0 +1,15 @@
+{
+  "name": "atomium-light-ui",
+  "theme": "ui",
+  "version": "1.0.0",
+  "description": "A light UI theme for Atomium",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-light-ui"
+  },
+  "license": "MIT",
+  "engines": {
+    "atomium": ">0.50.0"
+  }
+}

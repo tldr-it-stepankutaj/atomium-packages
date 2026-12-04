@@ -7,7 +7,7 @@ import {Tab, Tabs, TabList, TabPanel} from 'react-tabs';
 import {EnableableOperationPropType, ItemTypePropType, EndpointPropType, RefHolderPropType} from '../prop-types';
 import {addEvent} from '../reporter-proxy';
 import PeriodicRefresher from '../periodic-refresher';
-import Octicon from '../atom/octicon';
+import Octicon from '../atomium/octicon';
 import PullRequestChangedFilesContainer from '../containers/pr-changed-files-container';
 import {checkoutStates} from '../controllers/pr-checkout-controller';
 import PullRequestTimelineController from '../controllers/pr-timeline-controller';
@@ -73,7 +73,7 @@ export class BarePullRequestDetailView extends React.Component {
     endpoint: EndpointPropType.isRequired,
     token: PropTypes.string.isRequired,
 
-    // Atom environment
+    // Atomium environment
     workspace: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,
     keymaps: PropTypes.object.isRequired,

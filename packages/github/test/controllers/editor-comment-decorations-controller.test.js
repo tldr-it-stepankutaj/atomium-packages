@@ -1,25 +1,25 @@
 import React from 'react';
 import {shallow} from 'enzyme';
-import {Range} from 'atom';
+import {Range} from 'atomium';
 
 import EditorCommentDecorationsController from '../../lib/controllers/editor-comment-decorations-controller';
 import CommentGutterDecorationController from '../../lib/controllers/comment-gutter-decoration-controller';
-import Marker from '../../lib/atom/marker';
-import Decoration from '../../lib/atom/decoration';
+import Marker from '../../lib/atomium/marker';
+import Decoration from '../../lib/atomium/decoration';
 import {getEndpoint} from '../../lib/models/endpoint';
 import ReviewsItem from '../../lib/items/reviews-item';
 
 describe('EditorCommentDecorationsController', function() {
-  let atomEnv, workspace, editor, wrapper;
+  let atomiumEnv, workspace, editor, wrapper;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
-    workspace = atomEnv.workspace;
+    atomiumEnv = global.buildAtomiumEnvironment();
+    workspace = atomiumEnv.workspace;
     editor = await workspace.open(__filename);
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(opts = {}) {

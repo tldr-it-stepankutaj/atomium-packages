@@ -1,4 +1,4 @@
-const {CompositeDisposable} = require('atom')
+const {CompositeDisposable} = require('atomium')
 const AutocompleteManager = require('./autocomplete-manager')
 
 module.exports = {

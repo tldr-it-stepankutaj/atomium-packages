@@ -169,8 +169,8 @@ export default class StyleguideView {
           </StyleguideSection>
 
           <StyleguideSection onDidInitialize={this.didInitializeSection.bind(this)} name='icons' title='Icons'>
-            <p>Atom comes bundled with the Octicons. It lets you easily add icons to your packages.</p>
-            <p>Currently version <code>4.4.0</code> is available. In addition some older icons from version <code>2.1.2</code> are still kept for backwards compatibility. Make sure to use the <code>icon icon-</code> prefix in front of an icon name. See the <a href='http://flight-manual.atom.io/hacking-atom/sections/iconography/'>documentation</a> for more details.</p>
+            <p>Atomium comes bundled with the Octicons. It lets you easily add icons to your packages.</p>
+            <p>Currently version <code>4.4.0</code> is available. In addition some older icons from version <code>2.1.2</code> are still kept for backwards compatibility. Make sure to use the <code>icon icon-</code> prefix in front of an icon name. See the <a href='http://flight-manual.atomium.app/hacking-atomium/sections/iconography/'>documentation</a> for more details.</p>
 
             <h2>Octicons</h2>
             {this.renderExampleHTML(dedent`
@@ -462,11 +462,11 @@ export default class StyleguideView {
             {this.renderExampleHTML(dedent`
               <div class='block'>
                 <label>You might want to type something here.</label>
-                <atom-text-editor mini>Something you typed...</atom-text-editor>
+                <atomium-text-editor mini>Something you typed...</atomium-text-editor>
               </div>
               <div class='block'>
                 <label class='icon icon-file-directory'>Another field with an icon</label>
-                <atom-text-editor mini>Something else you typed...</atom-text-editor>
+                <atomium-text-editor mini>Something else you typed...</atomium-text-editor>
               </div>
               <div class='block'>
                 <button class='btn'>Do it</button>
@@ -738,29 +738,29 @@ export default class StyleguideView {
           </StyleguideSection>
 
           <StyleguideSection onDidInitialize={this.didInitializeSection.bind(this)} name='panel' title='Panels'>
-            <p>A container attached to some side of the Atom UI.</p>
+            <p>A container attached to some side of the Atomium UI.</p>
             {this.renderExampleHTML(dedent`
-              <atom-panel>
+              <atomium-panel>
                 Some content
-              </atom-panel>
+              </atomium-panel>
             `)}
 
             <h2>Inset Panel</h2>
             <p>Use inside a panel</p>
             {this.renderExampleHTML(dedent`
-              <atom-panel class='padded'>
+              <atomium-panel class='padded'>
                 <div class="inset-panel padded">Some inset content</div>
-              </atom-panel>
+              </atomium-panel>
             `)}
 
             <h2>With a heading</h2>
             {this.renderExampleHTML(dedent`
-              <atom-panel class='padded'>
+              <atomium-panel class='padded'>
                 <div class="inset-panel">
                   <div class="panel-heading">An inset-panel heading</div>
                   <div class="panel-body padded">Some Content</div>
                 </div>
-              </atom-panel>
+              </atomium-panel>
             `)}
           </StyleguideSection>
 
@@ -957,7 +957,7 @@ export default class StyleguideView {
 
             <h2>Basic example with one item selected</h2>
             {this.renderExampleHTML(dedent`
-              <atom-panel class='modal'>
+              <atomium-panel class='modal'>
                 <div class='select-list'>
                   <ol class='list-group'>
                     <li class='selected'>one</li>
@@ -965,12 +965,12 @@ export default class StyleguideView {
                     <li>three</li>
                   </ol>
                 </div>
-              </atom-panel>
+              </atomium-panel>
             `)}
 
             <h2>Single line with icons</h2>
             {this.renderExampleHTML(dedent`
-              <atom-panel class='modal'>
+              <atomium-panel class='modal'>
                 <div class='select-list'>
                   <ol class='list-group'>
                     <li class='selected'>
@@ -989,12 +989,12 @@ export default class StyleguideView {
                     </li>
                   </ol>
                 </div>
-              </atom-panel>
+              </atomium-panel>
             `)}
 
             <h2>Single line with key-bindings</h2>
             {this.renderExampleHTML(dedent`
-              <atom-panel class='modal'>
+              <atomium-panel class='modal'>
                 <div class='select-list'>
                   <ol class='list-group'>
                     <li class='selected'>
@@ -1023,12 +1023,12 @@ export default class StyleguideView {
                     </li>
                   </ol>
                 </div>
-              </atom-panel>
+              </atomium-panel>
             `)}
 
             <h2>Multiple lines with no icons</h2>
             {this.renderExampleHTML(dedent`
-              <atom-panel class='modal'>
+              <atomium-panel class='modal'>
                 <div class='select-list'>
                   <ol class='list-group'>
                     <li class='two-lines'>
@@ -1042,12 +1042,12 @@ export default class StyleguideView {
                     </li>
                   </ol>
                 </div>
-              </atom-panel>
+              </atomium-panel>
             `)}
 
             <h2>Multiple lines with icons</h2>
             {this.renderExampleHTML(dedent`
-              <atom-panel class='modal'>
+              <atomium-panel class='modal'>
                 <div class='select-list'>
                   <ol class='list-group'>
                     <li class='two-lines'>
@@ -1069,13 +1069,13 @@ export default class StyleguideView {
                     </li>
                   </ol>
                 </div>
-              </atom-panel>
+              </atomium-panel>
             `)}
 
             <h2>Using mark-active class to indicate the active item</h2>
             <p>Use ...</p>
             {this.renderExampleHTML(dedent`
-              <atom-panel class='modal'>
+              <atomium-panel class='modal'>
                 <div class='select-list'>
                   <ol class='list-group mark-active'>
                     <li class='selected'>Selected &mdash; user is arrowing through the list.</li>
@@ -1083,30 +1083,30 @@ export default class StyleguideView {
                     <li class='selected active'>Selected AND Active!</li>
                   </ol>
                 </div>
-              </atom-panel>
+              </atomium-panel>
             `)}
 
             <h2>Error messages</h2>
             {this.renderExampleHTML(dedent`
-              <atom-panel class='modal'>
+              <atomium-panel class='modal'>
                 <div class='select-list'>
-                  <atom-text-editor mini>I searched for this</atom-text-editor>
+                  <atomium-text-editor mini>I searched for this</atomium-text-editor>
                   <div class='error-message'>Nothing has been found!</div>
                 </div>
-              </atom-panel>
+              </atomium-panel>
             `)}
 
             <h2>Loading message</h2>
             {this.renderExampleHTML(dedent`
-              <atom-panel class='modal'>
+              <atomium-panel class='modal'>
                 <div class='select-list'>
-                  <atom-text-editor mini>User input</atom-text-editor>
+                  <atomium-text-editor mini>User input</atomium-text-editor>
                   <div class='loading'>
                     <span class='loading-message'>Chill, bro. Things are loading.</span>
                     <span class='badge'>1234</span>
                   </div>
                 </div>
-              </atom-panel>
+              </atomium-panel>
             `)}
           </StyleguideSection>
 
@@ -1119,7 +1119,7 @@ export default class StyleguideView {
             <h2>Basic example with one item selected</h2>
             {this.renderExampleHTML(dedent`
               <div class='select-list popover-list'>
-                <atom-text-editor mini>'User types here..'</atom-text-editor>
+                <atomium-text-editor mini>'User types here..'</atomium-text-editor>
                 <ol class='list-group'>
                   <li class='selected'>one</li>
                   <li>two</li>
@@ -1132,9 +1132,9 @@ export default class StyleguideView {
           <StyleguideSection onDidInitialize={this.didInitializeSection.bind(this)} name='modal-panel' title='Modals'>
             <p>Modals are like dialog boxes.</p>
             {this.renderExampleHTML(dedent`
-              <atom-panel class='modal'>
+              <atomium-panel class='modal'>
                 <div>Some content</div>
-              </atom-panel>
+              </atomium-panel>
             `)}
           </StyleguideSection>
 

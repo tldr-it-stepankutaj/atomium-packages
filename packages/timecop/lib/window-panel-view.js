@@ -1,7 +1,7 @@
 /** @babel */
 /** @jsx etch.dom */
 
-import {CompositeDisposable} from 'atom'
+import {CompositeDisposable} from 'atomium'
 import etch from 'etch'
 
 export default class WindowPanelView {
@@ -9,10 +9,10 @@ export default class WindowPanelView {
     etch.initialize(this)
 
     this.disposables = new CompositeDisposable()
-    this.disposables.add(atom.tooltips.add(this.refs.shellTiming, {title: 'The time taken to launch the app'}))
-    this.disposables.add(atom.tooltips.add(this.refs.windowTiming, {title: 'The time taken to load this window'}))
-    this.disposables.add(atom.tooltips.add(this.refs.projectTiming, {title: 'The time taken to rebuild the previously opened buffers'}))
-    this.disposables.add(atom.tooltips.add(this.refs.workspaceTiming, {title: 'The time taken to rebuild the previously opened editors'}))
+    this.disposables.add(atomium.tooltips.add(this.refs.shellTiming, {title: 'The time taken to launch the app'}))
+    this.disposables.add(atomium.tooltips.add(this.refs.windowTiming, {title: 'The time taken to load this window'}))
+    this.disposables.add(atomium.tooltips.add(this.refs.projectTiming, {title: 'The time taken to rebuild the previously opened buffers'}))
+    this.disposables.add(atomium.tooltips.add(this.refs.workspaceTiming, {title: 'The time taken to rebuild the previously opened editors'}))
   }
 
   update () {}
@@ -56,11 +56,11 @@ export default class WindowPanelView {
   }
 
   populate () {
-    const time = atom.getWindowLoadTime()
+    const time = atomium.getWindowLoadTime()
     this.refs.windowLoadTime.classList.add(this.getHighlightClass(time))
     this.refs.windowLoadTime.textContent = `${time}ms`
 
-    const {shellLoadTime} = atom.getLoadSettings()
+    const {shellLoadTime} = atomium.getLoadSettings()
     if (shellLoadTime != null) {
       this.refs.shellLoadTime.classList.add(this.getHighlightClass(shellLoadTime))
       this.refs.shellLoadTime.textContent = `${shellLoadTime}ms`
@@ -68,12 +68,12 @@ export default class WindowPanelView {
       this.refs.shellTiming.style.display = 'none'
     }
 
-    if (atom.deserializeTimings.project != null) {
+    if (atomium.deserializeTimings.project != null) {
       // Project and workspace timings only exist if the current project was previously opened
-      this.refs.projectLoadTime.classList.add(this.getHighlightClass(atom.deserializeTimings.project))
-      this.refs.projectLoadTime.textContent = `${atom.deserializeTimings.project}ms`
-      this.refs.workspaceLoadTime.classList.add(this.getHighlightClass(atom.deserializeTimings.workspace))
-      this.refs.workspaceLoadTime.textContent = `${atom.deserializeTimings.workspace}ms`
+      this.refs.projectLoadTime.classList.add(this.getHighlightClass(atomium.deserializeTimings.project))
+      this.refs.projectLoadTime.textContent = `${atomium.deserializeTimings.project}ms`
+      this.refs.workspaceLoadTime.classList.add(this.getHighlightClass(atomium.deserializeTimings.workspace))
+      this.refs.workspaceLoadTime.textContent = `${atomium.deserializeTimings.workspace}ms`
     } else {
       this.refs.deserializeTimings.style.display = 'none'
     }

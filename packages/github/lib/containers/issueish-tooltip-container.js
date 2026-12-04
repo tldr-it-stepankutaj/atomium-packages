@@ -3,7 +3,7 @@ import {createFragmentContainer, graphql} from 'react-relay';
 import PropTypes from 'prop-types';
 import cx from 'classnames';
 
-import Octicon from '../atom/octicon';
+import Octicon from '../atomium/octicon';
 import {GHOST_USER} from '../helpers';
 
 const typeAndStateToIcon = {

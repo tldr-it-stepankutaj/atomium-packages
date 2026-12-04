@@ -4,7 +4,7 @@
 import path from 'path'
 import _ from 'underscore-plus'
 import etch from 'etch'
-import {CompositeDisposable, Disposable} from 'atom'
+import {CompositeDisposable, Disposable} from 'atomium'
 
 // View to display the snippets that a package has registered.
 export default class PackageSnippetsView {
@@ -17,16 +17,16 @@ export default class PackageSnippetsView {
     this.disposables = new CompositeDisposable()
     this.updateSnippetsView()
 
-    const packagesWithSnippetsDisabled = atom.config.get('core.packagesWithSnippetsDisabled') || []
+    const packagesWithSnippetsDisabled = atomium.config.get('core.packagesWithSnippetsDisabled') || []
     this.refs.snippetToggle.checked = !packagesWithSnippetsDisabled.includes(this.namespace)
 
     const changeHandler = (event) => {
       event.stopPropagation()
       const value = this.refs.snippetToggle.checked
       if (value) {
-        atom.config.removeAtKeyPath('core.packagesWithSnippetsDisabled', this.namespace)
+        atomium.config.removeAtKeyPath('core.packagesWithSnippetsDisabled', this.namespace)
       } else {
-        atom.config.pushAtKeyPath('core.packagesWithSnippetsDisabled', this.namespace)
+        atomium.config.pushAtKeyPath('core.packagesWithSnippetsDisabled', this.namespace)
       }
       this.updateSnippetsView()
     }
@@ -96,7 +96,7 @@ export default class PackageSnippetsView {
   }
 
   getSnippets (callback) {
-    const snippetsPackage = atom.packages.getLoadedPackage('snippets')
+    const snippetsPackage = atomium.packages.getLoadedPackage('snippets')
     const snippetsModule = snippetsPackage ? snippetsPackage.mainModule : null
     if (snippetsModule) {
       if (snippetsModule.loaded) {
@@ -110,7 +110,7 @@ export default class PackageSnippetsView {
   }
 
   updateSnippetsView () {
-    const packagesWithSnippetsDisabled = atom.config.get('core.packagesWithSnippetsDisabled') || []
+    const packagesWithSnippetsDisabled = atomium.config.get('core.packagesWithSnippetsDisabled') || []
     const snippetsDisabled = packagesWithSnippetsDisabled.includes(this.namespace)
 
     this.getSnippets((snippets) => {
@@ -182,7 +182,7 @@ export default class PackageSnippetsView {
     viewButton.textContent = 'View'
     viewButton.classList.add('btn', 'snippet-view-btn')
 
-    let tooltip = atom.tooltips.add(viewButton, {
+    let tooltip = atomium.tooltips.add(viewButton, {
       title: body,
       html: false,
       trigger: 'click',
@@ -231,6 +231,6 @@ export default class PackageSnippetsView {
 `
     }
 
-    atom.clipboard.write(content)
+    atomium.clipboard.write(content)
   }
 }

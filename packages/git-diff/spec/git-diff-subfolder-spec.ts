@@ -32,18 +32,18 @@ describe('GitDiff when targeting nested repository', () => {
       path.join(nestedPath, '.git')
     );
 
-    atom.project.setPaths([projectPath]);
+    atomium.project.setPaths([projectPath]);
 
-    jasmine.attachToDOM(atom.workspace.getElement());
+    jasmine.attachToDOM(atomium.workspace.getElement());
 
     waitsForPromise(async () => {
-      await atom.workspace.open(path.join(nestedPath, 'sample.js'));
-      await atom.packages.activatePackage('git-diff');
+      await atomium.workspace.open(path.join(nestedPath, 'sample.js'));
+      await atomium.packages.activatePackage('git-diff');
     });
 
     runs(() => {
-      editor = atom.workspace.getActiveTextEditor();
-      editorElement = atom.views.getView(editor);
+      editor = atomium.workspace.getActiveTextEditor();
+      editorElement = atomium.views.getView(editor);
     });
   });
 

@@ -12,7 +12,7 @@ describe('CommandPaletteView', () => {
   let workspaceElement
 
   beforeEach(() => {
-    workspaceElement = atom.views.getView(atom.workspace)
+    workspaceElement = atomium.views.getView(atomium.workspace)
     document.body.appendChild(workspaceElement)
     document.body.focus()
     sandbox = sinon.sandbox.create()
@@ -26,15 +26,15 @@ describe('CommandPaletteView', () => {
   describe('toggle', () => {
     describe('when an element is focused', () => {
       it('shows a list of all valid command descriptions, names, and keybindings for the previously focused element', async () => {
-        const editor = await atom.workspace.open()
+        const editor = await atomium.workspace.open()
         editor.element.focus()
 
         // To assert pure item rendering logic, disable render-on-visible behavior by passing Infinity to constructor.
         const commandPalette = new CommandPaletteView(Infinity)
         await commandPalette.toggle()
 
-        const keyBindings = atom.keymaps.findKeyBindings({target: editor.element})
-        for (const item of atom.commands.findCommands({target: editor.element})) {
+        const keyBindings = atomium.keymaps.findKeyBindings({target: editor.element})
+        for (const item of atomium.commands.findCommands({target: editor.element})) {
           const {name, description, displayName, tags} = item
           const eventLi = workspaceElement.querySelector(`[data-event-name='${name}']`)
           const displayNameLine = eventLi.querySelector('.primary-line')
@@ -63,8 +63,8 @@ describe('CommandPaletteView', () => {
 
     describe('when no element has focus', () => {
       it('uses the root view as the element to display and dispatch events to', async () => {
-        const findCommandsSpy = sandbox.spy(atom.commands, 'findCommands')
-        const findKeyBindingsSpy = sandbox.spy(atom.keymaps, 'findKeyBindings')
+        const findCommandsSpy = sandbox.spy(atomium.commands, 'findCommands')
+        const findKeyBindingsSpy = sandbox.spy(atomium.keymaps, 'findKeyBindings')
 
         document.activeElement.blur()
         const commandPalette = new CommandPaletteView()
@@ -77,8 +77,8 @@ describe('CommandPaletteView', () => {
 
     describe('when document.body has focus', () => {
       it('uses the root view as the element to display and dispatch events to', async () => {
-        const findCommandsSpy = sandbox.spy(atom.commands, 'findCommands')
-        const findKeyBindingsSpy = sandbox.spy(atom.keymaps, 'findKeyBindings')
+        const findCommandsSpy = sandbox.spy(atomium.commands, 'findCommands')
+        const findKeyBindingsSpy = sandbox.spy(atomium.keymaps, 'findKeyBindings')
 
         document.body.focus()
         const commandPalette = new CommandPaletteView()
@@ -119,28 +119,28 @@ describe('CommandPaletteView', () => {
     })
 
     it('hides the command palette and focuses the previously active element if the palette was already open', async () => {
-      const editor = await atom.workspace.open()
+      const editor = await atomium.workspace.open()
       const commandPalette = new CommandPaletteView()
-      assert.equal(document.activeElement.closest('atom-text-editor'), editor.element)
+      assert.equal(document.activeElement.closest('atomium-text-editor'), editor.element)
       assert.equal(commandPalette.selectListView.element.offsetHeight, 0)
       await commandPalette.toggle()
-      assert.notEqual(document.activeElement.closest('atom-text-editor'), editor.element)
+      assert.notEqual(document.activeElement.closest('atomium-text-editor'), editor.element)
       assert.notEqual(commandPalette.selectListView.element.offsetHeight, 0)
       await commandPalette.toggle()
       assert.equal(commandPalette.selectListView.element.offsetHeight, 0)
-      assert.equal(document.activeElement.closest('atom-text-editor'), editor.element)
+      assert.equal(document.activeElement.closest('atomium-text-editor'), editor.element)
       await commandPalette.toggle()
-      assert.notEqual(document.activeElement.closest('atom-text-editor'), editor.element)
+      assert.notEqual(document.activeElement.closest('atomium-text-editor'), editor.element)
       assert.notEqual(commandPalette.selectListView.element.offsetHeight, 0)
       commandPalette.selectListView.cancelSelection()
-      assert.equal(document.activeElement.closest('atom-text-editor'), editor.element)
+      assert.equal(document.activeElement.closest('atomium-text-editor'), editor.element)
       assert.equal(commandPalette.selectListView.element.offsetHeight, 0)
     })
   })
 
   describe('hidden commands', () => {
     it('does not show commands that are marked as `hiddenInCommandPalette` by default, then *only* shows those commands when showHiddenCommands is invoked', async () => {
-      const commandsDisposable = atom.commands.add('*', 'foo:hidden-in-command-palette', {
+      const commandsDisposable = atomium.commands.add('*', 'foo:hidden-in-command-palette', {
         hiddenInCommandPalette: true,
         didDispatch () {}
       })
@@ -158,7 +158,7 @@ describe('CommandPaletteView', () => {
 
   describe('when selecting a command', () => {
     it('hides the palette, then focuses the previously focused element and dispatches the selected command on it', async () => {
-      const editor = await atom.workspace.open()
+      const editor = await atomium.workspace.open()
       editor.element.focus()
       const commandPalette = new CommandPaletteView()
       await commandPalette.toggle()
@@ -166,14 +166,14 @@ describe('CommandPaletteView', () => {
       await commandPalette.selectListView.selectNext()
       await commandPalette.selectListView.selectNext()
       let hasDispatchedCommand = false
-      atom.commands.add(
+      atomium.commands.add(
         editor.element,
         commandPalette.selectListView.getSelectedItem().name,
         () => { hasDispatchedCommand = true }
       )
       commandPalette.selectListView.confirmSelection()
       assert(hasDispatchedCommand)
-      assert.equal(document.activeElement.closest('atom-text-editor'), editor.element)
+      assert.equal(document.activeElement.closest('atomium-text-editor'), editor.element)
       assert.equal(commandPalette.selectListView.element.offsetHeight, 0)
     })
   })
@@ -212,8 +212,8 @@ describe('CommandPaletteView', () => {
       assert.equal(matches[1].textContent, 'About')
     })
 
-    describe('in atom >= 1.21, where object command listeners are supported', () => {
-      if (semver.lt(atom.getVersion(), '1.21.0')) {
+    describe('in atomium >= 1.21, where object command listeners are supported', () => {
+      if (semver.lt(atomium.getVersion(), '1.21.0')) {
         // only function listeners are supported, so the `add` method below will fail
         return
       }
@@ -228,7 +228,7 @@ describe('CommandPaletteView', () => {
       })
 
       it('highlights partial matches in the description', async () => {
-        disposable.add(atom.commands.add('*', 'foo:with-description', {
+        disposable.add(atomium.commands.add('*', 'foo:with-description', {
           displayName: 'A Custom Display Name',
           description: 'Awesome description here',
           didDispatch () {}
@@ -247,7 +247,7 @@ describe('CommandPaletteView', () => {
       })
 
       it('highlights partial matches in the tags', async () => {
-        disposable.add(atom.commands.add('*', 'foo:with-tags', {
+        disposable.add(atomium.commands.add('*', 'foo:with-tags', {
           displayName: 'A Custom Display Name',
           tags: ['bar', 'baz'],
           didDispatch () {}

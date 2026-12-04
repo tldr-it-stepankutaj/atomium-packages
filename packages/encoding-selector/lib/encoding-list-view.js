@@ -25,7 +25,7 @@ class EncodingListView {
         if (encoding.id === 'detect') {
           this.detectEncoding()
         } else {
-          atom.workspace.getActiveTextEditor().setEncoding(encoding.id)
+          atomium.workspace.getActiveTextEditor().setEncoding(encoding.id)
         }
       },
       didCancelSelection: () => {
@@ -55,7 +55,7 @@ class EncodingListView {
   attach () {
     this.previouslyFocusedElement = document.activeElement
     if (this.panel == null) {
-      this.panel = atom.workspace.addModalPanel({item: this.selectListView})
+      this.panel = atomium.workspace.addModalPanel({item: this.selectListView})
     }
     this.selectListView.focus()
     this.selectListView.reset()
@@ -64,8 +64,8 @@ class EncodingListView {
   async toggle () {
     if (this.panel != null) {
       this.cancel()
-    } else if (atom.workspace.getActiveTextEditor()) {
-      const editor = atom.workspace.getActiveTextEditor()
+    } else if (atomium.workspace.getActiveTextEditor()) {
+      const editor = atomium.workspace.getActiveTextEditor()
       this.currentEncoding = editor.getEncoding()
       const encodingItems = []
 
@@ -83,7 +83,7 @@ class EncodingListView {
   }
 
   detectEncoding () {
-    const editor = atom.workspace.getActiveTextEditor()
+    const editor = atomium.workspace.getActiveTextEditor()
     const filePath = editor.getPath()
     if (fs.existsSync(filePath)) {
       fs.readFile(filePath, (error, buffer) => {

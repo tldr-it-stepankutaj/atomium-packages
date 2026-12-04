@@ -18,7 +18,7 @@ module.exports =
   constructor(initialPath, {onCopy}) {
     super({
       prompt: 'Enter the new path for the duplicate.',
-      initialPath: atom.project.relativize(initialPath),
+      initialPath: atomium.project.relativize(initialPath),
       select: true,
       iconClass: 'icon-arrow-right'
     });
@@ -29,7 +29,7 @@ module.exports =
   onConfirm(newPath) {
     newPath = newPath.replace(/\s+$/, ''); // Remove trailing whitespace
     if (!path.isAbsolute(newPath)) {
-      const [rootPath] = Array.from(atom.project.relativizePath(this.initialPath));
+      const [rootPath] = Array.from(atomium.project.relativizePath(this.initialPath));
       newPath = path.join(rootPath, newPath);
       if (!newPath) { return; }
     }
@@ -44,7 +44,7 @@ module.exports =
       return;
     }
 
-    let activeEditor = atom.workspace.getActiveTextEditor();
+    let activeEditor = atomium.workspace.getActiveTextEditor();
     if ((activeEditor != null ? activeEditor.getPath() : undefined) !== this.initialPath) { activeEditor = null; }
     try {
       let repo;
@@ -58,7 +58,7 @@ module.exports =
           if (typeof this.onCopy === 'function') {
             this.onCopy({initialPath: this.initialPath, newPath});
           }
-          return atom.workspace.open(newPath, {
+          return atomium.workspace.open(newPath, {
             activatePane: true,
             initialLine: (activeEditor != null ? activeEditor.getLastCursor().getBufferRow() : undefined),
             initialColumn: (activeEditor != null ? activeEditor.getLastCursor().getBufferColumn() : undefined)

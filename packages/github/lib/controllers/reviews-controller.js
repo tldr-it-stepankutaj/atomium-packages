@@ -62,7 +62,7 @@ export class BareReviewsController extends React.Component {
     number: PropTypes.number.isRequired,
     workdir: PropTypes.string.isRequired,
 
-    // Atom environment
+    // Atomium environment
     workspace: PropTypes.object.isRequired,
     config: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,

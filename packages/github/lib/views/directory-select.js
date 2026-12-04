@@ -13,7 +13,7 @@ export default class DirectorySelect extends React.Component {
     showOpenDialog: PropTypes.func,
     tabGroup: PropTypes.object.isRequired,
 
-    // Atom environment
+    // Atomium environment
     currentWindow: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,
   }

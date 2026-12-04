@@ -29,7 +29,7 @@ describe('Reporter', () => {
     });
     requests = [];
     mockActivePackages = [];
-    spyOn(atom.packages, 'getActivePackages').andCallFake(
+    spyOn(atomium.packages, 'getActivePackages').andCallFake(
       () => mockActivePackages
     );
 
@@ -45,7 +45,7 @@ describe('Reporter', () => {
   });
 
   describe('.reportUncaughtException(error)', () => {
-    it('posts errors originated inside Atom Core to BugSnag', () => {
+    it('posts errors originated inside Atomium Core to BugSnag', () => {
       const repositoryRootPath = path.join(__dirname, '..');
       reporter = new Reporter({
         request: (url, options) =>
@@ -69,14 +69,14 @@ describe('Reporter', () => {
       expect(request.url).toBe('https://notify.bugsnag.com');
       expect(request.headers.get('Content-Type')).toBe('application/json');
       let body = JSON.parse(request.body);
-      // Delete `inProject` field because tests may fail when run as part of Atom core
+      // Delete `inProject` field because tests may fail when run as part of Atomium core
       // (i.e. when this test file will be located under `node_modules/exception-reporting/spec`)
       delete body.events[0].exceptions[0].stacktrace[0].inProject;
 
       expect(body).toEqual({
         apiKey: Reporter.API_KEY,
         notifier: {
-          name: 'Atom',
+          name: 'Atomium',
           version: Reporter.LIB_VERSION,
           url: 'https://www.atomium.app'
         },
@@ -102,8 +102,8 @@ describe('Reporter', () => {
             severity: 'error',
             user: {},
             app: {
-              version: atom.getVersion(),
-              releaseStage: getReleaseChannel(atom.getVersion())
+              version: atomium.getVersion(),
+              releaseStage: getReleaseChannel(atomium.getVersion())
             },
             device: {
               osVersion: osVersion
@@ -113,7 +113,7 @@ describe('Reporter', () => {
       });
     });
 
-    it('posts errors originated outside Atom Core to BugSnag', () => {
+    it('posts errors originated outside Atomium Core to BugSnag', () => {
       fs.getHomeDirectory = () => path.join(__dirname, '..', '..');
 
       let error = new Error();
@@ -130,14 +130,14 @@ describe('Reporter', () => {
       expect(request.url).toBe('https://notify.bugsnag.com');
       expect(request.headers.get('Content-Type')).toBe('application/json');
       let body = JSON.parse(request.body);
-      // Delete `inProject` field because tests may fail when run as part of Atom core
+      // Delete `inProject` field because tests may fail when run as part of Atomium core
       // (i.e. when this test file will be located under `node_modules/exception-reporting/spec`)
       delete body.events[0].exceptions[0].stacktrace[0].inProject;
 
       expect(body).toEqual({
         apiKey: Reporter.API_KEY,
         notifier: {
-          name: 'Atom',
+          name: 'Atomium',
           version: Reporter.LIB_VERSION,
           url: 'https://www.atomium.app'
         },
@@ -163,8 +163,8 @@ describe('Reporter', () => {
             severity: 'error',
             user: {},
             app: {
-              version: atom.getVersion(),
-              releaseStage: getReleaseChannel(atom.getVersion())
+              version: atomium.getVersion(),
+              releaseStage: getReleaseChannel(atomium.getVersion())
             },
             device: {
               osVersion: osVersion
@@ -178,8 +178,8 @@ describe('Reporter', () => {
       let [error, notification] = [];
 
       beforeEach(() => {
-        atom.notifications.clear();
-        spyOn(atom.notifications, 'addInfo').andCallThrough();
+        atomium.notifications.clear();
+        spyOn(atomium.notifications, 'addInfo').andCallThrough();
 
         error = new Error();
         Error.captureStackTrace(error);
@@ -191,7 +191,7 @@ describe('Reporter', () => {
 
       it('posts a notification asking for consent', () => {
         reporter.reportUncaughtException(error);
-        expect(atom.notifications.addInfo).toHaveBeenCalled();
+        expect(atomium.notifications.addInfo).toHaveBeenCalled();
       });
 
       it('submits the error with the private metadata if the user consents', () => {
@@ -199,9 +199,9 @@ describe('Reporter', () => {
         reporter.reportUncaughtException(error);
         reporter.reportUncaughtException.reset();
 
-        notification = atom.notifications.getNotifications()[0];
+        notification = atomium.notifications.getNotifications()[0];
 
-        let notificationOptions = atom.notifications.addInfo.argsForCall[0][1];
+        let notificationOptions = atomium.notifications.addInfo.argsForCall[0][1];
         expect(notificationOptions.buttons[1].text).toMatch(/Yes/);
 
         notificationOptions.buttons[1].onDidClick();
@@ -219,9 +219,9 @@ describe('Reporter', () => {
         reporter.reportUncaughtException(error);
         reporter.reportUncaughtException.reset();
 
-        notification = atom.notifications.getNotifications()[0];
+        notification = atomium.notifications.getNotifications()[0];
 
-        let notificationOptions = atom.notifications.addInfo.argsForCall[0][1];
+        let notificationOptions = atomium.notifications.addInfo.argsForCall[0][1];
         expect(notificationOptions.buttons[0].text).toMatch(/No/);
 
         notificationOptions.buttons[0].onDidClick();
@@ -239,7 +239,7 @@ describe('Reporter', () => {
         reporter.reportUncaughtException(error);
         reporter.reportUncaughtException.reset();
 
-        notification = atom.notifications.getNotifications()[0];
+        notification = atomium.notifications.getNotifications()[0];
         notification.dismiss();
 
         expect(reporter.reportUncaughtException).toHaveBeenCalledWith(error);
@@ -250,35 +250,35 @@ describe('Reporter', () => {
       });
     });
 
-    it('treats packages located in atom.packages.getPackageDirPaths as user packages', () => {
+    it('treats packages located in atomium.packages.getPackageDirPaths as user packages', () => {
       mockActivePackages = [
         {
           name: 'user-1',
-          path: '/Users/user/.atom/packages/user-1',
+          path: '/Users/user/.atomium/packages/user-1',
           metadata: { version: '1.0.0' }
         },
         {
           name: 'user-2',
-          path: '/Users/user/.atom/packages/user-2',
+          path: '/Users/user/.atomium/packages/user-2',
           metadata: { version: '1.2.0' }
         },
         {
           name: 'bundled-1',
           path:
-            '/Applications/Atom.app/Contents/Resources/app.asar/node_modules/bundled-1',
+            '/Applications/Atomium.app/Contents/Resources/app.asar/node_modules/bundled-1',
           metadata: { version: '1.0.0' }
         },
         {
           name: 'bundled-2',
           path:
-            '/Applications/Atom.app/Contents/Resources/app.asar/node_modules/bundled-2',
+            '/Applications/Atomium.app/Contents/Resources/app.asar/node_modules/bundled-2',
           metadata: { version: '1.2.0' }
         }
       ];
 
-      const packageDirPaths = ['/Users/user/.atom/packages'];
+      const packageDirPaths = ['/Users/user/.atomium/packages'];
 
-      spyOn(atom.packages, 'getPackageDirPaths').andReturn(packageDirPaths);
+      spyOn(atomium.packages, 'getPackageDirPaths').andReturn(packageDirPaths);
 
       let error = new Error();
       Error.captureStackTrace(error);
@@ -336,14 +336,14 @@ describe('Reporter', () => {
       expect(request.url).toBe('https://notify.bugsnag.com');
       expect(request.headers.get('Content-Type')).toBe('application/json');
       let body = JSON.parse(request.body);
-      // Delete `inProject` field because tests may fail when run as part of Atom core
+      // Delete `inProject` field because tests may fail when run as part of Atomium core
       // (i.e. when this test file will be located under `node_modules/exception-reporting/spec`)
       delete body.events[0].exceptions[0].stacktrace[0].inProject;
 
       expect(body).toEqual({
         apiKey: Reporter.API_KEY,
         notifier: {
-          name: 'Atom',
+          name: 'Atomium',
           version: Reporter.LIB_VERSION,
           url: 'https://www.atomium.app'
         },
@@ -369,8 +369,8 @@ describe('Reporter', () => {
             severity: 'warning',
             user: {},
             app: {
-              version: atom.getVersion(),
-              releaseStage: getReleaseChannel(atom.getVersion())
+              version: atomium.getVersion(),
+              releaseStage: getReleaseChannel(atomium.getVersion())
             },
             device: {
               osVersion: osVersion
@@ -384,8 +384,8 @@ describe('Reporter', () => {
       let [error, notification] = [];
 
       beforeEach(() => {
-        atom.notifications.clear();
-        spyOn(atom.notifications, 'addInfo').andCallThrough();
+        atomium.notifications.clear();
+        spyOn(atomium.notifications, 'addInfo').andCallThrough();
 
         error = new Error();
         Error.captureStackTrace(error);
@@ -397,7 +397,7 @@ describe('Reporter', () => {
 
       it('posts a notification asking for consent', () => {
         reporter.reportFailedAssertion(error);
-        expect(atom.notifications.addInfo).toHaveBeenCalled();
+        expect(atomium.notifications.addInfo).toHaveBeenCalled();
       });
 
       it('submits the error with the private metadata if the user consents', () => {
@@ -405,9 +405,9 @@ describe('Reporter', () => {
         reporter.reportFailedAssertion(error);
         reporter.reportFailedAssertion.reset();
 
-        notification = atom.notifications.getNotifications()[0];
+        notification = atomium.notifications.getNotifications()[0];
 
-        let notificationOptions = atom.notifications.addInfo.argsForCall[0][1];
+        let notificationOptions = atomium.notifications.addInfo.argsForCall[0][1];
         expect(notificationOptions.buttons[1].text).toMatch(/Yes/);
 
         notificationOptions.buttons[1].onDidClick();
@@ -425,9 +425,9 @@ describe('Reporter', () => {
         reporter.reportFailedAssertion(error);
         reporter.reportFailedAssertion.reset();
 
-        notification = atom.notifications.getNotifications()[0];
+        notification = atomium.notifications.getNotifications()[0];
 
-        let notificationOptions = atom.notifications.addInfo.argsForCall[0][1];
+        let notificationOptions = atomium.notifications.addInfo.argsForCall[0][1];
         expect(notificationOptions.buttons[0].text).toMatch(/No/);
 
         notificationOptions.buttons[0].onDidClick();
@@ -445,7 +445,7 @@ describe('Reporter', () => {
         reporter.reportFailedAssertion(error);
         reporter.reportFailedAssertion.reset();
 
-        notification = atom.notifications.getNotifications()[0];
+        notification = atomium.notifications.getNotifications()[0];
         notification.dismiss();
 
         expect(reporter.reportFailedAssertion).toHaveBeenCalledWith(error);
@@ -467,11 +467,11 @@ describe('Reporter', () => {
         error.privateMetadataRequestName = 'foo';
 
         reporter.reportFailedAssertion(error);
-        expect(atom.notifications.addInfo).toHaveBeenCalled();
-        atom.notifications.addInfo.reset();
+        expect(atomium.notifications.addInfo).toHaveBeenCalled();
+        atomium.notifications.addInfo.reset();
 
         reporter.reportFailedAssertion(error);
-        expect(atom.notifications.addInfo).not.toHaveBeenCalled();
+        expect(atomium.notifications.addInfo).not.toHaveBeenCalled();
 
         let error2 = new Error();
         Error.captureStackTrace(error2);
@@ -480,39 +480,39 @@ describe('Reporter', () => {
         error2.privateMetadataRequestName = 'bar';
 
         reporter.reportFailedAssertion(error2);
-        expect(atom.notifications.addInfo).toHaveBeenCalled();
+        expect(atomium.notifications.addInfo).toHaveBeenCalled();
       });
     });
 
-    it('treats packages located in atom.packages.getPackageDirPaths as user packages', () => {
+    it('treats packages located in atomium.packages.getPackageDirPaths as user packages', () => {
       mockActivePackages = [
         {
           name: 'user-1',
-          path: '/Users/user/.atom/packages/user-1',
+          path: '/Users/user/.atomium/packages/user-1',
           metadata: { version: '1.0.0' }
         },
         {
           name: 'user-2',
-          path: '/Users/user/.atom/packages/user-2',
+          path: '/Users/user/.atomium/packages/user-2',
           metadata: { version: '1.2.0' }
         },
         {
           name: 'bundled-1',
           path:
-            '/Applications/Atom.app/Contents/Resources/app.asar/node_modules/bundled-1',
+            '/Applications/Atomium.app/Contents/Resources/app.asar/node_modules/bundled-1',
           metadata: { version: '1.0.0' }
         },
         {
           name: 'bundled-2',
           path:
-            '/Applications/Atom.app/Contents/Resources/app.asar/node_modules/bundled-2',
+            '/Applications/Atomium.app/Contents/Resources/app.asar/node_modules/bundled-2',
           metadata: { version: '1.2.0' }
         }
       ];
 
-      const packageDirPaths = ['/Users/user/.atom/packages'];
+      const packageDirPaths = ['/Users/user/.atomium/packages'];
 
-      spyOn(atom.packages, 'getPackageDirPaths').andReturn(packageDirPaths);
+      spyOn(atomium.packages, 'getPackageDirPaths').andReturn(packageDirPaths);
 
       let error = new Error();
       Error.captureStackTrace(error);

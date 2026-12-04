@@ -1,6 +1,6 @@
 /** @babel */
 
-import { CompositeDisposable, File } from 'atom';
+import { CompositeDisposable, File } from 'atomium';
 import humanize from 'humanize-plus';
 import SymbolsView from './symbols-view';
 import TagReader from './tag-reader';
@@ -85,7 +85,7 @@ export default class ProjectView extends SymbolsView {
       this.watchTagsFiles();
     };
 
-    for (const projectPath of Array.from(atom.project.getPaths())) {
+    for (const projectPath of Array.from(atomium.project.getPaths())) {
       const tagsFilePath = getTagsFile(projectPath);
       if (tagsFilePath) {
         const tagsFile = new File(tagsFilePath);

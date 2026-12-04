@@ -15,7 +15,7 @@ export class BareEmojiReactionsController extends React.Component {
       id: PropTypes.string.isRequired,
     }).isRequired,
 
-    // Atom environment
+    // Atomium environment
     tooltips: PropTypes.object.isRequired,
 
     // Action methods

@@ -1,5 +1,4 @@
 // @ts-nocheck
-'use babel';
 /** @jsx etch.dom */
 
 import etch from 'etch';
@@ -128,17 +127,17 @@ export default class ConsentView {
   }
 
   consent() {
-    atom.config.set('core.telemetryConsent', 'limited');
-    atom.workspace.closeActivePaneItemOrEmptyPaneOrWindow();
+    atomium.config.set('core.telemetryConsent', 'limited');
+    atomium.workspace.closeActivePaneItemOrEmptyPaneOrWindow();
   }
 
   decline() {
-    atom.config.set('core.telemetryConsent', 'no');
-    atom.workspace.closeActivePaneItemOrEmptyPaneOrWindow();
+    atomium.config.set('core.telemetryConsent', 'no');
+    atomium.workspace.closeActivePaneItemOrEmptyPaneOrWindow();
   }
 
   openMetricsPackage() {
-    atom.workspace.open('atom://config/packages/metrics');
+    atomium.workspace.open('atomium://config/packages/metrics');
   }
 
   getTitle() {

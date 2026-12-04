@@ -5,8 +5,8 @@ const {Menu, MenuItem} = remote;
 
 import {autobind} from '../helpers';
 import {OURS, BASE, THEIRS} from '../models/conflicts/source';
-import Decoration from '../atom/decoration';
-import Octicon from '../atom/octicon';
+import Decoration from '../atomium/decoration';
+import Octicon from '../atomium/octicon';
 
 export default class ConflictController extends React.Component {
   static propTypes = {

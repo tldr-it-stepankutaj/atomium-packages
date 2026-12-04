@@ -4,7 +4,7 @@ import moment from 'moment';
 import cx from 'classnames';
 import {emojify} from 'node-emoji';
 
-import Commands, {Command} from '../atom/commands';
+import Commands, {Command} from '../atomium/commands';
 import RefHolder from '../models/ref-holder';
 
 import CommitView from './commit-view';
@@ -129,7 +129,7 @@ export default class RecentCommitsView extends React.Component {
     isLoading: PropTypes.bool.isRequired,
     selectedCommitSha: PropTypes.string.isRequired,
 
-    // Atom environment
+    // Atomium environment
     clipboard: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,
 

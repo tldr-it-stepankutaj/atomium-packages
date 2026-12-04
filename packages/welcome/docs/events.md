@@ -39,4 +39,4 @@ Currently the Welcome package does not log any timing events.
   | ----- | --------------------- |
   | `ea`  | link that was clicked |
 
-(There are many potential values for the `ea` param, e.g: `clicked-welcome-atom-docs-link`,`clicked-welcome-atom-org-link`, `clicked-project-cta`, `clicked-init-script-cta`, ...).
+(There are many potential values for the `ea` param, e.g: `clicked-welcome-atomium-docs-link`,`clicked-welcome-atomium-org-link`, `clicked-project-cta`, `clicked-init-script-cta`, ...).

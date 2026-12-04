@@ -3,10 +3,14 @@
   "version": "1.0.0",
   "main": "./lib/main",
   "description": "Display information about the current editor such as cursor position, file path, grammar, current branch, ahead/behind commits counts, and line diff count.",
-  "repository": "https://github.com/atom/status-bar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/status-bar"
+  },
   "license": "MIT",
   "engines": {
-    "atom": "*"
+    "atomium": "*"
   },
   "dependencies": {
     "fs-plus": "^3.0.1",

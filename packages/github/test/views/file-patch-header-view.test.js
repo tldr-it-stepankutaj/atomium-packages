@@ -12,14 +12,14 @@ import IssueishDetailItem from '../../lib/items/issueish-detail-item';
 
 describe('FilePatchHeaderView', function() {
   const relPath = path.join('dir', 'a.txt');
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(overrideProps = {}) {
@@ -34,7 +34,7 @@ describe('FilePatchHeaderView', function() {
         hasUndoHistory={false}
         hasMultipleFileSelections={false}
 
-        tooltips={atomEnv.tooltips}
+        tooltips={atomiumEnv.tooltips}
 
         undoLastDiscard={() => {}}
         diveIntoMirrorPatch={() => {}}

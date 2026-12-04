@@ -48,13 +48,13 @@ describe "SettingsPanel", ->
               {value: 'one', description: 'One'}
               'Two'
             ]
-      atom.config.setSchema("foo", config)
-      atom.config.setDefaults("foo", gong: 'gong')
-      expect(_.size(atom.config.get('foo'))).toBe 7
+      atomium.config.setSchema("foo", config)
+      atomium.config.setDefaults("foo", gong: 'gong')
+      expect(_.size(atomium.config.get('foo'))).toBe 7
       settingsPanel = new SettingsPanel({namespace: "foo", includeTitle: false})
 
     it "sorts settings by order and then alphabetically by the key", ->
-      settings = atom.config.get('foo')
+      settings = atomium.config.get('foo')
       expect(_.size(settings)).toBe 7
       sortedSettings = settingsPanel.sortSettings("foo", settings)
       expect(sortedSettings[0]).toBe 'zing'
@@ -119,9 +119,9 @@ describe "SettingsPanel", ->
               'Two'
               'Three'
             ]
-      atom.config.setSchema("foo", config)
-      atom.config.setDefaults("foo", gong: 'gong')
-      expect(_.size(atom.config.get('foo'))).toBe 5
+      atomium.config.setSchema("foo", config)
+      atomium.config.setDefaults("foo", gong: 'gong')
+      expect(_.size(atomium.config.get('foo'))).toBe 5
       settingsPanel = new SettingsPanel({namespace: "foo", includeTitle: false})
 
     it 'ensures default stays default', ->
@@ -135,18 +135,18 @@ describe "SettingsPanel", ->
       expect(settingsPanel.isDefault('foo.haz')).toBe true
       settingsPanel.set('foo.haz', 'newhaz')
       expect(settingsPanel.isDefault('foo.haz')).toBe false
-      expect(atom.config.get('foo.haz')).toBe 'newhaz'
+      expect(atomium.config.get('foo.haz')).toBe 'newhaz'
 
     it 'has a tooltip showing the default value', ->
       hazEditor = settingsPanel.element.querySelector('[id="foo.haz"]')
-      tooltips = atom.tooltips.findTooltips(hazEditor)
+      tooltips = atomium.tooltips.findTooltips(hazEditor)
       expect(tooltips).toHaveLength 1
       title = tooltips[0].options.title
       expect(title).toBe "Default: haz"
 
     it 'has a tooltip showing the description of the default value', ->
       quxEditor = settingsPanel.element.querySelector('[id="foo.qux"]')
-      tooltips = atom.tooltips.findTooltips(quxEditor)
+      tooltips = atomium.tooltips.findTooltips(quxEditor)
       expect(tooltips).toHaveLength 1
       title = tooltips[0].options.title
       expect(title).toBe "Default: Alice"
@@ -178,8 +178,8 @@ describe "SettingsPanel", ->
             '.source.python':
               default: 4
 
-        atom.config.setScopedDefaultsFromSchema('editor.tabLength', schema)
-        expect(atom.config.get('editor.tabLength')).toBe(2)
+        atomium.config.setScopedDefaultsFromSchema('editor.tabLength', schema)
+        expect(atomium.config.get('editor.tabLength')).toBe(2)
 
       it 'displays the scoped default', ->
         settingsPanel = new SettingsPanel({namespace: "editor", includeTitle: false, scopeName: '.source.python'})
@@ -188,7 +188,7 @@ describe "SettingsPanel", ->
         expect(tabLengthEditor.getModel().getPlaceholderText()).toBe('Default: 4')
 
       it 'allows the scoped setting to be changed to its normal default if the unscoped value is different', ->
-        atom.config.set('editor.tabLength', 8)
+        atomium.config.set('editor.tabLength', 8)
 
         settingsPanel = new SettingsPanel({namespace: "editor", includeTitle: false, scopeName: '.source.js'})
         tabLengthEditor = settingsPanel.element.querySelector('[id="editor.tabLength"]')
@@ -198,7 +198,7 @@ describe "SettingsPanel", ->
         # This is the unscoped default, but it differs from the current unscoped value
         settingsPanel.set('editor.tabLength', 2)
         expect(tabLengthEditor.getModel().getText()).toBe('2')
-        expect(atom.config.get('editor.tabLength', {scope: ['source.js']})).toBe(2)
+        expect(atomium.config.get('editor.tabLength', {scope: ['source.js']})).toBe(2)
 
       it 'allows the scoped setting to be changed to the unscoped default if it is different', ->
         settingsPanel = new SettingsPanel({namespace: "editor", includeTitle: false, scopeName: '.source.python'})
@@ -209,7 +209,7 @@ describe "SettingsPanel", ->
         # This is the unscoped default, but it differs from the scoped default
         settingsPanel.set('editor.tabLength', 2)
         expect(tabLengthEditor.getModel().getText()).toBe('2')
-        expect(atom.config.get('editor.tabLength', {scope: ['source.python']})).toBe(2)
+        expect(atomium.config.get('editor.tabLength', {scope: ['source.python']})).toBe(2)
 
   describe 'grouped settings', ->
     beforeEach ->
@@ -238,8 +238,8 @@ describe "SettingsPanel", ->
           zing:
             type: 'string'
             default: ''
-      atom.config.setSchema('foo', config)
-      expect(_.size(atom.config.get('foo'))).toBe 3
+      atomium.config.setSchema('foo', config)
+      expect(_.size(atomium.config.get('foo'))).toBe 3
       settingsPanel = new SettingsPanel({namespace: 'foo', includeTitle: false})
 
     it 'ensures that only grouped settings have a group title', ->
@@ -299,7 +299,7 @@ describe "SettingsPanel", ->
             type: 'array'
             default: []
 
-      atom.config.setSchema('foo', config)
+      atomium.config.setSchema('foo', config)
       settingsPanel = new SettingsPanel({namespace: 'foo', includeTitle: false})
 
     it 'prevents setting a value below the minimum', ->
@@ -338,7 +338,7 @@ describe "SettingsPanel", ->
 
     it 'allows setting a valid scoped value', ->
       settingsPanel = new SettingsPanel({namespace: 'foo', includeTitle: false, scopeName: 'source.js'})
-      minMaxEditor = settingsPanel.element.querySelector('atom-text-editor')
+      minMaxEditor = settingsPanel.element.querySelector('atomium-text-editor')
       minMaxEditor.getModel().setText('15')
       advanceClock(minMaxEditor.getModel().getBuffer().getStoppedChangingDelay())
       expect(minMaxEditor.getModel().getText()).toBe '15'
@@ -348,34 +348,34 @@ describe "SettingsPanel", ->
         commaValueArrayEditor = settingsPanel.element.querySelector('[id="foo.commaValueArray"]')
         commaValueArrayEditor.getModel().setText('1, \\,, 2')
         advanceClock(commaValueArrayEditor.getModel().getBuffer().getStoppedChangingDelay())
-        expect(atom.config.get("foo.commaValueArray")).toEqual ['1', ',', '2']
+        expect(atomium.config.get("foo.commaValueArray")).toEqual ['1', ',', '2']
 
         commaValueArrayEditor.getModel().setText('1\\, 2')
         advanceClock(commaValueArrayEditor.getModel().getBuffer().getStoppedChangingDelay())
-        expect(atom.config.get('foo.commaValueArray')).toEqual ['1, 2']
+        expect(atomium.config.get('foo.commaValueArray')).toEqual ['1, 2']
 
         commaValueArrayEditor.getModel().setText('1\\,')
         advanceClock(commaValueArrayEditor.getModel().getBuffer().getStoppedChangingDelay())
-        expect(atom.config.get('foo.commaValueArray')).toEqual ['1,']
+        expect(atomium.config.get('foo.commaValueArray')).toEqual ['1,']
 
         commaValueArrayEditor.getModel().setText('\\, 2')
         advanceClock(commaValueArrayEditor.getModel().getBuffer().getStoppedChangingDelay())
-        expect(atom.config.get('foo.commaValueArray')).toEqual [', 2']
+        expect(atomium.config.get('foo.commaValueArray')).toEqual [', 2']
 
       it 'renders an escaped comma', ->
         commaValueArrayEditor = settingsPanel.element.querySelector('[id="foo.commaValueArray"]')
-        atom.config.set('foo.commaValueArray', ['3', ',', '4'])
+        atomium.config.set('foo.commaValueArray', ['3', ',', '4'])
         advanceClock(1000)
         expect(commaValueArrayEditor.getModel().getText()).toBe '3, \\,, 4'
 
-        atom.config.set('foo.commaValueArray', ['3, 4'])
+        atomium.config.set('foo.commaValueArray', ['3, 4'])
         advanceClock(1000)
         expect(commaValueArrayEditor.getModel().getText()).toBe '3\\, 4'
 
-        atom.config.set('foo.commaValueArray', ['3,'])
+        atomium.config.set('foo.commaValueArray', ['3,'])
         advanceClock(1000)
         expect(commaValueArrayEditor.getModel().getText()).toBe '3\\,'
 
-        atom.config.set('foo.commaValueArray', [', 4'])
+        atomium.config.set('foo.commaValueArray', [', 4'])
         advanceClock(1000)
         expect(commaValueArrayEditor.getModel().getText()).toBe '\\, 4'

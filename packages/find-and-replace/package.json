@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "license": "MIT",
   "activationCommands": {
-    "atom-workspace": [
+    "atomium-workspace": [
       "project-find:show",
       "project-find:toggle",
       "project-find:show-in-current-directory",
@@ -26,9 +26,13 @@
       "find-and-replace:clear-history"
     ]
   },
-  "repository": "https://github.com/atom/find-and-replace",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/find-and-replace"
+  },
   "engines": {
-    "atom": "*"
+    "atomium": "*"
   },
   "dependencies": {
     "binary-search": "^1.3.3",
@@ -42,7 +46,7 @@
     "dedent": "^0.6.0"
   },
   "consumedServices": {
-    "atom.file-icons": {
+    "atomium.file-icons": {
       "versions": {
         "1.0.0": "consumeFileIcons"
       }
@@ -65,7 +69,7 @@
   },
   "providedServices": {
     "find-and-replace": {
-      "description": "Atom's bundled find-and-replace package",
+      "description": "Atomium's bundled find-and-replace package",
       "versions": {
         "0.0.1": "provideService"
       }

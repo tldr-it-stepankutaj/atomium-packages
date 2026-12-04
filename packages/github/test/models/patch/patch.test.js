@@ -1,4 +1,4 @@
-import {TextBuffer} from 'atom';
+import {TextBuffer} from 'atomium';
 
 import Patch from '../../../lib/models/patch/patch';
 import PatchBuffer from '../../../lib/models/patch/patch-buffer';

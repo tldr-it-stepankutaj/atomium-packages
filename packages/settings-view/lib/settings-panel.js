@@ -1,6 +1,6 @@
 /** @babel */
 
-import {CompositeDisposable, Disposable, TextEditor} from 'atom'
+import {CompositeDisposable, Disposable, TextEditor} from 'atomium'
 import _ from 'underscore-plus'
 import CollapsibleSectionPanel from './collapsible-section-panel'
 import {getSettingDescription} from './rich-description'
@@ -34,10 +34,10 @@ export default class SettingsPanel extends CollapsibleSectionPanel {
       namespace = 'editor'
       settings = {}
       for (const name of SCOPED_SETTINGS) {
-        settings[name] = atom.config.get(name, {scope: [this.options.scopeName]})
+        settings[name] = atomium.config.get(name, {scope: [this.options.scopeName]})
       }
     } else {
-      settings = atom.config.get(namespace)
+      settings = atomium.config.get(namespace)
     }
 
     this.element.appendChild(this.elementForSettings(namespace, settings))
@@ -110,7 +110,7 @@ export default class SettingsPanel extends CollapsibleSectionPanel {
         if (type === 'checkbox') {
           input.checked = value
         } else if (type === 'radio') {
-          input.checked = (value === this.parseValue(atom.config.getSchema(name).type, input.value))
+          input.checked = (value === this.parseValue(atomium.config.getSchema(name).type, input.value))
         } else {
           if (type === 'color') {
             if (value && value.toHexString && value.toHexString()) {
@@ -129,7 +129,7 @@ export default class SettingsPanel extends CollapsibleSectionPanel {
         if (type === 'checkbox') {
           value = input.checked
         } else if (type === 'radio') {
-          value = this.parseValue(atom.config.getSchema(name).type, value)
+          value = this.parseValue(atomium.config.getSchema(name).type, value)
         } else {
           value = this.parseValue(type, value)
         }
@@ -152,38 +152,38 @@ export default class SettingsPanel extends CollapsibleSectionPanel {
   }
 
   observe (name, callback) {
-    let params = {sources: [atom.config.getUserConfigPath()]}
+    let params = {sources: [atomium.config.getUserConfigPath()]}
     if (this.options.scopeName != null) {
       params.scope = [this.options.scopeName]
     }
-    this.disposables.add(atom.config.observe(name, params, callback))
+    this.disposables.add(atomium.config.observe(name, params, callback))
   }
 
   isDefault (name) {
-    let params = {sources: [atom.config.getUserConfigPath()]}
+    let params = {sources: [atomium.config.getUserConfigPath()]}
     if (this.options.scopeName != null) {
       params.scope = [this.options.scopeName]
     }
     let defaultValue = this.getDefault(name)
-    let value = atom.config.get(name, params)
+    let value = atomium.config.get(name, params)
     return (value == null) || (defaultValue === value)
   }
 
   getDefault (name) {
-    let params = {excludeSources: [atom.config.getUserConfigPath()]}
+    let params = {excludeSources: [atomium.config.getUserConfigPath()]}
     if (this.options.scopeName != null) {
       params.scope = [this.options.scopeName]
     }
 
-    let defaultValue = atom.config.get(name, params)
+    let defaultValue = atomium.config.get(name, params)
     if (this.options.scopeName != null) {
       // If the unscoped default is the same as the scoped default, check the actual config.cson
       // to make sure that there isn't a non-default value that is overriding the scoped value
       // For example: the default editor.tabLength is 2, but if someone sets it to 4
       // the above check still returns 2 and not 4 for a scoped editor.tabLength,
       // because it bypasses config.cson.
-      if (atom.config.get(name, {excludeSources: [atom.config.getUserConfigPath()]}) === defaultValue) {
-        defaultValue = atom.config.get(name)
+      if (atomium.config.get(name, {excludeSources: [atomium.config.getUserConfigPath()]}) === defaultValue) {
+        defaultValue = atomium.config.get(name)
       }
     }
     return defaultValue
@@ -192,13 +192,13 @@ export default class SettingsPanel extends CollapsibleSectionPanel {
   set (name, value) {
     if (this.options.scopeName) {
       if (value === undefined) {
-        atom.config.unset(name, {scopeSelector: this.options.scopeName})
+        atomium.config.unset(name, {scopeSelector: this.options.scopeName})
         return true
       } else {
-        return atom.config.set(name, value, {scopeSelector: this.options.scopeName})
+        return atomium.config.set(name, value, {scopeSelector: this.options.scopeName})
       }
     } else {
-      return atom.config.set(name, value)
+      return atomium.config.set(name, value)
     }
   }
 
@@ -233,7 +233,7 @@ export default class SettingsPanel extends CollapsibleSectionPanel {
   }
 
   bindEditors () {
-    const disposables = Array.from(this.element.querySelectorAll('atom-text-editor')).map((editorElement) => {
+    const disposables = Array.from(this.element.querySelectorAll('atomium-text-editor')).map((editorElement) => {
       let editor = editorElement.getModel()
       let name = editorElement.id
       let type = editorElement.getAttribute('type')
@@ -266,7 +266,7 @@ export default class SettingsPanel extends CollapsibleSectionPanel {
       })
 
       subscriptions.add(editor.onDidStopChanging(() => {
-        const {minimum, maximum} = atom.config.getSchema(name)
+        const {minimum, maximum} = atomium.config.getSchema(name)
         const value = this.parseValue(type, editor.getText())
         if (minimum != null && value < minimum) {
           this.set(name, minimum)
@@ -275,7 +275,7 @@ export default class SettingsPanel extends CollapsibleSectionPanel {
           this.set(name, maximum)
           this.setText(editor, name, type, maximum)
         } else if (!this.set(name, value)) {
-          this.setText(editor, name, type, atom.config.get(name))
+          this.setText(editor, name, type, atomium.config.get(name))
         }
       }))
 
@@ -286,14 +286,14 @@ export default class SettingsPanel extends CollapsibleSectionPanel {
   }
 
   bindTooltips () {
-    const disposables = Array.from(this.element.querySelectorAll('input[id], select[id], atom-text-editor[id]')).map((element) => {
-      const schema = atom.config.getSchema(element.id)
+    const disposables = Array.from(this.element.querySelectorAll('input[id], select[id], atomium-text-editor[id]')).map((element) => {
+      const schema = atomium.config.getSchema(element.id)
       let defaultValue = this.valueToString(this.getDefault(element.id))
       if (defaultValue != null) {
         if (schema.enum && _.findWhere(schema.enum, {value: defaultValue})) {
           defaultValue = _.findWhere(schema.enum, {value: defaultValue}).description
         }
-        return atom.tooltips.add(element, {
+        return atomium.tooltips.add(element, {
           title: `Default: ${defaultValue}`,
           delay: {show: 100},
           placement: 'auto left'
@@ -372,7 +372,7 @@ function sortSettings (namespace, settings) {
     .keys()
     .sortBy((name) => name)
     .sortBy((name) => {
-      const schema = atom.config.getSchema(`${namespace}.${name}`)
+      const schema = atomium.config.getSchema(`${namespace}.${name}`)
       return schema ? schema.order : null
     })
     .value()
@@ -400,7 +400,7 @@ function elementForSetting (namespace, name, value) {
   controls.classList.add('controls')
   controlGroup.appendChild(controls)
 
-  let schema = atom.config.getSchema(`${namespace}.${name}`)
+  let schema = atomium.config.getSchema(`${namespace}.${name}`)
   if (schema && schema.enum) {
     controls.appendChild(elementForOptions(namespace, name, value, {radio: schema.radio}))
   } else if (schema && schema.type === 'color') {
@@ -424,14 +424,14 @@ function getSettingTitle (keyPath, name) {
   if (name == null) {
     name = ''
   }
-  const schema = atom.config.getSchema(keyPath)
+  const schema = atomium.config.getSchema(keyPath)
   const title = schema != null ? schema.title : null
   return title || _.uncamelcase(name).split('.').map(_.capitalize).join(' ')
 }
 
 function elementForOptions (namespace, name, value, {radio = false}) {
   let keyPath = `${namespace}.${name}`
-  let schema = atom.config.getSchema(keyPath)
+  let schema = atomium.config.getSchema(keyPath)
   let options = (schema && schema.enum) ? schema.enum : []
 
   const fragment = document.createDocumentFragment()
@@ -588,7 +588,7 @@ function elementForObject (namespace, name, value) {
     return document.createDocumentFragment()
   } else {
     let keyPath = `${namespace}.${name}`
-    let schema = atom.config.getSchema(keyPath)
+    let schema = atomium.config.getSchema(keyPath)
     let isCollapsed = schema.collapsed === true
 
     const section = document.createElement('section')

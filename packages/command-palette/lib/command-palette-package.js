@@ -1,13 +1,13 @@
 /** @babel */
 
-import {CompositeDisposable} from 'atom'
+import {CompositeDisposable} from 'atomium'
 import CommandPaletteView from './command-palette-view'
 
 class CommandPalettePackage {
   activate () {
     this.commandPaletteView = new CommandPaletteView()
     this.disposables = new CompositeDisposable()
-    this.disposables.add(atom.commands.add('atom-workspace', {
+    this.disposables.add(atomium.commands.add('atomium-workspace', {
       'command-palette:toggle': () => {
         this.commandPaletteView.toggle()
       },
@@ -15,10 +15,10 @@ class CommandPalettePackage {
         this.commandPaletteView.show(true)
       }
     }))
-    this.disposables.add(atom.config.observe('command-palette.useAlternateScoring', (newValue) => {
+    this.disposables.add(atomium.config.observe('command-palette.useAlternateScoring', (newValue) => {
       this.commandPaletteView.update({useAlternateScoring: newValue})
     }))
-    this.disposables.add(atom.config.observe('command-palette.preserveLastSearch', (newValue) => {
+    this.disposables.add(atomium.config.observe('command-palette.preserveLastSearch', (newValue) => {
       this.commandPaletteView.update({preserveLastSearch: newValue})
     }))
     return this.commandPaletteView.show()

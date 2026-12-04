@@ -32,12 +32,12 @@ const isFilesystemCaseSensitive = function() {
 };
 
 const waitForPackageActivation = function() {
-  waitsForPromise(() => atom.packages.activatePackage('tree-view'));
-  return waitsForPromise(() => atom.packages.getActivePackage('tree-view').mainModule.treeViewOpenPromise);
+  waitsForPromise(() => atomium.packages.activatePackage('tree-view'));
+  return waitsForPromise(() => atomium.packages.getActivePackage('tree-view').mainModule.treeViewOpenPromise);
 };
 
 const waitForWorkspaceOpenEvent = causeFileToOpen => waitsFor(function(done) {
-  var disposable = atom.workspace.onDidOpen(function({item}) {
+  var disposable = atomium.workspace.onDidOpen(function({item}) {
     disposable.dispose();
     return done();
   });
@@ -64,24 +64,24 @@ describe("TreeView", function() {
   let findFileContainingText;
   let [treeView, path1, path2, root1, root2, sampleJs, sampleTxt, workspaceElement] = Array.from([]);
 
-  const selectEntry = pathToSelect => treeView.selectEntryForPath(atom.project.getDirectories()[0].resolve(pathToSelect));
+  const selectEntry = pathToSelect => treeView.selectEntryForPath(atomium.project.getDirectories()[0].resolve(pathToSelect));
 
   beforeEach(function() {
-    expect(atom.workspace.getLeftDock().getActivePaneItem()).toBeUndefined();
-    expect(atom.config.get('core.allowPendingPaneItems')).toBeTruthy();
+    expect(atomium.workspace.getLeftDock().getActivePaneItem()).toBeUndefined();
+    expect(atomium.config.get('core.allowPendingPaneItems')).toBeTruthy();
 
-    const fixturesPath = atom.project.getPaths()[0];
+    const fixturesPath = atomium.project.getPaths()[0];
     path1 = path.join(fixturesPath, "root-dir1");
     path2 = path.join(fixturesPath, "root-dir2");
-    atom.project.setPaths([path1, path2]);
+    atomium.project.setPaths([path1, path2]);
 
-    workspaceElement = atom.views.getView(atom.workspace);
+    workspaceElement = atomium.views.getView(atomium.workspace);
 
     waitForPackageActivation();
 
     return runs(function() {
-      const moduleInstance = atom.packages.getActivePackage('tree-view').mainModule.getTreeViewInstance();
-      treeView = atom.workspace.getLeftDock().getActivePaneItem();
+      const moduleInstance = atomium.packages.getActivePackage('tree-view').mainModule.getTreeViewInstance();
+      treeView = atomium.workspace.getLeftDock().getActivePaneItem();
       const files = treeView.element.querySelectorAll('.file');
       root1 = treeView.roots[0];
       root2 = treeView.roots[1];
@@ -93,7 +93,7 @@ describe("TreeView", function() {
 
   afterEach(function() {
     let treeViewOpenPromise;
-    if (treeViewOpenPromise = __guard__(atom.packages.getActivePackage('tree-view'), x => x.mainModule.treeViewOpenPromise)) {
+    if (treeViewOpenPromise = __guard__(atomium.packages.getActivePackage('tree-view'), x => x.mainModule.treeViewOpenPromise)) {
       return waitsForPromise(() => treeViewOpenPromise);
     }
   });
@@ -129,7 +129,7 @@ describe("TreeView", function() {
     it("makes the root folder non-draggable", () => expect(treeView.roots[0].hasAttribute('draggable')).toBe(false));
 
     return describe("when the project has no paths", function() {
-      beforeEach(() => atom.project.setPaths([]));
+      beforeEach(() => atomium.project.setPaths([]));
 
       it("displays a view to add projects", function() {
         expect(treeView.element.querySelector('#add-projects-view')).toExist();
@@ -142,20 +142,20 @@ describe("TreeView", function() {
         beforeEach(() => addProjectsButton = treeView.element.querySelector('#add-projects-view .btn-primary'));
 
         it("opens up a folder picker", function() {
-          spyOn(atom, 'pickFolder');
+          spyOn(atomium, 'pickFolder');
 
           addProjectsButton.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
 
-          return expect(atom.pickFolder).toHaveBeenCalled();
+          return expect(atomium.pickFolder).toHaveBeenCalled();
         });
 
         it("sets the project paths with whatever folders are chosen", function() {
           let done = false;
 
-          spyOn(atom.project, 'setPaths');
-          spyOn(atom, 'pickFolder').andCallFake(function(callback) {
+          spyOn(atomium.project, 'setPaths');
+          spyOn(atomium, 'pickFolder').andCallFake(function(callback) {
             callback([path1, path2]);
-            expect(atom.project.setPaths).toHaveBeenCalledWith([path1, path2]);
+            expect(atomium.project.setPaths).toHaveBeenCalledWith([path1, path2]);
             return done = true;
           });
 
@@ -167,10 +167,10 @@ describe("TreeView", function() {
         return it("does not attempt to set any project paths if the folder picker was cancelled", function() {
           let done = false;
 
-          spyOn(atom.project, 'setPaths');
-          spyOn(atom, 'pickFolder').andCallFake(function(callback) {
+          spyOn(atomium.project, 'setPaths');
+          spyOn(atomium, 'pickFolder').andCallFake(function(callback) {
             callback(null);
-            expect(atom.project.setPaths).not.toHaveBeenCalled();
+            expect(atomium.project.setPaths).not.toHaveBeenCalled();
             return done = true;
           });
 
@@ -188,7 +188,7 @@ describe("TreeView", function() {
         return it("opens a modal to choose an old project", function() {
           let done = false;
 
-          atom.commands.onDidDispatch(function(event) {
+          atomium.commands.onDidDispatch(function(event) {
             if (event.type === 'application:reopen-project') { return done = true; }
           });
 
@@ -202,14 +202,14 @@ describe("TreeView", function() {
         const filePath = path.join(os.tmpdir(), 'non-project-file.txt');
         fs.writeFileSync(filePath, 'test');
 
-        return waitsForPromise(() => atom.workspace.open(filePath));
+        return waitsForPromise(() => atomium.workspace.open(filePath));
       });
 
       it("does not reveal the active file", function() {
         const filePath = path.join(os.tmpdir(), 'non-project-file.txt');
         fs.writeFileSync(filePath, 'test');
 
-        waitsForPromise(() => atom.workspace.open(filePath));
+        waitsForPromise(() => atomium.workspace.open(filePath));
 
         waitsForPromise(() => treeView.revealActiveFile());
 
@@ -217,9 +217,9 @@ describe("TreeView", function() {
       });
 
       return describe("when the project is assigned a path", () => it("creates a root directory view", function() {
-        const projectPath = temp.mkdirSync('atom-project');
+        const projectPath = temp.mkdirSync('atomium-project');
 
-        atom.project.setPaths([projectPath]);
+        atomium.project.setPaths([projectPath]);
 
         expect(treeView.roots).toHaveLength(1);
         expect(fs.absolute(treeView.roots[0].getPath())).toBe(fs.absolute(projectPath));
@@ -234,7 +234,7 @@ describe("TreeView", function() {
     it("destroys the Tree View", function() {
       spyOn(treeView, 'destroy').andCallThrough();
 
-      waitsForPromise(() => atom.packages.deactivatePackage('tree-view'));
+      waitsForPromise(() => atomium.packages.deactivatePackage('tree-view'));
 
       return runs(() => expect(treeView.destroy).toHaveBeenCalled());
     });
@@ -245,14 +245,14 @@ describe("TreeView", function() {
       let opened = false;
 
       waitsForPromise(() => // First deactivate the package so that we can start from scratch
-      atom.packages.deactivatePackage('tree-view'));
+      atomium.packages.deactivatePackage('tree-view'));
 
-      runs(() => spyOn(atom.workspace, 'open').andReturn(new Promise(resolve => resolveOpenPromise = resolve)));
+      runs(() => spyOn(atomium.workspace, 'open').andReturn(new Promise(resolve => resolveOpenPromise = resolve)));
 
-      waitsForPromise(() => atom.packages.activatePackage('tree-view'));
+      waitsForPromise(() => atomium.packages.activatePackage('tree-view'));
 
       return runs(function() {
-        atom.packages.deactivatePackage('tree-view').then(() => expect(opened).toBe(true));
+        atomium.packages.deactivatePackage('tree-view').then(() => expect(opened).toBe(true));
 
         // Wait what should be a sufficient amount of time for Tree View
         // to deactivate if it wasn't waiting for the open promise
@@ -269,21 +269,21 @@ describe("TreeView", function() {
     beforeEach(() => jasmine.attachToDOM(workspaceElement));
 
     describe("when the tree view is visible", function() {
-      beforeEach(() => expect(atom.workspace.getLeftDock().isVisible()).toBe(true));
+      beforeEach(() => expect(atomium.workspace.getLeftDock().isVisible()).toBe(true));
 
       return it("hides the tree view", function() {
         workspaceElement.focus();
         waitsForPromise(() => treeView.toggle());
-        return runs(() => expect(atom.workspace.getLeftDock().isVisible()).toBe(false));
+        return runs(() => expect(atomium.workspace.getLeftDock().isVisible()).toBe(false));
       });
     });
 
     return describe("when the tree view is hidden", () => it("shows and focuses the tree view", function() {
-      atom.workspace.getLeftDock().hide();
-      expect(atom.workspace.getLeftDock().isVisible()).toBe(false);
+      atomium.workspace.getLeftDock().hide();
+      expect(atomium.workspace.getLeftDock().isVisible()).toBe(false);
       waitsForPromise(() => treeView.toggle());
       return runs(function() {
-        expect(atom.workspace.getLeftDock().isVisible()).toBe(true);
+        expect(atomium.workspace.getLeftDock().isVisible()).toBe(true);
         return expect(treeView.element).toHaveFocus();
       });
     }));
@@ -293,38 +293,38 @@ describe("TreeView", function() {
     beforeEach(() => jasmine.attachToDOM(workspaceElement));
 
     describe("when the tree view is hidden", () => it("shows and focuses the tree view", function() {
-      atom.workspace.getLeftDock().hide();
+      atomium.workspace.getLeftDock().hide();
       waitsForPromise(() => treeView.toggleFocus());
       return runs(function() {
-        expect(atom.workspace.getLeftDock().isVisible()).toBe(true);
+        expect(atomium.workspace.getLeftDock().isVisible()).toBe(true);
         return expect(treeView.element).toHaveFocus();
       });
     }));
 
     return describe("when the tree view is shown", function() {
       it("focuses the tree view", function() {
-        waitsForPromise(() => atom.workspace.open()); // When we call focus below, we want an editor to become focused
+        waitsForPromise(() => atomium.workspace.open()); // When we call focus below, we want an editor to become focused
 
         return runs(function() {
           workspaceElement.focus();
-          expect(atom.workspace.getLeftDock().isVisible()).toBe(true);
-          expect(atom.workspace.getLeftDock().isVisible()).toBe(true);
+          expect(atomium.workspace.getLeftDock().isVisible()).toBe(true);
+          expect(atomium.workspace.getLeftDock().isVisible()).toBe(true);
           waitsForPromise(() => treeView.toggleFocus());
           return runs(function() {
-            expect(atom.workspace.getLeftDock().isVisible()).toBe(true);
+            expect(atomium.workspace.getLeftDock().isVisible()).toBe(true);
             return expect(treeView.element).toHaveFocus();
           });
         });
       });
 
       return describe("when the tree view is focused", () => it("unfocuses the tree view", function() {
-        waitsForPromise(() => atom.workspace.open()); // When we call focus below, we want an editor to become focused
+        waitsForPromise(() => atomium.workspace.open()); // When we call focus below, we want an editor to become focused
 
         return runs(function() {
           treeView.focus();
-          expect(atom.workspace.getLeftDock().isVisible()).toBe(true);
+          expect(atomium.workspace.getLeftDock().isVisible()).toBe(true);
           treeView.toggleFocus();
-          expect(atom.workspace.getLeftDock().isVisible()).toBe(true);
+          expect(atomium.workspace.getLeftDock().isVisible()).toBe(true);
           return expect(treeView.element).not.toHaveFocus();
         });
       }));
@@ -332,15 +332,15 @@ describe("TreeView", function() {
   });
 
   describe("when the tree-view is destroyed", () => it("can correctly re-create the tree-view", function() {
-    treeView = atom.workspace.getLeftDock().getActivePaneItem();
+    treeView = atomium.workspace.getLeftDock().getActivePaneItem();
     const entryCountBeforeRecreatingView = treeView.element.getElementsByClassName('entry').length;
     treeView.roots[0].collapse();
     treeView.destroy();
 
-    waitForWorkspaceOpenEvent(() => atom.commands.dispatch(atom.views.getView(atom.workspace), 'tree-view:toggle'));
+    waitForWorkspaceOpenEvent(() => atomium.commands.dispatch(atomium.views.getView(atomium.workspace), 'tree-view:toggle'));
 
     return runs(function() {
-      const treeView2 = atom.workspace.getLeftDock().getActivePaneItem();
+      const treeView2 = atomium.workspace.getLeftDock().getActivePaneItem();
       treeView2.roots[0].expand();
       const entryCountAfterRecreatingView = treeView2.element.getElementsByClassName('entry').length;
       return expect(entryCountAfterRecreatingView).toBe(entryCountBeforeRecreatingView);
@@ -349,15 +349,15 @@ describe("TreeView", function() {
 
   describe("when tree-view:reveal-active-file is triggered", function() {
     beforeEach(function() {
-      atom.workspace.getLeftDock().hide();
+      atomium.workspace.getLeftDock().hide();
       return spyOn(treeView, 'focus');
     });
 
     describe("if the current file has a path", function() {
       describe("if the tree-view.focusOnReveal config option is true", () => it("shows and focuses the tree view and selects the file", function() {
-        atom.config.set("tree-view.focusOnReveal", true);
+        atomium.config.set("tree-view.focusOnReveal", true);
 
-        waitsForPromise(() => atom.workspace.open(path.join(path1, 'dir1', 'file1')));
+        waitsForPromise(() => atomium.workspace.open(path.join(path1, 'dir1', 'file1')));
 
         waitsForPromise(() => treeView.revealActiveFile());
 
@@ -368,7 +368,7 @@ describe("TreeView", function() {
 
         waitsForPromise(function() {
           treeView.focus.reset();
-          return atom.workspace.open(path.join(path2, 'dir3', 'file3'));
+          return atomium.workspace.open(path.join(path2, 'dir3', 'file3'));
         });
 
         waitsForPromise(() => treeView.revealActiveFile());
@@ -380,9 +380,9 @@ describe("TreeView", function() {
       }));
 
       describe("if the tree-view.focusOnReveal config option is false", () => it("shows the tree view and selects the file, but does not change the focus", function() {
-        atom.config.set("tree-view.focusOnReveal", false);
+        atomium.config.set("tree-view.focusOnReveal", false);
 
-        waitsForPromise(() => atom.workspace.open(path.join(path1, 'dir1', 'file1')));
+        waitsForPromise(() => atomium.workspace.open(path.join(path1, 'dir1', 'file1')));
 
         waitsForPromise(() => treeView.revealActiveFile());
 
@@ -393,7 +393,7 @@ describe("TreeView", function() {
 
         waitsForPromise(function() {
           treeView.focus.reset();
-          return atom.workspace.open(path.join(path2, 'dir3', 'file3'));
+          return atomium.workspace.open(path.join(path2, 'dir3', 'file3'));
         });
 
         waitsForPromise(() => treeView.revealActiveFile());
@@ -405,7 +405,7 @@ describe("TreeView", function() {
       }));
 
       return describe("if the file is located under collapsed folders", () => it("expands all the folders and selects the file", function() {
-        waitsForPromise(() => atom.workspace.open(path.join(path1, 'dir1', 'file1')));
+        waitsForPromise(() => atomium.workspace.open(path.join(path1, 'dir1', 'file1')));
 
         runs(function() {
           treeView.selectEntry(root1);
@@ -424,29 +424,29 @@ describe("TreeView", function() {
     });
 
     describe("if the current file has no path", () => it("shows and focuses the tree view, but does not attempt to select a specific file", function() {
-      waitsForPromise(() => atom.workspace.open());
+      waitsForPromise(() => atomium.workspace.open());
 
       runs(function() {
-        expect(atom.workspace.getCenter().getActivePaneItem().getPath()).toBeUndefined();
-        return expect(atom.workspace.getLeftDock().isVisible()).toBe(false);
+        expect(atomium.workspace.getCenter().getActivePaneItem().getPath()).toBeUndefined();
+        return expect(atomium.workspace.getLeftDock().isVisible()).toBe(false);
       });
 
       waitsForPromise(() => treeView.revealActiveFile());
 
       return runs(function() {
-        expect(atom.workspace.getLeftDock().isVisible()).toBe(true);
+        expect(atomium.workspace.getLeftDock().isVisible()).toBe(true);
         return expect(treeView.focus).toHaveBeenCalled();
       });
     }));
 
     describe("if there is no editor open", () => it("shows and focuses the tree view, but does not attempt to select a specific file", function() {
-      expect(atom.workspace.getCenter().getActivePaneItem()).toBeUndefined();
-      expect(atom.workspace.getLeftDock().isVisible()).toBe(false);
+      expect(atomium.workspace.getCenter().getActivePaneItem()).toBeUndefined();
+      expect(atomium.workspace.getLeftDock().isVisible()).toBe(false);
 
       waitsForPromise(() => treeView.revealActiveFile());
 
       return runs(function() {
-        expect(atom.workspace.getLeftDock().isVisible()).toBe(true);
+        expect(atomium.workspace.getLeftDock().isVisible()).toBe(true);
         return expect(treeView.focus).toHaveBeenCalled();
       });
     }));
@@ -462,14 +462,14 @@ describe("TreeView", function() {
           fs.writeFileSync(filepath, "doesn't matter");
         }
 
-        atom.project.setPaths([rootDirPath]);
+        atomium.project.setPaths([rootDirPath]);
         treeView.element.style.height = '100px';
         return jasmine.attachToDOM(workspaceElement);
       });
 
       return it('scrolls the selected file into the visible view', function() {
         // Open file at bottom
-        waitsForPromise(() => atom.workspace.open(path.join(rootDirPath, 'file-20.txt')));
+        waitsForPromise(() => atomium.workspace.open(path.join(rootDirPath, 'file-20.txt')));
         waitsForPromise(() => treeView.revealActiveFile());
         runs(function() {
           expect(treeView.scrollTop()).toBeGreaterThan(400);
@@ -480,7 +480,7 @@ describe("TreeView", function() {
           return (() => {
             const result = [];
             for (let i = 0, end = entries.length, asc = 0 <= end; asc ? i < end : i > end; asc ? i++ : i--) {
-              atom.commands.dispatch(treeView.element, 'core:move-up');
+              atomium.commands.dispatch(treeView.element, 'core:move-up');
               expect(treeView.element.scrollTop - scrollTop).toBeLessThan(entries[i].clientHeight);
               result.push(scrollTop = treeView.element.scrollTop);
             }
@@ -489,7 +489,7 @@ describe("TreeView", function() {
         });
 
         // Open file in the middle, should be centered in scroll
-        waitsForPromise(() => atom.workspace.open(path.join(rootDirPath, 'file-10.txt')));
+        waitsForPromise(() => atomium.workspace.open(path.join(rootDirPath, 'file-10.txt')));
         waitsForPromise(() => treeView.revealActiveFile());
         runs(function() {
           expect(treeView.scrollTop()).toBeLessThan(400);
@@ -497,7 +497,7 @@ describe("TreeView", function() {
         });
 
         // Open file at top
-        waitsForPromise(() => atom.workspace.open(path.join(rootDirPath, 'file-1.txt')));
+        waitsForPromise(() => atomium.workspace.open(path.join(rootDirPath, 'file-1.txt')));
         waitsForPromise(() => treeView.revealActiveFile());
         return runs(() => expect(treeView.scrollTop()).toEqual(0));
       });
@@ -505,16 +505,16 @@ describe("TreeView", function() {
   });
 
   describe("when tree-view:unfocus is triggered on the tree view", () => it("surrenders focus to the workspace but remains open", function() {
-    waitsForPromise(() => atom.workspace.open()); // When we trigger 'tree-view:unfocus' below, we want an editor to become focused
+    waitsForPromise(() => atomium.workspace.open()); // When we trigger 'tree-view:unfocus' below, we want an editor to become focused
 
     return runs(function() {
       jasmine.attachToDOM(workspaceElement);
       treeView.focus();
       expect(treeView.element).toHaveFocus();
-      atom.commands.dispatch(treeView.element, 'tree-view:unfocus');
-      expect(atom.workspace.getLeftDock().isVisible()).toBe(true);
+      atomium.commands.dispatch(treeView.element, 'tree-view:unfocus');
+      expect(atomium.workspace.getLeftDock().isVisible()).toBe(true);
       expect(treeView.element).not.toHaveFocus();
-      return expect(atom.workspace.getCenter().getActivePane().isActive()).toBe(true);
+      return expect(atomium.workspace.getCenter().getActivePane().isActive()).toBe(true);
     });
   }));
 
@@ -523,23 +523,23 @@ describe("TreeView", function() {
 
     beforeEach(function() {
       pathToSelect = path.join(treeView.roots[0].directory.path, 'dir1', 'file1');
-      relativizedPath = atom.project.relativize(pathToSelect);
-      return spyOn(atom.clipboard, 'write');
+      relativizedPath = atomium.project.relativize(pathToSelect);
+      return spyOn(atomium.clipboard, 'write');
     });
 
     describe("when tree-view:copy-full-path is triggered on the tree view", function() {
       it("copies the selected path to the clipboard", function() {
         treeView.selectedPath = pathToSelect;
-        atom.commands.dispatch(treeView.element, 'tree-view:copy-full-path');
-        return expect(atom.clipboard.write).toHaveBeenCalledWith(pathToSelect);
+        atomium.commands.dispatch(treeView.element, 'tree-view:copy-full-path');
+        return expect(atomium.clipboard.write).toHaveBeenCalledWith(pathToSelect);
       });
 
       return describe("when there is no selected path", function() {
         beforeEach(() => treeView.selectedPath = null);
 
         return it("does nothing", function() {
-          atom.commands.dispatch(treeView.element, 'tree-view:copy-full-path');
-          return expect(atom.clipboard.write).not.toHaveBeenCalled();
+          atomium.commands.dispatch(treeView.element, 'tree-view:copy-full-path');
+          return expect(atomium.clipboard.write).not.toHaveBeenCalled();
         });
       });
     });
@@ -547,16 +547,16 @@ describe("TreeView", function() {
     return describe("when tree-view:copy-project-path is triggered on the tree view", function() {
       it("copies the relativized selected path to the clipboard", function() {
         treeView.selectedPath = pathToSelect;
-        atom.commands.dispatch(treeView.element, 'tree-view:copy-project-path');
-        return expect(atom.clipboard.write).toHaveBeenCalledWith(relativizedPath);
+        atomium.commands.dispatch(treeView.element, 'tree-view:copy-project-path');
+        return expect(atomium.clipboard.write).toHaveBeenCalledWith(relativizedPath);
       });
 
       return describe("when there is no selected path", function() {
         beforeEach(() => treeView.selectedPath = null);
 
         return it("does nothing", function() {
-          atom.commands.dispatch(treeView.element, 'tree-view:copy-project-path');
-          return expect(atom.clipboard.write).not.toHaveBeenCalled();
+          atomium.commands.dispatch(treeView.element, 'tree-view:copy-project-path');
+          return expect(atomium.clipboard.write).not.toHaveBeenCalled();
         });
       });
     });
@@ -630,7 +630,7 @@ describe("TreeView", function() {
     // tests incorrect behavior that only manifested itself on the first
     // UI interaction after the package was activated.
     describe("when the file is permanent", function() {
-      beforeEach(() => waitForWorkspaceOpenEvent(() => atom.workspace.open('tree-view.js')));
+      beforeEach(() => waitForWorkspaceOpenEvent(() => atomium.workspace.open('tree-view.js')));
 
       return it("does not throw when the file is double clicked", function() {
         expect(function() {
@@ -639,24 +639,24 @@ describe("TreeView", function() {
 
         return waitsFor(() => // Ensure we don't move on to the next test until the promise spawned click event resolves.
         // (If it resolves in the middle of the next test we'll pollute that test).
-        !treeView.currentlyOpening.has(atom.workspace.getCenter().getActivePaneItem().getPath()));
+        !treeView.currentlyOpening.has(atomium.workspace.getCenter().getActivePaneItem().getPath()));
       });
     });
 
     return describe("when the file is pending", function() {
       let editor = null;
 
-      beforeEach(() => waitsForPromise(() => atom.workspace.open('tree-view.js', {pending: true}).then(o => editor = o)));
+      beforeEach(() => waitsForPromise(() => atomium.workspace.open('tree-view.js', {pending: true}).then(o => editor = o)));
 
       return it("marks the pending file as permanent", function() {
         runs(function() {
-          expect(atom.workspace.getCenter().getActivePane().getActiveItem()).toBe(editor);
-          expect(atom.workspace.getCenter().getActivePane().getPendingItem()).toBe(editor);
+          expect(atomium.workspace.getCenter().getActivePane().getActiveItem()).toBe(editor);
+          expect(atomium.workspace.getCenter().getActivePane().getPendingItem()).toBe(editor);
           sampleJs.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
           return sampleJs.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 2}));
         });
 
-        return waitsFor(() => atom.workspace.getCenter().getActivePane().getPendingItem() === null);
+        return waitsFor(() => atomium.workspace.getCenter().getActivePane().getPendingItem() === null);
       });
     });
   });
@@ -675,7 +675,7 @@ describe("TreeView", function() {
             return r = sampleJs.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
           });
 
-          return runs(() => activePaneItem = atom.workspace.getCenter().getActivePaneItem());
+          return runs(() => activePaneItem = atomium.workspace.getCenter().getActivePaneItem());
         });
 
         it("selects the file and retains focus on tree-view", function() {
@@ -684,15 +684,15 @@ describe("TreeView", function() {
         });
 
         return it("opens the file in a pending state", function() {
-          expect(activePaneItem.getPath()).toBe(atom.project.getDirectories()[0].resolve('tree-view.js'));
-          return expect(atom.workspace.getCenter().getActivePane().getPendingItem()).toEqual(activePaneItem);
+          expect(activePaneItem.getPath()).toBe(atomium.project.getDirectories()[0].resolve('tree-view.js'));
+          return expect(atomium.workspace.getCenter().getActivePane().getPendingItem()).toEqual(activePaneItem);
         });
       });
 
       describe("when core.allowPendingPaneItems is set to false", function() {
         beforeEach(function() {
-          atom.config.set('core.allowPendingPaneItems', false);
-          spyOn(atom.workspace, 'open');
+          atomium.config.set('core.allowPendingPaneItems', false);
+          spyOn(atomium.workspace, 'open');
 
           treeView.focus();
           return sampleJs.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
@@ -703,21 +703,21 @@ describe("TreeView", function() {
           return expect(treeView.element).toHaveFocus();
         });
 
-        return it("does not open the file", () => expect(atom.workspace.open).not.toHaveBeenCalled());
+        return it("does not open the file", () => expect(atomium.workspace.open).not.toHaveBeenCalled());
       });
 
       return describe("when it is immediately opened with `::openSelectedEntry` afterward", () => it("does not open a duplicate file", function() {
         // Fixes https://github.com/atom/atom/issues/11391
         let openedCount = 0;
-        const originalOpen = atom.workspace.open.bind(atom.workspace);
-        spyOn(atom.workspace, 'open').andCallFake((uri, options) => originalOpen(uri, options).then(() => openedCount++));
+        const originalOpen = atomium.workspace.open.bind(atomium.workspace);
+        spyOn(atomium.workspace, 'open').andCallFake((uri, options) => originalOpen(uri, options).then(() => openedCount++));
 
         sampleJs.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
         treeView.openSelectedEntry();
 
         waitsFor('open to be called twice', () => openedCount === 2);
 
-        return runs(() => expect(atom.workspace.getCenter().getActivePane().getItems().length).toBe(1));
+        return runs(() => expect(atomium.workspace.getCenter().getActivePane().getItems().length).toBe(1));
       }));
     });
 
@@ -735,24 +735,24 @@ describe("TreeView", function() {
         waitsFor("next tick to avoid race condition", done => setImmediate(done));
 
         return runs(function() {
-          activePaneItem = atom.workspace.getCenter().getActivePaneItem();
-          expect(activePaneItem.getPath()).toBe(atom.project.getDirectories()[0].resolve('tree-view.js'));
-          return expect(atom.views.getView(activePaneItem)).toHaveFocus();
+          activePaneItem = atomium.workspace.getCenter().getActivePaneItem();
+          expect(activePaneItem.getPath()).toBe(atomium.project.getDirectories()[0].resolve('tree-view.js'));
+          return expect(atomium.views.getView(activePaneItem)).toHaveFocus();
         });
       });
 
       return it("does not open a duplicate file", function() {
         // Fixes https://github.com/atom/atom/issues/11391
         let openedCount = 0;
-        const originalOpen = atom.workspace.open.bind(atom.workspace);
-        spyOn(atom.workspace, 'open').andCallFake((uri, options) => originalOpen(uri, options).then(() => openedCount++));
+        const originalOpen = atomium.workspace.open.bind(atomium.workspace);
+        spyOn(atomium.workspace, 'open').andCallFake((uri, options) => originalOpen(uri, options).then(() => openedCount++));
 
         sampleJs.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
         sampleJs.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 2}));
 
         waitsFor('open to be called twice', () => openedCount === 2);
 
-        return runs(() => expect(atom.workspace.getCenter().getActivePane().getItems().length).toBe(1));
+        return runs(() => expect(atomium.workspace.getCenter().getActivePane().getItems().length).toBe(1));
       });
     });
   });
@@ -835,7 +835,7 @@ describe("TreeView", function() {
     it("selects the entry with that path in the tree view if it is visible", function() {
       waitForWorkspaceOpenEvent(() => sampleJs.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
-      waitsForPromise(() => atom.workspace.open(atom.project.getDirectories()[0].resolve('tree-view.txt')));
+      waitsForPromise(() => atomium.workspace.open(atomium.project.getDirectories()[0].resolve('tree-view.txt')));
 
       return runs(function() {
         expect(sampleTxt).toHaveClass('selected');
@@ -844,7 +844,7 @@ describe("TreeView", function() {
     });
 
     it("selects the path's parent dir if its entry is not visible", function() {
-      waitsForPromise(() => atom.workspace.open(path.join('dir1', 'sub-dir1', 'sub-file1')));
+      waitsForPromise(() => atomium.workspace.open(path.join('dir1', 'sub-dir1', 'sub-file1')));
 
       return runs(function() {
         const dirView = root1.querySelector('.directory');
@@ -854,16 +854,16 @@ describe("TreeView", function() {
 
     return describe("when the tree-view.autoReveal config setting is true", function() {
       beforeEach(function() {
-        jasmine.attachToDOM(atom.workspace.getElement());
-        return atom.config.set("tree-view.autoReveal", true);
+        jasmine.attachToDOM(atomium.workspace.getElement());
+        return atomium.config.set("tree-view.autoReveal", true);
       });
 
       return it("selects the active item's entry in the tree view, expanding parent directories if needed", function() {
-        waitsForPromise(() => atom.workspace.open(path.join('dir1', 'sub-dir1', 'sub-file1')));
+        waitsForPromise(() => atomium.workspace.open(path.join('dir1', 'sub-dir1', 'sub-file1')));
 
         waitsFor(() => treeView.getSelectedEntries()[0].textContent === 'sub-file1');
 
-        return runs(() => expect(atom.workspace.getActiveTextEditor().getElement()).toHaveFocus());
+        return runs(() => expect(atomium.workspace.getActiveTextEditor().getElement()).toHaveFocus());
       });
     });
   }));
@@ -877,7 +877,7 @@ describe("TreeView", function() {
       waitForWorkspaceOpenEvent(() => sampleJs.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
       runs(function() {
-        leftEditorPane = atom.workspace.getCenter().getActivePane();
+        leftEditorPane = atomium.workspace.getCenter().getActivePane();
         return leftEditorPane.splitRight();
       });
 
@@ -898,7 +898,7 @@ describe("TreeView", function() {
       describe("when a collapsed directory is selected", () => it("skips to the next directory", function() {
         root1.querySelector('.directory').dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
 
-        atom.commands.dispatch(treeView.element, 'core:move-down');
+        atomium.commands.dispatch(treeView.element, 'core:move-down');
         return expect(root1.querySelectorAll('.directory')[1]).toHaveClass('selected');
       }));
 
@@ -906,7 +906,7 @@ describe("TreeView", function() {
         const subdir = root1.querySelectorAll('.directory')[1];
         subdir.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
 
-        atom.commands.dispatch(treeView.element, 'core:move-down');
+        atomium.commands.dispatch(treeView.element, 'core:move-down');
 
         return expect(subdir.querySelector('.entry')).toHaveClass('selected');
       }));
@@ -920,7 +920,7 @@ describe("TreeView", function() {
         });
 
         return runs(function() {
-          atom.commands.dispatch(treeView.element, 'core:move-down');
+          atomium.commands.dispatch(treeView.element, 'core:move-down');
           return expect(root1.querySelectorAll('.directory')[2]).toHaveClass('selected');
         });
       }));
@@ -939,14 +939,14 @@ describe("TreeView", function() {
         });
 
         describe("when the directory is collapsed", () => it("selects the entry after its grandparent directory", function() {
-          atom.commands.dispatch(treeView.element, 'core:move-down');
+          atomium.commands.dispatch(treeView.element, 'core:move-down');
           return expect(nested.nextSibling).toHaveClass('selected');
         }));
 
         return describe("when the directory is expanded", () => it("selects the entry after its grandparent directory", function() {
           nested2.expand();
           nested2.querySelector('.file').remove(); // kill the .gitkeep file, which has to be there but screws the test
-          atom.commands.dispatch(treeView.element, 'core:move-down');
+          atomium.commands.dispatch(treeView.element, 'core:move-down');
           return expect(nested.nextSibling).toHaveClass('selected');
         }));
       });
@@ -957,7 +957,7 @@ describe("TreeView", function() {
         waitForWorkspaceOpenEvent(() => lastEntry.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
         return runs(function() {
-          atom.commands.dispatch(treeView.element, 'core:move-down');
+          atomium.commands.dispatch(treeView.element, 'core:move-down');
           return expect(lastEntry).toHaveClass('selected');
         });
       }));
@@ -975,7 +975,7 @@ describe("TreeView", function() {
         });
 
         it("selects the last entry in the expanded directory", function() {
-          atom.commands.dispatch(treeView.element, 'core:move-up');
+          atomium.commands.dispatch(treeView.element, 'core:move-up');
           const entries = lastDir.querySelectorAll('.entry');
           return expect(entries[entries.length - 1]).toHaveClass('selected');
         });
@@ -984,7 +984,7 @@ describe("TreeView", function() {
           const subDir = lastDir.querySelectorAll('.directory')[0];
           subDir.expand();
 
-          atom.commands.dispatch(treeView.element, 'core:move-up');
+          atomium.commands.dispatch(treeView.element, 'core:move-up');
           const entries = subDir.querySelectorAll('.entry');
           return expect(entries[entries.length - 1]).toHaveClass('selected');
         }));
@@ -992,7 +992,7 @@ describe("TreeView", function() {
         return describe("when the expanded directory has no children", () => it("selects the expanded directory itself", function() {
           lastDir.querySelector('.entry').remove(); // pretend it's empty
 
-          atom.commands.dispatch(treeView.element, 'core:move-up');
+          atomium.commands.dispatch(treeView.element, 'core:move-up');
           return expect(lastDir).toHaveClass('selected');
         }));
       });
@@ -1003,7 +1003,7 @@ describe("TreeView", function() {
         waitForWorkspaceOpenEvent(() => lastEntry.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
         return runs(function() {
-          atom.commands.dispatch(treeView.element, 'core:move-up');
+          atomium.commands.dispatch(treeView.element, 'core:move-up');
           return expect(lastEntry.previousSibling).toHaveClass('selected');
         });
       }));
@@ -1013,24 +1013,24 @@ describe("TreeView", function() {
         subdir.expand();
         subdir.querySelector('.entries .entry').dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
 
-        atom.commands.dispatch(treeView.element, 'core:move-up');
+        atomium.commands.dispatch(treeView.element, 'core:move-up');
 
         return expect(subdir).toHaveClass('selected');
       }));
 
       describe("when there is no parent directory or previous entry", () => it("does not change the selection", function() {
         root1.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-        atom.commands.dispatch(treeView.element, 'core:move-up');
+        atomium.commands.dispatch(treeView.element, 'core:move-up');
         return expect(treeView.roots[0]).toHaveClass('selected');
       }));
 
       return describe("when the tree view is empty", () => it("does nothing", function() {
-        atom.commands.dispatch(treeView.roots[0].querySelector(".header"), "tree-view:remove-project-folder");
-        atom.commands.dispatch(treeView.roots[0].querySelector(".header"), "tree-view:remove-project-folder");
-        expect(atom.project.getPaths()).toHaveLength(0);
+        atomium.commands.dispatch(treeView.roots[0].querySelector(".header"), "tree-view:remove-project-folder");
+        atomium.commands.dispatch(treeView.roots[0].querySelector(".header"), "tree-view:remove-project-folder");
+        expect(atomium.project.getPaths()).toHaveLength(0);
         expect(treeView.element.querySelectorAll('.selected').length).toBe(0);
 
-        atom.commands.dispatch(treeView.element, 'core:move-up');
+        atomium.commands.dispatch(treeView.element, 'core:move-up');
         return expect(treeView.element.querySelectorAll('.selected').length).toBe(0);
       }));
     });
@@ -1044,18 +1044,18 @@ describe("TreeView", function() {
         expect(treeView.element.scrollTop).toBe(0);
 
         const entryCount = treeView.element.querySelectorAll(".entry").length;
-        _.times(entryCount, () => atom.commands.dispatch(treeView.element, 'core:move-down'));
+        _.times(entryCount, () => atomium.commands.dispatch(treeView.element, 'core:move-down'));
 
-        atom.commands.dispatch(treeView.element, 'core:move-to-top');
+        atomium.commands.dispatch(treeView.element, 'core:move-to-top');
         return expect(treeView.element.scrollTop).toBe(0);
       });
 
       return it("selects the root entry", function() {
         const entryCount = treeView.element.querySelectorAll(".entry").length;
-        _.times(entryCount, () => atom.commands.dispatch(treeView.element, 'core:move-down'));
+        _.times(entryCount, () => atomium.commands.dispatch(treeView.element, 'core:move-down'));
 
         expect(treeView.roots[0]).not.toHaveClass('selected');
-        atom.commands.dispatch(treeView.element, 'core:move-to-top');
+        atomium.commands.dispatch(treeView.element, 'core:move-to-top');
         return expect(treeView.roots[0]).toHaveClass('selected');
       });
     });
@@ -1068,18 +1068,18 @@ describe("TreeView", function() {
         for (element of Array.from(treeView.element.querySelectorAll('.directory'))) { element.expand(); }
         expect(treeView.element.scrollTop).toBe(0);
 
-        atom.commands.dispatch(treeView.element, 'core:move-to-bottom');
+        atomium.commands.dispatch(treeView.element, 'core:move-to-bottom');
         expect(treeView.element.scrollTop).toBeGreaterThan(0);
 
         treeView.roots[0].collapse();
         treeView.roots[1].collapse();
-        atom.commands.dispatch(treeView.element, 'core:move-to-bottom');
+        atomium.commands.dispatch(treeView.element, 'core:move-to-bottom');
         return expect(treeView.element.scrollTop).toBe(0);
       });
 
       return it("selects the last entry", function() {
         expect(treeView.roots[0]).toHaveClass('selected');
-        atom.commands.dispatch(treeView.element, 'core:move-to-bottom');
+        atomium.commands.dispatch(treeView.element, 'core:move-to-bottom');
         const entries = root2.querySelectorAll('.entry');
         return expect(entries[entries.length - 1]).toHaveClass('selected');
       });
@@ -1098,7 +1098,7 @@ describe("TreeView", function() {
       } = treeView.element;
       expect(scrollTop).toBeGreaterThan(0);
 
-      atom.commands.dispatch(treeView.element, 'core:page-up');
+      atomium.commands.dispatch(treeView.element, 'core:page-up');
       return expect(treeView.element.scrollTop).toBe(scrollTop - treeView.element.offsetHeight);
     }));
 
@@ -1109,7 +1109,7 @@ describe("TreeView", function() {
       for (element of Array.from(treeView.element.querySelectorAll('.directory'))) { element.expand(); }
 
       expect(treeView.element.scrollTop).toBe(0);
-      atom.commands.dispatch(treeView.element, 'core:page-down');
+      atomium.commands.dispatch(treeView.element, 'core:page-down');
       return expect(treeView.element.scrollTop).toBe(treeView.element.offsetHeight);
     }));
 
@@ -1119,16 +1119,16 @@ describe("TreeView", function() {
       jasmine.attachToDOM(treeView.element);
       for (element of Array.from(treeView.element.querySelectorAll('.directory'))) { element.expand(); }
 
-      atom.commands.dispatch(treeView.element, 'core:move-down');
+      atomium.commands.dispatch(treeView.element, 'core:move-down');
       expect(treeView.element.scrollTop).toBe(0);
 
       const entryCount = treeView.element.querySelectorAll(".entry").length;
       const entryHeight = treeView.element.querySelector('.file').offsetHeight;
 
-      _.times(entryCount, () => atom.commands.dispatch(treeView.element, 'core:move-down'));
+      _.times(entryCount, () => atomium.commands.dispatch(treeView.element, 'core:move-down'));
       expect(treeView.element.scrollTop + treeView.element.offsetHeight).toBeGreaterThan((entryCount * entryHeight) - 1);
 
-      _.times(entryCount, () => atom.commands.dispatch(treeView.element, 'core:move-up'));
+      _.times(entryCount, () => atomium.commands.dispatch(treeView.element, 'core:move-up'));
       return expect(treeView.element.scrollTop).toBe(0);
     }));
 
@@ -1140,7 +1140,7 @@ describe("TreeView", function() {
           subdir.collapse();
 
           expect(subdir).not.toHaveClass('expanded');
-          atom.commands.dispatch(treeView.element, 'tree-view:expand-item');
+          atomium.commands.dispatch(treeView.element, 'tree-view:expand-item');
           return expect(subdir).toHaveClass('expanded');
         });
 
@@ -1148,7 +1148,7 @@ describe("TreeView", function() {
           describe("when the directory is empty", () => xit("does nothing", function() {
             const rootDirPath = fs.absolute(temp.mkdirSync('tree-view-root1'));
             fs.mkdirSync(path.join(rootDirPath, "empty-dir"));
-            atom.project.setPaths([rootDirPath]);
+            atomium.project.setPaths([rootDirPath]);
             const rootView = treeView.roots[0];
 
             const subdir = rootView.querySelector('.directory');
@@ -1157,7 +1157,7 @@ describe("TreeView", function() {
             expect(subdir).toHaveClass('expanded');
             expect(subdir).toHaveClass('selected');
 
-            atom.commands.dispatch(treeView.element, 'tree-view:expand-directory');
+            atomium.commands.dispatch(treeView.element, 'tree-view:expand-directory');
             expect(subdir).toHaveClass('expanded');
             return expect(subdir).toHaveClass('selected');
           }));
@@ -1167,7 +1167,7 @@ describe("TreeView", function() {
             subdir.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
             subdir.expand();
 
-            atom.commands.dispatch(treeView.element, 'tree-view:expand-item');
+            atomium.commands.dispatch(treeView.element, 'tree-view:expand-item');
             return expect(subdir.querySelector('.entry')).toHaveClass('selected');
           }));
         });
@@ -1176,7 +1176,7 @@ describe("TreeView", function() {
       return describe("when a file entry is selected", () => it("does nothing", function() {
         waitForWorkspaceOpenEvent(() => root1.querySelector('.file').dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
-        return runs(() => atom.commands.dispatch(treeView.element, 'tree-view:expand-directory'));
+        return runs(() => atomium.commands.dispatch(treeView.element, 'tree-view:expand-directory'));
       }));
     });
 
@@ -1186,7 +1186,7 @@ describe("TreeView", function() {
         treeView.roots[0].collapse();
 
         expect(treeView.roots[0]).not.toHaveClass('expanded');
-        atom.commands.dispatch(treeView.element, 'tree-view:recursive-expand-directory');
+        atomium.commands.dispatch(treeView.element, 'tree-view:recursive-expand-directory');
         expect(treeView.roots[0]).toHaveClass('expanded');
 
         const children = root1.querySelectorAll('.directory');
@@ -1205,7 +1205,7 @@ describe("TreeView", function() {
         waitForWorkspaceOpenEvent(() => file1.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
         return runs(function() {
-          atom.commands.dispatch(treeView.element, 'tree-view:recursive-expand-directory');
+          atomium.commands.dispatch(treeView.element, 'tree-view:recursive-expand-directory');
           expect(dir1).toHaveClass('expanded');
           expect(subdir1).toHaveClass('expanded');
           expect(file1).toHaveClass('selected');
@@ -1227,7 +1227,7 @@ describe("TreeView", function() {
         subdir.expand();
         expect(subdir).toHaveClass('expanded');
 
-        atom.commands.dispatch(treeView.element, 'tree-view:collapse-directory');
+        atomium.commands.dispatch(treeView.element, 'tree-view:collapse-directory');
 
         expect(subdir).not.toHaveClass('expanded');
         return expect(treeView.roots[0]).toHaveClass('expanded');
@@ -1237,7 +1237,7 @@ describe("TreeView", function() {
         const directories = subdir.querySelector('.directory');
         directories.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
         directories.collapse();
-        atom.commands.dispatch(treeView.element, 'tree-view:collapse-directory');
+        atomium.commands.dispatch(treeView.element, 'tree-view:collapse-directory');
 
         expect(subdir).not.toHaveClass('expanded');
         expect(subdir).toHaveClass('selected');
@@ -1248,14 +1248,14 @@ describe("TreeView", function() {
         treeView.roots[0].collapse();
         treeView.selectEntry(treeView.roots[0]);
 
-        return atom.commands.dispatch(treeView.element, 'tree-view:collapse-directory');
+        return atomium.commands.dispatch(treeView.element, 'tree-view:collapse-directory');
       }));
 
       return describe("when a file is selected", () => it("collapses and selects the selected file's parent directory", function() {
         waitForWorkspaceOpenEvent(() => subdir.querySelector('.file').dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
         return runs(function() {
-          atom.commands.dispatch(treeView.element, 'tree-view:collapse-directory');
+          atomium.commands.dispatch(treeView.element, 'tree-view:collapse-directory');
           expect(subdir).not.toHaveClass('expanded');
           expect(subdir).toHaveClass('selected');
           return expect(treeView.roots[0]).toHaveClass('expanded');
@@ -1286,7 +1286,7 @@ describe("TreeView", function() {
           expect(child).toHaveClass('expanded');
         }
 
-        atom.commands.dispatch(treeView.element, 'tree-view:recursive-collapse-directory');
+        atomium.commands.dispatch(treeView.element, 'tree-view:recursive-collapse-directory');
 
         expect(parent).not.toHaveClass('expanded');
         for (child of Array.from(children)) {
@@ -1327,7 +1327,7 @@ describe("TreeView", function() {
 
         expect(treeView.element.querySelectorAll('.selected').length).toBeGreaterThan(0);
 
-        atom.commands.dispatch(treeView.element, 'tree-view:collapse-all');
+        atomium.commands.dispatch(treeView.element, 'tree-view:collapse-all');
         return checkAllCollapsed();
       });
 
@@ -1337,7 +1337,7 @@ describe("TreeView", function() {
         treeView.deselect();
         expect(treeView.element.querySelectorAll('.selected').length).toBe(0);
 
-        atom.commands.dispatch(treeView.element, 'tree-view:collapse-all');
+        atomium.commands.dispatch(treeView.element, 'tree-view:collapse-all');
         return checkAllCollapsed();
       });
     });
@@ -1349,13 +1349,13 @@ describe("TreeView", function() {
 
           treeView.selectEntry(sampleJs);
 
-          waitForWorkspaceOpenEvent(() => atom.commands.dispatch(treeView.element, 'tree-view:open-selected-entry'));
+          waitForWorkspaceOpenEvent(() => atomium.commands.dispatch(treeView.element, 'tree-view:open-selected-entry'));
 
           return runs(function() {
-            const item = atom.workspace.getCenter().getActivePaneItem();
-            expect(item.getPath()).toBe(atom.project.getDirectories()[0].resolve('tree-view.js'));
-            expect(atom.views.getView(item)).toHaveFocus();
-            return expect(atom.workspace.getCenter().getActivePane().getPendingItem()).not.toEqual(item);
+            const item = atomium.workspace.getCenter().getActivePaneItem();
+            expect(item.getPath()).toBe(atomium.project.getDirectories()[0].resolve('tree-view.js'));
+            expect(atomium.views.getView(item)).toHaveFocus();
+            return expect(atomium.workspace.getCenter().getActivePane().getPendingItem()).not.toEqual(item);
           });
         });
 
@@ -1364,24 +1364,24 @@ describe("TreeView", function() {
 
           treeView.selectEntry(sampleJs);
 
-          waitForWorkspaceOpenEvent(() => atom.commands.dispatch(treeView.element, 'tree-view:expand-item'));
+          waitForWorkspaceOpenEvent(() => atomium.commands.dispatch(treeView.element, 'tree-view:expand-item'));
 
           runs(function() {
-            const item = atom.workspace.getCenter().getActivePaneItem();
-            expect(item.getPath()).toBe(atom.project.getDirectories()[0].resolve('tree-view.js'));
-            expect(atom.workspace.getCenter().getActivePane().getPendingItem()).toEqual(item);
-            expect(atom.views.getView(item)).toHaveFocus();
+            const item = atomium.workspace.getCenter().getActivePaneItem();
+            expect(item.getPath()).toBe(atomium.project.getDirectories()[0].resolve('tree-view.js'));
+            expect(atomium.workspace.getCenter().getActivePane().getPendingItem()).toEqual(item);
+            expect(atomium.views.getView(item)).toHaveFocus();
 
             return treeView.selectEntry(sampleJs);
           });
 
-          waitForWorkspaceOpenEvent(() => atom.commands.dispatch(treeView.element, 'tree-view:open-selected-entry'));
+          waitForWorkspaceOpenEvent(() => atomium.commands.dispatch(treeView.element, 'tree-view:open-selected-entry'));
 
           return runs(function() {
-            const item = atom.workspace.getCenter().getActivePaneItem();
-            expect(item.getPath()).toBe(atom.project.getDirectories()[0].resolve('tree-view.js'));
-            expect(atom.views.getView(item)).toHaveFocus();
-            return expect(atom.workspace.getCenter().getActivePane().getPendingItem()).not.toEqual(item);
+            const item = atomium.workspace.getCenter().getActivePaneItem();
+            expect(item.getPath()).toBe(atomium.project.getDirectories()[0].resolve('tree-view.js'));
+            expect(atomium.views.getView(item)).toHaveFocus();
+            return expect(atomium.workspace.getCenter().getActivePane().getPendingItem()).not.toEqual(item);
           });
         });
       });
@@ -1392,15 +1392,15 @@ describe("TreeView", function() {
         subdir.collapse();
 
         expect(subdir).not.toHaveClass('expanded');
-        atom.commands.dispatch(treeView.element, 'tree-view:open-selected-entry');
+        atomium.commands.dispatch(treeView.element, 'tree-view:open-selected-entry');
         expect(subdir).toHaveClass('expanded');
-        atom.commands.dispatch(treeView.element, 'tree-view:open-selected-entry');
+        atomium.commands.dispatch(treeView.element, 'tree-view:open-selected-entry');
         return expect(subdir).not.toHaveClass('expanded');
       }));
 
       return describe("when nothing is selected", () => it("does nothing", function() {
-        atom.commands.dispatch(treeView.element, 'tree-view:open-selected-entry');
-        return expect(atom.workspace.getCenter().getActivePaneItem()).toBeUndefined();
+        atomium.commands.dispatch(treeView.element, 'tree-view:open-selected-entry');
+        return expect(atomium.workspace.getCenter().getActivePaneItem()).toBeUndefined();
       }));
     });
 
@@ -1425,35 +1425,35 @@ describe("TreeView", function() {
               waitForWorkspaceOpenEvent(() => sampleJs.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
               runs(function() {
-                previousPane = atom.workspace.getCenter().getActivePane();
+                previousPane = atomium.workspace.getCenter().getActivePane();
                 return spyOn(previousPane, 'split').andCallThrough();
               });
 
               return waitForWorkspaceOpenEvent(function() {
                 selectEntry('tree-view.txt');
-                return atom.commands.dispatch(treeView.element, command);
+                return atomium.commands.dispatch(treeView.element, command);
               });
             });
 
             it(`creates a new split pane ${direction}`, () => expect(previousPane.split).toHaveBeenCalledWith(...Array.from(options || [])));
 
             return it("opens the file in the new split pane and focuses it", function() {
-              const splitPane = atom.workspace.getCenter().getActivePane();
-              const splitPaneItem = atom.workspace.getCenter().getActivePaneItem();
+              const splitPane = atomium.workspace.getCenter().getActivePane();
+              const splitPaneItem = atomium.workspace.getCenter().getActivePaneItem();
               expect(previousPane).not.toBe(splitPane);
-              expect(splitPaneItem.getPath()).toBe(atom.project.getDirectories()[0].resolve('tree-view.txt'));
-              return expect(atom.views.getView(splitPaneItem)).toHaveFocus();
+              expect(splitPaneItem.getPath()).toBe(atomium.project.getDirectories()[0].resolve('tree-view.txt'));
+              return expect(atomium.views.getView(splitPaneItem)).toHaveFocus();
             });
           });
 
           describe("when a directory is selected", () => it("does nothing", function() {
-            atom.commands.dispatch(treeView.element, command);
-            return expect(atom.workspace.getCenter().getActivePaneItem()).toBeUndefined();
+            atomium.commands.dispatch(treeView.element, command);
+            return expect(atomium.workspace.getCenter().getActivePaneItem()).toBeUndefined();
           }));
 
           return describe("when nothing is selected", () => it("does nothing", function() {
-            atom.commands.dispatch(treeView.element, command);
-            return expect(atom.workspace.getCenter().getActivePaneItem()).toBeUndefined();
+            atomium.commands.dispatch(treeView.element, command);
+            return expect(atomium.workspace.getCenter().getActivePaneItem()).toBeUndefined();
           }));
         });
       });
@@ -1465,13 +1465,13 @@ describe("TreeView", function() {
 
         treeView.selectEntry(sampleJs);
 
-        waitForWorkspaceOpenEvent(() => atom.commands.dispatch(treeView.element, 'tree-view:expand-item'));
+        waitForWorkspaceOpenEvent(() => atomium.commands.dispatch(treeView.element, 'tree-view:expand-item'));
 
         return runs(function() {
-          const item = atom.workspace.getCenter().getActivePaneItem();
-          expect(item.getPath()).toBe(atom.project.getDirectories()[0].resolve('tree-view.js'));
-          expect(atom.workspace.getCenter().getActivePane().getPendingItem()).toEqual(item);
-          return expect(atom.views.getView(item)).toHaveFocus();
+          const item = atomium.workspace.getCenter().getActivePaneItem();
+          expect(item.getPath()).toBe(atomium.project.getDirectories()[0].resolve('tree-view.js'));
+          expect(atomium.workspace.getCenter().getActivePane().getPendingItem()).toEqual(item);
+          return expect(atomium.views.getView(item)).toHaveFocus();
         });
       }));
 
@@ -1481,13 +1481,13 @@ describe("TreeView", function() {
         subdir.collapse();
 
         expect(subdir).not.toHaveClass('expanded');
-        atom.commands.dispatch(treeView.element, 'tree-view:expand-item');
+        atomium.commands.dispatch(treeView.element, 'tree-view:expand-item');
         return expect(subdir).toHaveClass('expanded');
       }));
 
       return describe("when nothing is selected", () => it("does nothing", function() {
-        atom.commands.dispatch(treeView.element, 'tree-view:expand-item');
-        return expect(atom.workspace.getCenter().getActivePaneItem()).toBeUndefined();
+        atomium.commands.dispatch(treeView.element, 'tree-view:expand-item');
+        return expect(atomium.workspace.getCenter().getActivePaneItem()).toBeUndefined();
       }));
     });
   });
@@ -1497,11 +1497,11 @@ describe("TreeView", function() {
       jasmine.attachToDOM(workspaceElement);
       return [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(() => waitForWorkspaceOpenEvent(function() {
         selectEntry("tree-view.js");
-        return atom.commands.dispatch(treeView.element, 'tree-view:open-selected-entry-right');
+        return atomium.commands.dispatch(treeView.element, 'tree-view:open-selected-entry-right');
       }));
     });
 
-    it("should have opened all windows", () => expect(atom.workspace.getCenter().getPanes().length).toBe(9));
+    it("should have opened all windows", () => expect(atomium.workspace.getCenter().getPanes().length).toBe(9));
 
     return [0, 1, 2, 3, 4, 5, 6, 7, 8].forEach(function(index) {
       const paneNumber = index + 1;
@@ -1510,14 +1510,14 @@ describe("TreeView", function() {
       return describe(command, () => describe("when a file is selected", function() {
         beforeEach(function() {
           selectEntry('tree-view.txt');
-          return waitForWorkspaceOpenEvent(() => atom.commands.dispatch(treeView.element, command));
+          return waitForWorkspaceOpenEvent(() => atomium.commands.dispatch(treeView.element, command));
         });
 
         return it(`opens the file in pane ${paneNumber} and focuses it`, function() {
-          const pane = atom.workspace.getCenter().getPanes()[index];
-          const item = atom.workspace.getCenter().getActivePaneItem();
-          expect(atom.views.getView(pane)).toHaveFocus();
-          return expect(item.getPath()).toBe(atom.project.getDirectories()[0].resolve('tree-view.txt'));
+          const pane = atomium.workspace.getCenter().getPanes()[index];
+          const item = atomium.workspace.getCenter().getActivePaneItem();
+          expect(atomium.views.getView(pane)).toHaveFocus();
+          return expect(item.getPath()).toBe(atomium.project.getDirectories()[0].resolve('tree-view.txt'));
         });
       }));
     });
@@ -1526,17 +1526,17 @@ describe("TreeView", function() {
   describe("opening existing opened files in existing split panes", function() {
     beforeEach(function() {
       const projectPath = setupPaneFiles();
-      atom.project.setPaths([projectPath]);
+      atomium.project.setPaths([projectPath]);
 
       jasmine.attachToDOM(workspaceElement);
       global.debug = true;
       return [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(index => waitForWorkspaceOpenEvent(function() {
         selectEntry(getPaneFileName(index));
-        return atom.commands.dispatch(treeView.element, 'tree-view:open-selected-entry-right');
+        return atomium.commands.dispatch(treeView.element, 'tree-view:open-selected-entry-right');
       }));
     });
 
-    it("should have opened all windows", () => expect(atom.workspace.getCenter().getPanes().length).toBe(9));
+    it("should have opened all windows", () => expect(atomium.workspace.getCenter().getPanes().length).toBe(9));
 
     return [0, 1, 2, 3, 4, 5, 6, 7, 8].forEach(function(index) {
       const paneNumber = index + 1;
@@ -1547,14 +1547,14 @@ describe("TreeView", function() {
         return describe(`when a file is selected that is already open in pane ${fileIndex}`, function() {
           beforeEach(function() {
             selectEntry(fileName);
-            return waitForWorkspaceOpenEvent(() => atom.commands.dispatch(treeView.element, command));
+            return waitForWorkspaceOpenEvent(() => atomium.commands.dispatch(treeView.element, command));
           });
 
           return it(`opens the file in pane ${paneNumber} and focuses it`, function() {
-            const pane = atom.workspace.getCenter().getPanes()[index];
-            const item = atom.workspace.getCenter().getActivePaneItem();
-            expect(atom.views.getView(pane)).toHaveFocus();
-            return expect(item.getPath()).toBe(atom.project.getDirectories()[0].resolve(fileName));
+            const pane = atomium.workspace.getCenter().getPanes()[index];
+            const item = atomium.workspace.getCenter().getActivePaneItem();
+            expect(atomium.views.getView(pane)).toHaveFocus();
+            return expect(item.getPath()).toBe(atomium.project.getDirectories()[0].resolve(fileName));
           });
         });
       }));
@@ -1564,26 +1564,26 @@ describe("TreeView", function() {
   describe("removing a project folder", function() {
     describe("when the project folder is selected", () => it("removes the folder from the project", function() {
       const rootHeader = treeView.roots[1].querySelector(".header");
-      atom.commands.dispatch(rootHeader, "tree-view:remove-project-folder");
-      return expect(atom.project.getPaths()).toEqual([path1]);
+      atomium.commands.dispatch(rootHeader, "tree-view:remove-project-folder");
+      return expect(atomium.project.getPaths()).toEqual([path1]);
   }));
 
     describe("when an entry is selected", () => it("removes the project folder containing the entry", function() {
       treeView.selectEntry(treeView.roots[1].querySelector(".entries").querySelector("li"));
-      atom.commands.dispatch(treeView.element, "tree-view:remove-project-folder");
-      return expect(atom.project.getPaths()).toEqual([path1]);
+      atomium.commands.dispatch(treeView.element, "tree-view:remove-project-folder");
+      return expect(atomium.project.getPaths()).toEqual([path1]);
   }));
 
     describe("when nothing is selected and there is only one project folder", () => it("removes the project folder", function() {
-      atom.project.removePath(path2);
-      atom.commands.dispatch(treeView.element, "tree-view:remove-project-folder");
-      return expect(atom.project.getPaths()).toHaveLength(0);
+      atomium.project.removePath(path2);
+      atomium.commands.dispatch(treeView.element, "tree-view:remove-project-folder");
+      return expect(atomium.project.getPaths()).toHaveLength(0);
     }));
 
     return describe("when nothing is selected and there are multiple project folders", () => it("does nothing", function() {
       treeView.deselect(treeView.getSelectedEntries());
-      atom.commands.dispatch(treeView.element, "tree-view:remove-project-folder");
-      return expect(atom.project.getPaths()).toHaveLength(2);
+      atomium.commands.dispatch(treeView.element, "tree-view:remove-project-folder");
+      return expect(atomium.project.getPaths()).toHaveLength(2);
     }));
   });
 
@@ -1615,7 +1615,7 @@ describe("TreeView", function() {
       fs.makeTreeSync(dirPath3);
       fs.writeFileSync(filePath4, "doesn't matter 4");
 
-      atom.project.setPaths([rootDirPath, rootDirPath2]);
+      atomium.project.setPaths([rootDirPath, rootDirPath2]);
 
       root1 = treeView.roots[0];
       root2 = treeView.roots[1];
@@ -1635,7 +1635,7 @@ describe("TreeView", function() {
 
         waitForWorkspaceOpenEvent(() => fileView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
-        return runs(() => atom.commands.dispatch(treeView.element, "tree-view:copy"));
+        return runs(() => atomium.commands.dispatch(treeView.element, "tree-view:copy"));
       });
 
       describe("when a file is selected", function() {
@@ -1644,14 +1644,14 @@ describe("TreeView", function() {
         return it("Clears the localStorage['tree-view:cutPath']", function() {
           LocalStorage.clear();
           LocalStorage['tree-view:cutPath'] = "I live!";
-          atom.commands.dispatch(treeView.element, "tree-view:copy");
+          atomium.commands.dispatch(treeView.element, "tree-view:copy");
           return expect(LocalStorage['tree-view:cutPath']).toBeFalsy;
         });
       });
 
       return describe('when multiple files are selected', () => it('saves the selected item paths in localStorage', function() {
         fileView3.classList.add('selected');
-        atom.commands.dispatch(treeView.element, "tree-view:copy");
+        atomium.commands.dispatch(treeView.element, "tree-view:copy");
         const storedPaths = JSON.parse(LocalStorage['tree-view:copyPath']);
 
         expect(storedPaths.length).toBe(2);
@@ -1668,7 +1668,7 @@ describe("TreeView", function() {
 
         waitForWorkspaceOpenEvent(() => fileView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
-        return runs(() => atom.commands.dispatch(treeView.element, "tree-view:cut"));
+        return runs(() => atomium.commands.dispatch(treeView.element, "tree-view:cut"));
       });
 
       describe("when a file is selected", function() {
@@ -1677,7 +1677,7 @@ describe("TreeView", function() {
         return it("Clears the localStorage['tree-view:copyPath']", function() {
           LocalStorage.clear();
           LocalStorage['tree-view:copyPath'] = "I live to CUT!";
-          atom.commands.dispatch(treeView.element, "tree-view:cut");
+          atomium.commands.dispatch(treeView.element, "tree-view:cut");
           return expect(LocalStorage['tree-view:copyPath']).toBeFalsy();
         });
       });
@@ -1685,7 +1685,7 @@ describe("TreeView", function() {
       return describe('when multiple files are selected', () => it('saves the selected item paths in localStorage', function() {
         LocalStorage.clear();
         fileView3.classList.add('selected');
-        atom.commands.dispatch(treeView.element, "tree-view:cut");
+        atomium.commands.dispatch(treeView.element, "tree-view:cut");
         const storedPaths = JSON.parse(LocalStorage['tree-view:cutPath']);
 
         expect(storedPaths.length).toBe(2);
@@ -1699,7 +1699,7 @@ describe("TreeView", function() {
 
       beforeEach(function() {
         LocalStorage.clear();
-        return atom.notifications.clear();
+        return atomium.notifications.clear();
       });
 
       describe("when attempting to paste a directory into itself", () => it("shows a warning notification and does not paste", function() {
@@ -1707,9 +1707,9 @@ describe("TreeView", function() {
         LocalStorage["tree-view:copyPath"] = JSON.stringify([dirPath]);
         const newPath = path.join(dirPath, path.basename(dirPath));
         dirView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-        expect(() => atom.commands.dispatch(treeView.element, "tree-view:paste")).not.toThrow();
+        expect(() => atomium.commands.dispatch(treeView.element, "tree-view:paste")).not.toThrow();
         expect(fs.existsSync(newPath)).toBe(false);
-        return expect(atom.notifications.getNotifications()[0].getMessage()).toContain('Cannot copy a folder into itself');
+        return expect(atomium.notifications.getNotifications()[0].getMessage()).toContain('Cannot copy a folder into itself');
       }));
 
       describe("when attempting to paste a directory into a nested child directory", () => it("shows a warning notification and does not paste", function() {
@@ -1722,9 +1722,9 @@ describe("TreeView", function() {
         dirView.reload();
         const nestedView = dirView.querySelector('.directory');
         nestedView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-        expect(() => atom.commands.dispatch(treeView.element, "tree-view:paste")).not.toThrow();
+        expect(() => atomium.commands.dispatch(treeView.element, "tree-view:paste")).not.toThrow();
         expect(fs.existsSync(newPath)).toBe(false);
-        return expect(atom.notifications.getNotifications()[0].getMessage()).toContain('Cannot copy a folder into itself');
+        return expect(atomium.notifications.getNotifications()[0].getMessage()).toContain('Cannot copy a folder into itself');
       }));
 
       describe("when attempting to paste a directory into a sibling directory that starts with the same letter", () => it("allows the paste to occur", function() {
@@ -1732,9 +1732,9 @@ describe("TreeView", function() {
         LocalStorage["tree-view:copyPath"] = JSON.stringify([dirPath]);
         const newPath = path.join(dirPath2, path.basename(dirPath));
         dirView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-        expect(() => atom.commands.dispatch(treeView.element, "tree-view:paste")).not.toThrow();
+        expect(() => atomium.commands.dispatch(treeView.element, "tree-view:paste")).not.toThrow();
         expect(fs.existsSync(newPath)).toBe(true);
-        return expect(atom.notifications.getNotifications()[0]).toBeUndefined();
+        return expect(atomium.notifications.getNotifications()[0]).toBeUndefined();
       }));
 
       describe("when attempting to paste a directory into a symlink of itself", () => it("shows a warning notification and does not paste", function() {
@@ -1745,9 +1745,9 @@ describe("TreeView", function() {
         const newPath = path.join(dirPath, path.basename(dirPath));
         const symlinkView = root1.querySelector('.directory');
         symlinkView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-        expect(() => atom.commands.dispatch(treeView.element, "tree-view:paste")).not.toThrow();
+        expect(() => atomium.commands.dispatch(treeView.element, "tree-view:paste")).not.toThrow();
         expect(fs.existsSync(newPath)).toBe(false);
-        return expect(atom.notifications.getNotifications()[0].getMessage()).toContain('Cannot copy a folder into itself');
+        return expect(atomium.notifications.getNotifications()[0].getMessage()).toContain('Cannot copy a folder into itself');
       }));
 
       describe("when attempting to paste a symlink into its target directory", () => it("allows the paste to occur", function() {
@@ -1758,9 +1758,9 @@ describe("TreeView", function() {
         LocalStorage["tree-view:copyPath"] = JSON.stringify([symlinkedPath]);
         const newPath = path.join(dirPath, path.basename(symlinkedPath));
         dirView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-        expect(() => atom.commands.dispatch(treeView.element, "tree-view:paste")).not.toThrow();
+        expect(() => atomium.commands.dispatch(treeView.element, "tree-view:paste")).not.toThrow();
         expect(fs.existsSync(newPath)).toBe(true);
-        return expect(atom.notifications.getNotifications()[0]).toBeUndefined();
+        return expect(atomium.notifications.getNotifications()[0]).toBeUndefined();
       }));
 
       describe("when pasting entries which don't exist anymore", () => it("skips the entry which doesn't exist", function() {
@@ -1770,7 +1770,7 @@ describe("TreeView", function() {
         LocalStorage['tree-view:copyPath'] = JSON.stringify([filePath2, filePathDoesntExist1, filePath3, filePathDoesntExist2]);
 
         fileView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-        atom.commands.dispatch(treeView.element, "tree-view:paste");
+        atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
         expect(fs.existsSync(path.join(dirPath, path.basename(filePath2)))).toBeTruthy();
         expect(fs.existsSync(path.join(dirPath, path.basename(filePath3)))).toBeTruthy();
@@ -1786,7 +1786,7 @@ describe("TreeView", function() {
 
           it("creates a copy of the original file in the selected file's parent directory", function() {
             fileView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-            atom.commands.dispatch(treeView.element, "tree-view:paste");
+            atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
             const newPath = path.join(dirPath2, path.basename(filePath));
             expect(fs.existsSync(newPath)).toBeTruthy();
@@ -1797,7 +1797,7 @@ describe("TreeView", function() {
             const callback = jasmine.createSpy("onEntryCopied");
             treeView.onEntryCopied(callback);
             fileView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-            atom.commands.dispatch(treeView.element, "tree-view:paste");
+            atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
             const newPath = path.join(dirPath2, path.basename(filePath));
             return expect(callback).toHaveBeenCalledWith({initialPath: filePath, newPath});
@@ -1807,8 +1807,8 @@ describe("TreeView", function() {
             LocalStorage['tree-view:copyPath'] = JSON.stringify([filePath]);
 
             fileView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-            atom.commands.dispatch(treeView.element, "tree-view:paste");
-            atom.commands.dispatch(treeView.element, "tree-view:paste");
+            atomium.commands.dispatch(treeView.element, "tree-view:paste");
+            atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
             expect(fs.existsSync(path.join(path.dirname(filePath), "test-file0.txt"))).toBeTruthy();
             expect(fs.existsSync(path.join(path.dirname(filePath), "test-file1.txt"))).toBeTruthy();
@@ -1822,10 +1822,10 @@ describe("TreeView", function() {
             fs.writeFileSync(dotFilePath, "doesn't matter .");
             LocalStorage['tree-view:copyPath'] = JSON.stringify([dotFilePath]);
 
-            atom.commands.dispatch(treeView.element, "tree-view:paste");
+            atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
             fileView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-            atom.commands.dispatch(treeView.element, "tree-view:paste");
+            atomium.commands.dispatch(treeView.element, "tree-view:paste");
             expect(fs.existsSync(path.join(dirPath, path.basename(dotFilePath)))).toBeTruthy();
             return expect(fs.existsSync(dotFilePath)).toBeTruthy();
           });
@@ -1836,8 +1836,8 @@ describe("TreeView", function() {
             LocalStorage['tree-view:copyPath'] = JSON.stringify([dotFilePath]);
 
             fileView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-            atom.commands.dispatch(treeView.element, "tree-view:paste");
-            atom.commands.dispatch(treeView.element, "tree-view:paste");
+            atomium.commands.dispatch(treeView.element, "tree-view:paste");
+            atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
             expect(fs.existsSync(path.join(dirPath, 'test0.file.txt'))).toBeTruthy();
             expect(fs.existsSync(path.join(dirPath, 'test1.file.txt'))).toBeTruthy();
@@ -1850,7 +1850,7 @@ describe("TreeView", function() {
             LocalStorage['tree-view:copyPath'] = JSON.stringify([filePath]);
 
             dirView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-            atom.commands.dispatch(treeView.element, "tree-view:paste");
+            atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
             expect(fs.existsSync(path.join(dirPath2, path.basename(filePath)))).toBeTruthy();
             return expect(fs.existsSync(filePath)).toBeTruthy();
@@ -1860,8 +1860,8 @@ describe("TreeView", function() {
             LocalStorage['tree-view:copyPath'] = JSON.stringify([filePath]);
 
             dirView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-            atom.commands.dispatch(treeView.element, "tree-view:paste");
-            atom.commands.dispatch(treeView.element, "tree-view:paste");
+            atomium.commands.dispatch(treeView.element, "tree-view:paste");
+            atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
             expect(fs.existsSync(path.join(path.dirname(filePath), "test-file0.txt"))).toBeTruthy();
             expect(fs.existsSync(path.join(path.dirname(filePath), "test-file1.txt"))).toBeTruthy();
@@ -1876,7 +1876,7 @@ describe("TreeView", function() {
             dotDirPath = path.join(rootDirPath, "test.dir");
             fs.makeTreeSync(dotDirPath);
 
-            return atom.project.setPaths([rootDirPath]);
+            return atomium.project.setPaths([rootDirPath]);
           }); // Force test.dir to show up
 
           it("creates a copy of the original file in the selected directory", function() {
@@ -1885,7 +1885,7 @@ describe("TreeView", function() {
             const directories = treeView.roots[0].entries.querySelectorAll('.directory');
             const dotDirView = directories[directories.length - 1];
             dotDirView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-            atom.commands.dispatch(treeView.element, "tree-view:paste");
+            atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
             expect(fs.existsSync(path.join(dotDirPath, path.basename(filePath)))).toBeTruthy();
             return expect(fs.existsSync(filePath)).toBeTruthy();
@@ -1899,8 +1899,8 @@ describe("TreeView", function() {
             const directories = treeView.roots[0].entries.querySelectorAll('.directory');
             const dotDirView = directories[directories.length - 1];
             dotDirView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-            atom.commands.dispatch(treeView.element, "tree-view:paste");
-            atom.commands.dispatch(treeView.element, "tree-view:paste");
+            atomium.commands.dispatch(treeView.element, "tree-view:paste");
+            atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
             expect(fs.existsSync(path.join(dotDirPath, "test0.file.txt"))).toBeTruthy();
             expect(fs.existsSync(path.join(dotDirPath, "test1.file.txt"))).toBeTruthy();
@@ -1911,7 +1911,7 @@ describe("TreeView", function() {
         describe("when pasting into a different root directory", () => it("creates the file", function() {
           LocalStorage['tree-view:copyPath'] = JSON.stringify([filePath4]);
           dirView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-          atom.commands.dispatch(treeView.element, "tree-view:paste");
+          atomium.commands.dispatch(treeView.element, "tree-view:paste");
           return expect(fs.existsSync(path.join(dirPath2, path.basename(filePath4)))).toBeTruthy();
         }));
 
@@ -1923,19 +1923,19 @@ describe("TreeView", function() {
           fs.writeFileSync(asteriskFilePath, "doesn't matter *");
           LocalStorage['tree-view:copyPath'] = JSON.stringify([asteriskFilePath]);
           dirView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-          atom.commands.dispatch(treeView.element, "tree-view:paste");
+          atomium.commands.dispatch(treeView.element, "tree-view:paste");
           return expect(fs.existsSync(path.join(dirPath2, path.basename(asteriskFilePath)))).toBeTruthy();
         }));
       });
 
-      describe("when nothing has been copied", () => it("does not paste anything", () => expect(() => atom.commands.dispatch(treeView.element, "tree-view:paste")).not.toThrow()));
+      describe("when nothing has been copied", () => it("does not paste anything", () => expect(() => atomium.commands.dispatch(treeView.element, "tree-view:paste")).not.toThrow()));
 
       describe("when multiple files have been copied", () => describe("when a file is selected", function() {
         it("copies the selected files to the parent directory of the selected file", function() {
           LocalStorage['tree-view:copyPath'] = JSON.stringify([filePath2, filePath3]);
 
           fileView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-          atom.commands.dispatch(treeView.element, "tree-view:paste");
+          atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
           expect(fs.existsSync(path.join(dirPath, path.basename(filePath2)))).toBeTruthy();
           expect(fs.existsSync(path.join(dirPath, path.basename(filePath3)))).toBeTruthy();
@@ -1952,7 +1952,7 @@ describe("TreeView", function() {
           fs.writeFileSync(filePath5, "doesn't matter");
 
           fileView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-          atom.commands.dispatch(treeView.element, "tree-view:paste");
+          atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
           expect(fs.existsSync(path.join(dirPath, "test-file20.txt"))).toBeTruthy();
           return expect(fs.existsSync(path.join(dirPath, "test-file30.txt"))).toBeTruthy();
@@ -1965,7 +1965,7 @@ describe("TreeView", function() {
         describe("when a file is selected", function() {
           it("creates a copy of the original file in the selected file's parent directory and removes the original", function() {
             fileView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-            atom.commands.dispatch(treeView.element, "tree-view:paste");
+            atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
             const newPath = path.join(dirPath2, path.basename(filePath));
             expect(fs.existsSync(newPath)).toBeTruthy();
@@ -1977,7 +1977,7 @@ describe("TreeView", function() {
             treeView.onEntryMoved(callback);
 
             fileView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-            atom.commands.dispatch(treeView.element, "tree-view:paste");
+            atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
             const newPath = path.join(dirPath2, path.basename(filePath));
             return expect(callback).toHaveBeenCalledWith({initialPath: filePath, newPath});
@@ -1985,7 +1985,7 @@ describe("TreeView", function() {
 
           describe('when the target destination file exists', function() {
             it("prompts to replace the file", function() {
-              spyOn(atom, 'confirm');
+              spyOn(atomium, 'confirm');
 
               const callback = jasmine.createSpy("onEntryMoved");
               treeView.onEntryMoved(callback);
@@ -1994,13 +1994,13 @@ describe("TreeView", function() {
               fs.writeFileSync(filePath3, "doesn't matter");
 
               fileView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-              atom.commands.dispatch(treeView.element, "tree-view:paste");
+              atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
-              return expect(atom.confirm).toHaveBeenCalled();
+              return expect(atomium.confirm).toHaveBeenCalled();
             });
 
             describe("when selecting the replace option", () => it("replaces the existing file", function() {
-              spyOn(atom, 'confirm').andReturn(0);
+              spyOn(atomium, 'confirm').andReturn(0);
 
               const callback = jasmine.createSpy("onEntryMoved");
               treeView.onEntryMoved(callback);
@@ -2009,14 +2009,14 @@ describe("TreeView", function() {
               fs.writeFileSync(filePath3, "doesn't matter");
 
               fileView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-              atom.commands.dispatch(treeView.element, "tree-view:paste");
+              atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
               expect(fs.existsSync(filePath)).toBe(false);
               return expect(callback).toHaveBeenCalledWith({initialPath: filePath, newPath: filePath3});
             }));
 
             describe("when selecting the skip option", () => it("does not replace the existing file", function() {
-              spyOn(atom, 'confirm').andReturn(1);
+              spyOn(atomium, 'confirm').andReturn(1);
 
               const callback = jasmine.createSpy("onEntryMoved");
               treeView.onEntryMoved(callback);
@@ -2025,14 +2025,14 @@ describe("TreeView", function() {
               fs.writeFileSync(filePath3, "doesn't matter");
 
               fileView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-              atom.commands.dispatch(treeView.element, "tree-view:paste");
+              atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
               expect(fs.existsSync(filePath)).toBe(true);
               return expect(callback).not.toHaveBeenCalled();
             }));
 
             return describe("when cancelling the dialog", () => it("does not replace the existing file", function() {
-              spyOn(atom, 'confirm').andReturn(2);
+              spyOn(atomium, 'confirm').andReturn(2);
 
               const callback = jasmine.createSpy("onEntryMoved");
               treeView.onEntryMoved(callback);
@@ -2041,7 +2041,7 @@ describe("TreeView", function() {
               fs.writeFileSync(filePath3, "doesn't matter");
 
               fileView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-              atom.commands.dispatch(treeView.element, "tree-view:paste");
+              atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
               expect(fs.existsSync(filePath)).toBe(true);
               return expect(callback).not.toHaveBeenCalled();
@@ -2049,28 +2049,28 @@ describe("TreeView", function() {
           });
 
           return describe('when the file is currently open', function() {
-            beforeEach(() => waitForWorkspaceOpenEvent(() => atom.workspace.open(filePath)));
+            beforeEach(() => waitForWorkspaceOpenEvent(() => atomium.workspace.open(filePath)));
 
             it('has its path updated', function() {
               fileView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-              atom.commands.dispatch(treeView.element, "tree-view:paste");
+              atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
               const newPath = path.join(dirPath2, path.basename(filePath));
-              return expect(atom.workspace.getActiveTextEditor().getPath()).toBe(newPath);
+              return expect(atomium.workspace.getActiveTextEditor().getPath()).toBe(newPath);
             });
 
             return it('does not update paths for similarly-named editors', function() {
               filePath2 = path.join(dirPath, 'test-file.txt2');
               fs.writeFileSync(filePath2, 'copy');
 
-              waitForWorkspaceOpenEvent(() => atom.workspace.open(filePath2));
+              waitForWorkspaceOpenEvent(() => atomium.workspace.open(filePath2));
 
               return runs(function() {
                 fileView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-                atom.commands.dispatch(treeView.element, "tree-view:paste");
+                atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
                 const newPath = path.join(dirPath2, path.basename(filePath));
-                const editors = atom.workspace.getTextEditors();
+                const editors = atomium.workspace.getTextEditors();
                 expect(editors[0].getPath()).toBe(newPath);
                 return expect(editors[1].getPath()).toBe(filePath2);
               });
@@ -2084,7 +2084,7 @@ describe("TreeView", function() {
           const callback = jasmine.createSpy("onEntryMoved");
           treeView.onEntryMoved(callback);
           dirView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-          atom.commands.dispatch(treeView.element, "tree-view:paste");
+          atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
           const newPath = path.join(dirPath2, path.basename(filePath));
           expect(fs.existsSync(newPath)).toBeTruthy();
@@ -2099,7 +2099,7 @@ describe("TreeView", function() {
 
           it("moves the selected files to the parent directory of the selected file", function() {
             fileView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-            atom.commands.dispatch(treeView.element, "tree-view:paste");
+            atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
             const newPath2 = path.join(dirPath, path.basename(filePath2));
             const newPath3 = path.join(dirPath, path.basename(filePath3));
@@ -2113,7 +2113,7 @@ describe("TreeView", function() {
             const callback = jasmine.createSpy("onEntryMoved");
             treeView.onEntryMoved(callback);
             fileView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-            atom.commands.dispatch(treeView.element, "tree-view:paste");
+            atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
             const newPath2 = path.join(dirPath, path.basename(filePath2));
             const newPath3 = path.join(dirPath, path.basename(filePath3));
@@ -2150,12 +2150,12 @@ describe("TreeView", function() {
                 }
               };
 
-              spyOn(atom, 'confirm').andCallFake(() => getButton());
+              spyOn(atomium, 'confirm').andCallFake(() => getButton());
 
               fileView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-              atom.commands.dispatch(treeView.element, "tree-view:paste");
+              atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
-              expect(atom.confirm.calls.length).toBe(3);
+              expect(atomium.confirm.calls.length).toBe(3);
 
               expect(fs.existsSync(filePath5)).toBe(false);
               expect(fs.existsSync(filePath2)).toBe(true);
@@ -2174,12 +2174,12 @@ describe("TreeView", function() {
                 }
               };
 
-              spyOn(atom, 'confirm').andCallFake(() => getButton());
+              spyOn(atomium, 'confirm').andCallFake(() => getButton());
 
               fileView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-              atom.commands.dispatch(treeView.element, "tree-view:paste");
+              atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
-              expect(atom.confirm.calls.length).toBe(2);
+              expect(atomium.confirm.calls.length).toBe(2);
 
               expect(fs.existsSync(filePath5)).toBe(false);
               expect(fs.existsSync(filePath2)).toBe(true);
@@ -2192,7 +2192,7 @@ describe("TreeView", function() {
           LocalStorage['tree-view:cutPath'] = JSON.stringify([filePath]);
 
           dirView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-          atom.commands.dispatch(treeView.element, "tree-view:paste");
+          atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
           expect(fs.existsSync(path.join(dirPath2, path.basename(filePath)))).toBeTruthy();
           return expect(fs.existsSync(filePath)).toBeFalsy();
@@ -2210,11 +2210,11 @@ describe("TreeView", function() {
         LocalStorage['tree-view:copyPath'] = JSON.stringify([filePath]);
 
         fileView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-        atom.notifications.clear();
-        atom.commands.dispatch(treeView.element, "tree-view:paste");
+        atomium.notifications.clear();
+        atomium.commands.dispatch(treeView.element, "tree-view:paste");
 
-        expect(atom.notifications.getNotifications()[0].getMessage()).toContain('Failed to copy entry');
-        return expect(atom.notifications.getNotifications()[0].getDetail()).toContain('ENOENT: no such file or directory');
+        expect(atomium.notifications.getNotifications()[0].getMessage()).toContain('Failed to copy entry');
+        return expect(atomium.notifications.getNotifications()[0].getDetail()).toContain('ENOENT: no such file or directory');
       }));
     });
 
@@ -2229,8 +2229,8 @@ describe("TreeView", function() {
         waitForWorkspaceOpenEvent(() => fileView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
         return runs(function() {
-          atom.commands.dispatch(treeView.element, "tree-view:add-file");
-          [addPanel] = Array.from(atom.workspace.getModalPanels());
+          atomium.commands.dispatch(treeView.element, "tree-view:add-file");
+          [addPanel] = Array.from(atomium.workspace.getModalPanels());
           return addDialog = addPanel.getItem();
         });
       });
@@ -2239,8 +2239,8 @@ describe("TreeView", function() {
         it("opens an add dialog with the file's current directory path populated", function() {
           expect(addDialog.element).toExist();
           expect(addDialog.promptText.textContent).toBeTruthy();
-          expect(atom.project.relativize(dirPath)).toMatch(/[^\\\/]$/);
-          expect(addDialog.miniEditor.getText()).toBe(atom.project.relativize(dirPath) + path.sep);
+          expect(atomium.project.relativize(dirPath)).toMatch(/[^\\\/]$/);
+          expect(addDialog.miniEditor.getText()).toBe(atomium.project.relativize(dirPath) + path.sep);
           expect(addDialog.miniEditor.getCursorBufferPosition().column).toBe(addDialog.miniEditor.getText().length);
           return expect(addDialog.miniEditor.element).toHaveFocus();
         });
@@ -2257,13 +2257,13 @@ describe("TreeView", function() {
 
               waitForWorkspaceOpenEvent(function() {
                 addDialog.miniEditor.insertText(path.basename(newPath));
-                return atom.commands.dispatch(addDialog.element, 'core:confirm');
+                return atomium.commands.dispatch(addDialog.element, 'core:confirm');
               });
 
               runs(function() {
                 expect(fs.isFileSync(newPath)).toBeTruthy();
-                expect(atom.workspace.getModalPanels().length).toBe(0);
-                return expect(atom.workspace.getCenter().getActivePaneItem().getPath()).toBe(newPath);
+                expect(atomium.workspace.getModalPanels().length).toBe(0);
+                return expect(atomium.workspace.getCenter().getActivePaneItem().getPath()).toBe(newPath);
               });
 
               waitsFor("file to be added to tree view", () => dirView.entries.querySelectorAll(".file").length > 1);
@@ -2282,17 +2282,17 @@ describe("TreeView", function() {
               waitForWorkspaceOpenEvent(() => fileView4.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
               waitForWorkspaceOpenEvent(function() {
-                atom.commands.dispatch(treeView.element, "tree-view:add-file");
-                [addPanel] = Array.from(atom.workspace.getModalPanels());
+                atomium.commands.dispatch(treeView.element, "tree-view:add-file");
+                [addPanel] = Array.from(atomium.workspace.getModalPanels());
                 addDialog = addPanel.getItem();
                 addDialog.miniEditor.insertText(path.basename(newPath));
-                return atom.commands.dispatch(addDialog.element, 'core:confirm');
+                return atomium.commands.dispatch(addDialog.element, 'core:confirm');
               });
 
               runs(function() {
                 expect(fs.isFileSync(newPath)).toBeTruthy();
-                expect(atom.workspace.getModalPanels().length).toBe(0);
-                return expect(atom.workspace.getCenter().getActivePaneItem().getPath()).toBe(newPath);
+                expect(atomium.workspace.getModalPanels().length).toBe(0);
+                return expect(atomium.workspace.getCenter().getActivePaneItem().getPath()).toBe(newPath);
               });
 
               waitsFor("file to be added to tree view", () => dirView3.entries.querySelectorAll(".file").length > 1);
@@ -2310,30 +2310,30 @@ describe("TreeView", function() {
             const newPath = path.join(dirPath, "new-test-file.txt");
             fs.writeFileSync(newPath, '');
             addDialog.miniEditor.insertText(path.basename(newPath));
-            atom.commands.dispatch(addDialog.element, 'core:confirm');
+            atomium.commands.dispatch(addDialog.element, 'core:confirm');
 
             expect(addDialog.errorMessage.textContent).toContain('already exists');
             expect(addDialog.element).toHaveClass('error');
-            expect(atom.workspace.getModalPanels()[0]).toBe(addPanel);
+            expect(atomium.workspace.getModalPanels()[0]).toBe(addPanel);
             return expect(callback).not.toHaveBeenCalled();
           }));
 
           return describe("when the project has no path", () => it("adds a file and closes the dialog", function() {
-            atom.project.setPaths([]);
+            atomium.project.setPaths([]);
             addDialog.close();
-            atom.commands.dispatch(atom.views.getView(atom.workspace), "tree-view:add-file");
-            [addPanel] = Array.from(atom.workspace.getModalPanels());
+            atomium.commands.dispatch(atomium.views.getView(atomium.workspace), "tree-view:add-file");
+            [addPanel] = Array.from(atomium.workspace.getModalPanels());
             addDialog = addPanel.getItem();
 
             const newPath = path.join(fs.realpathSync(temp.mkdirSync()), 'a-file');
             addDialog.miniEditor.insertText(newPath);
 
-            waitForWorkspaceOpenEvent(() => atom.commands.dispatch(addDialog.element, 'core:confirm'));
+            waitForWorkspaceOpenEvent(() => atomium.commands.dispatch(addDialog.element, 'core:confirm'));
 
             return runs(function() {
               expect(fs.isFileSync(newPath)).toBeTruthy();
-              expect(atom.workspace.getModalPanels().length).toBe(0);
-              expect(atom.workspace.getCenter().getActivePaneItem().getPath()).toBe(newPath);
+              expect(atomium.workspace.getModalPanels().length).toBe(0);
+              expect(atomium.workspace.getCenter().getActivePaneItem().getPath()).toBe(newPath);
               return expect(callback).toHaveBeenCalledWith({path: newPath});
             });
           }));
@@ -2341,36 +2341,36 @@ describe("TreeView", function() {
 
         describe(`when the path with a trailing '${path.sep}' is changed and confirmed`, () => it("shows an error message and does not close the dialog", function() {
           addDialog.miniEditor.insertText("new-test-file" + path.sep);
-          atom.commands.dispatch(addDialog.element, 'core:confirm');
+          atomium.commands.dispatch(addDialog.element, 'core:confirm');
 
           expect(addDialog.errorMessage.textContent).toContain('names must not end with');
           expect(addDialog.element).toHaveClass('error');
-          expect(atom.workspace.getModalPanels()[0]).toBe(addPanel);
+          expect(atomium.workspace.getModalPanels()[0]).toBe(addPanel);
           return expect(callback).not.toHaveBeenCalled();
         }));
 
         describe("when 'core:cancel' is triggered on the add dialog", () => it("removes the dialog and focuses the tree view", function() {
-          atom.commands.dispatch(addDialog.element, 'core:cancel');
-          expect(atom.workspace.getModalPanels().length).toBe(0);
+          atomium.commands.dispatch(addDialog.element, 'core:cancel');
+          expect(atomium.workspace.getModalPanels().length).toBe(0);
           expect(document.activeElement).toBe(treeView.element);
           return expect(callback).not.toHaveBeenCalled();
         }));
 
         describe("when the add dialog's editor loses focus", () => it("removes the dialog and focuses root view", function() {
           workspaceElement.focus();
-          expect(atom.workspace.getModalPanels().length).toBe(0);
-          return expect(atom.views.getView(atom.workspace.getCenter().getActivePane())).toHaveFocus();
+          expect(atomium.workspace.getModalPanels().length).toBe(0);
+          return expect(atomium.views.getView(atomium.workspace.getCenter().getActivePane())).toHaveFocus();
         }));
 
         return describe("when the path ends with whitespace", () => it("removes the trailing whitespace before creating the file", function() {
           const newPath = path.join(dirPath, "new-test-file.txt");
           addDialog.miniEditor.insertText(path.basename(newPath) + "  ");
 
-          waitForWorkspaceOpenEvent(() => atom.commands.dispatch(addDialog.element, 'core:confirm'));
+          waitForWorkspaceOpenEvent(() => atomium.commands.dispatch(addDialog.element, 'core:confirm'));
 
           return runs(function() {
             expect(fs.isFileSync(newPath)).toBeTruthy();
-            expect(atom.workspace.getCenter().getActivePaneItem().getPath()).toBe(newPath);
+            expect(atomium.workspace.getCenter().getActivePaneItem().getPath()).toBe(newPath);
             return expect(callback).toHaveBeenCalledWith({path: newPath});
           });
         }));
@@ -2379,13 +2379,13 @@ describe("TreeView", function() {
       describe("when a directory is selected", () => it("opens an add dialog with the directory's path populated", function() {
         addDialog.cancel();
         dirView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-        atom.commands.dispatch(treeView.element, "tree-view:add-file");
-        addDialog = atom.workspace.getModalPanels()[0].getItem();
+        atomium.commands.dispatch(treeView.element, "tree-view:add-file");
+        addDialog = atomium.workspace.getModalPanels()[0].getItem();
 
         expect(addDialog.element).toExist();
         expect(addDialog.promptText.textContent).toBeTruthy();
-        expect(atom.project.relativize(dirPath)).toMatch(/[^\\\/]$/);
-        expect(addDialog.miniEditor.getText()).toBe(atom.project.relativize(dirPath) + path.sep);
+        expect(atomium.project.relativize(dirPath)).toMatch(/[^\\\/]$/);
+        expect(addDialog.miniEditor.getText()).toBe(atomium.project.relativize(dirPath) + path.sep);
         expect(addDialog.miniEditor.getCursorBufferPosition().column).toBe(addDialog.miniEditor.getText().length);
         return expect(addDialog.miniEditor.element).toHaveFocus();
       }));
@@ -2393,8 +2393,8 @@ describe("TreeView", function() {
       describe("when the root directory is selected", () => it("opens an add dialog with no path populated", function() {
         addDialog.cancel();
         root1.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-        atom.commands.dispatch(treeView.element, "tree-view:add-file");
-        addDialog = atom.workspace.getModalPanels()[0].getItem();
+        atomium.commands.dispatch(treeView.element, "tree-view:add-file");
+        addDialog = atomium.workspace.getModalPanels()[0].getItem();
 
         return expect(addDialog.miniEditor.getText()).toBe("");
       }));
@@ -2404,20 +2404,20 @@ describe("TreeView", function() {
         root1.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
         root1.classList.remove('selected');
         expect(treeView.selectedEntry()).toBeNull();
-        atom.commands.dispatch(treeView.element, "tree-view:add-file");
-        addDialog = atom.workspace.getModalPanels()[0].getItem();
+        atomium.commands.dispatch(treeView.element, "tree-view:add-file");
+        addDialog = atomium.workspace.getModalPanels()[0].getItem();
 
         return expect(addDialog.miniEditor.getText()).toBe("");
       }));
 
       return describe("when the project doesn't have a root directory", () => it("shows an error", function() {
         addDialog.cancel();
-        atom.project.setPaths([]);
-        atom.commands.dispatch(workspaceElement, "tree-view:add-folder");
-        [addPanel] = Array.from(atom.workspace.getModalPanels());
+        atomium.project.setPaths([]);
+        atomium.commands.dispatch(workspaceElement, "tree-view:add-folder");
+        [addPanel] = Array.from(atomium.workspace.getModalPanels());
         addDialog = addPanel.getItem();
         addDialog.miniEditor.insertText("a-file");
-        atom.commands.dispatch(addDialog.element, 'core:confirm');
+        atomium.commands.dispatch(addDialog.element, 'core:confirm');
         return expect(addDialog.element.textContent).toContain("You must open a directory to create a file with a relative path");
       }));
     });
@@ -2433,8 +2433,8 @@ describe("TreeView", function() {
         waitForWorkspaceOpenEvent(() => fileView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
         return runs(function() {
-          atom.commands.dispatch(treeView.element, "tree-view:add-folder");
-          [addPanel] = Array.from(atom.workspace.getModalPanels());
+          atomium.commands.dispatch(treeView.element, "tree-view:add-folder");
+          [addPanel] = Array.from(atomium.workspace.getModalPanels());
           return addDialog = addPanel.getItem();
         });
       });
@@ -2443,8 +2443,8 @@ describe("TreeView", function() {
         it("opens an add dialog with the file's current directory path populated", function() {
           expect(addDialog.element).toExist();
           expect(addDialog.promptText.textContent).toBeTruthy();
-          expect(atom.project.relativize(dirPath)).toMatch(/[^\\\/]$/);
-          expect(addDialog.miniEditor.getText()).toBe(atom.project.relativize(dirPath) + path.sep);
+          expect(atomium.project.relativize(dirPath)).toMatch(/[^\\\/]$/);
+          expect(addDialog.miniEditor.getText()).toBe(atomium.project.relativize(dirPath) + path.sep);
           expect(addDialog.miniEditor.getCursorBufferPosition().column).toBe(addDialog.miniEditor.getText().length);
           return expect(addDialog.miniEditor.element).toHaveFocus();
         });
@@ -2452,10 +2452,10 @@ describe("TreeView", function() {
         describe(`when the path without a trailing '${path.sep}' is changed and confirmed`, () => describe("when no directory exists at the given path", () => it("adds a directory and closes the dialog", function() {
           const newPath = path.join(dirPath, 'new', 'dir');
           addDialog.miniEditor.insertText(`new${path.sep}dir`);
-          atom.commands.dispatch(addDialog.element, 'core:confirm');
+          atomium.commands.dispatch(addDialog.element, 'core:confirm');
           expect(fs.isDirectorySync(newPath)).toBeTruthy();
-          expect(atom.workspace.getModalPanels().length).toBe(0);
-          expect(atom.workspace.getCenter().getActivePaneItem().getPath()).not.toBe(newPath);
+          expect(atomium.workspace.getModalPanels().length).toBe(0);
+          expect(atomium.workspace.getCenter().getActivePaneItem().getPath()).not.toBe(newPath);
 
           expect(document.activeElement).toBe(treeView.element);
           expect(dirView.querySelector('.directory.selected').textContent).toBe('new');
@@ -2467,10 +2467,10 @@ describe("TreeView", function() {
             it("adds a directory, closes the dialog, and emits an event", function() {
               const newPath = path.join(dirPath, 'new', 'dir');
               addDialog.miniEditor.insertText(`new${path.sep}dir${path.sep}`);
-              atom.commands.dispatch(addDialog.element, 'core:confirm');
+              atomium.commands.dispatch(addDialog.element, 'core:confirm');
               expect(fs.isDirectorySync(newPath)).toBeTruthy();
-              expect(atom.workspace.getModalPanels().length).toBe(0);
-              expect(atom.workspace.getCenter().getActivePaneItem().getPath()).not.toBe(newPath);
+              expect(atomium.workspace.getModalPanels().length).toBe(0);
+              expect(atomium.workspace.getCenter().getActivePaneItem().getPath()).not.toBe(newPath);
 
               expect(document.activeElement).toBe(treeView.element);
               expect(dirView.querySelector('.directory.selected').textContent).toBe('new');
@@ -2487,10 +2487,10 @@ describe("TreeView", function() {
 
               const newPath = path.join(dirPath, "new2") + path.sep;
               addDialog.miniEditor.insertText(`new2${path.sep}`);
-              atom.commands.dispatch(addDialog.element, 'core:confirm');
+              atomium.commands.dispatch(addDialog.element, 'core:confirm');
               expect(fs.isDirectorySync(newPath)).toBeTruthy();
-              expect(atom.workspace.getModalPanels().length).toBe(0);
-              expect(atom.workspace.getCenter().getActivePaneItem().getPath()).not.toBe(newPath);
+              expect(atomium.workspace.getModalPanels().length).toBe(0);
+              expect(atomium.workspace.getCenter().getActivePaneItem().getPath()).not.toBe(newPath);
 
               expect(document.activeElement).toBe(treeView.element);
               expect(dirView.querySelector('.directory.selected').textContent).toBe('new2');
@@ -2500,17 +2500,17 @@ describe("TreeView", function() {
 
             return describe("when the project has no path", () => it("adds a directory and closes the dialog", function() {
               addDialog.close();
-              atom.project.setPaths([]);
-              atom.commands.dispatch(atom.views.getView(atom.workspace), "tree-view:add-folder");
-              [addPanel] = Array.from(atom.workspace.getModalPanels());
+              atomium.project.setPaths([]);
+              atomium.commands.dispatch(atomium.views.getView(atomium.workspace), "tree-view:add-folder");
+              [addPanel] = Array.from(atomium.workspace.getModalPanels());
               addDialog = addPanel.getItem();
 
               expect(addDialog.miniEditor.getText()).toBe('');
               const newPath = temp.path();
               addDialog.miniEditor.insertText(newPath);
-              atom.commands.dispatch(addDialog.element, 'core:confirm');
+              atomium.commands.dispatch(addDialog.element, 'core:confirm');
               expect(fs.isDirectorySync(newPath)).toBeTruthy();
-              expect(atom.workspace.getModalPanels().length).toBe(0);
+              expect(atomium.workspace.getModalPanels().length).toBe(0);
               return expect(callback).toHaveBeenCalledWith({path: newPath});
             }));
           });
@@ -2519,11 +2519,11 @@ describe("TreeView", function() {
             const newPath = path.join(dirPath, "new-dir");
             fs.makeTreeSync(newPath);
             addDialog.miniEditor.insertText(`new-dir${path.sep}`);
-            atom.commands.dispatch(addDialog.element, 'core:confirm');
+            atomium.commands.dispatch(addDialog.element, 'core:confirm');
 
             expect(addDialog.errorMessage.textContent).toContain('already exists');
             expect(addDialog.element).toHaveClass('error');
-            expect(atom.workspace.getModalPanels()[0]).toBe(addPanel);
+            expect(atomium.workspace.getModalPanels()[0]).toBe(addPanel);
             return expect(callback).not.toHaveBeenCalled();
           }));
         });
@@ -2542,8 +2542,8 @@ describe("TreeView", function() {
           waitForWorkspaceOpenEvent(() => fileView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
           return runs(function() {
-            atom.commands.dispatch(treeView.element, "tree-view:move");
-            return moveDialog = atom.workspace.getModalPanels()[0].getItem();
+            atomium.commands.dispatch(treeView.element, "tree-view:move");
+            return moveDialog = atomium.workspace.getModalPanels()[0].getItem();
           });
         });
 
@@ -2552,7 +2552,7 @@ describe("TreeView", function() {
           const fileNameWithoutExtension = path.basename(filePath, extension);
           expect(moveDialog.element).toExist();
           expect(moveDialog.promptText.textContent).toBe("Enter the new path for the file.");
-          expect(moveDialog.miniEditor.getText()).toBe(atom.project.relativize(filePath));
+          expect(moveDialog.miniEditor.getText()).toBe(atomium.project.relativize(filePath));
           expect(moveDialog.miniEditor.getSelectedText()).toBe(fileNameWithoutExtension);
           return expect(moveDialog.miniEditor.element).toHaveFocus();
         });
@@ -2562,11 +2562,11 @@ describe("TreeView", function() {
             const newPath = path.join(rootDirPath, 'renamed-test-file.txt');
             moveDialog.miniEditor.setText(path.basename(newPath));
 
-            atom.commands.dispatch(moveDialog.element, 'core:confirm');
+            atomium.commands.dispatch(moveDialog.element, 'core:confirm');
 
             expect(fs.existsSync(newPath)).toBeTruthy();
             expect(fs.existsSync(filePath)).toBeFalsy();
-            expect(atom.workspace.getModalPanels().length).toBe(0);
+            expect(atomium.workspace.getModalPanels().length).toBe(0);
 
             waitsFor("tree view to update", function() {
               const files = Array.from(root1.querySelectorAll('.entries .file'));
@@ -2585,7 +2585,7 @@ describe("TreeView", function() {
             const newPath = path.join(rootDirPath, 'new', 'directory', 'renamed-test-file.txt');
             moveDialog.miniEditor.setText(newPath);
 
-            atom.commands.dispatch(moveDialog.element, 'core:confirm');
+            atomium.commands.dispatch(moveDialog.element, 'core:confirm');
 
             waitsFor("tree view to update", function() {
               const directories = Array.from(root1.querySelectorAll('.entries .directory'));
@@ -2604,7 +2604,7 @@ describe("TreeView", function() {
             const newPath = path.join(rootDirPath, 'target.txt');
             moveDialog.miniEditor.setText(newPath);
 
-            atom.commands.dispatch(moveDialog.element, 'core:confirm');
+            atomium.commands.dispatch(moveDialog.element, 'core:confirm');
 
             expect(moveDialog.errorMessage.textContent).toContain('already exists');
             expect(moveDialog.element).toHaveClass('error');
@@ -2613,30 +2613,30 @@ describe("TreeView", function() {
           }));
 
           return describe('when the file is currently open', function() {
-            beforeEach(() => waitForWorkspaceOpenEvent(() => atom.workspace.open(filePath)));
+            beforeEach(() => waitForWorkspaceOpenEvent(() => atomium.workspace.open(filePath)));
 
             it('has its path updated', function() {
               const newPath = path.join(rootDirPath, 'renamed-test-file.txt');
               moveDialog.miniEditor.setText(path.basename(newPath));
 
-              atom.commands.dispatch(moveDialog.element, 'core:confirm');
+              atomium.commands.dispatch(moveDialog.element, 'core:confirm');
 
-              return expect(atom.workspace.getActiveTextEditor().getPath()).toBe(newPath);
+              return expect(atomium.workspace.getActiveTextEditor().getPath()).toBe(newPath);
             });
 
             return it('does not update paths for similarly-named editors', function() {
               filePath2 = path.join(dirPath, 'test-file.txt2');
               fs.writeFileSync(filePath2, 'copy');
 
-              waitForWorkspaceOpenEvent(() => atom.workspace.open(filePath2));
+              waitForWorkspaceOpenEvent(() => atomium.workspace.open(filePath2));
 
               return runs(function() {
                 const newPath = path.join(rootDirPath, 'renamed-test-file.txt');
                 moveDialog.miniEditor.setText(path.basename(newPath));
 
-                atom.commands.dispatch(moveDialog.element, 'core:confirm');
+                atomium.commands.dispatch(moveDialog.element, 'core:confirm');
 
-                const editors = atom.workspace.getTextEditors();
+                const editors = atomium.workspace.getTextEditors();
                 expect(editors[0].getPath()).toBe(newPath);
                 return expect(editors[1].getPath()).toBe(filePath2);
               });
@@ -2645,15 +2645,15 @@ describe("TreeView", function() {
         });
 
         describe("when 'core:cancel' is triggered on the move dialog", () => it("removes the dialog and focuses the tree view", function() {
-          atom.commands.dispatch(moveDialog.element, 'core:cancel');
-          expect(atom.workspace.getModalPanels().length).toBe(0);
+          atomium.commands.dispatch(moveDialog.element, 'core:cancel');
+          expect(atomium.workspace.getModalPanels().length).toBe(0);
           return expect(treeView.element).toHaveFocus();
         }));
 
         return describe("when the move dialog's editor loses focus", () => it("removes the dialog and focuses root view", function() {
           workspaceElement.focus();
-          expect(atom.workspace.getModalPanels().length).toBe(0);
-          return expect(atom.views.getView(atom.workspace.getCenter().getActivePane())).toHaveFocus();
+          expect(atomium.workspace.getModalPanels().length).toBe(0);
+          return expect(atomium.views.getView(atomium.workspace.getCenter().getActivePane())).toHaveFocus();
         }));
       });
 
@@ -2670,14 +2670,14 @@ describe("TreeView", function() {
           waitForWorkspaceOpenEvent(() => dotFileView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
           return runs(function() {
-            atom.commands.dispatch(treeView.element, "tree-view:move");
-            return moveDialog = atom.workspace.getModalPanels()[0].getItem();
+            atomium.commands.dispatch(treeView.element, "tree-view:move");
+            return moveDialog = atomium.workspace.getModalPanels()[0].getItem();
           });
         });
 
         return it("selects the entire file name", function() {
           expect(moveDialog.element).toExist();
-          expect(moveDialog.miniEditor.getText()).toBe(atom.project.relativize(dotFilePath));
+          expect(moveDialog.miniEditor.getText()).toBe(atomium.project.relativize(dotFilePath));
           return expect(moveDialog.miniEditor.getSelectedText()).toBe('.dotfile');
         });
       });
@@ -2695,14 +2695,14 @@ describe("TreeView", function() {
           waitForWorkspaceOpenEvent(() => dotFileView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
           return runs(function() {
-            atom.commands.dispatch(treeView.element, "tree-view:move");
-            return moveDialog = atom.workspace.getModalPanels()[0].getItem();
+            atomium.commands.dispatch(treeView.element, "tree-view:move");
+            return moveDialog = atomium.workspace.getModalPanels()[0].getItem();
           });
         });
 
         return it("selects only the part of the filename up to the first extension", function() {
           expect(moveDialog.element).toExist();
-          expect(moveDialog.miniEditor.getText()).toBe(atom.project.relativize(dotFilePath));
+          expect(moveDialog.miniEditor.getText()).toBe(atomium.project.relativize(dotFilePath));
           return expect(moveDialog.miniEditor.getSelectedText()).toBe('test');
         });
       });
@@ -2713,13 +2713,13 @@ describe("TreeView", function() {
         beforeEach(function() {
           jasmine.attachToDOM(workspaceElement);
 
-          waitForWorkspaceOpenEvent(() => atom.workspace.open(filePath));
+          waitForWorkspaceOpenEvent(() => atomium.workspace.open(filePath));
 
           return waitsForPromise(function() {
             dirView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
             return treeView.toggleFocus().then(function() {
-              atom.commands.dispatch(treeView.element, "tree-view:move");
-              return moveDialog = atom.workspace.getModalPanels()[0].getItem();
+              atomium.commands.dispatch(treeView.element, "tree-view:move");
+              return moveDialog = atomium.workspace.getModalPanels()[0].getItem();
             });
           });
         });
@@ -2728,33 +2728,33 @@ describe("TreeView", function() {
           const extension = path.extname(dirPath);
           expect(moveDialog.element).toExist();
           expect(moveDialog.promptText.textContent).toBe("Enter the new path for the directory.");
-          expect(moveDialog.miniEditor.getText()).toBe(atom.project.relativize(dirPath));
+          expect(moveDialog.miniEditor.getText()).toBe(atomium.project.relativize(dirPath));
           return expect(moveDialog.miniEditor.element).toHaveFocus();
         });
 
         return describe("when the path is changed and confirmed", function() {
           it("updates text editor paths accordingly", function() {
-            const editor = atom.workspace.getCenter().getActiveTextEditor();
+            const editor = atomium.workspace.getCenter().getActiveTextEditor();
             expect(editor.getPath()).toBe(filePath);
 
             const newPath = path.join(rootDirPath, 'renamed-dir');
             moveDialog.miniEditor.setText(newPath);
 
-            atom.commands.dispatch(moveDialog.element, 'core:confirm');
-            expect(atom.workspace.getActivePaneItem()).toBe(editor);
+            atomium.commands.dispatch(moveDialog.element, 'core:confirm');
+            expect(atomium.workspace.getActivePaneItem()).toBe(editor);
             return expect(editor.getPath()).toBe(filePath.replace('test-dir', 'renamed-dir'));
           });
 
           return it('does not update paths for editors with similar paths', function() {
-            waitForWorkspaceOpenEvent(() => atom.workspace.open(filePath2));
+            waitForWorkspaceOpenEvent(() => atomium.workspace.open(filePath2));
 
             return runs(function() {
               const newPath = path.join(rootDirPath, 'renamed-dir');
               moveDialog.miniEditor.setText(newPath);
 
-              atom.commands.dispatch(moveDialog.element, 'core:confirm');
+              atomium.commands.dispatch(moveDialog.element, 'core:confirm');
 
-              const editors = atom.workspace.getTextEditors();
+              const editors = atomium.workspace.getTextEditors();
               expect(editors[0].getPath()).toBe(filePath.replace('test-dir', 'renamed-dir'));
               return expect(editors[1].getPath()).toBe(filePath2);
             });
@@ -2764,8 +2764,8 @@ describe("TreeView", function() {
 
       return describe("when the project is selected", () => it("doesn't display the move dialog", function() {
         treeView.roots[0].dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-        atom.commands.dispatch(treeView.element, "tree-view:move");
-        return expect(atom.workspace.getModalPanels().length).toBe(0);
+        atomium.commands.dispatch(treeView.element, "tree-view:move");
+        return expect(atomium.workspace.getModalPanels().length).toBe(0);
       }));
     });
 
@@ -2779,8 +2779,8 @@ describe("TreeView", function() {
           waitForWorkspaceOpenEvent(() => fileView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
           return runs(function() {
-            atom.commands.dispatch(treeView.element, "tree-view:duplicate");
-            return copyDialog = atom.workspace.getModalPanels()[0].getItem();
+            atomium.commands.dispatch(treeView.element, "tree-view:duplicate");
+            return copyDialog = atomium.workspace.getModalPanels()[0].getItem();
           });
         });
 
@@ -2791,7 +2791,7 @@ describe("TreeView", function() {
           const fileNameWithoutExtension = path.basename(filePath, extension);
           expect(copyDialog.element).toExist();
           expect(copyDialog.promptText.textContent).toBe("Enter the new path for the duplicate.");
-          expect(copyDialog.miniEditor.getText()).toBe(atom.project.relativize(filePath));
+          expect(copyDialog.miniEditor.getText()).toBe(atomium.project.relativize(filePath));
           expect(copyDialog.miniEditor.getSelectedText()).toBe(fileNameWithoutExtension);
           return expect(copyDialog.miniEditor.element).toHaveFocus();
         });
@@ -2801,18 +2801,18 @@ describe("TreeView", function() {
             const newPath = path.join(rootDirPath, 'duplicated-test-file.txt');
             copyDialog.miniEditor.setText(path.basename(newPath));
 
-            waitForWorkspaceOpenEvent(() => atom.commands.dispatch(copyDialog.element, 'core:confirm'));
+            waitForWorkspaceOpenEvent(() => atomium.commands.dispatch(copyDialog.element, 'core:confirm'));
 
             waitsFor("tree view to update", () => treeView.entryForPath(newPath));
 
             return runs(function() {
               expect(fs.existsSync(newPath)).toBeTruthy();
               expect(fs.existsSync(filePath)).toBeTruthy();
-              expect(atom.workspace.getModalPanels().length).toBe(0);
+              expect(atomium.workspace.getModalPanels().length).toBe(0);
               dirView = treeView.roots[0].entries.querySelector('.directory');
               dirView.expand();
               expect(dirView.entries.children.length).toBe(1);
-              return expect(atom.workspace.getActiveTextEditor().getPath()).toBe(newPath);
+              return expect(atomium.workspace.getActiveTextEditor().getPath()).toBe(newPath);
             });
           }));
 
@@ -2820,7 +2820,7 @@ describe("TreeView", function() {
             const newPath = path.join(rootDirPath, 'new', 'directory', 'duplicated-test-file.txt');
             copyDialog.miniEditor.setText(newPath);
 
-            waitForWorkspaceOpenEvent(() => atom.commands.dispatch(copyDialog.element, 'core:confirm'));
+            waitForWorkspaceOpenEvent(() => atomium.commands.dispatch(copyDialog.element, 'core:confirm'));
 
             waitsFor("tree view to update", () => treeView.entryForPath(newPath));
 
@@ -2828,7 +2828,7 @@ describe("TreeView", function() {
 
             return runs(function() {
               expect(fs.existsSync(filePath)).toBeTruthy();
-              return expect(atom.workspace.getActiveTextEditor().getPath()).toBe(newPath);
+              return expect(atomium.workspace.getActiveTextEditor().getPath()).toBe(newPath);
             });
           }));
 
@@ -2837,7 +2837,7 @@ describe("TreeView", function() {
             const newPath = path.join(rootDirPath, 'target.txt');
             copyDialog.miniEditor.setText(newPath);
 
-            atom.commands.dispatch(copyDialog.element, 'core:confirm');
+            atomium.commands.dispatch(copyDialog.element, 'core:confirm');
 
             expect(copyDialog.errorMessage.textContent).toContain('already exists');
             expect(copyDialog.element).toHaveClass('error');
@@ -2848,11 +2848,11 @@ describe("TreeView", function() {
             const newPath = path.join(dirPath, "TEST-FILE.txt");
             copyDialog.miniEditor.setText(newPath);
 
-            atom.commands.dispatch(copyDialog.element, 'core:confirm');
+            atomium.commands.dispatch(copyDialog.element, 'core:confirm');
 
             if (isFilesystemCaseSensitive()) {
               expect(fs.existsSync(newPath)).toBeTruthy();
-              return expect(atom.workspace.getActiveTextEditor().getPath()).toBe(newPath);
+              return expect(atomium.workspace.getActiveTextEditor().getPath()).toBe(newPath);
             } else {
               expect(copyDialog.errorMessage.textContent).toContain('already exists');
               expect(copyDialog.element).toHaveClass('error');
@@ -2863,15 +2863,15 @@ describe("TreeView", function() {
 
         describe("when 'core:cancel' is triggered on the copy dialog", () => it("removes the dialog and focuses the tree view", function() {
           jasmine.attachToDOM(treeView.element);
-          atom.commands.dispatch(copyDialog.element, 'core:cancel');
-          expect(atom.workspace.getModalPanels().length).toBe(0);
+          atomium.commands.dispatch(copyDialog.element, 'core:cancel');
+          expect(atomium.workspace.getModalPanels().length).toBe(0);
           return expect(treeView.element).toHaveFocus();
         }));
 
         return describe("when the duplicate dialog's editor loses focus", () => it("removes the dialog and focuses root view", function() {
           workspaceElement.focus();
-          expect(atom.workspace.getModalPanels().length).toBe(0);
-          return expect(atom.views.getView(atom.workspace.getCenter().getActivePane())).toHaveFocus();
+          expect(atomium.workspace.getModalPanels().length).toBe(0);
+          return expect(atomium.views.getView(atomium.workspace.getCenter().getActivePane())).toHaveFocus();
         }));
       });
 
@@ -2888,16 +2888,16 @@ describe("TreeView", function() {
           waitForWorkspaceOpenEvent(() => dotFileView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
           return runs(function() {
-            workspaceElement = atom.views.getView(atom.workspace);
+            workspaceElement = atomium.views.getView(atomium.workspace);
             jasmine.attachToDOM(workspaceElement);
-            atom.commands.dispatch(treeView.element, "tree-view:duplicate");
-            return copyDialog = atom.workspace.getModalPanels()[0].getItem();
+            atomium.commands.dispatch(treeView.element, "tree-view:duplicate");
+            return copyDialog = atomium.workspace.getModalPanels()[0].getItem();
           });
         });
 
         return it("selects the entire file name", function() {
           expect(copyDialog.element).toExist();
-          expect(copyDialog.miniEditor.getText()).toBe(atom.project.relativize(dotFilePath));
+          expect(copyDialog.miniEditor.getText()).toBe(atomium.project.relativize(dotFilePath));
           return expect(copyDialog.miniEditor.getSelectedText()).toBe('.dotfile');
         });
       });
@@ -2915,38 +2915,38 @@ describe("TreeView", function() {
           waitForWorkspaceOpenEvent(() => dotFileView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
           return runs(function() {
-            workspaceElement = atom.views.getView(atom.workspace);
+            workspaceElement = atomium.views.getView(atomium.workspace);
             jasmine.attachToDOM(workspaceElement);
-            atom.commands.dispatch(treeView.element, "tree-view:duplicate");
-            return copyDialog = atom.workspace.getModalPanels()[0].getItem();
+            atomium.commands.dispatch(treeView.element, "tree-view:duplicate");
+            return copyDialog = atomium.workspace.getModalPanels()[0].getItem();
           });
         });
 
         return it("selects only the part of the filename up to the first extension", function() {
           expect(copyDialog.element).toExist();
-          expect(copyDialog.miniEditor.getText()).toBe(atom.project.relativize(dotFilePath));
+          expect(copyDialog.miniEditor.getText()).toBe(atomium.project.relativize(dotFilePath));
           return expect(copyDialog.miniEditor.getSelectedText()).toBe('test');
         });
       });
 
       describe("when the project is selected", () => it("doesn't display the copy dialog", function() {
         treeView.roots[0].dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-        atom.commands.dispatch(treeView.element, "tree-view:duplicate");
-        return expect(atom.workspace.getModalPanels().length).toBe(0);
+        atomium.commands.dispatch(treeView.element, "tree-view:duplicate");
+        return expect(atomium.workspace.getModalPanels().length).toBe(0);
       }));
 
       describe("when the editor has focus", function() {
         let copyDialog = null;
 
         beforeEach(function() {
-          waitsForPromise(() => atom.workspace.open('tree-view.js'));
+          waitsForPromise(() => atomium.workspace.open('tree-view.js'));
 
           return runs(function() {
-            workspaceElement = atom.views.getView(atom.workspace);
+            workspaceElement = atomium.views.getView(atomium.workspace);
             jasmine.attachToDOM(workspaceElement);
-            const editorElement = atom.views.getView(atom.workspace.getCenter().getActivePaneItem());
-            atom.commands.dispatch(editorElement, "tree-view:duplicate");
-            return copyDialog = atom.workspace.getModalPanels()[0].getItem();
+            const editorElement = atomium.views.getView(atomium.workspace.getCenter().getActivePaneItem());
+            atomium.commands.dispatch(editorElement, "tree-view:duplicate");
+            return copyDialog = atomium.workspace.getModalPanels()[0].getItem();
           });
         });
 
@@ -2957,8 +2957,8 @@ describe("TreeView", function() {
         jasmine.attachToDOM(workspaceElement);
         treeView.focus();
         treeView.deselect();
-        atom.commands.dispatch(treeView.element, "tree-view:duplicate");
-        return expect(atom.workspace.getModalPanels().length).toBe(0);
+        atomium.commands.dispatch(treeView.element, "tree-view:duplicate");
+        return expect(atomium.workspace.getModalPanels().length).toBe(0);
       }));
     });
 
@@ -2966,37 +2966,37 @@ describe("TreeView", function() {
       beforeEach(() => jasmine.attachToDOM(workspaceElement));
 
       it("won't remove the root directory", function() {
-        spyOn(atom, 'confirm');
+        spyOn(atomium, 'confirm');
         treeView.focus();
         root1.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-        atom.commands.dispatch(treeView.element, 'tree-view:remove');
+        atomium.commands.dispatch(treeView.element, 'tree-view:remove');
 
-        const args = atom.confirm.mostRecentCall.args[0];
+        const args = atomium.confirm.mostRecentCall.args[0];
         return expect(args.buttons).toEqual(['OK']);
     });
 
       it("shows the native alert dialog", function() {
-        spyOn(atom, 'confirm');
+        spyOn(atomium, 'confirm');
 
         waitForWorkspaceOpenEvent(() => fileView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
         return runs(function() {
-          atom.commands.dispatch(treeView.element, 'tree-view:remove');
-          const args = atom.confirm.mostRecentCall.args[0];
+          atomium.commands.dispatch(treeView.element, 'tree-view:remove');
+          const args = atomium.confirm.mostRecentCall.args[0];
           return expect(args.buttons).toEqual(['Move to Trash', 'Cancel']);});
     });
 
       it("can delete an active path that isn't in the project", function() {
-        spyOn(atom, 'confirm').andCallFake((options, callback) => callback(0));
+        spyOn(atomium, 'confirm').andCallFake((options, callback) => callback(0));
         const callback = jasmine.createSpy('onEntryDeleted');
         treeView.onEntryDeleted(callback);
 
         filePath = path.join(os.tmpdir(), 'non-project-file.txt');
         fs.writeFileSync(filePath, 'test');
 
-        waitsForPromise(() => atom.workspace.open(filePath));
+        waitsForPromise(() => atomium.workspace.open(filePath));
 
-        runs(() => atom.commands.dispatch(treeView.element, 'tree-view:remove'));
+        runs(() => atomium.commands.dispatch(treeView.element, 'tree-view:remove'));
 
         waitsFor('onEntryDeleted to be called', () => callback.callCount === 1);
 
@@ -3004,7 +3004,7 @@ describe("TreeView", function() {
       });
 
       it("shows a notification on failure", function() {
-        atom.notifications.clear();
+        atomium.notifications.clear();
 
         const callback = jasmine.createSpy('onDeleteEntryFailed');
         treeView.onDeleteEntryFailed(callback);
@@ -3013,17 +3013,17 @@ describe("TreeView", function() {
         treeView.focus();
 
         spyOn(shell, 'trashItem').andCallFake(() => Promise.reject(new Error('cannot trash')));
-        spyOn(atom, 'confirm').andCallFake((options, callback) => callback(0));
+        spyOn(atomium, 'confirm').andCallFake((options, callback) => callback(0));
 
-        atom.commands.dispatch(treeView.element, 'tree-view:remove');
+        atomium.commands.dispatch(treeView.element, 'tree-view:remove');
 
         waitsFor('onDeleteEntryFailed to be called', () => callback.callCount === 1);
 
         return runs(function() {
-          const notificationsNumber = atom.notifications.getNotifications().length;
+          const notificationsNumber = atomium.notifications.getNotifications().length;
           expect(notificationsNumber).toBe(1);
           if (notificationsNumber === 1) {
-            const notification = atom.notifications.getNotifications()[0];
+            const notification = atomium.notifications.getNotifications()[0];
             expect(notification.getMessage()).toContain('The following file couldn\'t be moved to the trash');
             return expect(notification.getDetail()).toContain('test-file.txt');
           }
@@ -3031,16 +3031,16 @@ describe("TreeView", function() {
       });
 
       it("does nothing when no file is selected", function() {
-        atom.notifications.clear();
+        atomium.notifications.clear();
 
-        spyOn(atom, 'confirm');
+        spyOn(atomium, 'confirm');
 
         treeView.focus();
         treeView.deselect();
-        atom.commands.dispatch(treeView.element, 'tree-view:remove');
+        atomium.commands.dispatch(treeView.element, 'tree-view:remove');
 
-        expect(atom.confirm.mostRecentCall).not.toExist();
-        return expect(atom.notifications.getNotifications().length).toBe(0);
+        expect(atomium.confirm.mostRecentCall).not.toExist();
+        return expect(atomium.notifications.getNotifications().length).toBe(0);
       });
 
       describe("when a directory is removed", function() {
@@ -3048,25 +3048,25 @@ describe("TreeView", function() {
           const callback = jasmine.createSpy('onEntryDeleted');
           treeView.onEntryDeleted(callback);
 
-          waitForWorkspaceOpenEvent(() => atom.workspace.open(filePath2));
+          waitForWorkspaceOpenEvent(() => atomium.workspace.open(filePath2));
 
-          waitForWorkspaceOpenEvent(() => atom.workspace.open(filePath3));
+          waitForWorkspaceOpenEvent(() => atomium.workspace.open(filePath3));
 
           runs(function() {
-            const openFilePaths = atom.workspace.getTextEditors().map(editor => editor.getPath());
+            const openFilePaths = atomium.workspace.getTextEditors().map(editor => editor.getPath());
             expect(openFilePaths).toEqual([filePath2, filePath3]);
             dirView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
             treeView.focus();
 
-            spyOn(atom, 'confirm').andCallFake((options, callback) => callback(0));
+            spyOn(atomium, 'confirm').andCallFake((options, callback) => callback(0));
 
-            return atom.commands.dispatch(treeView.element, 'tree-view:remove');
+            return atomium.commands.dispatch(treeView.element, 'tree-view:remove');
           });
 
           waitsFor('directory to be deleted', () => callback.callCount > 0 && callback.mostRecentCall.args[0].pathToDelete === dirPath2);
 
           return runs(function() {
-            const openFilePaths = atom.workspace.getTextEditors().map(editor => editor.getPath());
+            const openFilePaths = atomium.workspace.getTextEditors().map(editor => editor.getPath());
             return expect(openFilePaths).toEqual([]);
           });
         });
@@ -3075,27 +3075,27 @@ describe("TreeView", function() {
           const callback = jasmine.createSpy('onEntryDeleted');
           treeView.onEntryDeleted(callback);
 
-          waitForWorkspaceOpenEvent(() => atom.workspace.open(filePath2));
+          waitForWorkspaceOpenEvent(() => atomium.workspace.open(filePath2));
 
-          waitForWorkspaceOpenEvent(() => atom.workspace.open(filePath3));
+          waitForWorkspaceOpenEvent(() => atomium.workspace.open(filePath3));
 
           runs(function() {
-            const openFilePaths = atom.workspace.getTextEditors().map(editor => editor.getPath());
+            const openFilePaths = atomium.workspace.getTextEditors().map(editor => editor.getPath());
             expect(openFilePaths).toEqual([filePath2, filePath3]);
 
-            atom.workspace.getActiveTextEditor().setText('MODIFIED');
+            atomium.workspace.getActiveTextEditor().setText('MODIFIED');
             dirView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
             treeView.focus();
 
-            spyOn(atom, 'confirm').andCallFake((options, callback) => callback(0));
+            spyOn(atomium, 'confirm').andCallFake((options, callback) => callback(0));
 
-            return atom.commands.dispatch(treeView.element, 'tree-view:remove');
+            return atomium.commands.dispatch(treeView.element, 'tree-view:remove');
           });
 
           waitsFor('directory to be deleted', () => callback.callCount > 0 && callback.mostRecentCall.args[0].pathToDelete === dirPath2);
 
           return runs(function() {
-            const openFilePaths = atom.workspace.getTextEditors().map(editor => editor.getPath());
+            const openFilePaths = atomium.workspace.getTextEditors().map(editor => editor.getPath());
             return expect(openFilePaths).toEqual([filePath3]);
           });
         });
@@ -3109,27 +3109,27 @@ describe("TreeView", function() {
           fs.makeTreeSync(dirPath20);
           fs.writeFileSync(filePath20, "doesn't matter 20");
 
-          waitForWorkspaceOpenEvent(() => atom.workspace.open(filePath2));
+          waitForWorkspaceOpenEvent(() => atomium.workspace.open(filePath2));
 
-          waitForWorkspaceOpenEvent(() => atom.workspace.open(filePath3));
+          waitForWorkspaceOpenEvent(() => atomium.workspace.open(filePath3));
 
-          waitForWorkspaceOpenEvent(() => atom.workspace.open(filePath20));
+          waitForWorkspaceOpenEvent(() => atomium.workspace.open(filePath20));
 
           runs(function() {
-            const openFilePaths = atom.workspace.getTextEditors().map(editor => editor.getPath());
+            const openFilePaths = atomium.workspace.getTextEditors().map(editor => editor.getPath());
             expect(openFilePaths).toEqual([filePath2, filePath3, filePath20]);
             dirView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
             treeView.focus();
 
-            spyOn(atom, 'confirm').andCallFake((options, callback) => callback(0));
+            spyOn(atomium, 'confirm').andCallFake((options, callback) => callback(0));
 
-            return atom.commands.dispatch(treeView.element, 'tree-view:remove');
+            return atomium.commands.dispatch(treeView.element, 'tree-view:remove');
           });
 
           waitsFor('directory to be deleted', () => callback.callCount > 0 && callback.mostRecentCall.args[0].pathToDelete === dirPath2);
 
           return runs(function() {
-            const openFilePaths = atom.workspace.getTextEditors().map(editor => editor.getPath());
+            const openFilePaths = atomium.workspace.getTextEditors().map(editor => editor.getPath());
             return expect(openFilePaths).toEqual([filePath20]);
           });
         });
@@ -3138,29 +3138,29 @@ describe("TreeView", function() {
           const callback = jasmine.createSpy('onEntryDeleted');
           treeView.onEntryDeleted(callback);
 
-          waitForWorkspaceOpenEvent(() => atom.workspace.open(filePath2));
+          waitForWorkspaceOpenEvent(() => atomium.workspace.open(filePath2));
 
-          waitForWorkspaceOpenEvent(() => atom.workspace.open(filePath3));
+          waitForWorkspaceOpenEvent(() => atomium.workspace.open(filePath3));
 
           waitForWorkspaceOpenEvent(() => // Untitled editors (which have an undefined path) should not affect file deletion
           // https://github.com/atom/atom/issues/16147
-          atom.workspace.open());
+          atomium.workspace.open());
 
           runs(function() {
-            const openFilePaths = atom.workspace.getTextEditors().map(editor => editor.getPath());
+            const openFilePaths = atomium.workspace.getTextEditors().map(editor => editor.getPath());
             expect(openFilePaths).toEqual([filePath2, filePath3, undefined]);
             dirView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
             treeView.focus();
 
-            spyOn(atom, 'confirm').andCallFake((options, callback) => callback(0));
+            spyOn(atomium, 'confirm').andCallFake((options, callback) => callback(0));
 
-            return atom.commands.dispatch(treeView.element, 'tree-view:remove');
+            return atomium.commands.dispatch(treeView.element, 'tree-view:remove');
           });
 
           waitsFor('directory to be deleted', () => callback.callCount > 0 && callback.mostRecentCall.args[0].pathToDelete === dirPath2);
 
           return runs(function() {
-            const openFilePaths = atom.workspace.getTextEditors().map(editor => editor.getPath());
+            const openFilePaths = atomium.workspace.getTextEditors().map(editor => editor.getPath());
             return expect(openFilePaths).toEqual([undefined]);
           });
         });
@@ -3172,9 +3172,9 @@ describe("TreeView", function() {
           dirView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
           treeView.focus();
 
-          spyOn(atom, 'confirm').andCallFake((options, callback) => callback(0));
+          spyOn(atomium, 'confirm').andCallFake((options, callback) => callback(0));
 
-          atom.commands.dispatch(treeView.element, 'tree-view:remove');
+          atomium.commands.dispatch(treeView.element, 'tree-view:remove');
 
           waitsFor('directory to be deleted', () => callback.callCount > 0 && callback.mostRecentCall.args[0].pathToDelete === dirPath2);
 
@@ -3187,23 +3187,23 @@ describe("TreeView", function() {
           const callback = jasmine.createSpy('onEntryDeleted');
           treeView.onEntryDeleted(callback);
 
-          waitsForPromise(() => atom.workspace.open(filePath2));
+          waitsForPromise(() => atomium.workspace.open(filePath2));
 
           runs(function() {
-            const openFilePaths = atom.workspace.getTextEditors().map(editor => editor.getPath());
+            const openFilePaths = atomium.workspace.getTextEditors().map(editor => editor.getPath());
             expect(openFilePaths).toEqual([filePath2]);
             treeView.selectEntry(fileView2);
             treeView.focus();
 
-            spyOn(atom, 'confirm').andCallFake((options, callback) => callback(0));
+            spyOn(atomium, 'confirm').andCallFake((options, callback) => callback(0));
 
-            return atom.commands.dispatch(treeView.element, 'tree-view:remove');
+            return atomium.commands.dispatch(treeView.element, 'tree-view:remove');
           });
 
           waitsFor('onEntryDeleted to be called', () => callback.callCount === 1);
 
           return runs(function() {
-            const openFilePaths = atom.workspace.getTextEditors().map(editor => editor.getPath());
+            const openFilePaths = atomium.workspace.getTextEditors().map(editor => editor.getPath());
             return expect(openFilePaths).toEqual([]);
           });
         });
@@ -3212,25 +3212,25 @@ describe("TreeView", function() {
           const callback = jasmine.createSpy('onEntryDeleted');
           treeView.onEntryDeleted(callback);
 
-          waitForWorkspaceOpenEvent(() => atom.workspace.open(filePath2));
+          waitForWorkspaceOpenEvent(() => atomium.workspace.open(filePath2));
 
           runs(function() {
-            const openFilePaths = atom.workspace.getTextEditors().map(editor => editor.getPath());
+            const openFilePaths = atomium.workspace.getTextEditors().map(editor => editor.getPath());
             expect(openFilePaths).toEqual([filePath2]);
 
-            atom.workspace.getActiveTextEditor().setText('MODIFIED');
+            atomium.workspace.getActiveTextEditor().setText('MODIFIED');
             fileView2.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
             treeView.focus();
 
-            spyOn(atom, 'confirm').andCallFake((options, callback) => callback(0));
+            spyOn(atomium, 'confirm').andCallFake((options, callback) => callback(0));
 
-            return atom.commands.dispatch(treeView.element, 'tree-view:remove');
+            return atomium.commands.dispatch(treeView.element, 'tree-view:remove');
           });
 
           waitsFor('onEntryDeleted to be called', () => callback.callCount === 1);
 
           return runs(function() {
-            const openFilePaths = atom.workspace.getTextEditors().map(editor => editor.getPath());
+            const openFilePaths = atomium.workspace.getTextEditors().map(editor => editor.getPath());
             return expect(openFilePaths).toEqual([filePath2]);
           });
         });
@@ -3242,23 +3242,23 @@ describe("TreeView", function() {
           const filePath2Copy = path.join(dirPath2, 'test-file2.txt0');
           fs.writeFileSync(filePath2Copy, "doesn't matter 2 copy");
 
-          waitsForPromise(() => atom.workspace.open(filePath2Copy));
+          waitsForPromise(() => atomium.workspace.open(filePath2Copy));
 
           runs(function() {
-            const openFilePaths = atom.workspace.getTextEditors().map(editor => editor.getPath());
+            const openFilePaths = atomium.workspace.getTextEditors().map(editor => editor.getPath());
             expect(openFilePaths).toEqual([filePath2Copy]);
             treeView.selectEntry(fileView2);
             treeView.focus();
 
-            spyOn(atom, 'confirm').andCallFake((options, callback) => callback(0));
+            spyOn(atomium, 'confirm').andCallFake((options, callback) => callback(0));
 
-            return atom.commands.dispatch(treeView.element, 'tree-view:remove');
+            return atomium.commands.dispatch(treeView.element, 'tree-view:remove');
           });
 
           waitsFor('onEntryDeleted to be called', () => callback.callCount === 1);
 
           return runs(function() {
-            const openFilePaths = atom.workspace.getTextEditors().map(editor => editor.getPath());
+            const openFilePaths = atomium.workspace.getTextEditors().map(editor => editor.getPath());
             return expect(openFilePaths).toEqual([filePath2Copy]);
           });
         });
@@ -3273,9 +3273,9 @@ describe("TreeView", function() {
           treeView.selectEntry(fileView2);
           treeView.focus();
 
-          spyOn(atom, 'confirm').andCallFake((options, callback) => callback(0));
+          spyOn(atomium, 'confirm').andCallFake((options, callback) => callback(0));
 
-          atom.commands.dispatch(treeView.element, 'tree-view:remove');
+          atomium.commands.dispatch(treeView.element, 'tree-view:remove');
 
           waitsFor('onEntryDeleted to be called', () => callback.callCount === 1);
 
@@ -3287,7 +3287,7 @@ describe("TreeView", function() {
         it("does not error when the selected entries form a parent/child relationship", function() {
           // If dir1 and dir1/file1 are both selected for deletion,
           // and dir1 is deleted first, do not error when attempting to delete dir1/file1
-          atom.notifications.clear();
+          atomium.notifications.clear();
 
           spyOn(fs, 'existsSync').andCallThrough();
 
@@ -3295,13 +3295,13 @@ describe("TreeView", function() {
           dirView.dispatchEvent(new MouseEvent('mousedown', {bubbles: true, metaKey: true}));
           treeView.focus();
 
-          spyOn(atom, 'confirm').andCallFake((options, callback) => callback(0));
+          spyOn(atomium, 'confirm').andCallFake((options, callback) => callback(0));
 
-          atom.commands.dispatch(treeView.element, 'tree-view:remove');
+          atomium.commands.dispatch(treeView.element, 'tree-view:remove');
 
           waitsFor('dir1/file1 to attempt to be deleted', () => fs.existsSync.mostRecentCall.args[0] === filePath);
 
-          return runs(() => expect(atom.notifications.getNotifications().length).toBe(0));
+          return runs(() => expect(atomium.notifications.getNotifications().length).toBe(0));
         });
 
         return it("focuses the first selected entry's parent folder", function() {
@@ -3314,9 +3314,9 @@ describe("TreeView", function() {
           fileView2.dispatchEvent(new MouseEvent('mousedown', {bubbles: true, metaKey: true}));
           treeView.focus();
 
-          spyOn(atom, 'confirm').andCallFake((options, callback) => callback(0));
+          spyOn(atomium, 'confirm').andCallFake((options, callback) => callback(0));
 
-          atom.commands.dispatch(treeView.element, 'tree-view:remove');
+          atomium.commands.dispatch(treeView.element, 'tree-view:remove');
 
           waitsFor('all selected entries to be deleted', () => callback.callCount === 2);
 
@@ -3326,25 +3326,25 @@ describe("TreeView", function() {
 
       return describe("when the entry is deleted before 'Move to Trash' is selected", () => it("does not error", function() {
         // If the file is marked for deletion but has already been deleted
-        // outside of Atom by the time the deletion is confirmed, do not error
-        atom.notifications.clear();
+        // outside of Atomium by the time the deletion is confirmed, do not error
+        atomium.notifications.clear();
 
         spyOn(fs, 'existsSync').andCallThrough();
 
         fileView.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
         treeView.focus();
 
-        spyOn(atom, 'confirm').andCallFake(function(options, callback) {
+        spyOn(atomium, 'confirm').andCallFake(function(options, callback) {
           // Remove the directory before confirming the deletion
           fs.unlinkSync(filePath);
           return callback(0);
         });
 
-        atom.commands.dispatch(treeView.element, 'tree-view:remove');
+        atomium.commands.dispatch(treeView.element, 'tree-view:remove');
 
         waitsFor('the entry to attempt to be deleted', () => fs.existsSync.callCount === 1);
 
-        return runs(() => expect(atom.notifications.getNotifications().length).toBe(0));
+        return runs(() => expect(atomium.notifications.getNotifications().length).toBe(0));
       }));
     });
   });
@@ -3353,8 +3353,8 @@ describe("TreeView", function() {
     let temporaryFilePath = null;
 
     beforeEach(function() {
-      atom.project.setPaths([fs.absolute(temp.mkdirSync('tree-view'))]);
-      return temporaryFilePath = path.join(atom.project.getPaths()[0], 'temporary');
+      atomium.project.setPaths([fs.absolute(temp.mkdirSync('tree-view'))]);
+      return temporaryFilePath = path.join(atomium.project.getPaths()[0], 'temporary');
     });
 
     return describe("when a file is added or removed in an expanded directory", () => it("updates the directory view to display the directory's new contents", function() {
@@ -3379,25 +3379,25 @@ describe("TreeView", function() {
 
   describe("project changes", function() {
     beforeEach(function() {
-      atom.project.setPaths([path1]);
-      treeView = atom.workspace.getLeftDock().getActivePaneItem();
+      atomium.project.setPaths([path1]);
+      treeView = atomium.workspace.getLeftDock().getActivePaneItem();
       return root1 = treeView.roots[0];});
 
     return describe("when a root folder is added", function() {
       it("maintains expanded folders", function() {
         root1.querySelector('.directory').dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-        atom.project.setPaths([path1, path2]);
+        atomium.project.setPaths([path1, path2]);
 
-        treeView = atom.workspace.getLeftDock().getActivePaneItem();
+        treeView = atomium.workspace.getLeftDock().getActivePaneItem();
         expect(treeView.element).toExist();
         return expect(treeView.roots[0].querySelector(".directory")).toHaveClass("expanded");
       });
 
       return it("maintains collapsed (root) folders", function() {
         root1.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1}));
-        atom.project.setPaths([path1, path2]);
+        atomium.project.setPaths([path1, path2]);
 
-        treeView = atom.workspace.getLeftDock().getActivePaneItem();
+        treeView = atomium.workspace.getLeftDock().getActivePaneItem();
         expect(treeView.element).toExist();
         return expect(treeView.roots[0]).toHaveClass("collapsed");
       });
@@ -3416,30 +3416,30 @@ describe("TreeView", function() {
         const ignoredFile = path.join(projectPath, 'ignored.txt');
         fs.writeFileSync(ignoredFile, 'ignored text');
 
-        atom.project.setPaths([projectPath]);
-        return atom.config.set("tree-view.hideVcsIgnoredFiles", false);
+        atomium.project.setPaths([projectPath]);
+        return atomium.config.set("tree-view.hideVcsIgnoredFiles", false);
       });
 
       it("hides git-ignored files if the option is set, but otherwise shows them", function() {
         expect(Array.from(treeView.element.querySelectorAll('.file')).map(f => f.textContent)).toEqual(['.gitignore', 'ignored.txt']);
 
-        atom.config.set("tree-view.hideVcsIgnoredFiles", true);
+        atomium.config.set("tree-view.hideVcsIgnoredFiles", true);
         expect(Array.from(treeView.element.querySelectorAll('.file')).map(f => f.textContent)).toEqual(['.gitignore']);
 
-        atom.config.set("tree-view.hideVcsIgnoredFiles", false);
+        atomium.config.set("tree-view.hideVcsIgnoredFiles", false);
         return expect(Array.from(treeView.element.querySelectorAll('.file')).map(f => f.textContent)).toEqual(['.gitignore', 'ignored.txt']);
       });
 
       return it("works in conjunction with the hideIgnoredNames config option", function() {
         // https://github.com/atom/tree-view/issues/489
 
-        atom.config.set('tree-view.hideVcsIgnoredFiles', true);
-        atom.config.set('tree-view.hideIgnoredNames', false);
-        atom.config.set('core.ignoredNames', ['.gitignore']);
+        atomium.config.set('tree-view.hideVcsIgnoredFiles', true);
+        atomium.config.set('tree-view.hideIgnoredNames', false);
+        atomium.config.set('core.ignoredNames', ['.gitignore']);
 
         expect(Array.from(treeView.element.querySelectorAll('.file')).map(f => f.textContent)).toEqual(['.gitignore']);
 
-        atom.config.set('tree-view.hideIgnoredNames', true);
+        atomium.config.set('tree-view.hideIgnoredNames', true);
         return expect(Array.from(treeView.element.querySelectorAll('.file')).map(f => f.textContent)).toEqual([]);
       });
     });
@@ -3452,8 +3452,8 @@ describe("TreeView", function() {
         const ignoreFile = path.join(projectPath, '.gitignore');
         fs.writeFileSync(ignoreFile, 'tree-view.js');
 
-        atom.project.setPaths([projectPath]);
-        return atom.config.set("tree-view.hideVcsIgnoredFiles", true);
+        atomium.project.setPaths([projectPath]);
+        return atomium.config.set("tree-view.hideVcsIgnoredFiles", true);
       });
 
       return it("does not hide git ignored files", () => expect(Array.from(treeView.element.querySelectorAll('.file')).map(f => f.textContent)).toEqual(['.gitignore', 'tree-view.js', 'tree-view.txt']));
@@ -3461,25 +3461,25 @@ describe("TreeView", function() {
   });
 
   describe("the hideIgnoredNames config option", () => it("hides ignored files if the option is set, but otherwise shows them", function() {
-    atom.config.set('core.ignoredNames', ['.git', '*.js']);
+    atomium.config.set('core.ignoredNames', ['.git', '*.js']);
     const dotGitFixture = path.join(__dirname, 'fixtures', 'git', 'working-dir', 'git.git');
     const projectPath = temp.mkdirSync('tree-view-project');
     const dotGit = path.join(projectPath, '.git');
     fs.copySync(dotGitFixture, dotGit);
     fs.writeFileSync(path.join(projectPath, 'test.js'), '');
     fs.writeFileSync(path.join(projectPath, 'test.txt'), '');
-    atom.project.setPaths([projectPath]);
-    atom.config.set("tree-view.hideIgnoredNames", false);
+    atomium.project.setPaths([projectPath]);
+    atomium.config.set("tree-view.hideIgnoredNames", false);
 
     expect(Array.from(treeView.roots[0].querySelectorAll('.entry')).map(e => e.textContent)).toEqual(['.git', 'test.js', 'test.txt']);
 
     // Add a unique class to the names even when showing them
     expect(Array.from(treeView.roots[0].querySelectorAll('.status-ignored-name')).map(e => e.textContent)).toEqual(['test.js']);
 
-    atom.config.set("tree-view.hideIgnoredNames", true);
+    atomium.config.set("tree-view.hideIgnoredNames", true);
     expect(Array.from(treeView.roots[0].querySelectorAll('.entry')).map(e => e.textContent)).toEqual(['test.txt']);
 
-    atom.config.set("core.ignoredNames", []);
+    atomium.config.set("core.ignoredNames", []);
     return expect(Array.from(treeView.roots[0].querySelectorAll('.entry')).map(e => e.textContent)).toEqual(['.git', 'test.js', 'test.txt']);
   }));
 
@@ -3535,19 +3535,19 @@ describe("TreeView", function() {
       fs.makeTreeSync(omicronDirPath);
       fs.makeTreeSync(piDirPath);
 
-      return atom.project.setPaths([rootDirPath]);
+      return atomium.project.setPaths([rootDirPath]);
     });
 
-    it("defaults to disabled", () => expect(atom.config.get("tree-view.squashDirectoryNames")).toBeFalsy());
+    it("defaults to disabled", () => expect(atomium.config.get("tree-view.squashDirectoryNames")).toBeFalsy());
 
     return describe("when enabled", function() {
-      beforeEach(() => atom.config.set('tree-view.squashDirectoryNames', true));
+      beforeEach(() => atomium.config.set('tree-view.squashDirectoryNames', true));
 
       it("does not squash root directories", function() {
         const rootDir = fs.absolute(temp.mkdirSync('tree-view'));
         const zetaDir = path.join(rootDir, "zeta");
         fs.makeTreeSync(zetaDir);
-        atom.project.setPaths([rootDir]);
+        atomium.project.setPaths([rootDir]);
         jasmine.attachToDOM(workspaceElement);
 
         const rootDirPath = treeView.roots[0].getPath();
@@ -3597,8 +3597,8 @@ describe("TreeView", function() {
         const piDir = findDirectoryContainingText(treeView.roots[0], `omicron${path.sep}pi`);
         treeView.focus();
         treeView.selectEntry(piDir);
-        spyOn(atom, 'confirm').andCallFake((options, callback) => callback(0));
-        atom.commands.dispatch(treeView.element, 'tree-view:remove');
+        spyOn(atomium, 'confirm').andCallFake((options, callback) => callback(0));
+        atomium.commands.dispatch(treeView.element, 'tree-view:remove');
 
         waitsFor('onEntryDeleted to be called', () => callback.callCount === 1);
 
@@ -3668,14 +3668,14 @@ describe("TreeView", function() {
       const workingDirFixture = path.join(__dirname, 'fixtures', 'git', 'working-dir');
       fs.copySync(workingDirFixture, projectPath);
       fs.moveSync(path.join(projectPath, 'git.git'), path.join(projectPath, '.git'));
-      atom.project.setPaths([projectPath]);
+      atomium.project.setPaths([projectPath]);
 
       const newDir = path.join(projectPath, 'dir2');
       fs.mkdirSync(newDir);
 
       const newFile = path.join(newDir, 'new2');
       fs.writeFileSync(newFile, '');
-      atom.project.getRepositories()[0].getPathStatus(newFile);
+      atomium.project.getRepositories()[0].getPathStatus(newFile);
 
       const ignoreFile = path.join(projectPath, '.gitignore');
       fs.writeFileSync(ignoreFile, 'ignored.txt');
@@ -3685,7 +3685,7 @@ describe("TreeView", function() {
       modifiedFile = path.join(projectPath, 'dir', 'b.txt');
       originalFileContent = fs.readFileSync(modifiedFile, 'utf8');
       fs.writeFileSync(modifiedFile, 'ch ch changes');
-      atom.project.getRepositories()[0].getPathStatus(modifiedFile);
+      atomium.project.getRepositories()[0].getPathStatus(modifiedFile);
 
       treeView.useSyncFS = true;
       treeView.updateRoots();
@@ -3735,8 +3735,8 @@ describe("TreeView", function() {
         const dirView = findDirectoryContainingText(treeView.roots[0], 'dir2');
         expect(dirView).not.toBeNull();
         spyOn(dirView.directory, 'updateStatus');
-        spyOn(atom, 'confirm').andCallFake((options, callback) => callback(0));
-        atom.commands.dispatch(treeView.element, 'tree-view:remove');
+        spyOn(atomium, 'confirm').andCallFake((options, callback) => callback(0));
+        atomium.commands.dispatch(treeView.element, 'tree-view:remove');
 
         waitsFor('onEntryDeleted to be called', () => callback.callCount > 0 && callback.mostRecentCall.args[0].pathToDelete === pathToDelete);
 
@@ -3748,12 +3748,12 @@ describe("TreeView", function() {
       beforeEach(function() {
         const symlinkPath = temp.path('tree-view-project');
         fs.symlinkSync(projectPath, symlinkPath, 'junction');
-        atom.project.setPaths([symlinkPath]);
+        atomium.project.setPaths([symlinkPath]);
         treeView.roots[0].entries.querySelectorAll('.directory')[1].expand();
 
         return waitsFor(function(done) {
           let disposable;
-          return disposable = atom.project.getRepositories()[0].onDidChangeStatuses(function() {
+          return disposable = atomium.project.getRepositories()[0].onDidChangeStatuses(function() {
             disposable.dispose();
             return done();
           });
@@ -3768,7 +3768,7 @@ describe("TreeView", function() {
 
       return describe("when a file loses its modified status", () => it("updates its and its parent directories' styles", function() {
         fs.writeFileSync(modifiedFile, originalFileContent);
-        atom.project.getRepositories()[0].getPathStatus(modifiedFile);
+        atomium.project.getRepositories()[0].getPathStatus(modifiedFile);
 
         expect(treeView.element.querySelector('.project-root .file.status-modified')).not.toExist();
         expect(treeView.element.querySelector('.project-root .directory.status-modified')).not.toExist();
@@ -3799,7 +3799,7 @@ describe("TreeView", function() {
       fs.writeFileSync(filePath4, "doesn't matter");
       fs.writeFileSync(filePath5, "doesn't matter");
 
-      atom.project.setPaths([rootDirPath]);
+      atomium.project.setPaths([rootDirPath]);
 
       dirView = treeView.entryForPath(dirPath);
       dirView.expand();
@@ -4035,14 +4035,14 @@ describe("TreeView", function() {
       fs.writeFileSync(epsilonFilePath, "doesn't matter");
       fs.makeTreeSync(thetaDirPath);
 
-      return atom.project.setPaths([rootDirPath]);
+      return atomium.project.setPaths([rootDirPath]);
     });
 
 
-    it("defaults to set", () => expect(atom.config.get("tree-view.sortFoldersBeforeFiles")).toBeTruthy());
+    it("defaults to set", () => expect(atomium.config.get("tree-view.sortFoldersBeforeFiles")).toBeTruthy());
 
     it("lists folders first if the option is set", function() {
-      atom.config.set("tree-view.sortFoldersBeforeFiles", true);
+      atomium.config.set("tree-view.sortFoldersBeforeFiles", true);
 
       const topLevelEntries = [].slice.call(treeView.roots[0].entries.children).map(element => element.innerText);
 
@@ -4062,7 +4062,7 @@ describe("TreeView", function() {
     });
 
     return it("sorts folders as files if the option is not set", function() {
-      atom.config.set("tree-view.sortFoldersBeforeFiles", false);
+      atomium.config.set("tree-view.sortFoldersBeforeFiles", false);
 
       const topLevelEntries = [].slice.call(treeView.roots[0].entries.children).map(element => element.innerText);
 
@@ -4099,8 +4099,8 @@ describe("TreeView", function() {
     return it("displays a notification if showing the file fails", function() {
       spyOn(fs, 'existsSync').andReturn(false);
       treeView.showSelectedEntryInFileManager();
-      expect(atom.notifications.getNotifications().length).toBe(1);
-      return expect(atom.notifications.getNotifications()[0].getMessage()).toContain('Unable to show');
+      expect(atomium.notifications.getNotifications().length).toBe(1);
+      return expect(atomium.notifications.getNotifications()[0].getMessage()).toContain('Unable to show');
     });
   });
 
@@ -4108,14 +4108,14 @@ describe("TreeView", function() {
     beforeEach(() => spyOn(shell, 'showItemInFolder').andReturn(false));
 
     it("does nothing when no file is opened", function() {
-      expect(atom.workspace.getCenter().getPaneItems().length).toBe(0);
+      expect(atomium.workspace.getCenter().getPaneItems().length).toBe(0);
 
       treeView.showCurrentFileInFileManager();
       return expect(shell.showItemInFolder).not.toHaveBeenCalled();
     });
 
     it("does nothing when only an untitled tab is opened", function() {
-      waitsForPromise(() => atom.workspace.open());
+      waitsForPromise(() => atomium.workspace.open());
 
       return runs(function() {
         workspaceElement.focus();
@@ -4127,7 +4127,7 @@ describe("TreeView", function() {
     it("shows the current file in the OS's file manager", function() {
       const filePath = path.join(os.tmpdir(), 'non-project-file.txt');
       fs.writeFileSync(filePath, 'test');
-      waitsForPromise(() => atom.workspace.open(filePath));
+      waitsForPromise(() => atomium.workspace.open(filePath));
 
       return runs(function() {
         treeView.showCurrentFileInFileManager();
@@ -4139,22 +4139,22 @@ describe("TreeView", function() {
       const filePath = path.join(os.tmpdir(), 'non-project-file.txt');
       fs.writeFileSync(filePath, 'test');
       spyOn(fs, 'existsSync').andReturn(false);
-      waitsForPromise(() => atom.workspace.open(filePath));
+      waitsForPromise(() => atomium.workspace.open(filePath));
 
       return runs(function() {
         treeView.showCurrentFileInFileManager();
-        expect(atom.notifications.getNotifications().length).toBe(1);
-        return expect(atom.notifications.getNotifications()[0].getMessage()).toContain('Unable to show');
+        expect(atomium.notifications.getNotifications().length).toBe(1);
+        return expect(atomium.notifications.getNotifications()[0].getMessage()).toContain('Unable to show');
       });
     });
   });
 
   describe("when reloading a directory with deletions and additions", () => it("does not throw an error (regression)", function() {
-    const projectPath = temp.mkdirSync('atom-project');
+    const projectPath = temp.mkdirSync('atomium-project');
     const entriesPath = path.join(projectPath, 'entries');
 
     fs.mkdirSync(entriesPath);
-    atom.project.setPaths([projectPath]);
+    atomium.project.setPaths([projectPath]);
     treeView.roots[0].expand();
     expect(treeView.roots[0].directory.serializeExpansionState()).toEqual({
       isExpanded: true,
@@ -4235,8 +4235,8 @@ describe("TreeView", function() {
 
       fs.symlinkSync(alphaDirPath, symlinkToAlphaDirPath, 'junction');
 
-      atom.project.setPaths([rootDirPath]);
-      return atom.notifications.clear();
+      atomium.project.setPaths([rootDirPath]);
+      return atomium.notifications.clear();
     });
 
     describe("when dragging a FileView onto a DirectoryView's header", () => it("should add the selected class to the DirectoryView", function() {
@@ -4350,9 +4350,9 @@ describe("TreeView", function() {
         const deltaFilePath2 = path.join(gammaDirPath, 'delta.txt2');
         fs.writeFileSync(deltaFilePath2, 'copy');
 
-        waitForWorkspaceOpenEvent(() => atom.workspace.open(deltaFilePath));
+        waitForWorkspaceOpenEvent(() => atomium.workspace.open(deltaFilePath));
 
-        waitForWorkspaceOpenEvent(() => atom.workspace.open(deltaFilePath2));
+        waitForWorkspaceOpenEvent(() => atomium.workspace.open(deltaFilePath2));
 
         return runs(function() {
           // Dragging delta.txt onto alphaDir
@@ -4370,7 +4370,7 @@ describe("TreeView", function() {
           treeView.onDrop(dropEvent);
           expect(alphaDir.children.length).toBe(2);
 
-          const editors = atom.workspace.getTextEditors();
+          const editors = atomium.workspace.getTextEditors();
           expect(editors[0].getPath()).toBe(deltaFilePath.replace('gamma', 'alpha'));
           return expect(editors[1].getPath()).toBe(deltaFilePath2);
         });
@@ -4411,9 +4411,9 @@ describe("TreeView", function() {
         const deltaFilePath2 = path.join(gammaDirPath, 'delta.txt2');
         fs.writeFileSync(deltaFilePath2, 'copy');
 
-        waitForWorkspaceOpenEvent(() => atom.workspace.open(deltaFilePath));
+        waitForWorkspaceOpenEvent(() => atomium.workspace.open(deltaFilePath));
 
-        waitForWorkspaceOpenEvent(() => atom.workspace.open(deltaFilePath2));
+        waitForWorkspaceOpenEvent(() => atomium.workspace.open(deltaFilePath2));
 
         return runs(function() {
           // Dragging delta.txt onto alphaDir
@@ -4432,7 +4432,7 @@ describe("TreeView", function() {
           treeView.onDrop(dropEvent);
           expect(alphaDir.children.length).toBe(2);
 
-          const editors = atom.workspace.getTextEditors();
+          const editors = atomium.workspace.getTextEditors();
           expect(editors[0].getPath()).toBe(deltaFilePath.replace('gamma', 'alpha'));
           return expect(editors[1].getPath()).toBe(deltaFilePath2);
         });
@@ -4507,7 +4507,7 @@ describe("TreeView", function() {
     }));
 
     describe("when dropping a DirectoryView onto a DirectoryView's header", function() {
-      beforeEach(() => waitForWorkspaceOpenEvent(() => atom.workspace.open(thetaFilePath)));
+      beforeEach(() => waitForWorkspaceOpenEvent(() => atomium.workspace.open(thetaFilePath)));
 
       it("should move the directory to the hovered directory", function() {
         // Dragging thetaDir onto alphaDir
@@ -4537,7 +4537,7 @@ describe("TreeView", function() {
           thetaDir.expand();
           expect(thetaDir.querySelectorAll('.entry').length).toBe(thetaDirContents);
 
-          const editor = atom.workspace.getActiveTextEditor();
+          const editor = atomium.workspace.getActiveTextEditor();
           return expect(editor.getPath()).toBe(thetaFilePath.replace('gamma', 'alpha'));
         });
       });
@@ -4548,7 +4548,7 @@ describe("TreeView", function() {
         const thetaFilePath2 = path.join(thetaDir2Path, 'theta.txt2');
         fs.writeFileSync(thetaFilePath2, 'copy');
 
-        waitForWorkspaceOpenEvent(() => atom.workspace.open(thetaFilePath2));
+        waitForWorkspaceOpenEvent(() => atomium.workspace.open(thetaFilePath2));
 
         return runs(function() {
           // Dragging thetaDir onto alphaDir
@@ -4560,7 +4560,7 @@ describe("TreeView", function() {
           const thetaDir = gammaDir.entries.children[0];
           thetaDir.expand();
 
-          waitForWorkspaceOpenEvent(() => atom.workspace.open(thetaFilePath));
+          waitForWorkspaceOpenEvent(() => atomium.workspace.open(thetaFilePath));
 
           return runs(function() {
             const [dragStartEvent, dragEnterEvent, dropEvent] =
@@ -4569,7 +4569,7 @@ describe("TreeView", function() {
             treeView.onDrop(dropEvent);
             expect(alphaDir.children.length).toBe(2);
 
-            const editors = atom.workspace.getTextEditors();
+            const editors = atomium.workspace.getTextEditors();
             expect(editors[0].getPath()).toBe(thetaFilePath.replace('gamma', 'alpha'));
             return expect(editors[1].getPath()).toBe(thetaFilePath2);
           });
@@ -4592,7 +4592,7 @@ describe("TreeView", function() {
         etaDir.expand();
         expect(etaDir.querySelector('.entries').children.length).toBe(0);
 
-        return expect(atom.notifications.getNotifications()[0].getMessage()).toContain('Cannot move a folder into itself');
+        return expect(atomium.notifications.getNotifications()[0].getMessage()).toContain('Cannot move a folder into itself');
       });
 
       it("shows a warning notification and does not move the directory if it would result in recursive copying (symlink)", function() {
@@ -4611,7 +4611,7 @@ describe("TreeView", function() {
         symlinkDir.expand();
         expect(symlinkDir.querySelector('.entries').children.length).toBe(2);
 
-        return expect(atom.notifications.getNotifications()[0].getMessage()).toContain('Cannot move a folder into itself');
+        return expect(atomium.notifications.getNotifications()[0].getMessage()).toContain('Cannot move a folder into itself');
       });
 
       it("moves successfully when dragging a directory onto a sibling directory that starts with the same letter", function() {
@@ -4628,7 +4628,7 @@ describe("TreeView", function() {
         alpha2Dir.expand();
         expect(alpha2Dir.querySelector('.entries').children.length).toBe(1);
 
-        return expect(atom.notifications.getNotifications()[0]).toBeUndefined();
+        return expect(atomium.notifications.getNotifications()[0]).toBeUndefined();
       });
 
       return it("moves successfully when dragging a symlink into its target directory", function() {
@@ -4647,7 +4647,7 @@ describe("TreeView", function() {
         alphaDir.reload();
         expect(alphaDir.querySelector('.entries').children.length).toBe(3);
 
-        return expect(atom.notifications.getNotifications()[0]).toBeUndefined();
+        return expect(atomium.notifications.getNotifications()[0]).toBeUndefined();
       });
     });
 
@@ -4827,28 +4827,28 @@ describe("TreeView", function() {
         });
 
         it("prompts to replace the file", function() {
-          spyOn(atom, 'confirm');
+          spyOn(atomium, 'confirm');
           treeView.onDragStart(dragStartEvent);
           treeView.onDrop(dropEvent);
-          return expect(atom.confirm).toHaveBeenCalled();
+          return expect(atomium.confirm).toHaveBeenCalled();
         });
 
         describe("when selecting the replace option", () => it("replaces the existing file", function() {
-          spyOn(atom, 'confirm').andReturn(0);
+          spyOn(atomium, 'confirm').andReturn(0);
           treeView.onDragStart(dragStartEvent);
           treeView.onDrop(dropEvent);
           return expect(fs.readFileSync(deltaAlphaFilePath, 'utf8')).toBe("doesn't matter");
         }));
 
         describe("when selecting the skip option", () => it("does not replace the existing file", function() {
-          spyOn(atom, 'confirm').andReturn(1);
+          spyOn(atomium, 'confirm').andReturn(1);
           treeView.onDragStart(dragStartEvent);
           treeView.onDrop(dropEvent);
           return expect(fs.readFileSync(deltaAlphaFilePath, 'utf8')).toBe('old');
         }));
 
         return describe("when cancelling the dialog", () => it("does not replace the existing file", function() {
-          spyOn(atom, 'confirm').andReturn(2);
+          spyOn(atomium, 'confirm').andReturn(2);
           treeView.onDragStart(dragStartEvent);
           treeView.onDrop(dropEvent);
           return expect(fs.readFileSync(deltaAlphaFilePath, 'utf8')).toBe('old');
@@ -4894,9 +4894,9 @@ describe("TreeView", function() {
             }
           };
 
-          spyOn(atom, 'confirm').andCallFake(() => getButton());
+          spyOn(atomium, 'confirm').andCallFake(() => getButton());
           treeView.onDrop(dropEvent);
-          expect(atom.confirm.calls.length).toBe(3);
+          expect(atomium.confirm.calls.length).toBe(3);
 
           expect(fs.readFileSync(aAlphaFilePath, 'utf8')).toBe('new');
           expect(fs.readFileSync(bAlphaFilePath, 'utf8')).toBe('old');
@@ -4915,9 +4915,9 @@ describe("TreeView", function() {
             }
           };
 
-          spyOn(atom, 'confirm').andCallFake(() => getButton());
+          spyOn(atomium, 'confirm').andCallFake(() => getButton());
           treeView.onDrop(dropEvent);
-          expect(atom.confirm.calls.length).toBe(2);
+          expect(atomium.confirm.calls.length).toBe(2);
 
           expect(fs.readFileSync(aAlphaFilePath, 'utf8')).toBe('new');
           expect(fs.readFileSync(bAlphaFilePath, 'utf8')).toBe('old');
@@ -4982,14 +4982,14 @@ describe("TreeView", function() {
         });
 
         it("recursively walks the directory structure and prompts to replace each conflicting file", function() {
-          spyOn(atom, 'confirm').andReturn(1);
+          spyOn(atomium, 'confirm').andReturn(1);
           treeView.onDragStart(dragStartEvent);
           treeView.onDrop(dropEvent);
-          expect(atom.confirm.calls.length).toBe(4);
-          expect(atom.confirm.calls[0].args[0].message).toContain('a.txt');
-          expect(atom.confirm.calls[1].args[0].message).toContain('b.txt');
-          expect(atom.confirm.calls[2].args[0].message).toContain('c.txt');
-          return expect(atom.confirm.calls[3].args[0].message).toContain('nested.txt');
+          expect(atomium.confirm.calls.length).toBe(4);
+          expect(atomium.confirm.calls[0].args[0].message).toContain('a.txt');
+          expect(atomium.confirm.calls[1].args[0].message).toContain('b.txt');
+          expect(atomium.confirm.calls[2].args[0].message).toContain('c.txt');
+          return expect(atomium.confirm.calls[3].args[0].message).toContain('nested.txt');
         });
 
         it("removes the containing folder only if it is empty after all entries have finished moving", function() {
@@ -5008,7 +5008,7 @@ describe("TreeView", function() {
             }
           };
 
-          spyOn(atom, 'confirm').andCallFake(() => getButton());
+          spyOn(atomium, 'confirm').andCallFake(() => getButton());
           treeView.onDragStart(dragStartEvent);
           treeView.onDrop(dropEvent);
           expect(fs.existsSync(newAlphaDirPath)).toBe(true);
@@ -5027,11 +5027,11 @@ describe("TreeView", function() {
             }
           };
 
-          spyOn(atom, 'confirm').andCallFake(() => getButton());
+          spyOn(atomium, 'confirm').andCallFake(() => getButton());
           spyOn(fs, 'renameSync').andCallThrough();
           treeView.onDragStart(dragStartEvent);
           treeView.onDrop(dropEvent);
-          expect(atom.confirm.calls.length).toBe(2);
+          expect(atomium.confirm.calls.length).toBe(2);
           expect(fs.renameSync.calls.length).toBe(1);
           expect(fs.existsSync(newAFilePath)).toBe(false);
           expect(fs.readFileSync(oldAFilePath, 'utf8')).toBe('new');
@@ -5041,7 +5041,7 @@ describe("TreeView", function() {
         });
 
         return it("moves everything as expected", function() {
-          spyOn(atom, 'confirm').andReturn(0);
+          spyOn(atomium, 'confirm').andReturn(0);
           spyOn(fs, 'renameSync').andCallThrough();
           treeView.onDragStart(dragStartEvent);
           treeView.onDrop(dropEvent);
@@ -5074,8 +5074,8 @@ describe("TreeView", function() {
       const [dragStartEvent, dragEnterEvent, dropEvent] =
           Array.from(eventHelpers.buildInternalDragEvents([deltaFile], alphaDir.querySelector('.header'), alphaDir, treeView));
       treeView.onDragStart(dragStartEvent);
-      dragEnterEvent.dataTransfer.clearData('atom-tree-view-event');
-      dropEvent.dataTransfer.clearData('atom-tree-view-event');
+      dragEnterEvent.dataTransfer.clearData('atomium-tree-view-event');
+      dropEvent.dataTransfer.clearData('atomium-tree-view-event');
 
       treeView.onDragEnter(dragEnterEvent);
       expect(alphaDir).not.toHaveClass('selected');
@@ -5094,11 +5094,11 @@ describe("TreeView", function() {
   });
 
   describe("the alwaysOpenExisting config option", function() {
-    it("defaults to unset", () => expect(atom.config.get("tree-view.alwaysOpenExisting")).toBeFalsy());
+    it("defaults to unset", () => expect(atomium.config.get("tree-view.alwaysOpenExisting")).toBeFalsy());
 
     describe("when a file is single-clicked", function() {
       beforeEach(function() {
-        atom.config.set("tree-view.alwaysOpenExisting", true);
+        atomium.config.set("tree-view.alwaysOpenExisting", true);
         return jasmine.attachToDOM(workspaceElement);
       });
 
@@ -5109,7 +5109,7 @@ describe("TreeView", function() {
 
         runs(function() {
           expect(sampleJs).toHaveClass('selected');
-          expect(atom.workspace.getCenter().getActivePaneItem().getPath()).toBe(atom.project.getDirectories()[0].resolve('tree-view.js'));
+          expect(atomium.workspace.getCenter().getActivePaneItem().getPath()).toBe(atomium.project.getDirectories()[0].resolve('tree-view.js'));
           return expect(treeView.element).toHaveFocus();
         });
 
@@ -5118,7 +5118,7 @@ describe("TreeView", function() {
         return runs(function() {
           expect(sampleTxt).toHaveClass('selected');
           expect(treeView.element.querySelectorAll('.selected').length).toBe(1);
-          expect(atom.workspace.getCenter().getActivePaneItem().getPath()).toBe(atom.project.getDirectories()[0].resolve('tree-view.txt'));
+          expect(atomium.workspace.getCenter().getActivePaneItem().getPath()).toBe(atomium.project.getDirectories()[0].resolve('tree-view.txt'));
           return expect(treeView.element).toHaveFocus();
         });
       });
@@ -5130,72 +5130,72 @@ describe("TreeView", function() {
         jasmine.attachToDOM(workspaceElement);
         waitForWorkspaceOpenEvent(function() {
           selectEntry('tree-view.js');
-          return atom.commands.dispatch(treeView.element, 'tree-view:open-selected-entry-right');
+          return atomium.commands.dispatch(treeView.element, 'tree-view:open-selected-entry-right');
         });
 
         return waitForWorkspaceOpenEvent(function() {
           selectEntry('tree-view.txt');
-          return atom.commands.dispatch(treeView.element, 'tree-view:open-selected-entry-right');
+          return atomium.commands.dispatch(treeView.element, 'tree-view:open-selected-entry-right');
         });
       });
 
-      it("should have opened both panes", () => expect(atom.workspace.getCenter().getPanes().length).toBe(2));
+      it("should have opened both panes", () => expect(atomium.workspace.getCenter().getPanes().length).toBe(2));
 
       describe("tree-view:open-selected-entry", function() {
-        beforeEach(() => atom.config.set("tree-view.alwaysOpenExisting", true));
+        beforeEach(() => atomium.config.set("tree-view.alwaysOpenExisting", true));
         return describe("when the first pane is focused, a file is opened that is already open in the second pane", function() {
           beforeEach(function() {
-            const firstPane = atom.workspace.getCenter().getPanes()[0];
+            const firstPane = atomium.workspace.getCenter().getPanes()[0];
             firstPane.activate();
             selectEntry('tree-view.txt');
-            return waitForWorkspaceOpenEvent(() => atom.commands.dispatch(treeView.element, "tree-view:open-selected-entry"));
+            return waitForWorkspaceOpenEvent(() => atomium.commands.dispatch(treeView.element, "tree-view:open-selected-entry"));
           });
 
           return it("opens the file in the second pane and focuses it", function() {
-            const pane = atom.workspace.getCenter().getPanes()[1];
-            const item = atom.workspace.getCenter().getActivePaneItem();
-            expect(atom.views.getView(pane)).toHaveFocus();
-            return expect(item.getPath()).toBe(atom.project.getDirectories()[0].resolve('tree-view.txt'));
+            const pane = atomium.workspace.getCenter().getPanes()[1];
+            const item = atomium.workspace.getCenter().getActivePaneItem();
+            expect(atomium.views.getView(pane)).toHaveFocus();
+            return expect(item.getPath()).toBe(atomium.project.getDirectories()[0].resolve('tree-view.txt'));
           });
         });
       });
 
       describe("tree-view:open-selected-entry (alwaysOpenExisting off)", function() {
-        beforeEach(() => atom.config.set("tree-view.alwaysOpenExisting", false));
+        beforeEach(() => atomium.config.set("tree-view.alwaysOpenExisting", false));
 
 
         return describe("when the first pane is focused, a file is opened that is already open in the second pane", function() {
           let firstPane = null;
           beforeEach(function() {
-            firstPane = atom.workspace.getCenter().getPanes()[0];
+            firstPane = atomium.workspace.getCenter().getPanes()[0];
             firstPane.activate();
             selectEntry('tree-view.txt');
-            return waitForWorkspaceOpenEvent(() => atom.commands.dispatch(treeView.element, "tree-view:open-selected-entry"));
+            return waitForWorkspaceOpenEvent(() => atomium.commands.dispatch(treeView.element, "tree-view:open-selected-entry"));
           });
 
           return it("opens the file in the first pane, which was the current focus", function() {
-            const item = atom.workspace.getCenter().getActivePaneItem();
-            expect(atom.views.getView(firstPane)).toHaveFocus();
-            return expect(item.getPath()).toBe(atom.project.getDirectories()[0].resolve('tree-view.txt'));
+            const item = atomium.workspace.getCenter().getActivePaneItem();
+            expect(atomium.views.getView(firstPane)).toHaveFocus();
+            return expect(item.getPath()).toBe(atomium.project.getDirectories()[0].resolve('tree-view.txt'));
           });
         });
       });
 
       describe("when a file that is already open in other pane is single-clicked", function() {
-        beforeEach(() => atom.config.set("tree-view.alwaysOpenExisting", true));
+        beforeEach(() => atomium.config.set("tree-view.alwaysOpenExisting", true));
 
         return describe("when core.allowPendingPaneItems is set to true (default)", function() {
           let activePaneItem;
           let firstPane = (activePaneItem = null);
           beforeEach(function() {
-            firstPane = atom.workspace.getCenter().getPanes()[0];
+            firstPane = atomium.workspace.getCenter().getPanes()[0];
             firstPane.activate();
 
             treeView.focus();
 
             waitForWorkspaceOpenEvent(() => sampleTxt.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1})));
 
-            return runs(() => activePaneItem = atom.workspace.getCenter().getActivePaneItem());
+            return runs(() => activePaneItem = atomium.workspace.getCenter().getActivePaneItem());
           });
 
           it("selects the file and retains focus on tree-view", function() {
@@ -5204,18 +5204,18 @@ describe("TreeView", function() {
           });
 
           return it("doesn't open the file in the active pane", function() {
-            expect(atom.views.getView(treeView)).toHaveFocus();
-            return expect(activePaneItem.getPath()).toBe(atom.project.getDirectories()[0].resolve('tree-view.js'));
+            expect(atomium.views.getView(treeView)).toHaveFocus();
+            return expect(activePaneItem.getPath()).toBe(atomium.project.getDirectories()[0].resolve('tree-view.js'));
           });
         });
       });
 
       return describe("when a file is double-clicked", function() {
-        beforeEach(() => atom.config.set("tree-view.alwaysOpenExisting", true));
+        beforeEach(() => atomium.config.set("tree-view.alwaysOpenExisting", true));
         let activePaneItem = null;
 
         beforeEach(function() {
-          const firstPane = atom.workspace.getCenter().getPanes()[0];
+          const firstPane = atomium.workspace.getCenter().getPanes()[0];
           firstPane.activate();
 
           treeView.focus();
@@ -5227,13 +5227,13 @@ describe("TreeView", function() {
 
           waits(100);
 
-          return runs(() => activePaneItem = atom.workspace.getCenter().getActivePaneItem());
+          return runs(() => activePaneItem = atomium.workspace.getCenter().getActivePaneItem());
         });
 
         return it("opens the file and focuses it", function() {
 
-          expect(activePaneItem.getPath()).toBe(atom.project.getDirectories()[0].resolve('tree-view.txt'));
-          return expect(atom.views.getView(atom.workspace.getCenter().getPanes()[1])).toHaveFocus();
+          expect(activePaneItem.getPath()).toBe(atomium.project.getDirectories()[0].resolve('tree-view.txt'));
+          return expect(atomium.views.getView(atomium.workspace.getCenter().getPanes()[1])).toHaveFocus();
         });
       });
     });
@@ -5269,7 +5269,7 @@ describe("TreeView", function() {
       fs.makeTreeSync(thetaDirPath);
       fs.makeTreeSync(etaDirPath);
 
-      atom.project.setPaths([alphaDirPath, gammaDirPath, thetaDirPath]);
+      atomium.project.setPaths([alphaDirPath, gammaDirPath, thetaDirPath]);
 
       return jasmine.attachToDOM(workspaceElement);
     });
@@ -5340,7 +5340,7 @@ describe("TreeView", function() {
 
         treeView.rootDragAndDrop.onDragStart(dragStartEvent);
         treeView.rootDragAndDrop.onDrop(dragDropEvents.top);
-        const projectPaths = atom.project.getPaths();
+        const projectPaths = atomium.project.getPaths();
         expect(projectPaths[0]).toEqual(gammaDirPath);
         expect(projectPaths[1]).toEqual(alphaDirPath);
 
@@ -5357,7 +5357,7 @@ describe("TreeView", function() {
 
         treeView.rootDragAndDrop.onDragStart(dragStartEvent);
         treeView.rootDragAndDrop.onDrop(dragDropEvents.bottom);
-        const projectPaths = atom.project.getPaths();
+        const projectPaths = atomium.project.getPaths();
         expect(projectPaths[0]).toEqual(alphaDirPath);
         expect(projectPaths[1]).toEqual(thetaDirPath);
         expect(projectPaths[2]).toEqual(gammaDirPath);
@@ -5378,13 +5378,13 @@ describe("TreeView", function() {
       }
     }));
 
-    describe("when a root folder is dropped from another Atom window", () => it("adds the root folder to the window", function() {
+    describe("when a root folder is dropped from another Atomium window", () => it("adds the root folder to the window", function() {
       let dragDropEvents;
       const alphaDir = treeView.roots[0];
       [_, dragDropEvents] = Array.from(eventHelpers.buildPositionalDragEvents(null, alphaDir.querySelector('.project-root-header'), '.tree-view'));
 
       const dropEvent = dragDropEvents.bottom;
-      dropEvent.dataTransfer.setData('atom-tree-view-root-event', true);
+      dropEvent.dataTransfer.setData('atomium-tree-view-root-event', true);
       dropEvent.dataTransfer.setData('from-window-id', treeView.rootDragAndDrop.getWindowId() + 1);
       dropEvent.dataTransfer.setData('from-root-path', etaDirPath);
 
@@ -5398,19 +5398,19 @@ describe("TreeView", function() {
       waitsFor(() => browserWindowMock.webContents.send.callCount > 0);
 
       return runs(function() {
-        expect(atom.project.getPaths()).toContain(etaDirPath);
+        expect(atomium.project.getPaths()).toContain(etaDirPath);
         return expect(document.querySelector('.placeholder')).not.toExist();
       });
     }));
 
 
-    describe("when a root folder is dropped to another Atom window", () => it("removes the root folder from the first window", function() {
+    describe("when a root folder is dropped to another Atomium window", () => it("removes the root folder from the first window", function() {
       const gammaDir = treeView.roots[1];
       const [dragStartEvent, dropEvent] = Array.from(eventHelpers.buildPositionalDragEvents(gammaDir.querySelector('.project-root-header')));
       treeView.rootDragAndDrop.onDragStart(dragStartEvent);
       treeView.rootDragAndDrop.onDropOnOtherWindow({}, Array.from(gammaDir.parentElement.children).indexOf(gammaDir));
 
-      expect(atom.project.getPaths()).toEqual([alphaDirPath, thetaDirPath]);
+      expect(atomium.project.getPaths()).toEqual([alphaDirPath, thetaDirPath]);
       return expect(document.querySelector('.placeholder')).not.toExist();
     }));
 
@@ -5421,15 +5421,15 @@ describe("TreeView", function() {
         Array.from(eventHelpers.buildPositionalDragEvents(gammaDir.querySelector('.project-root-header'), alphaDir, '.tree-view'));
 
       treeView.rootDragAndDrop.onDragStart(dragStartEvent);
-      dragStartEvent.dataTransfer.clearData('atom-tree-view-root-event');
-      dragOverEvents.top.dataTransfer.clearData('atom-tree-view-root-event');
-      dragEndEvent.dataTransfer.clearData('atom-tree-view-root-event');
+      dragStartEvent.dataTransfer.clearData('atomium-tree-view-root-event');
+      dragOverEvents.top.dataTransfer.clearData('atomium-tree-view-root-event');
+      dragEndEvent.dataTransfer.clearData('atomium-tree-view-root-event');
 
       treeView.rootDragAndDrop.onDragOver(dragOverEvents.top);
       expect(alphaDir.previousSibling).not.toHaveClass('placeholder');
 
       treeView.rootDragAndDrop.onDrop(dragOverEvents.top);
-      const projectPaths = atom.project.getPaths();
+      const projectPaths = atomium.project.getPaths();
       expect(projectPaths[0]).toEqual(alphaDirPath);
       expect(projectPaths[1]).toEqual(gammaDirPath);
 
@@ -5449,21 +5449,21 @@ describe("TreeView", function() {
       return expect(treeView.getSelectedEntries().length).toBe(1);
     });
 
-    waitsForPromise(() => atom.workspace.open(nonProjectPath));
+    waitsForPromise(() => atomium.workspace.open(nonProjectPath));
 
     runs(() => expect(treeView.getSelectedEntries().length).toBe(0));
 
-    waitsForPromise(() => atom.workspace.open(sampleJs.getPath()));
+    waitsForPromise(() => atomium.workspace.open(sampleJs.getPath()));
 
     return runs(() => expect(sampleJs).toHaveClass('selected'));
   }));
 
   describe("when there is a __proto__ entry present", () => it("does not break anything", function() {
     // No assertions needed - multiple exceptions will be thrown if this test fails
-    const projectPath = temp.mkdirSync('atom-project');
+    const projectPath = temp.mkdirSync('atomium-project');
     const protoPath = path.join(projectPath, "__proto__");
     fs.writeFileSync(protoPath, 'test');
-    return atom.project.setPaths([projectPath]);
+    return atomium.project.setPaths([projectPath]);
   }));
 
   describe("directory expansion serialization", () => it("converts legacy expansion serialization Objects to Maps", function() {
@@ -5526,15 +5526,15 @@ describe("Service provider", function() {
     waitForPackageActivation();
 
     return runs(function() {
-      treeView = atom.workspace.getLeftDock().getActivePaneItem();
-      return treeViewService = atom.packages.getActivePackage('tree-view').mainModule.provideTreeView();
+      treeView = atomium.workspace.getLeftDock().getActivePaneItem();
+      return treeViewService = atomium.packages.getActivePackage('tree-view').mainModule.provideTreeView();
     });
   });
 
-  it("provides the `selectedPaths` method which should return the selected paths in the Tree View", () => expect(treeViewService.selectedPaths()).toEqual([atom.project.getPaths()[0]]));
+  it("provides the `selectedPaths` method which should return the selected paths in the Tree View", () => expect(treeViewService.selectedPaths()).toEqual([atomium.project.getPaths()[0]]));
 
   return it("provides the `entryForPath` method which should return the Tree View entry for a given path", function() {
-    const root = atom.project.getPaths()[0];
+    const root = atomium.project.getPaths()[0];
     return expect(treeViewService.entryForPath(root)).toEqual(treeView.roots[0]);
   });
 });
@@ -5548,10 +5548,10 @@ describe('Icon class handling', () => it('allows multiple classes to be passed',
     fs.writeFileSync(filepath, "Nah");
   }
 
-  atom.project.setPaths([rootDirPath]);
-  const workspaceElement = atom.views.getView(atom.workspace);
+  atomium.project.setPaths([rootDirPath]);
+  const workspaceElement = atomium.views.getView(atomium.workspace);
 
-  const providerDisposable = atom.packages.serviceHub.provide('atom.file-icons', '1.0.0', {
+  const providerDisposable = atomium.packages.serviceHub.provide('atomium.file-icons', '1.0.0', {
     iconClassForPath(path, context) {
       expect(context).toBe("tree-view");
       const [name, id] = Array.from(path.match(/file-(\d+)\.txt$/));
@@ -5567,7 +5567,7 @@ describe('Icon class handling', () => it('allows multiple classes to be passed',
 
   return runs(function() {
     jasmine.attachToDOM(workspaceElement);
-    const treeView = atom.packages.getActivePackage("tree-view").mainModule.getTreeViewInstance();
+    const treeView = atomium.packages.getActivePackage("tree-view").mainModule.getTreeViewInstance();
     let files = workspaceElement.querySelectorAll('li[is="tree-view-file"]');
 
     expect(files[0].fileName.className).toBe('name icon first-icon-class second-icon-class');
@@ -5582,33 +5582,33 @@ describe('Icon class handling', () => it('allows multiple classes to be passed',
 
 describe('Hidden on startup', function() {
 
-  describe('When not configured', () => it('defaults to false', () => expect(atom.config.get("tree-view.hiddenOnStartup")).toBeFalsy()));
+  describe('When not configured', () => it('defaults to false', () => expect(atomium.config.get("tree-view.hiddenOnStartup")).toBeFalsy()));
 
   describe('When set to true', function() {});
   it('hides the tree view pane on startup', function() {
     waitsForPromise(() => // First deactivate the package so that we can start from scratch
-    atom.packages.deactivatePackage('tree-view'));
+    atomium.packages.deactivatePackage('tree-view'));
 
-    runs(() => atom.config.set("tree-view.hiddenOnStartup", true));
+    runs(() => atomium.config.set("tree-view.hiddenOnStartup", true));
 
     // activate the package and wait for focus to settle on editor
     beforeEach(function() {
-      waitsForPromise(() => atom.packages.activatePackage('tree-view'));
-      return waitsForPromise(() => atom.workspace.open());
+      waitsForPromise(() => atomium.packages.activatePackage('tree-view'));
+      return waitsForPromise(() => atomium.workspace.open());
     });
 
-    return runs(() => expect(atom.workspace.getLeftDock().isVisible()).toBe(false));
+    return runs(() => expect(atomium.workspace.getLeftDock().isVisible()).toBe(false));
   });
 
   return describe('When set to false', () => it('allows the pane to show up as normal', function() {
     waitsForPromise(() => // First deactivate the package so that we can start from scratch
-    atom.packages.deactivatePackage('tree-view'));
+    atomium.packages.deactivatePackage('tree-view'));
 
-    runs(() => atom.config.set("tree-view.hiddenOnStartup", false));
+    runs(() => atomium.config.set("tree-view.hiddenOnStartup", false));
 
     waitForPackageActivation();
 
-    return runs(() => expect(atom.workspace.getLeftDock().isVisible()).toBe(true));
+    return runs(() => expect(atomium.workspace.getLeftDock().isVisible()).toBe(true));
   }));
 });
 

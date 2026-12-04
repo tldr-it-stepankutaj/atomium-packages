@@ -1,4 +1,4 @@
-const {CompositeDisposable, Point, Range} = require('atom')
+const {CompositeDisposable, Point, Range} = require('atomium')
 
 const TRAILING_WHITESPACE_REGEX = /[ \t]+(?=\r?$)/g
 
@@ -7,13 +7,13 @@ module.exports = class Whitespace {
     this.watchedEditors = new WeakSet()
     this.subscriptions = new CompositeDisposable()
 
-    this.subscriptions.add(atom.workspace.observeTextEditors(editor => {
+    this.subscriptions.add(atomium.workspace.observeTextEditors(editor => {
       return this.handleEvents(editor)
     }))
 
-    this.subscriptions.add(atom.commands.add('atom-workspace', {
+    this.subscriptions.add(atomium.commands.add('atomium-workspace', {
       'whitespace:remove-trailing-whitespace': () => {
-        let editor = atom.workspace.getActiveTextEditor()
+        let editor = atomium.workspace.getActiveTextEditor()
 
         if (editor) {
           this.removeTrailingWhitespace(editor, editor.getGrammar().scopeName)
@@ -21,27 +21,27 @@ module.exports = class Whitespace {
       },
 
       'whitespace:save-with-trailing-whitespace': async () => {
-        let editor = atom.workspace.getActiveTextEditor()
+        let editor = atomium.workspace.getActiveTextEditor()
 
         if (editor) {
           this.ignore = true
-          editor.getPath() ? await editor.save() : atom.workspace.getCenter().getActivePane().saveActiveItemAs()
+          editor.getPath() ? await editor.save() : atomium.workspace.getCenter().getActivePane().saveActiveItemAs()
           this.ignore = false
         }
       },
 
       'whitespace:save-without-trailing-whitespace': async () => {
-        let editor = atom.workspace.getActiveTextEditor()
+        let editor = atomium.workspace.getActiveTextEditor()
 
         if (editor) {
           this.removeTrailingWhitespace(editor, editor.getGrammar().scopeName)
           console.log(editor.getPath())
-          editor.getPath() ? await editor.save() : atom.workspace.getCenter().getActivePane().saveActiveItemAs()
+          editor.getPath() ? await editor.save() : atomium.workspace.getCenter().getActivePane().saveActiveItemAs()
         }
       },
 
       'whitespace:convert-tabs-to-spaces': () => {
-        let editor = atom.workspace.getActiveTextEditor()
+        let editor = atomium.workspace.getActiveTextEditor()
 
         if (editor) {
           this.convertTabsToSpaces(editor)
@@ -49,7 +49,7 @@ module.exports = class Whitespace {
       },
 
       'whitespace:convert-spaces-to-tabs': () => {
-        let editor = atom.workspace.getActiveTextEditor()
+        let editor = atomium.workspace.getActiveTextEditor()
 
         if (editor) {
           return this.convertSpacesToTabs(editor)
@@ -57,7 +57,7 @@ module.exports = class Whitespace {
       },
 
       'whitespace:convert-all-tabs-to-spaces': () => {
-        let editor = atom.workspace.getActiveTextEditor()
+        let editor = atomium.workspace.getActiveTextEditor()
 
         if (editor) {
           return this.convertTabsToSpaces(editor, true)
@@ -79,13 +79,13 @@ module.exports = class Whitespace {
       return buffer.transact(() => {
         let scopeDescriptor = editor.getRootScopeDescriptor()
 
-        if (atom.config.get('whitespace.removeTrailingWhitespace', {
+        if (atomium.config.get('whitespace.removeTrailingWhitespace', {
           scope: scopeDescriptor
         }) && !this.ignore) {
           this.removeTrailingWhitespace(editor, editor.getGrammar().scopeName)
         }
 
-        if (atom.config.get('whitespace.ensureSingleTrailingNewline', {scope: scopeDescriptor})) {
+        if (atomium.config.get('whitespace.ensureSingleTrailingNewline', {scope: scopeDescriptor})) {
           return this.ensureSingleTrailingNewline(editor)
         }
       })
@@ -102,10 +102,10 @@ module.exports = class Whitespace {
 
       let scopeDescriptor = editor.getRootScopeDescriptor()
 
-      if (atom.config.get('whitespace.removeTrailingWhitespace', {
+      if (atomium.config.get('whitespace.removeTrailingWhitespace', {
         scope: scopeDescriptor
       })) {
-        if (!atom.config.get('whitespace.ignoreWhitespaceOnlyLines', {
+        if (!atomium.config.get('whitespace.ignoreWhitespaceOnlyLines', {
           scope: scopeDescriptor
         })) {
           return editor.setIndentationForBufferRow(event.range.start.row, 0)
@@ -135,23 +135,23 @@ module.exports = class Whitespace {
 
     // When buffer is same buffer of activeEditor's buffer, don't remove
     // trailing WS at activeEditor's cursor line.
-    const activeEditor = atom.workspace.getActiveTextEditor()
+    const activeEditor = atomium.workspace.getActiveTextEditor()
     const cursorRows =
       activeEditor && activeEditor.getBuffer() === buffer
         ? new Set(activeEditor.getCursors().map(cursor => cursor.getBufferRow()))
         : new Set()
 
-    const ignoreCurrentLine = atom.config.get('whitespace.ignoreWhitespaceOnCurrentLine', {
+    const ignoreCurrentLine = atomium.config.get('whitespace.ignoreWhitespaceOnCurrentLine', {
       scope: scopeDescriptor
     })
 
-    const ignoreWhitespaceOnlyLines = atom.config.get('whitespace.ignoreWhitespaceOnlyLines', {
+    const ignoreWhitespaceOnlyLines = atomium.config.get('whitespace.ignoreWhitespaceOnlyLines', {
       scope: scopeDescriptor
     })
 
     const keepMarkdownLineBreakWhitespace =
       grammarScopeName === ('source.gfm' || 'text.md') &&
-      atom.config.get('whitespace.keepMarkdownLineBreakWhitespace')
+      atomium.config.get('whitespace.keepMarkdownLineBreakWhitespace')
 
     buffer.transact(() => {
       // TODO - remove this conditional after Atom 1.19 stable is released.
@@ -226,7 +226,7 @@ module.exports = class Whitespace {
     let scope = editor.getRootScopeDescriptor()
     let fileTabSize = editor.getTabLength()
 
-    let userTabSize = atom.config.get('editor.tabLength', {
+    let userTabSize = atomium.config.get('editor.tabLength', {
       scope: scope
     })
 

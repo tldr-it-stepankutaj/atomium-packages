@@ -1,7 +1,7 @@
 // @ts-nocheck
 /** @babel */
 
-import { Disposable, CompositeDisposable } from 'atom';
+import { Disposable, CompositeDisposable } from 'atomium';
 import VIEW_URI from './view-uri';
 
 let disposables = null;
@@ -10,7 +10,7 @@ export function activate() {
   disposables = new CompositeDisposable();
 
   disposables.add(
-    atom.workspace.addOpener(uri => {
+    atomium.workspace.addOpener(uri => {
       if (uri === VIEW_URI) {
         return deserializeIncompatiblePackagesComponent();
       }
@@ -18,9 +18,9 @@ export function activate() {
   );
 
   disposables.add(
-    atom.commands.add('atom-workspace', {
+    atomium.commands.add('atomium-workspace', {
       'incompatible-packages:view': () => {
-        atom.workspace.open(VIEW_URI);
+        atomium.workspace.open(VIEW_URI);
       }
     })
   );
@@ -32,7 +32,7 @@ export function deactivate() {
 
 export function consumeStatusBar(statusBar) {
   let incompatibleCount = 0;
-  for (let pack of atom.packages.getLoadedPackages()) {
+  for (let pack of atomium.packages.getLoadedPackages()) {
     if (!pack.isCompatible()) incompatibleCount++;
   }
 
@@ -40,7 +40,7 @@ export function consumeStatusBar(statusBar) {
     let icon = createIcon(incompatibleCount);
     let tile = statusBar.addRightTile({ item: icon, priority: 200 });
     icon.element.addEventListener('click', () => {
-      atom.commands.dispatch(icon.element, 'incompatible-packages:view');
+      atomium.commands.dispatch(icon.element, 'incompatible-packages:view');
     });
     disposables.add(new Disposable(() => tile.destroy()));
   }
@@ -48,7 +48,7 @@ export function consumeStatusBar(statusBar) {
 
 export function deserializeIncompatiblePackagesComponent() {
   const IncompatiblePackagesComponent = require('./incompatible-packages-component');
-  return new IncompatiblePackagesComponent(atom.packages);
+  return new IncompatiblePackagesComponent(atomium.packages);
 }
 
 function createIcon(count) {

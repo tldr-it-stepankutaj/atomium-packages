@@ -7,10 +7,10 @@ const PackageManager = require('./package-manager')
 let packageManager = null
 
 const SnippetsProvider = {
-  getSnippets () { return atom.config.scopedSettingsStore.propertySets }
+  getSnippets () { return atomium.config.scopedSettingsStore.propertySets }
 }
 
-const CONFIG_URI = 'atom://config'
+const CONFIG_URI = 'atomium://config'
 
 module.exports = {
   handleURI (parsed) {
@@ -20,16 +20,16 @@ module.exports = {
   },
 
   showPackage (packageName) {
-    atom.workspace.open(`atom://config/packages/${packageName}`)
+    atomium.workspace.open(`atomium://config/packages/${packageName}`)
   },
 
   activate () {
-    atom.workspace.addOpener(uri => {
+    atomium.workspace.addOpener(uri => {
       if (uri.startsWith(CONFIG_URI)) {
         if (settingsView == null || settingsView.destroyed) {
           settingsView = this.createSettingsView({uri})
         } else {
-          const pane = atom.workspace.paneForItem(settingsView)
+          const pane = atomium.workspace.paneForItem(settingsView)
           if (pane) pane.activate()
         }
 
@@ -38,22 +38,22 @@ module.exports = {
       }
     })
 
-    atom.commands.add('atom-workspace', {
-      'settings-view:open' () { atom.workspace.open(CONFIG_URI) },
-      'settings-view:core' () { atom.workspace.open(`${CONFIG_URI}/core`) },
-      'settings-view:editor' () { atom.workspace.open(`${CONFIG_URI}/editor`) },
-      'settings-view:show-keybindings' () { atom.workspace.open(`${CONFIG_URI}/keybindings`) },
-      'settings-view:change-themes' () { atom.workspace.open(`${CONFIG_URI}/themes`) },
-      'settings-view:install-packages-and-themes' () { atom.workspace.open(`${CONFIG_URI}/install`) },
-      'settings-view:view-installed-themes' () { atom.workspace.open(`${CONFIG_URI}/themes`) },
-      'settings-view:uninstall-themes' () { atom.workspace.open(`${CONFIG_URI}/themes`) },
-      'settings-view:view-installed-packages' () { atom.workspace.open(`${CONFIG_URI}/packages`) },
-      'settings-view:uninstall-packages' () { atom.workspace.open(`${CONFIG_URI}/packages`) },
-      'settings-view:check-for-package-updates' () { atom.workspace.open(`${CONFIG_URI}/updates`) }
+    atomium.commands.add('atomium-workspace', {
+      'settings-view:open' () { atomium.workspace.open(CONFIG_URI) },
+      'settings-view:core' () { atomium.workspace.open(`${CONFIG_URI}/core`) },
+      'settings-view:editor' () { atomium.workspace.open(`${CONFIG_URI}/editor`) },
+      'settings-view:show-keybindings' () { atomium.workspace.open(`${CONFIG_URI}/keybindings`) },
+      'settings-view:change-themes' () { atomium.workspace.open(`${CONFIG_URI}/themes`) },
+      'settings-view:install-packages-and-themes' () { atomium.workspace.open(`${CONFIG_URI}/install`) },
+      'settings-view:view-installed-themes' () { atomium.workspace.open(`${CONFIG_URI}/themes`) },
+      'settings-view:uninstall-themes' () { atomium.workspace.open(`${CONFIG_URI}/themes`) },
+      'settings-view:view-installed-packages' () { atomium.workspace.open(`${CONFIG_URI}/packages`) },
+      'settings-view:uninstall-packages' () { atomium.workspace.open(`${CONFIG_URI}/packages`) },
+      'settings-view:check-for-package-updates' () { atomium.workspace.open(`${CONFIG_URI}/updates`) }
     })
 
-    if (process.platform === 'win32' && require('atom').WinShell != null) {
-      atom.commands.add('atom-workspace', {'settings-view:system' () { atom.workspace.open(`${CONFIG_URI}/system`) }})
+    if (process.platform === 'win32' && require('atomium').WinShell != null) {
+      atomium.commands.add('atomium-workspace', {'settings-view:system' () { atomium.workspace.open(`${CONFIG_URI}/system`) }})
     }
 
     if (!localStorage.getItem('hasSeenDeprecatedNotification')) {
@@ -104,7 +104,7 @@ module.exports = {
   showDeprecatedNotification (packages) {
     localStorage.setItem('hasSeenDeprecatedNotification', true)
 
-    const deprecatedPackages = packages.user.filter(({name, version}) => atom.packages.isDeprecatedPackage(name, version))
+    const deprecatedPackages = packages.user.filter(({name, version}) => atomium.packages.isDeprecatedPackage(name, version))
     if (!deprecatedPackages.length) return
 
     let were = 'were'
@@ -116,14 +116,14 @@ module.exports = {
       have = 'has'
     }
 
-    const notification = atom.notifications.addWarning(`${deprecatedPackages.length} ${packageText} ${have} deprecations and ${were} not loaded.`, {
+    const notification = atomium.notifications.addWarning(`${deprecatedPackages.length} ${packageText} ${have} deprecations and ${were} not loaded.`, {
       description: 'This message will show only one time. Deprecated packages can be viewed in the settings view.',
       detail: (deprecatedPackages.map(pack => pack.name)).join(', '),
       dismissable: true,
       buttons: [{
         text: 'View Deprecated Packages',
         onDidClick () {
-          atom.commands.dispatch(atom.views.getView(atom.workspace), 'settings-view:view-installed-packages')
+          atomium.commands.dispatch(atomium.views.getView(atomium.workspace), 'settings-view:view-installed-packages')
           notification.dismiss()
         }
       }]

@@ -1,17 +1,21 @@
 {
   "name": "language-ruby",
   "version": "1.0.0",
-  "description": "Ruby language support in Atom",
+  "description": "Ruby language support in Atomium",
   "keywords": [
     "tree-sitter"
   ],
   "engines": {
-    "atom": "*",
+    "atomium": "*",
     "node": "*"
   },
   "main": "lib/main",
   "license": "MIT",
-  "repository": "https://github.com/atom/language-ruby",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/language-ruby"
+  },
   "dependencies": {
     "tree-sitter-ruby": "^0.17.0"
   },

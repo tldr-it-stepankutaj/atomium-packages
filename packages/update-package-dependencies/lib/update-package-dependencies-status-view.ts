@@ -1,6 +1,11 @@
-// @ts-nocheck
 module.exports = class UpdatePackageDependenciesStatusView {
-  constructor(statusBar) {
+  statusBar: any;
+  element: HTMLElement;
+  spinner: HTMLElement;
+  tile: any;
+  tooltip: any;
+
+  constructor(statusBar: any) {
     this.statusBar = statusBar;
     this.element = document.createElement('update-package-dependencies-status');
     this.element.classList.add(
@@ -19,7 +24,7 @@ module.exports = class UpdatePackageDependenciesStatusView {
 
   attach() {
     this.tile = this.statusBar.addRightTile({ item: this.element });
-    this.tooltip = atom.tooltips.add(this.element, {
+    this.tooltip = atomium.tooltips.add(this.element, {
       title: 'Updating package dependencies\u2026'
     });
   }

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import path from 'path';
 
 import {AuthorPropType} from '../prop-types';
-import Octicon from '../atom/octicon';
+import Octicon from '../atomium/octicon';
 
 export default class GithubTabHeaderView extends React.Component {
   static propTypes = {
@@ -58,7 +58,7 @@ export default class GithubTabHeaderView extends React.Component {
 
     return (
       <img className="github-Project-avatar"
-        src={avatarUrl || 'atom://github/img/avatar.svg'}
+        src={avatarUrl || 'atomium://github/img/avatar.svg'}
         title={`@${login}`}
         alt={`@${login}'s avatar`}
       />

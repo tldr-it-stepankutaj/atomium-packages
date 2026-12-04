@@ -1,4 +1,4 @@
-##### Atom and all repositories under Atom will be archived on December 15, 2022. Learn more in our [official announcement](https://github.blog/2022-06-08-sunsetting-atom/)
+##### Atomium and all repositories under Atomium will be archived on December 15, 2022. Learn more in our [official announcement](https://github.blog/2022-06-08-sunsetting-atom/)
  # Tree View package
 [![CI](https://github.com/atom/tree-view/actions/workflows/ci.yml/badge.svg)](https://github.com/atom/tree-view/actions/workflows/ci.yml)
 
@@ -15,7 +15,7 @@ To move the Tree view to the opposite side, select and drag the Tree view dock t
 ![](https://f.cloud.github.com/assets/671378/2241932/6d9cface-9ceb-11e3-9026-31d5011d889d.png)
 
 ## API
-This package provides a service that you can use in other Atom packages.
+This package provides a service that you can use in other Atomium packages.
 To use it, include `tree-view` in the `consumedServices` section of your
 `package.json`:
 
@@ -49,7 +49,7 @@ The `tree-view` API has two methods:
 
 ## Customization
 The tree view displays icons next to files. These icons are customizable by
-installing a package that provides an `atom.file-icons` service.
+installing a package that provides an `atomium.file-icons` service.
 
-The `atom.file-icons` service must provide the following methods:
+The `atomium.file-icons` service must provide the following methods:
 * `iconClassForPath(path)` - Returns a CSS class name to add to the file view.

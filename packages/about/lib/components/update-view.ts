@@ -18,7 +18,7 @@ module.exports = class UpdateView extends EtchComponent {
   }
 
   handleAutoUpdateCheckbox(e) {
-    atom.config.set('core.automaticallyUpdate', e.target.checked);
+    atomium.config.set('core.automaticallyUpdate', e.target.checked);
   }
 
   shouldUpdateActionButtonBeDisabled() {

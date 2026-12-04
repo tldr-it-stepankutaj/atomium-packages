@@ -6,14 +6,14 @@ import ReactionPickerView from '../../lib/views/reaction-picker-view';
 import RefHolder from '../../lib/models/ref-holder';
 
 describe('ReactionPickerController', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {

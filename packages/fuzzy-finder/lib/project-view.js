@@ -1,4 +1,4 @@
-const {Disposable, CompositeDisposable} = require('atom')
+const {Disposable, CompositeDisposable} = require('atomium')
 const humanize = require('humanize-plus')
 
 const FuzzyFinderView = require('./fuzzy-finder-view')
@@ -25,11 +25,11 @@ class ProjectView extends FuzzyFinderView {
     window.addEventListener('focus', windowFocused)
     this.disposables.add(new Disposable(() => { window.removeEventListener('focus', windowFocused) }))
 
-    this.disposables.add(atom.config.onDidChange('fuzzy-finder.ignoredNames', () => { this.reloadPaths = true }))
-    this.disposables.add(atom.config.onDidChange('core.followSymlinks', () => { this.reloadPaths = true }))
-    this.disposables.add(atom.config.onDidChange('core.ignoredNames', () => { this.reloadPaths = true }))
-    this.disposables.add(atom.config.onDidChange('core.excludeVcsIgnoredPaths', () => { this.reloadPaths = true }))
-    this.disposables.add(atom.project.onDidChangePaths(() => {
+    this.disposables.add(atomium.config.onDidChange('fuzzy-finder.ignoredNames', () => { this.reloadPaths = true }))
+    this.disposables.add(atomium.config.onDidChange('core.followSymlinks', () => { this.reloadPaths = true }))
+    this.disposables.add(atomium.config.onDidChange('core.ignoredNames', () => { this.reloadPaths = true }))
+    this.disposables.add(atomium.config.onDidChange('core.excludeVcsIgnoredPaths', () => { this.reloadPaths = true }))
+    this.disposables.add(atomium.project.onDidChangePaths(() => {
       this.reloadPaths = true
       this.paths = null
     }))
@@ -82,7 +82,7 @@ class ProjectView extends FuzzyFinderView {
       this.reloadPaths = false
       let task = null
 
-      if (atom.project.getPaths().length === 0) {
+      if (atomium.project.getPaths().length === 0) {
         return this.populate()
       }
 
@@ -101,7 +101,7 @@ class ProjectView extends FuzzyFinderView {
         // This catch block allows the file finder to still operate on the last
         // set of paths and still let the user know that something is wrong.
         if (error.code === 'ENOENT' || error.code === 'EPERM') {
-          atom.notifications.addError('Project path not found!', {detail: error.message})
+          atomium.notifications.addError('Project path not found!', {detail: error.message})
         } else {
           throw error
         }
@@ -145,13 +145,13 @@ class ProjectView extends FuzzyFinderView {
 
   getLastOpenedPath () {
     let activePath = null
-    const activePaneItem = atom.workspace.getActivePaneItem()
+    const activePaneItem = atomium.workspace.getActivePaneItem()
     if (activePaneItem && activePaneItem.getPath) {
       activePath = activePaneItem.getPath()
     }
 
     let lastOpenedEditor = null
-    for (const editor of atom.workspace.getTextEditors()) {
+    for (const editor of atomium.workspace.getTextEditors()) {
       const filePath = editor.getPath()
       if (!filePath) {
         continue

@@ -1,7 +1,7 @@
 // @ts-nocheck
 /** @babel */
 
-import { CompositeDisposable } from 'atom';
+import { CompositeDisposable } from 'atomium';
 
 let reporter;
 
@@ -17,12 +17,12 @@ export default {
   activate() {
     this.subscriptions = new CompositeDisposable();
 
-    if (!atom.config.get('exception-reporting.userId')) {
-      atom.config.set('exception-reporting.userId', require('node-uuid').v4());
+    if (!atomium.config.get('exception-reporting.userId')) {
+      atomium.config.set('exception-reporting.userId', require('node-uuid').v4());
     }
 
     this.subscriptions.add(
-      atom.onDidThrowError(({ message, url, line, column, originalError }) => {
+      atomium.onDidThrowError(({ message, url, line, column, originalError }) => {
         try {
           getReporter().reportUncaughtException(originalError);
         } catch (secondaryException) {
@@ -37,9 +37,9 @@ export default {
       })
     );
 
-    if (atom.onDidFailAssertion != null) {
+    if (atomium.onDidFailAssertion != null) {
       this.subscriptions.add(
-        atom.onDidFailAssertion(error => {
+        atomium.onDidFailAssertion(error => {
           try {
             getReporter().reportFailedAssertion(error);
           } catch (secondaryException) {

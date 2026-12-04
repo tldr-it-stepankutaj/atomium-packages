@@ -395,7 +395,7 @@ export default class State {
     return null;
   }
 
-  // Atom repo state
+  // Atomium repo state
 
   getOperationStates() {
     return nullOperationStates;
@@ -536,7 +536,7 @@ export default class State {
 
   // Parse a DiscardHistory payload from the SHA recorded in config.
   async loadHistoryPayload() {
-    const historySha = await this.current().directGetConfig('atomGithub.historySha');
+    const historySha = await this.current().directGetConfig('atomiumGithub.historySha');
     if (!historySha) {
       return {};
     }

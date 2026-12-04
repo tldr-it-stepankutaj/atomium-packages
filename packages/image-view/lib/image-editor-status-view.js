@@ -1,4 +1,4 @@
-const {CompositeDisposable} = require('atom')
+const {CompositeDisposable} = require('atomium')
 const ImageEditor = require('./image-editor')
 const ImageEditorView = require('./image-editor-view')
 const bytes = require('bytes')
@@ -18,7 +18,7 @@ class ImageEditorStatusView {
 
     this.attach()
 
-    this.disposables.add(atom.workspace.getCenter().onDidChangeActivePaneItem(() => { this.updateImageSize() }))
+    this.disposables.add(atomium.workspace.getCenter().onDidChangeActivePaneItem(() => { this.updateImageSize() }))
   }
 
   attach () {
@@ -41,7 +41,7 @@ class ImageEditorStatusView {
       this.imageLoadCompositeDisposable.dispose()
     }
 
-    const editor = atom.workspace.getCenter().getActivePaneItem()
+    const editor = atomium.workspace.getCenter().getActivePaneItem()
     if (editor instanceof ImageEditor && editor.view instanceof ImageEditorView) {
       this.editorView = editor.view
       if (this.editorView.loaded) {
@@ -50,7 +50,7 @@ class ImageEditorStatusView {
 
       this.imageLoadCompositeDisposable = new CompositeDisposable()
       const callback = () => {
-        if (editor === atom.workspace.getCenter().getActivePaneItem()) {
+        if (editor === atomium.workspace.getCenter().getActivePaneItem()) {
           this.getImageSize(this.editorView)
         }
       }

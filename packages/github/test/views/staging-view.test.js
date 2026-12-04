@@ -11,14 +11,14 @@ import {assertEqualSets} from '../helpers';
 
 describe('StagingView', function() {
   const workingDirectoryPath = '/not/real/';
-  let atomEnv, commands, workspace, notificationManager;
+  let atomiumEnv, commands, workspace, notificationManager;
   let app;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
-    commands = atomEnv.commands;
-    workspace = atomEnv.workspace;
-    notificationManager = atomEnv.notifications;
+    atomiumEnv = global.buildAtomiumEnvironment();
+    commands = atomiumEnv.commands;
+    workspace = atomiumEnv.workspace;
+    notificationManager = atomiumEnv.notifications;
 
     sinon.stub(workspace, 'open');
     sinon.stub(workspace, 'paneForItem').returns({activateItem: () => { }});
@@ -46,7 +46,7 @@ describe('StagingView', function() {
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   describe('staging and unstaging files', function() {
@@ -237,7 +237,7 @@ describe('StagingView', function() {
 
         assert.equal(workspace.open.callCount, 1);
         assert.deepEqual(workspace.open.args[0], [
-          `atom-github://file-patch/file.txt?workdir=${encodeURIComponent(workingDirectoryPath)}&stagingStatus=staged`,
+          `atomium-github://file-patch/file.txt?workdir=${encodeURIComponent(workingDirectoryPath)}&stagingStatus=staged`,
           {pending: true, activatePane: true, pane: undefined, activateItem: true},
         ]);
         assert.isTrue(changedFileItem.focus.called);
@@ -256,7 +256,7 @@ describe('StagingView', function() {
 
         assert.equal(workspace.open.callCount, 1);
         assert.deepEqual(workspace.open.args[0], [
-          `atom-github://file-patch/file.txt?workdir=${encodeURIComponent(workingDirectoryPath)}&stagingStatus=staged`,
+          `atomium-github://file-patch/file.txt?workdir=${encodeURIComponent(workingDirectoryPath)}&stagingStatus=staged`,
           {pending: true, activatePane: false, pane: undefined, activateItem: false},
         ]);
         assert.isFalse(focus.called);
@@ -336,7 +336,7 @@ describe('StagingView', function() {
 
     describe('when github.keyboardNavigationDelay is 0', function() {
       beforeEach(function() {
-        atom.config.set('github.keyboardNavigationDelay', 0);
+        atomium.config.set('github.keyboardNavigationDelay', 0);
       });
 
       it('synchronously calls showFilePatchItem if there is a pending file patch item open', async function() {
@@ -407,7 +407,7 @@ describe('StagingView', function() {
 
     describe('when github.keyboardNavigationDelay is greater than 0', function() {
       beforeEach(function() {
-        atom.config.set('github.keyboardNavigationDelay', 50);
+        atomium.config.set('github.keyboardNavigationDelay', 50);
       });
 
       it('asynchronously calls showFilePatchItem if there is a pending file patch item open', async function() {
@@ -483,7 +483,7 @@ describe('StagingView', function() {
     let showFilePatchItem;
 
     beforeEach(function() {
-      atom.config.set('github.keyboardNavigationDelay', 0);
+      atomium.config.set('github.keyboardNavigationDelay', 0);
       showFilePatchItem = sinon.stub(StagingView.prototype, 'showFilePatchItem');
     });
 

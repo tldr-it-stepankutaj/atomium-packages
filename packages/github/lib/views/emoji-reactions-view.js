@@ -4,7 +4,7 @@ import {createFragmentContainer, graphql} from 'react-relay';
 import cx from 'classnames';
 
 import ReactionPickerController from '../controllers/reaction-picker-controller';
-import Tooltip from '../atom/tooltip';
+import Tooltip from '../atomium/tooltip';
 import RefHolder from '../models/ref-holder';
 import {reactionTypeToEmoji} from '../helpers';
 
@@ -25,7 +25,7 @@ export class BareEmojiReactionsView extends React.Component {
       viewerCanReact: PropTypes.bool.isRequired,
     }).isRequired,
 
-    // Atom environment
+    // Atomium environment
     tooltips: PropTypes.object.isRequired,
 
     // Action methods

@@ -4,17 +4,17 @@ import {CompositeDisposable} from 'event-kit';
 
 import {cloneRepository, deferSetState} from '../helpers';
 import IssueishDetailItem from '../../lib/items/issueish-detail-item';
-import PaneItem from '../../lib/atom/pane-item';
+import PaneItem from '../../lib/atomium/pane-item';
 import WorkdirContextPool from '../../lib/models/workdir-context-pool';
 import GithubLoginModel from '../../lib/models/github-login-model';
 import {InMemoryStrategy} from '../../lib/shared/keytar-strategy';
 import * as reporterProxy from '../../lib/reporter-proxy';
 
 describe('IssueishDetailItem', function() {
-  let atomEnv, workdirContextPool, subs;
+  let atomiumEnv, workdirContextPool, subs;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
     workdirContextPool = new WorkdirContextPool();
 
     subs = new CompositeDisposable();
@@ -22,7 +22,7 @@ describe('IssueishDetailItem', function() {
 
   afterEach(function() {
     subs.dispose();
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {
@@ -30,17 +30,17 @@ describe('IssueishDetailItem', function() {
       workdirContextPool,
       loginModel: new GithubLoginModel(InMemoryStrategy),
 
-      workspace: atomEnv.workspace,
-      commands: atomEnv.commands,
-      keymaps: atomEnv.keymaps,
-      tooltips: atomEnv.tooltips,
-      config: atomEnv.config,
+      workspace: atomiumEnv.workspace,
+      commands: atomiumEnv.commands,
+      keymaps: atomiumEnv.keymaps,
+      tooltips: atomiumEnv.tooltips,
+      config: atomiumEnv.config,
 
       reportRelayError: () => {},
       ...override,
     };
     return (
-      <PaneItem workspace={atomEnv.workspace} uriPattern={IssueishDetailItem.uriPattern}>
+      <PaneItem workspace={atomiumEnv.workspace} uriPattern={IssueishDetailItem.uriPattern}>
         {({itemHolder, params}) => (
           <IssueishDetailItem
             ref={itemHolder.setter}
@@ -60,11 +60,11 @@ describe('IssueishDetailItem', function() {
     const uri = IssueishDetailItem.buildURI({
       host: 'one.com', owner: 'me', repo: 'code', number: 400, workdir: __dirname,
     });
-    const item = await atomEnv.workspace.open(uri);
+    const item = await atomiumEnv.workspace.open(uri);
 
     assert.lengthOf(wrapper.update().find('IssueishDetailItem'), 1);
 
-    const centerPaneItems = atomEnv.workspace.getCenter().getPaneItems();
+    const centerPaneItems = atomiumEnv.workspace.getCenter().getPaneItems();
     assert.include(centerPaneItems.map(i => i.getURI()), uri);
 
     assert.strictEqual(item.getURI(), uri);
@@ -72,36 +72,36 @@ describe('IssueishDetailItem', function() {
   });
 
   describe('issueish switching', function() {
-    let atomGithubRepo, atomAtomRepo;
+    let atomiumGithubRepo, atomiumAtomiumRepo;
 
     beforeEach(async function() {
-      const atomGithubWorkdir = await cloneRepository();
-      atomGithubRepo = workdirContextPool.add(atomGithubWorkdir).getRepository();
-      await atomGithubRepo.getLoadPromise();
-      await atomGithubRepo.addRemote('upstream', 'git@github.com:atom/github.git');
+      const atomiumGithubWorkdir = await cloneRepository();
+      atomiumGithubRepo = workdirContextPool.add(atomiumGithubWorkdir).getRepository();
+      await atomiumGithubRepo.getLoadPromise();
+      await atomiumGithubRepo.addRemote('upstream', 'git@github.com:atom/github.git');
 
-      const atomAtomWorkdir = await cloneRepository();
-      atomAtomRepo = workdirContextPool.add(atomAtomWorkdir).getRepository();
-      await atomAtomRepo.getLoadPromise();
-      await atomAtomRepo.addRemote('upstream', 'https://github.com/atom/atom.git');
+      const atomiumAtomiumWorkdir = await cloneRepository();
+      atomiumAtomiumRepo = workdirContextPool.add(atomiumAtomiumWorkdir).getRepository();
+      await atomiumAtomiumRepo.getLoadPromise();
+      await atomiumAtomiumRepo.addRemote('upstream', 'https://github.com/atom/atom.git');
     });
 
     it('automatically switches when opened with an empty workdir', async function() {
       const wrapper = mount(buildApp({workdirContextPool}));
-      const uri = IssueishDetailItem.buildURI({host: 'host.com', owner: 'atom', repo: 'atom', number: 500});
-      await atomEnv.workspace.open(uri);
+      const uri = IssueishDetailItem.buildURI({host: 'host.com', owner: 'atomium', repo: 'atomium', number: 500});
+      await atomiumEnv.workspace.open(uri);
 
       const item = wrapper.update().find('IssueishDetailItem');
       assert.strictEqual(item.prop('workingDirectory'), '');
       await assert.async.strictEqual(
         wrapper.update().find('IssueishDetailContainer').prop('repository'),
-        atomAtomRepo,
+        atomiumAtomiumRepo,
       );
     });
 
     it('switches to a different issueish', async function() {
       const wrapper = mount(buildApp({workdirContextPool}));
-      await atomEnv.workspace.open(IssueishDetailItem.buildURI({
+      await atomiumEnv.workspace.open(IssueishDetailItem.buildURI({
         host: 'host.com',
         owner: 'me',
         repo: 'original',
@@ -126,7 +126,7 @@ describe('IssueishDetailItem', function() {
 
     it('changes the active repository when its issueish changes', async function() {
       const wrapper = mount(buildApp({workdirContextPool}));
-      await atomEnv.workspace.open(IssueishDetailItem.buildURI({
+      await atomiumEnv.workspace.open(IssueishDetailItem.buildURI({
         host: 'host.com',
         owner: 'me',
         repo: 'original',
@@ -136,28 +136,28 @@ describe('IssueishDetailItem', function() {
 
       wrapper.update();
 
-      await wrapper.find('IssueishDetailContainer').prop('switchToIssueish')('atom', 'github', 2);
+      await wrapper.find('IssueishDetailContainer').prop('switchToIssueish')('atomium', 'github', 2);
       wrapper.update();
-      assert.strictEqual(wrapper.find('IssueishDetailContainer').prop('repository'), atomGithubRepo);
+      assert.strictEqual(wrapper.find('IssueishDetailContainer').prop('repository'), atomiumGithubRepo);
 
-      await wrapper.find('IssueishDetailContainer').prop('switchToIssueish')('atom', 'atom', 100);
+      await wrapper.find('IssueishDetailContainer').prop('switchToIssueish')('atomium', 'atomium', 100);
       wrapper.update();
-      assert.strictEqual(wrapper.find('IssueishDetailContainer').prop('repository'), atomAtomRepo);
+      assert.strictEqual(wrapper.find('IssueishDetailContainer').prop('repository'), atomiumAtomiumRepo);
     });
 
     it('reverts to an absent repository when no matching repository is found', async function() {
-      const workdir = atomAtomRepo.getWorkingDirectoryPath();
+      const workdir = atomiumAtomiumRepo.getWorkingDirectoryPath();
       const wrapper = mount(buildApp({workdirContextPool}));
-      await atomEnv.workspace.open(IssueishDetailItem.buildURI({
+      await atomiumEnv.workspace.open(IssueishDetailItem.buildURI({
         host: 'github.com',
-        owner: 'atom',
-        repo: 'atom',
+        owner: 'atomium',
+        repo: 'atomium',
         number: 5,
         workdir,
       }));
 
       wrapper.update();
-      assert.strictEqual(wrapper.find('IssueishDetailContainer').prop('repository'), atomAtomRepo);
+      assert.strictEqual(wrapper.find('IssueishDetailContainer').prop('repository'), atomiumAtomiumRepo);
 
       await wrapper.find('IssueishDetailContainer').prop('switchToIssueish')('another', 'repo', 100);
       wrapper.update();
@@ -166,18 +166,18 @@ describe('IssueishDetailItem', function() {
 
     it('aborts a repository swap when pre-empted', async function() {
       const wrapper = mount(buildApp({workdirContextPool}));
-      const item = await atomEnv.workspace.open(IssueishDetailItem.buildURI({
+      const item = await atomiumEnv.workspace.open(IssueishDetailItem.buildURI({
         host: 'github.com', owner: 'another', repo: 'repo', number: 5, workdir: __dirname,
       }));
 
       wrapper.update();
 
       const {resolve: resolve0, started: started0} = deferSetState(item.getRealItem());
-      const swap0 = wrapper.find('IssueishDetailContainer').prop('switchToIssueish')('atom', 'github', 100);
+      const swap0 = wrapper.find('IssueishDetailContainer').prop('switchToIssueish')('atomium', 'github', 100);
       await started0;
 
       const {resolve: resolve1} = deferSetState(item.getRealItem());
-      const swap1 = wrapper.find('IssueishDetailContainer').prop('switchToIssueish')('atom', 'atom', 200);
+      const swap1 = wrapper.find('IssueishDetailContainer').prop('switchToIssueish')('atomium', 'atomium', 200);
 
       resolve1();
       await swap1;
@@ -185,7 +185,7 @@ describe('IssueishDetailItem', function() {
       await swap0;
 
       wrapper.update();
-      assert.strictEqual(wrapper.find('IssueishDetailContainer').prop('repository'), atomAtomRepo);
+      assert.strictEqual(wrapper.find('IssueishDetailContainer').prop('repository'), atomiumAtomiumRepo);
     });
 
     it('reverts to an absent repository when multiple potential repositories are found', async function() {
@@ -195,16 +195,16 @@ describe('IssueishDetailItem', function() {
       await repo.addRemote('upstream', 'https://github.com/atom/atom.git');
 
       const wrapper = mount(buildApp({workdirContextPool}));
-      await atomEnv.workspace.open(IssueishDetailItem.buildURI({
+      await atomiumEnv.workspace.open(IssueishDetailItem.buildURI({
         host: 'host.com', owner: 'me', repo: 'original', number: 1, workdir: __dirname,
       }));
       wrapper.update();
 
-      await wrapper.find('IssueishDetailContainer').prop('switchToIssueish')('atom', 'atom', 100);
+      await wrapper.find('IssueishDetailContainer').prop('switchToIssueish')('atomium', 'atomium', 100);
       wrapper.update();
 
-      assert.strictEqual(wrapper.find('IssueishDetailContainer').prop('owner'), 'atom');
-      assert.strictEqual(wrapper.find('IssueishDetailContainer').prop('repo'), 'atom');
+      assert.strictEqual(wrapper.find('IssueishDetailContainer').prop('owner'), 'atomium');
+      assert.strictEqual(wrapper.find('IssueishDetailContainer').prop('repo'), 'atomium');
       assert.strictEqual(wrapper.find('IssueishDetailContainer').prop('issueishNumber'), 100);
       assert.isTrue(wrapper.find('IssueishDetailContainer').prop('repository').isAbsent());
     });
@@ -216,30 +216,30 @@ describe('IssueishDetailItem', function() {
       await repo.addRemote('upstream', 'https://github.com/atom/atom.git');
 
       const wrapper = mount(buildApp({workdirContextPool}));
-      await atomEnv.workspace.open(IssueishDetailItem.buildURI({
-        host: 'github.com', owner: 'atom', repo: 'atom', number: 1, workdir,
+      await atomiumEnv.workspace.open(IssueishDetailItem.buildURI({
+        host: 'github.com', owner: 'atomium', repo: 'atomium', number: 1, workdir,
       }));
       wrapper.update();
 
-      await wrapper.find('IssueishDetailContainer').prop('switchToIssueish')('atom', 'atom', 100);
+      await wrapper.find('IssueishDetailContainer').prop('switchToIssueish')('atomium', 'atomium', 100);
       wrapper.update();
 
-      assert.strictEqual(wrapper.find('IssueishDetailContainer').prop('owner'), 'atom');
-      assert.strictEqual(wrapper.find('IssueishDetailContainer').prop('repo'), 'atom');
+      assert.strictEqual(wrapper.find('IssueishDetailContainer').prop('owner'), 'atomium');
+      assert.strictEqual(wrapper.find('IssueishDetailContainer').prop('repo'), 'atomium');
       assert.strictEqual(wrapper.find('IssueishDetailContainer').prop('issueishNumber'), 100);
       assert.strictEqual(wrapper.find('IssueishDetailContainer').prop('repository'), repo);
     });
 
     it('records an event after switching', async function() {
       const wrapper = mount(buildApp({workdirContextPool}));
-      await atomEnv.workspace.open(IssueishDetailItem.buildURI({
+      await atomiumEnv.workspace.open(IssueishDetailItem.buildURI({
         host: 'host.com', owner: 'me', repo: 'original', number: 1, workdir: __dirname,
       }));
 
       wrapper.update();
 
       sinon.stub(reporterProxy, 'addEvent');
-      await wrapper.find('IssueishDetailContainer').prop('switchToIssueish')('atom', 'github', 2);
+      await wrapper.find('IssueishDetailContainer').prop('switchToIssueish')('atomium', 'github', 2);
       assert.isTrue(reporterProxy.addEvent.calledWith('open-issueish-in-pane', {package: 'github', from: 'issueish-link', target: 'current-tab'}));
     });
   });
@@ -250,7 +250,7 @@ describe('IssueishDetailItem', function() {
     const uri = IssueishDetailItem.buildURI({
       host: 'host.com', owner: 'me', repo: 'original', number: 1337, workdir: __dirname, selectedTab: 1,
     });
-    const item = await atomEnv.workspace.open(uri);
+    const item = await atomiumEnv.workspace.open(uri);
     assert.strictEqual(item.getURI(), uri);
     assert.strictEqual(item.serialize().uri, uri);
 
@@ -262,7 +262,7 @@ describe('IssueishDetailItem', function() {
 
   it('broadcasts title changes', async function() {
     const wrapper = mount(buildApp({}));
-    const item = await atomEnv.workspace.open(IssueishDetailItem.buildURI({
+    const item = await atomiumEnv.workspace.open(IssueishDetailItem.buildURI({
       host: 'host.com',
       owner: 'user',
       repo: 'repo',
@@ -284,7 +284,7 @@ describe('IssueishDetailItem', function() {
 
   it('tracks pending state termination', async function() {
     mount(buildApp({}));
-    const item = await atomEnv.workspace.open(IssueishDetailItem.buildURI({
+    const item = await atomiumEnv.workspace.open(IssueishDetailItem.buildURI({
       host: 'host.com',
       owner: 'user',
       repo: 'repo',
@@ -324,7 +324,7 @@ describe('IssueishDetailItem', function() {
 
     it('calls its callback immediately if an editor is present and alive', async function() {
       const wrapper = mount(buildApp());
-      const item = await atomEnv.workspace.open(uri);
+      const item = await atomiumEnv.workspace.open(uri);
 
       wrapper.update().find('IssueishDetailContainer').prop('refEditor').setter(editor);
 
@@ -335,7 +335,7 @@ describe('IssueishDetailItem', function() {
 
     it('does not call its callback if an editor is present but destroyed', async function() {
       const wrapper = mount(buildApp());
-      const item = await atomEnv.workspace.open(uri);
+      const item = await atomiumEnv.workspace.open(uri);
 
       wrapper.update().find('IssueishDetailContainer').prop('refEditor').setter({isAlive() { return false; }});
 
@@ -346,7 +346,7 @@ describe('IssueishDetailItem', function() {
 
     it('calls its callback later if the editor changes', async function() {
       const wrapper = mount(buildApp());
-      const item = await atomEnv.workspace.open(uri);
+      const item = await atomiumEnv.workspace.open(uri);
 
       const cb = sinon.spy();
       sub = item.observeEmbeddedTextEditor(cb);
@@ -357,7 +357,7 @@ describe('IssueishDetailItem', function() {
 
     it('does not call its callback after its editor is destroyed', async function() {
       const wrapper = mount(buildApp());
-      const item = await atomEnv.workspace.open(uri);
+      const item = await atomiumEnv.workspace.open(uri);
 
       const cb = sinon.spy();
       sub = item.observeEmbeddedTextEditor(cb);
@@ -373,7 +373,7 @@ describe('IssueishDetailItem', function() {
     beforeEach(async function() {
       onTabSelected = sinon.spy();
       wrapper = mount(buildApp({onTabSelected}));
-      item = await atomEnv.workspace.open(IssueishDetailItem.buildURI({
+      item = await atomiumEnv.workspace.open(IssueishDetailItem.buildURI({
         host: 'host.com',
         owner: 'dolphin',
         repo: 'fish',

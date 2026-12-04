@@ -1,13 +1,13 @@
 const fs = require('fs-plus')
 const path = require('path')
-const {Disposable} = require('atom')
+const {Disposable} = require('atomium')
 
 const getIconServices = require('./get-icon-services')
 const ArchiveEditorView = require('./archive-editor-view')
 
 module.exports = {
   activate () {
-    this.disposable = atom.workspace.addOpener((filePath = '') => {
+    this.disposable = atomium.workspace.addOpener((filePath = '') => {
       // Check that filePath exists before opening, in case a remote URI was given
       if (isPathSupported(filePath) && fs.isFileSync(filePath)) {
         return new ArchiveEditorView(filePath)
@@ -17,7 +17,7 @@ module.exports = {
 
   deactivate () {
     this.disposable.dispose()
-    for (const item of atom.workspace.getPaneItems()) {
+    for (const item of atomium.workspace.getPaneItems()) {
       if (item instanceof ArchiveEditorView) {
         item.destroy()
       }

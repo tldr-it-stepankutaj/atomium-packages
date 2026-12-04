@@ -1,22 +1,23 @@
 {
   "name": "language-css",
-  "description": "CSS support in Atom",
+  "description": "CSS support in Atomium",
   "keywords": [
     "tree-sitter"
   ],
   "version": "1.0.0",
   "engines": {
-    "atom": "*",
+    "atomium": "*",
     "node": "*"
   },
-  "homepage": "http://atom.github.io/language-css",
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/language-css#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/atom/language-css.git"
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/language-css"
   },
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/atom/language-css/issues"
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
   },
   "devDependencies": {
     "coffeelint": "^1.10.1"

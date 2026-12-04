@@ -5,7 +5,7 @@
   "description": "Generates and opens a new sample package, language, or syntax theme.",
   "license": "MIT",
   "activationCommands": {
-    "atom-workspace": [
+    "atomium-workspace": [
       "package-generator:generate-package",
       "package-generator:generate-language-package",
       "package-generator:generate-syntax-theme"
@@ -16,18 +16,19 @@
     "temp": "^0.8.1",
     "underscore-plus": "^1.0.0"
   },
-  "repository": "https://github.com/atom/package-generator",
-  "engines": {
-    "atom": "*"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/package-generator"
   },
-  "devDependencies": {
-    "standard": "^10.0.3"
+  "engines": {
+    "atomium": "*"
   },
   "configSchema": {
     "createInDevMode": {
       "default": false,
       "type": "boolean",
-      "description": "When disabled, generated packages are linked into Atom in both normal mode and dev mode. When enabled, generated packages are linked into Atom only in dev mode."
+      "description": "When disabled, generated packages are linked into Atomium in both normal mode and dev mode. When enabled, generated packages are linked into Atomium only in dev mode."
     },
     "packageSyntax": {
       "default": "javascript",
@@ -38,16 +39,5 @@
       ],
       "description": "The syntax to generate packages with."
     }
-  },
-  "standard": {
-    "env": {
-      "atomtest": true,
-      "browser": true,
-      "jasmine": true,
-      "node": true
-    },
-    "globals": [
-      "atom"
-    ]
   }
 }

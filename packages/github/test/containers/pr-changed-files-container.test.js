@@ -11,7 +11,7 @@ describe('PullRequestChangedFilesContainer', function() {
   function buildApp(overrideProps = {}) {
     return (
       <PullRequestChangedFilesContainer
-        owner="atom"
+        owner="atomium"
         repo="github"
         number={1804}
         token="1234"

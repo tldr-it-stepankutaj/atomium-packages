@@ -1,19 +1,20 @@
 {
   "name": "language-sass",
   "version": "1.0.0",
-  "description": "Sass/SCSS language support in Atom",
+  "description": "Sass/SCSS language support in Atomium",
   "license": "MIT",
   "engines": {
-    "atom": "*",
+    "atomium": "*",
     "node": "*"
   },
-  "homepage": "http://atom.github.io/language-sass",
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/language-sass#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/atom/language-sass.git"
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/language-sass"
   },
   "bugs": {
-    "url": "https://github.com/atom/language-sass/issues"
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
   },
   "devDependencies": {
     "coffeelint": "^1.10.1",

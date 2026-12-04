@@ -4,9 +4,13 @@
   "main": "./lib/main",
   "description": "Select the line ending to use for the current editor.",
   "license": "MIT",
-  "repository": "https://github.com/atom/atom",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/line-ending-selector"
+  },
   "engines": {
-    "atom": "^1.0.0"
+    "atomium": "^1.0.0"
   },
   "dependencies": {
     "atom-select-list": "^0.8.1",
@@ -18,9 +22,6 @@
         "^1.0.0": "consumeStatusBar"
       }
     }
-  },
-  "devDependencies": {
-    "standard": "^17.1.2"
   },
   "configSchema": {
     "defaultLineEnding": {
@@ -34,22 +35,5 @@
         "CRLF"
       ]
     }
-  },
-  "standard": {
-    "globals": [
-      "advanceClock",
-      "atom",
-      "beforeEach",
-      "expect",
-      "describe",
-      "it",
-      "jasmine",
-      "MouseEvent",
-      "runs",
-      "spyOn",
-      "waits",
-      "waitsFor",
-      "waitsForPromise"
-    ]
   }
 }

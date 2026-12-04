@@ -23,25 +23,25 @@ import metadata from '../../package.json';
  * ```
  *
  * Options:
- * * initialRoots - Describe the root folders that should be open in the Atom environment's project before the package
+ * * initialRoots - Describe the root folders that should be open in the Atomium environment's project before the package
  *     is initialized. Array elements are passed to `cloneRepository` directly.
- * * initAtomEnv - Callback invoked with the Atom environment before the package is created.
- * * initConfigDir - Callback invoked with the config dir path for this Atom environment.
+ * * initAtomiumEnv - Callback invoked with the Atomium environment before the package is created.
+ * * initConfigDir - Callback invoked with the config dir path for this Atomium environment.
  * * isolateConfigDir - Use a temporary directory for the package configDir used by this test. Implied if initConfigDir
  *     is defined.
- * * state - Simulate package state serialized by a previous Atom run.
+ * * state - Simulate package state serialized by a previous Atomium run.
  */
 export async function setup(options = {}) {
   const opts = {
     initialRoots: [],
-    isolateConfigDir: options.initAtomEnv !== undefined,
+    isolateConfigDir: options.initAtomiumEnv !== undefined,
     initConfigDir: () => Promise.resolve(),
-    initAtomEnv: () => Promise.resolve(),
+    initAtomiumEnv: () => Promise.resolve(),
     state: {},
     ...options,
   };
 
-  const atomEnv = global.buildAtomEnvironment();
+  const atomiumEnv = global.buildAtomiumEnvironment();
 
   let suiteRoot = document.getElementById('github-IntegrationSuite');
   if (!suiteRoot) {
@@ -49,11 +49,11 @@ export async function setup(options = {}) {
     suiteRoot.id = 'github-IntegrationSuite';
     document.body.appendChild(suiteRoot);
   }
-  const workspaceElement = atomEnv.workspace.getElement();
+  const workspaceElement = atomiumEnv.workspace.getElement();
   suiteRoot.appendChild(workspaceElement);
   workspaceElement.focus();
 
-  await opts.initAtomEnv(atomEnv);
+  await opts.initAtomiumEnv(atomiumEnv);
 
   const projectDirs = await Promise.all(
     opts.initialRoots.map(fixture => {
@@ -61,7 +61,7 @@ export async function setup(options = {}) {
     }),
   );
 
-  atomEnv.project.setPaths(projectDirs, {mustExist: true, exact: true});
+  atomiumEnv.project.setPaths(projectDirs, {mustExist: true, exact: true});
 
   const loginModel = new GithubLoginModel(InMemoryStrategy);
 
@@ -69,7 +69,7 @@ export async function setup(options = {}) {
   if (opts.isolateConfigDir) {
     configDirPath = await getTempDir();
   } else {
-    configDirPath = atomEnv.getConfigDirPath();
+    configDirPath = atomiumEnv.getConfigDirPath();
   }
   await opts.initConfigDir(configDirPath);
 
@@ -77,19 +77,19 @@ export async function setup(options = {}) {
   let wrapper = null;
 
   const githubPackage = new GithubPackage({
-    workspace: atomEnv.workspace,
-    project: atomEnv.project,
-    commands: atomEnv.commands,
-    notificationManager: atomEnv.notifications,
-    tooltips: atomEnv.tooltips,
-    styles: atomEnv.styles,
-    grammars: atomEnv.grammars,
-    config: atomEnv.config,
-    keymaps: atomEnv.keymaps,
-    deserializers: atomEnv.deserializers,
+    workspace: atomiumEnv.workspace,
+    project: atomiumEnv.project,
+    commands: atomiumEnv.commands,
+    notificationManager: atomiumEnv.notifications,
+    tooltips: atomiumEnv.tooltips,
+    styles: atomiumEnv.styles,
+    grammars: atomiumEnv.grammars,
+    config: atomiumEnv.config,
+    keymaps: atomiumEnv.keymaps,
+    deserializers: atomiumEnv.deserializers,
     loginModel,
-    confirm: atomEnv.confirm.bind(atomEnv),
-    getLoadSettings: atomEnv.getLoadSettings.bind(atomEnv),
+    confirm: atomiumEnv.confirm.bind(atomiumEnv),
+    getLoadSettings: atomiumEnv.getLoadSettings.bind(atomiumEnv),
     configDirPath,
     renderFn: (component, node, callback) => {
       if (!domRoot && node) {
@@ -111,7 +111,7 @@ export async function setup(options = {}) {
 
   for (const deserializerName in metadata.deserializers) {
     const methodName = metadata.deserializers[deserializerName];
-    atomEnv.deserializers.add({
+    atomiumEnv.deserializers.add({
       name: deserializerName,
       deserialize: githubPackage[methodName],
     });
@@ -125,7 +125,7 @@ export async function setup(options = {}) {
   );
 
   return {
-    atomEnv,
+    atomiumEnv,
     githubPackage,
     loginModel,
     wrapper,
@@ -138,6 +138,6 @@ export async function setup(options = {}) {
 export async function teardown(context) {
   await context.githubPackage.deactivate();
 
-  context.suiteRoot.removeChild(context.atomEnv.workspace.getElement());
-  context.atomEnv.destroy();
+  context.suiteRoot.removeChild(context.atomiumEnv.workspace.getElement());
+  context.atomiumEnv.destroy();
 }

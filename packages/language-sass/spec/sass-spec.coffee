@@ -3,13 +3,13 @@ describe 'Sass grammar', ->
 
   beforeEach ->
     waitsForPromise ->
-      atom.packages.activatePackage('language-css')
+      atomium.packages.activatePackage('language-css')
 
     waitsForPromise ->
-      atom.packages.activatePackage('language-sass')
+      atomium.packages.activatePackage('language-sass')
 
     runs ->
-      grammar = atom.grammars.grammarForScopeName('source.sass')
+      grammar = atomium.grammars.grammarForScopeName('source.sass')
 
   it 'parses the grammar', ->
     expect(grammar).toBeTruthy()

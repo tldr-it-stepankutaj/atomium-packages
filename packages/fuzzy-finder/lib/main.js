@@ -1,4 +1,4 @@
-const {CompositeDisposable, Disposable} = require('atom')
+const {CompositeDisposable, Disposable} = require('atomium')
 const getIconServices = require('./get-icon-services')
 const ReporterProxy = require('./reporter-proxy')
 
@@ -10,7 +10,7 @@ module.exports = {
 
     this.disposables = new CompositeDisposable()
 
-    this.disposables.add(atom.commands.add('atom-workspace', {
+    this.disposables.add(atomium.commands.add('atomium-workspace', {
       'fuzzy-finder:toggle-file-finder': () => {
         this.createProjectView().toggle()
       },
@@ -24,11 +24,11 @@ module.exports = {
 
     process.nextTick(() => this.startLoadPathsTask())
 
-    for (let editor of atom.workspace.getTextEditors()) {
+    for (let editor of atomium.workspace.getTextEditors()) {
       editor.lastOpened = state[editor.getPath()]
     }
 
-    this.disposables.add(atom.workspace.observePanes(pane => {
+    this.disposables.add(atomium.workspace.observePanes(pane => {
       this.disposables.add(pane.observeActiveItem(item => {
         if (item != null) item.lastOpened = Date.now()
       }))
@@ -79,7 +79,7 @@ module.exports = {
 
   serialize () {
     const paths = {}
-    for (let editor of atom.workspace.getTextEditors()) {
+    for (let editor of atomium.workspace.getTextEditors()) {
       const path = editor.getPath()
       if (path != null) { paths[path] = editor.lastOpened }
     }
@@ -123,13 +123,13 @@ module.exports = {
     this.stopLoadPathsTask()
 
     if (!this.active) return
-    if (atom.project.getPaths().length === 0) return
+    if (atomium.project.getPaths().length === 0) return
 
     const PathLoader = require('./path-loader')
     this.loadPathsTask = PathLoader.startTask((projectPaths) => {
       this.projectPaths = projectPaths
     }, metricsReporter)
-    this.projectPathsSubscription = atom.project.onDidChangePaths(() => {
+    this.projectPathsSubscription = atomium.project.onDidChangePaths(() => {
       this.projectPaths = null
       this.stopLoadPathsTask()
     })

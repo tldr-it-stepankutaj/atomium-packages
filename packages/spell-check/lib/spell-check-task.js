@@ -27,7 +27,7 @@ module.exports = SpellCheckTask = (function () {
             let relativePath = null;
 
             if (buffer != null && buffer.file && buffer.file.path) {
-                [projectPath, relativePath] = atom.project.relativizePath(
+                [projectPath, relativePath] = atomium.project.relativizePath(
                     buffer.file.path
                 );
             }
@@ -95,7 +95,7 @@ module.exports = SpellCheckTask = (function () {
         }
 
         static startNextJob() {
-            const activeEditor = atom.workspace.getActiveTextEditor();
+            const activeEditor = atomium.workspace.getActiveTextEditor();
             if (!activeEditor) return;
 
             const activeEditorId = activeEditor.id;

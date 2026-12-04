@@ -4,7 +4,7 @@
 import fs from 'fs-plus'
 import humanize from 'humanize-plus'
 import archive from 'ls-archive'
-import {CompositeDisposable, Disposable, Emitter, File} from 'atom'
+import {CompositeDisposable, Disposable, Emitter, File} from 'atomium'
 import etch from 'etch'
 
 import FileView from './file-view'

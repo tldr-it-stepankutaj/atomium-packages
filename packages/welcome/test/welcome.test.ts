@@ -11,21 +11,21 @@ describe('Welcome', () => {
 
   beforeEach(() => {
     welcomePackage = new WelcomePackage();
-    atom.config.set('welcome.showOnStartup', true);
+    atomium.config.set('welcome.showOnStartup', true);
   });
 
   afterEach(() => {
-    atom.reset();
+    atomium.reset();
   });
 
   describe("when `core.telemetryConsent` is 'undecided'", () => {
     beforeEach(async () => {
-      atom.config.set('core.telemetryConsent', 'undecided');
+      atomium.config.set('core.telemetryConsent', 'undecided');
       await welcomePackage.activate();
     });
 
     it('opens the telemetry consent pane and the welcome panes', () => {
-      const panes = atom.workspace.getCenter().getPanes();
+      const panes = atomium.workspace.getCenter().getPanes();
       assert.equal(panes.length, 2);
       assert.equal(panes[0].getItems()[0].getTitle(), 'Telemetry Consent');
       assert.equal(panes[0].getItems()[1].getTitle(), 'Welcome');
@@ -35,13 +35,13 @@ describe('Welcome', () => {
 
   describe('when `core.telemetryConsent` is not `undecided`', () => {
     beforeEach(async () => {
-      atom.config.set('core.telemetryConsent', 'no');
+      atomium.config.set('core.telemetryConsent', 'no');
       await welcomePackage.activate();
     });
 
     describe('when activated for the first time', () =>
       it('shows the welcome panes', () => {
-        const panes = atom.workspace.getCenter().getPanes();
+        const panes = atomium.workspace.getCenter().getPanes();
         assert.equal(panes.length, 2);
         assert.equal(panes[0].getItems()[0].getTitle(), 'Welcome');
         assert.equal(panes[1].getItems()[0].getTitle(), 'Welcome Guide');
@@ -49,18 +49,18 @@ describe('Welcome', () => {
 
     describe('the welcome:show command', () => {
       it('shows the welcome buffer', async () => {
-        atom.workspace
+        atomium.workspace
           .getCenter()
           .getPanes()
           .map(pane => pane.destroy());
-        assert(!atom.workspace.getActivePaneItem());
+        assert(!atomium.workspace.getActivePaneItem());
 
-        const workspaceElement = atom.views.getView(atom.workspace);
-        atom.commands.dispatch(workspaceElement, 'welcome:show');
+        const workspaceElement = atomium.views.getView(atomium.workspace);
+        atomium.commands.dispatch(workspaceElement, 'welcome:show');
 
-        await conditionPromise(() => atom.workspace.getActivePaneItem());
+        await conditionPromise(() => atomium.workspace.getActivePaneItem());
 
-        const panes = atom.workspace.getCenter().getPanes();
+        const panes = atomium.workspace.getCenter().getPanes();
         assert.equal(panes.length, 2);
         assert.equal(panes[0].getItems()[0].getTitle(), 'Welcome');
       });
@@ -69,7 +69,7 @@ describe('Welcome', () => {
     describe('deserializing the pane items', () => {
       describe('when GuideView is deserialized', () => {
         it('remembers open sections', () => {
-          const panes = atom.workspace.getCenter().getPanes();
+          const panes = atomium.workspace.getCenter().getPanes();
           const guideView = panes[1].getItems()[0];
 
           guideView.element
@@ -106,7 +106,7 @@ describe('Welcome', () => {
     describe('reporting events', () => {
       let panes, guideView, reportedEvents;
       beforeEach(() => {
-        panes = atom.workspace.getCenter().getPanes();
+        panes = atomium.workspace.getCenter().getPanes();
         guideView = panes[1].getItems()[0];
         reportedEvents = [];
 

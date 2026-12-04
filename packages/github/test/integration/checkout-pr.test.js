@@ -8,7 +8,7 @@ import GitShellOutStrategy from '../../lib/git-shell-out-strategy';
 import {relayResponseBuilder} from '../builder/graphql/query';
 
 describe('integration: check out a pull request', function() {
-  let context, wrapper, atomEnv, workspaceElement, git;
+  let context, wrapper, atomiumEnv, workspaceElement, git;
   let repositoryID, headRefID;
 
   function expectRepositoryQuery() {
@@ -183,12 +183,12 @@ describe('integration: check out a pull request', function() {
       initialRoots: ['three-files'],
     });
     wrapper = context.wrapper;
-    atomEnv = context.atomEnv;
+    atomiumEnv = context.atomiumEnv;
     workspaceElement = context.workspaceElement;
 
     await context.loginModel.setToken('https://api.github.com', 'good-token');
 
-    const root = atomEnv.project.getPaths()[0];
+    const root = atomiumEnv.project.getPaths()[0];
     git = new GitShellOutStrategy(root);
     await git.exec(['remote', 'add', 'dotcom', 'https://github.com/owner/repo.git']);
 
@@ -223,7 +223,7 @@ describe('integration: check out a pull request', function() {
 
   it('opens a pane item for a pull request by clicking on an entry in the GitHub tab', async function() {
     // Open the GitHub tab and wait for results to be rendered
-    await atomEnv.commands.dispatch(workspaceElement, 'github:toggle-github-tab');
+    await atomiumEnv.commands.dispatch(workspaceElement, 'github:toggle-github-tab');
     await assert.async.isTrue(wrapper.update().find('.github-IssueishList-item').exists());
 
     // Click on PR #1
@@ -234,7 +234,7 @@ describe('integration: check out a pull request', function() {
 
     // Wait for the pane item to open and fetch
     await assert.async.include(
-      atomEnv.workspace.getActivePaneItem().getTitle(),
+      atomiumEnv.workspace.getActivePaneItem().getTitle(),
       'PR: owner/repo#1 — Pull Request 1',
     );
     assert.strictEqual(wrapper.update().find('.github-IssueishDetailView-title').text(), 'Pull Request 1');

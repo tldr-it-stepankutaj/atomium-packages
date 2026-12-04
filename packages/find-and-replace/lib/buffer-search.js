@@ -1,4 +1,4 @@
-const { Point, Range, Emitter, CompositeDisposable, TextBuffer } = require('atom');
+const { Point, Range, Emitter, CompositeDisposable, TextBuffer } = require('atomium');
 const FindOptions = require('./find-options');
 const escapeHelper = require('./escape-helper');
 const Util = require('./project/util');
@@ -89,7 +89,7 @@ class BufferSearch {
     if (!markers || markers.length === 0) return;
 
     this.findOptions.set({replacePattern});
-    const preserveCaseOnReplace = atom.config.get('find-and-replace.preserveCaseOnReplace')
+    const preserveCaseOnReplace = atomium.config.get('find-and-replace.preserveCaseOnReplace')
 
     this.editor.transact(() => {
       let findRegex = null

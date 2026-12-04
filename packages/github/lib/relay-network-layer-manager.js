@@ -53,7 +53,7 @@ export function clearRelayExpectations() {
 }
 
 function createFetchQuery(url) {
-  if (atom.inSpecMode()) {
+  if (atomium.inSpecMode()) {
     return function specFetchQuery(operation, variables, _cacheConfig, _uploadables) {
       const expectations = responsesByQuery.get(operation.name) || [];
       const match = expectations.find(expectation => {
@@ -125,7 +125,7 @@ function createFetchQuery(url) {
     }
 
     try {
-      atom && atom.inDevMode() && logRatelimitApi(response.headers);
+      atomium && atomium.inDevMode() && logRatelimitApi(response.headers);
     } catch (_e) { /* do nothing */ }
 
     if (response.status !== 200) {

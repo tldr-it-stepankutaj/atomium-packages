@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import AtomTextEditor from '../atom/atom-text-editor';
+import AtomiumTextEditor from '../atomium/atomium-text-editor';
 
 export default class GitIdentityView extends React.Component {
   static propTypes = {
@@ -26,8 +26,8 @@ export default class GitIdentityView extends React.Component {
           <code>user.name</code> and <code>user.email</code> values in your git configuration at the chosen scope.
         </p>
         <div className="github-GitIdentity-text">
-          <AtomTextEditor mini placeholderText="name" buffer={this.props.usernameBuffer} />
-          <AtomTextEditor mini placeholderText="email address" buffer={this.props.emailBuffer} />
+          <AtomiumTextEditor mini placeholderText="name" buffer={this.props.usernameBuffer} />
+          <AtomiumTextEditor mini placeholderText="email address" buffer={this.props.emailBuffer} />
         </div>
         <div className="github-GitIdentity-buttons">
           <button className="btn" onClick={this.props.close}>

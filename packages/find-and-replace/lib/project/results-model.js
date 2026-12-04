@@ -1,5 +1,5 @@
 const _ = require('underscore-plus')
-const {Emitter, TextEditor, Range} = require('atom')
+const {Emitter, TextEditor, Range} = require('atomium')
 const escapeHelper = require('../escape-helper')
 
 class Result {
@@ -74,8 +74,8 @@ module.exports = class ResultsModel {
     this.findOptions = findOptions
     this.emitter = new Emitter()
 
-    atom.workspace.getCenter().observeActivePaneItem(item => {
-      if (item instanceof TextEditor && atom.project.contains(item.getPath())) {
+    atomium.workspace.getCenter().observeActivePaneItem(item => {
+      if (item instanceof TextEditor && atomium.project.contains(item.getPath())) {
         item.onDidStopChanging(() => this.onContentsModified(item))
       }
     })
@@ -212,14 +212,14 @@ module.exports = class ResultsModel {
       this.emitter.emit('did-search-paths', numberOfPathsSearched)
     }
 
-    const leadingContextLineCount = atom.config.get('find-and-replace.searchContextLineCountBefore')
-    const trailingContextLineCount = atom.config.get('find-and-replace.searchContextLineCountAfter')
+    const leadingContextLineCount = atomium.config.get('find-and-replace.searchContextLineCountBefore')
+    const trailingContextLineCount = atomium.config.get('find-and-replace.searchContextLineCountAfter')
 
     const startTime = Date.now()
-    const useRipgrep = atom.config.get('find-and-replace.useRipgrep')
-    const enablePCRE2 = atom.config.get('find-and-replace.enablePCRE2')
+    const useRipgrep = atomium.config.get('find-and-replace.useRipgrep')
+    const enablePCRE2 = atomium.config.get('find-and-replace.enablePCRE2')
 
-    this.inProgressSearchPromise = atom.workspace.scan(
+    this.inProgressSearchPromise = atomium.workspace.scan(
       this.regex,
       {
         paths: searchPaths,
@@ -269,7 +269,7 @@ module.exports = class ResultsModel {
     this.replacedPathCount = 0
     this.replacementCount = 0
 
-    const promise = atom.workspace.replace(this.regex, replacePattern, replacementPaths, (result, error) => {
+    const promise = atomium.workspace.replace(this.regex, replacePattern, replacementPaths, (result, error) => {
       if (result) {
         if (result.replacements) {
           this.replacedPathCount++
@@ -373,8 +373,8 @@ module.exports = class ResultsModel {
     if (!this.active || !this.regex || !editor.getPath()) { return }
 
     const matches = []
-    const leadingContextLineCount = atom.config.get('find-and-replace.searchContextLineCountBefore')
-    const trailingContextLineCount = atom.config.get('find-and-replace.searchContextLineCountAfter')
+    const leadingContextLineCount = atomium.config.get('find-and-replace.searchContextLineCountBefore')
+    const trailingContextLineCount = atomium.config.get('find-and-replace.searchContextLineCountAfter')
     editor.scan(this.regex,
       {leadingContextLineCount, trailingContextLineCount},
       (match) => matches.push(match)

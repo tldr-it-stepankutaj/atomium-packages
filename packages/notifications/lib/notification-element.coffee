@@ -56,7 +56,7 @@ class NotificationElement
     @buttonListTemplate = TemplateHelper.create(ButtonListTemplate)
     @buttonTemplate = TemplateHelper.create(ButtonTemplate)
 
-    @element = document.createElement('atom-notification')
+    @element = document.createElement('atomium-notification')
     @issue = new NotificationIssue(@model) if @model.getType() is 'fatal'
     @renderPromise = @render().catch (e) ->
       console.error e.message
@@ -156,11 +156,11 @@ class NotificationElement
     issueButton = fatalContainer.querySelector('.btn-issue')
 
     copyReportButton = fatalContainer.querySelector('.btn-copy-report')
-    atom.tooltips.add(copyReportButton, title: copyReportButton.getAttribute('title'))
+    atomium.tooltips.add(copyReportButton, title: copyReportButton.getAttribute('title'))
     copyReportButton.addEventListener 'click', (e) =>
       e.preventDefault()
       @issue.getIssueBody().then (issueBody) ->
-        atom.clipboard.write(issueBody)
+        atomium.clipboard.write(issueBody)
 
     if packageName? and repoUrl?
       fatalNotification.innerHTML = "The error was thrown from the <a href=\"#{repoUrl}\">#{packageName} package</a>. "
@@ -168,9 +168,9 @@ class NotificationElement
       issueButton.remove()
       fatalNotification.textContent = "The error was thrown from the #{packageName} package. "
     else
-      fatalNotification.textContent = "This is likely a bug in Atom. "
+      fatalNotification.textContent = "This is likely a bug in Atomium. "
 
-    # We only show the create issue button if it's clearly in atom core or in a package with a repo url
+    # We only show the create issue button if it's clearly in atomium core or in a package with a repo url
     if issueButton.parentNode?
       if packageName? and repoUrl?
         issueButton.textContent = "Create issue on the #{packageName} package"
@@ -179,11 +179,11 @@ class NotificationElement
 
       promises = []
       promises.push @issue.findSimilarIssues()
-      promises.push UserUtilities.checkAtomUpToDate()
+      promises.push UserUtilities.checkAtomiumUpToDate()
       promises.push UserUtilities.checkPackageUpToDate(packageName) if packageName?
 
       Promise.all(promises).then (allData) =>
-        [issues, atomCheck, packageCheck] = allData
+        [issues, atomiumCheck, packageCheck] = allData
 
         if issues?.open or issues?.closed
           issue = issues.open or issues.closed
@@ -196,7 +196,7 @@ class NotificationElement
           issueButton.addEventListener 'click', (e) ->
             e.preventDefault()
             command = 'settings-view:check-for-package-updates'
-            atom.commands.dispatch(atom.views.getView(atom.workspace), command)
+            atomium.commands.dispatch(atomium.views.getView(atomium.workspace), command)
 
           fatalNotification.innerHTML += """
             <code>#{packageName}</code> is out of date: #{packageCheck.installedVersion} installed;
@@ -208,23 +208,23 @@ class NotificationElement
 
           fatalNotification.innerHTML += """
             <br><br>
-            Locally installed core Atom package <code>#{packageName}</code> is out of date: #{packageCheck.installedVersion} installed locally;
-            #{packageCheck.versionShippedWithAtom} included with the version of Atom you're running.
+            Locally installed core Atomium package <code>#{packageName}</code> is out of date: #{packageCheck.installedVersion} installed locally;
+            #{packageCheck.versionShippedWithAtomium} included with the version of Atomium you're running.
             Removing the locally installed version may fix this issue.
           """
 
-          packagePath = atom.packages.getLoadedPackage(packageName)?.path
+          packagePath = atomium.packages.getLoadedPackage(packageName)?.path
           if fs.isSymbolicLinkSync(packagePath)
             fatalNotification.innerHTML += """
             <br><br>
             Use: <code>apm unlink #{packagePath}</code>
           """
-        else if atomCheck? and not atomCheck.upToDate
+        else if atomiumCheck? and not atomiumCheck.upToDate
           issueButton.remove()
 
           fatalNotification.innerHTML += """
-            Atom is out of date: #{atomCheck.installedVersion} installed;
-            #{atomCheck.latestVersion} latest.
+            Atomium is out of date: #{atomiumCheck.installedVersion} installed;
+            #{atomiumCheck.latestVersion} latest.
             Upgrading to the <a href='https://github.com/atom/atom/releases/tag/v#{atomCheck.latestVersion}'>latest version</a> may fix this issue.
           """
         else
@@ -257,9 +257,9 @@ class NotificationElement
     @model.dismiss()
 
   handleRemoveAllNotificationsClick: ->
-    notifications = atom.notifications.getNotifications()
+    notifications = atomium.notifications.getNotifications()
     for notification in notifications
-      atom.views.getView(notification).removeNotification()
+      atomium.views.getView(notification).removeNotification()
       if notification.isDismissable() and not notification.isDismissed()
         notification.dismiss()
     return
@@ -279,7 +279,7 @@ class NotificationElement
     , @visibilityDuration
 
   removeNotificationAfterTimeout: ->
-    atom.workspace.getActivePane().activate() if @element is document.activeElement
+    atomium.workspace.getActivePane().activate() if @element is document.activeElement
 
     setTimeout =>
       @element.remove()

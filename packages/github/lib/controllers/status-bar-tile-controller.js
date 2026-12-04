@@ -6,8 +6,8 @@ import BranchMenuView from '../views/branch-menu-view';
 import PushPullView from '../views/push-pull-view';
 import ChangedFilesCountView from '../views/changed-files-count-view';
 import GithubTileView from '../views/github-tile-view';
-import Tooltip from '../atom/tooltip';
-import Commands, {Command} from '../atom/commands';
+import Tooltip from '../atomium/tooltip';
+import Commands, {Command} from '../atomium/commands';
 import ObserveModel from '../views/observe-model';
 import RefHolder from '../models/ref-holder';
 import yubikiri from 'yubikiri';
@@ -111,7 +111,7 @@ export default class StatusBarTileController extends React.Component {
 
     return (
       <Fragment>
-        <Commands registry={this.props.commands} target="atom-workspace">
+        <Commands registry={this.props.commands} target="atomium-workspace">
           <Command command="github:fetch" callback={this.fetch(repoProps)} />
           <Command command="github:pull" callback={this.pull(repoProps)} />
           <Command
@@ -164,7 +164,7 @@ export default class StatusBarTileController extends React.Component {
 
   handleOpenGitTimingsView = e => {
     e && e.preventDefault();
-    this.props.workspace.open('atom-github://debug/timings');
+    this.props.workspace.open('atomium-github://debug/timings');
   }
 
   checkout = (branchName, options) => {

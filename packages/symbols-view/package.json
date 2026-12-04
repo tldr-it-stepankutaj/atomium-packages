@@ -5,10 +5,10 @@
   "description": "Jump to a function/method in the current editor with `cmd-r`.",
   "license": "MIT",
   "activationCommands": {
-    "atom-workspace": [
+    "atomium-workspace": [
       "symbols-view:toggle-project-symbols"
     ],
-    "atom-text-editor": [
+    "atomium-text-editor": [
       "symbols-view:go-to-declaration",
       "symbols-view:return-from-declaration",
       "symbols-view:toggle-file-symbols"
@@ -28,7 +28,7 @@
     "useEditorGrammarAsCtagsLanguage": {
       "default": true,
       "type": "boolean",
-      "description": "Force ctags to use the name of the current file's language in Atom when generating tags. By default, ctags automatically selects the language of a source file, ignoring those files whose language cannot be determined. This option forces the specified language to be used instead of automatically selecting the language based upon its extension."
+      "description": "Force ctags to use the name of the current file's language in Atomium when generating tags. By default, ctags automatically selects the language of a source file, ignoring those files whose language cannot be determined. This option forces the specified language to be used instead of automatically selecting the language based upon its extension."
     },
     "quickJumpToFileSymbol": {
       "default": true,
@@ -36,9 +36,13 @@
       "description": "Automatically visit selected file-symbols"
     }
   },
-  "repository": "https://github.com/atom/symbols-view",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/symbols-view"
+  },
   "engines": {
-    "atom": "*"
+    "atomium": "*"
   },
   "devDependencies": {
     "babel-eslint": "^6.1.2",

@@ -1,4 +1,4 @@
-const {Range} = require('atom');
+const {Range} = require('atomium');
 
 class LeadingContextRow {
   constructor(rowGroup, line, separator, matchLineNumber, rowOffset) {

@@ -10,4 +10,4 @@ class Tile
 
   destroy: ->
     @collection.splice(@collection.indexOf(this), 1)
-    atom.views.getView(@item).remove()
+    atomium.views.getView(@item).remove()

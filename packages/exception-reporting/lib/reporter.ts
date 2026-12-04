@@ -96,10 +96,10 @@ export default class Reporter {
 
   getDefaultNotificationParams() {
     return {
-      userId: atom.config.get('exception-reporting.userId'),
-      appVersion: atom.getVersion(),
-      releaseStage: this.getReleaseChannel(atom.getVersion()),
-      projectRoot: atom.getLoadSettings().resourcePath,
+      userId: atomium.config.get('exception-reporting.userId'),
+      appVersion: atomium.getVersion(),
+      releaseStage: this.getReleaseChannel(atomium.getVersion()),
+      projectRoot: atomium.getLoadSettings().resourcePath,
       osVersion: `${os.platform()}-${os.arch()}-${os.release()}`
     };
   }
@@ -122,8 +122,8 @@ export default class Reporter {
 
   shouldReport(error) {
     if (this.alwaysReport) return true; // Used in specs
-    if (atom.config.get('core.telemetryConsent') !== 'limited') return false;
-    if (atom.inDevMode()) return false;
+    if (atomium.config.get('core.telemetryConsent') !== 'limited') return false;
+    if (atomium.inDevMode()) return false;
 
     const topFrame = this.parseStackTrace(error)[0];
     const fileName = topFrame ? topFrame.getFileName() : null;
@@ -179,7 +179,7 @@ export default class Reporter {
       }
     }
 
-    notification = atom.notifications.addInfo(message, {
+    notification = atomium.notifications.addInfo(message, {
       detail: error.privateMetadataDescription,
       description:
         'Are you willing to submit this information to a private server for debugging purposes?',
@@ -202,12 +202,12 @@ export default class Reporter {
   }
 
   addPackageMetadata(error) {
-    let activePackages = atom.packages.getActivePackages();
-    const availablePackagePaths = atom.packages.getPackageDirPaths();
+    let activePackages = atomium.packages.getActivePackages();
+    const availablePackagePaths = atomium.packages.getPackageDirPaths();
     if (activePackages.length > 0) {
       let userPackages = {};
       let bundledPackages = {};
-      for (let pack of atom.packages.getActivePackages()) {
+      for (let pack of atomium.packages.getActivePackages()) {
         if (availablePackagePaths.includes(path.dirname(pack.path))) {
           userPackages[pack.name] = pack.metadata.version;
         } else {
@@ -292,7 +292,7 @@ export default class Reporter {
   }
 
   isTeletypeFile(fileName) {
-    const teletypePath = atom.packages.resolvePackagePath('teletype');
+    const teletypePath = atomium.packages.resolvePackagePath('teletype');
     return (
       teletypePath && this.normalizePath(fileName).indexOf(teletypePath) === 0
     );

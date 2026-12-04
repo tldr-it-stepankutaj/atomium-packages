@@ -3,7 +3,7 @@
 
 import fs from 'fs-plus'
 import etch from 'etch'
-import {CompositeDisposable} from 'atom'
+import {CompositeDisposable} from 'atomium'
 import path from 'path'
 
 export default class KeyBindingResolverView {
@@ -17,7 +17,7 @@ export default class KeyBindingResolverView {
     this.disposables = new CompositeDisposable()
     this.keybindingDisposables = new CompositeDisposable()
 
-    this.disposables.add(atom.workspace.getBottomDock().observeActivePaneItem(item => {
+    this.disposables.add(atomium.workspace.getBottomDock().observeActivePaneItem(item => {
       if (item === this) {
         this.attach()
       } else {
@@ -25,9 +25,9 @@ export default class KeyBindingResolverView {
       }
     }))
 
-    this.disposables.add(atom.workspace.getBottomDock().observeVisible(visible => {
+    this.disposables.add(atomium.workspace.getBottomDock().observeVisible(visible => {
       if (visible) {
-        if (atom.workspace.getBottomDock().getActivePaneItem() === this) this.attach()
+        if (atomium.workspace.getBottomDock().getActivePaneItem() === this) this.attach()
       } else {
         this.detach()
       }
@@ -54,7 +54,7 @@ export default class KeyBindingResolverView {
   }
 
   getURI () {
-    return 'atom://keybinding-resolver'
+    return 'atomium://keybinding-resolver'
   }
 
   serialize () {
@@ -74,33 +74,33 @@ export default class KeyBindingResolverView {
 
     this.attached = true
     this.keybindingDisposables = new CompositeDisposable()
-    this.keybindingDisposables.add(atom.keymaps.onDidMatchBinding(({keystrokes, binding, keyboardEventTarget, eventType}) => {
+    this.keybindingDisposables.add(atomium.keymaps.onDidMatchBinding(({keystrokes, binding, keyboardEventTarget, eventType}) => {
       if (eventType === 'keyup' && binding == null) {
         return
       }
 
-      const unusedKeyBindings = atom.keymaps
+      const unusedKeyBindings = atomium.keymaps
         .findKeyBindings({keystrokes, target: keyboardEventTarget})
         .filter((b) => b !== binding)
 
-      const unmatchedKeyBindings = atom.keymaps
+      const unmatchedKeyBindings = atomium.keymaps
         .findKeyBindings({keystrokes})
         .filter((b) => b !== binding && !unusedKeyBindings.includes(b))
 
       this.update({usedKeyBinding: binding, unusedKeyBindings, unmatchedKeyBindings, keystrokes})
     }))
 
-    this.keybindingDisposables.add(atom.keymaps.onDidPartiallyMatchBindings(({keystrokes, partiallyMatchedBindings}) => {
+    this.keybindingDisposables.add(atomium.keymaps.onDidPartiallyMatchBindings(({keystrokes, partiallyMatchedBindings}) => {
       this.update({keystrokes, partiallyMatchedBindings})
     }))
 
-    this.keybindingDisposables.add(atom.keymaps.onDidFailToMatchBinding(({keystrokes, keyboardEventTarget, eventType}) => {
+    this.keybindingDisposables.add(atomium.keymaps.onDidFailToMatchBinding(({keystrokes, keyboardEventTarget, eventType}) => {
       if (eventType === 'keyup') {
         return
       }
 
-      const unusedKeyBindings = atom.keymaps.findKeyBindings({keystrokes, target: keyboardEventTarget})
-      const unmatchedKeyBindings = atom.keymaps
+      const unusedKeyBindings = atomium.keymaps.findKeyBindings({keystrokes, target: keyboardEventTarget})
+      const unmatchedKeyBindings = atomium.keymaps
         .findKeyBindings({keystrokes})
         .filter((b) => !unusedKeyBindings.includes(b))
 
@@ -202,15 +202,15 @@ export default class KeyBindingResolverView {
   }
 
   isInAsarArchive (pathToCheck) {
-    const {resourcePath} = atom.getLoadSettings()
+    const {resourcePath} = atomium.getLoadSettings()
     return pathToCheck.startsWith(`${resourcePath}${path.sep}`) && path.extname(resourcePath) === '.asar'
   }
 
   extractBundledKeymap (bundledKeymapPath) {
-    const metadata = require(path.join(atom.getLoadSettings().resourcePath, 'package.json'))
-    const bundledKeymaps = metadata ? metadata._atomKeymaps : {}
+    const metadata = require(path.join(atomium.getLoadSettings().resourcePath, 'package.json'))
+    const bundledKeymaps = metadata ? metadata._atomiumKeymaps : {}
     const keymapName = path.basename(bundledKeymapPath)
-    const extractedKeymapPath = path.join(require('temp').mkdirSync('atom-bundled-keymap-'), keymapName)
+    const extractedKeymapPath = path.join(require('temp').mkdirSync('atomium-bundled-keymap-'), keymapName)
     fs.writeFileSync(
       extractedKeymapPath,
       JSON.stringify(bundledKeymaps[keymapName] || {}, null, 2)
@@ -221,9 +221,9 @@ export default class KeyBindingResolverView {
   extractBundledPackageKeymap (keymapRelativePath) {
     const packageName = keymapRelativePath.split(path.sep)[1]
     const keymapName = path.basename(keymapRelativePath)
-    const metadata = atom.packages.packagesCache[packageName] || {}
+    const metadata = atomium.packages.packagesCache[packageName] || {}
     const keymaps = metadata.keymaps || {}
-    const extractedKeymapPath = path.join(require('temp').mkdirSync('atom-bundled-keymap-'), keymapName)
+    const extractedKeymapPath = path.join(require('temp').mkdirSync('atomium-bundled-keymap-'), keymapName)
     fs.writeFileSync(
       extractedKeymapPath,
       JSON.stringify(keymaps[keymapRelativePath] || {}, null, 2)
@@ -240,12 +240,12 @@ export default class KeyBindingResolverView {
       keymapPath = this.extractBundledKeymap(keymapPath.replace('core:', ''))
     }
 
-    atom.workspace.open(keymapPath)
+    atomium.workspace.open(keymapPath)
   }
 
   copyKeybinding (binding) {
     let content
-    const keymapExtension = path.extname(atom.keymaps.getUserKeymapPath())
+    const keymapExtension = path.extname(atomium.keymaps.getUserKeymapPath())
     let escapedKeystrokes = binding.keystrokes.replace(/\\/g, '\\\\') // Escape backslashes
     if (keymapExtension === '.cson') {
       content = `\
@@ -260,7 +260,7 @@ export default class KeyBindingResolverView {
 `
     }
 
-    atom.notifications.addInfo('Keybinding Copied')
-    return atom.clipboard.write(content)
+    atomium.notifications.addInfo('Keybinding Copied')
+    return atomium.clipboard.write(content)
   }
 }

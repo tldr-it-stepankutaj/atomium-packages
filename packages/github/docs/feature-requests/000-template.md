@@ -16,7 +16,7 @@ Why are we doing this? What use cases does it support? What is the expected outc
 
 ## 🤯 Explanation
 
-Explain the proposal as if it was already implemented in the GitHub package and you were describing it to an Atom user. That generally means:
+Explain the proposal as if it was already implemented in the GitHub package and you were describing it to an Atomium user. That generally means:
 
 - Introducing new named concepts.
 - Explaining the feature largely in terms of examples.
@@ -50,8 +50,8 @@ Why should we *not* do this?
 - Can this functionality be introduced in multiple, distinct, self-contained pull requests?
 - A specification for when the feature is considered "done."
 
-## :white_check_mark: Feature description for Atom release blog post
+## :white_check_mark: Feature description for Atomium release blog post
 
-- When this feature is shipped, what would we like to say or show in our Atom release blog post (example: http://blog.atom.io/2018/07/31/atom-1-29.html)
+- When this feature is shipped, what would we like to say or show in our Atomium release blog post (example: http://blog.atomium.app/2018/07/31/atomium-1-29.html)
 - Feel free to drop ideas and gifs here during development
-- Once development is complete, write a blurb for the release coordinator to copy/paste into the Atom release blog
+- Once development is complete, write a blurb for the release coordinator to copy/paste into the Atomium release blog

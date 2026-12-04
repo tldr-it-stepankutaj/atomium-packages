@@ -68,9 +68,9 @@ class KnownWordsChecker {
     }
 
     add(args, target) {
-        const c = atom.config.get('spell-check.knownWords');
+        const c = atomium.config.get('spell-check.knownWords');
         c.push(target.word);
-        return atom.config.set('spell-check.knownWords', c);
+        return atomium.config.set('spell-check.knownWords', c);
     }
 
     setAddKnownWords(newValue) {

@@ -2,8 +2,8 @@ import React, {Fragment} from 'react';
 import PropTypes from 'prop-types';
 import cx from 'classnames';
 
-import Commands, {Command} from '../atom/commands';
-import Panel from '../atom/panel';
+import Commands, {Command} from '../atomium/commands';
+import Panel from '../atomium/panel';
 import {TabbableButton} from './tabbable';
 
 export default class DialogView extends React.Component {
@@ -24,7 +24,7 @@ export default class DialogView extends React.Component {
     inProgress: PropTypes.bool.isRequired,
     error: PropTypes.instanceOf(Error),
 
-    // Atom environment
+    // Atomium environment
     workspace: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,
 

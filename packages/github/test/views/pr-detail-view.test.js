@@ -22,15 +22,15 @@ import repositoryQuery from '../../lib/views/__generated__/prDetailView_reposito
 import pullRequestQuery from '../../lib/views/__generated__/prDetailView_pullRequest.graphql';
 
 describe('PullRequestDetailView', function() {
-  let atomEnv, localRepository;
+  let atomiumEnv, localRepository;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
     localRepository = await buildRepository(await cloneRepository());
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(overrides = {}) {
@@ -50,11 +50,11 @@ describe('PullRequestDetailView', function() {
       endpoint: getEndpoint('github.com'),
       token: '1234',
 
-      workspace: atomEnv.workspace,
-      commands: atomEnv.commands,
-      keymaps: atomEnv.keymaps,
-      tooltips: atomEnv.tooltips,
-      config: atomEnv.config,
+      workspace: atomiumEnv.workspace,
+      commands: atomiumEnv.commands,
+      keymaps: atomiumEnv.keymaps,
+      tooltips: atomiumEnv.tooltips,
+      config: atomiumEnv.config,
 
       openCommit: () => {},
       openReviews: () => {},

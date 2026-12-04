@@ -1,7 +1,7 @@
 fs = require 'fs-plus'
 path = require 'path'
 temp = require('temp').track()
-{Notification} = require 'atom'
+{Notification} = require 'atomium'
 NotificationElement = require '../lib/notification-element'
 NotificationIssue = require '../lib/notification-issue'
 {generateFakeFetchResponses, generateException} = require './helper'
@@ -10,110 +10,110 @@ describe "Notifications", ->
   [workspaceElement, activationPromise] = []
 
   beforeEach ->
-    workspaceElement = atom.views.getView(atom.workspace)
-    atom.notifications.clear()
-    activationPromise = atom.packages.activatePackage('notifications')
+    workspaceElement = atomium.views.getView(atomium.workspace)
+    atomium.notifications.clear()
+    activationPromise = atomium.packages.activatePackage('notifications')
 
     waitsForPromise ->
       activationPromise
 
   describe "when the package is activated", ->
-    it "attaches an atom-notifications element to the dom", ->
-      expect(workspaceElement.querySelector('atom-notifications')).toBeDefined()
+    it "attaches an atomium-notifications element to the dom", ->
+      expect(workspaceElement.querySelector('atomium-notifications')).toBeDefined()
 
   describe "when there are notifications before activation", ->
     beforeEach ->
       waitsForPromise ->
-        # Wrapped in Promise.resolve so this test continues to work on earlier versions of Atom
-        Promise.resolve(atom.packages.deactivatePackage('notifications'))
+        # Wrapped in Promise.resolve so this test continues to work on earlier versions of Atomium
+        Promise.resolve(atomium.packages.deactivatePackage('notifications'))
 
     it "displays all non displayed notifications", ->
       warning = new Notification('warning', 'Un-displayed warning')
       error = new Notification('error', 'Displayed error')
       error.setDisplayed(true)
 
-      atom.notifications.addNotification(error)
-      atom.notifications.addNotification(warning)
+      atomium.notifications.addNotification(error)
+      atomium.notifications.addNotification(warning)
 
-      activationPromise = atom.packages.activatePackage('notifications')
+      activationPromise = atomium.packages.activatePackage('notifications')
       waitsForPromise ->
         activationPromise
 
       runs ->
-        notificationContainer = workspaceElement.querySelector('atom-notifications')
-        notification = notificationContainer.querySelector('atom-notification.warning')
+        notificationContainer = workspaceElement.querySelector('atomium-notifications')
+        notification = notificationContainer.querySelector('atomium-notification.warning')
         expect(notification).toExist()
-        notification = notificationContainer.querySelector('atom-notification.error')
+        notification = notificationContainer.querySelector('atomium-notification.error')
         expect(notification).not.toExist()
 
-  describe "when notifications are added to atom.notifications", ->
+  describe "when notifications are added to atomium.notifications", ->
     notificationContainer = null
     beforeEach ->
-      enableInitNotification = atom.notifications.addSuccess('A message to trigger initialization', dismissable: true)
+      enableInitNotification = atomium.notifications.addSuccess('A message to trigger initialization', dismissable: true)
       enableInitNotification.dismiss()
       advanceClock(NotificationElement::visibilityDuration)
       advanceClock(NotificationElement::animationDuration)
 
-      notificationContainer = workspaceElement.querySelector('atom-notifications')
+      notificationContainer = workspaceElement.querySelector('atomium-notifications')
       jasmine.attachToDOM(workspaceElement)
 
       generateFakeFetchResponses()
 
-    it "adds an atom-notification element to the container with a class corresponding to the type", ->
+    it "adds an atomium-notification element to the container with a class corresponding to the type", ->
       expect(notificationContainer.childNodes.length).toBe 0
 
-      atom.notifications.addSuccess('A message')
-      notification = notificationContainer.querySelector('atom-notification.success')
+      atomium.notifications.addSuccess('A message')
+      notification = notificationContainer.querySelector('atomium-notification.success')
       expect(notificationContainer.childNodes.length).toBe 1
       expect(notification).toHaveClass 'success'
       expect(notification.querySelector('.message').textContent.trim()).toBe 'A message'
       expect(notification.querySelector('.meta')).not.toBeVisible()
 
-      atom.notifications.addInfo('A message')
+      atomium.notifications.addInfo('A message')
       expect(notificationContainer.childNodes.length).toBe 2
-      expect(notificationContainer.querySelector('atom-notification.info')).toBeDefined()
+      expect(notificationContainer.querySelector('atomium-notification.info')).toBeDefined()
 
-      atom.notifications.addWarning('A message')
+      atomium.notifications.addWarning('A message')
       expect(notificationContainer.childNodes.length).toBe 3
-      expect(notificationContainer.querySelector('atom-notification.warning')).toBeDefined()
+      expect(notificationContainer.querySelector('atomium-notification.warning')).toBeDefined()
 
-      atom.notifications.addError('A message')
+      atomium.notifications.addError('A message')
       expect(notificationContainer.childNodes.length).toBe 4
-      expect(notificationContainer.querySelector('atom-notification.error')).toBeDefined()
+      expect(notificationContainer.querySelector('atomium-notification.error')).toBeDefined()
 
-      atom.notifications.addFatalError('A message')
+      atomium.notifications.addFatalError('A message')
       expect(notificationContainer.childNodes.length).toBe 5
-      expect(notificationContainer.querySelector('atom-notification.fatal')).toBeDefined()
+      expect(notificationContainer.querySelector('atomium-notification.fatal')).toBeDefined()
 
     it "displays notification with a detail when a detail is specified", ->
-      atom.notifications.addInfo('A message', detail: 'Some detail')
+      atomium.notifications.addInfo('A message', detail: 'Some detail')
       notification = notificationContainer.childNodes[0]
       expect(notification.querySelector('.detail').textContent).toContain 'Some detail'
 
-      atom.notifications.addInfo('A message', detail: null)
+      atomium.notifications.addInfo('A message', detail: null)
       notification = notificationContainer.childNodes[1]
       expect(notification.querySelector('.detail')).not.toBeVisible()
 
-      atom.notifications.addInfo('A message', detail: 1)
+      atomium.notifications.addInfo('A message', detail: 1)
       notification = notificationContainer.childNodes[2]
       expect(notification.querySelector('.detail').textContent).toContain '1'
 
-      atom.notifications.addInfo('A message', detail: {something: 'ok'})
+      atomium.notifications.addInfo('A message', detail: {something: 'ok'})
       notification = notificationContainer.childNodes[3]
       expect(notification.querySelector('.detail').textContent).toContain 'Object'
 
-      atom.notifications.addInfo('A message', detail: ['cats', 'ok'])
+      atomium.notifications.addInfo('A message', detail: ['cats', 'ok'])
       notification = notificationContainer.childNodes[4]
       expect(notification.querySelector('.detail').textContent).toContain 'cats,ok'
 
     it "does not add the has-stack class if a stack is provided without any detail", ->
-      atom.notifications.addInfo('A message', stack: 'Some stack')
+      atomium.notifications.addInfo('A message', stack: 'Some stack')
       notification = notificationContainer.childNodes[0]
-      notificationElement = notificationContainer.querySelector('atom-notification.info')
+      notificationElement = notificationContainer.querySelector('atomium-notification.info')
       expect(notificationElement).not.toHaveClass 'has-stack'
 
     it "renders the message as sanitized markdown", ->
-      atom.notifications.addInfo('test <b>html</b> <iframe>but sanitized</iframe>')
+      atomium.notifications.addInfo('test <b>html</b> <iframe>but sanitized</iframe>')
       notification = notificationContainer.childNodes[0]
       expect(notification.querySelector('.message').innerHTML).toContain(
         'test <b>html</b> but sanitized'
@@ -121,8 +121,8 @@ describe "Notifications", ->
 
     describe "when a dismissable notification is added", ->
       it "is removed when Notification::dismiss() is called", ->
-        notification = atom.notifications.addSuccess('A message', dismissable: true)
-        notificationElement = notificationContainer.querySelector('atom-notification.success')
+        notification = atomium.notifications.addSuccess('A message', dismissable: true)
+        notificationElement = notificationContainer.querySelector('atomium-notification.success')
 
         expect(notificationContainer.childNodes.length).toBe 1
 
@@ -138,11 +138,11 @@ describe "Notifications", ->
         jasmine.attachToDOM(workspaceElement)
 
         waitsForPromise ->
-          atom.workspace.open()
+          atomium.workspace.open()
 
         runs ->
-          notification = atom.notifications.addSuccess('A message', dismissable: true)
-          notificationElement = notificationContainer.querySelector('atom-notification.success')
+          notification = atomium.notifications.addSuccess('A message', dismissable: true)
+          notificationElement = notificationContainer.querySelector('atomium-notification.success')
 
           expect(notificationContainer.childNodes.length).toBe 1
 
@@ -156,12 +156,12 @@ describe "Notifications", ->
           expect(notificationContainer.childNodes.length).toBe 0
 
       it "is removed when core:cancel is triggered", ->
-        notification = atom.notifications.addSuccess('A message', dismissable: true)
-        notificationElement = notificationContainer.querySelector('atom-notification.success')
+        notification = atomium.notifications.addSuccess('A message', dismissable: true)
+        notificationElement = notificationContainer.querySelector('atomium-notification.success')
 
         expect(notificationContainer.childNodes.length).toBe 1
 
-        atom.commands.dispatch(workspaceElement, 'core:cancel')
+        atomium.commands.dispatch(workspaceElement, 'core:cancel')
 
         advanceClock(NotificationElement::visibilityDuration * 3)
         expect(notificationElement).toHaveClass 'remove'
@@ -173,13 +173,13 @@ describe "Notifications", ->
         jasmine.attachToDOM(workspaceElement)
 
         waitsForPromise ->
-          atom.workspace.open()
+          atomium.workspace.open()
 
         runs ->
-          notification1 = atom.notifications.addSuccess('First message', dismissable: true)
-          notification2 = atom.notifications.addError('Second message', dismissable: true)
-          notificationElement1 = notificationContainer.querySelector('atom-notification.success')
-          notificationElement2 = notificationContainer.querySelector('atom-notification.error')
+          notification1 = atomium.notifications.addSuccess('First message', dismissable: true)
+          notification2 = atomium.notifications.addError('Second message', dismissable: true)
+          notificationElement1 = notificationContainer.querySelector('atomium-notification.success')
+          notificationElement2 = notificationContainer.querySelector('atomium-notification.error')
 
           expect(notificationContainer.childNodes.length).toBe 2
 
@@ -197,14 +197,14 @@ describe "Notifications", ->
           advanceClock(NotificationElement::visibilityDuration)
           advanceClock(NotificationElement::animationDuration)
           expect(notificationContainer.childNodes.length).toBe 0
-          expect(atom.views.getView(atom.workspace.getActiveTextEditor())).toHaveFocus()
+          expect(atomium.views.getView(atomium.workspace.getActiveTextEditor())).toHaveFocus()
 
     describe "when an autoclose notification is added", ->
       [notification, model] = []
 
       beforeEach ->
-        model = atom.notifications.addSuccess('A message')
-        notification = notificationContainer.querySelector('atom-notification.success')
+        model = atomium.notifications.addSuccess('A message')
+        notification = notificationContainer.querySelector('atomium-notification.success')
 
       it "closes and removes the message after a given amount of time", ->
         expect(notification).not.toHaveClass 'remove'
@@ -234,9 +234,9 @@ describe "Notifications", ->
       [notification] = []
 
       beforeEach ->
-        atom.config.set("notifications.defaultTimeout", 1000)
-        atom.notifications.addSuccess('A message')
-        notification = notificationContainer.querySelector('atom-notification.success')
+        atomium.config.set("notifications.defaultTimeout", 1000)
+        atomium.notifications.addSuccess('A message')
+        notification = notificationContainer.querySelector('atomium-notification.success')
 
       it "uses the setting value for the autoclose timeout", ->
         expect(notification).not.toHaveClass 'remove'
@@ -245,17 +245,17 @@ describe "Notifications", ->
 
     describe "when the `description` option is used", ->
       it "displays the description text in the .description element", ->
-        atom.notifications.addSuccess('A message', description: 'This is [a link](http://atom.io)')
-        notification = notificationContainer.querySelector('atom-notification.success')
+        atomium.notifications.addSuccess('A message', description: 'This is [a link](http://atomium.app)')
+        notification = notificationContainer.querySelector('atomium-notification.success')
         expect(notification).toHaveClass('has-description')
         expect(notification.querySelector('.meta')).toBeVisible()
         expect(notification.querySelector('.description').textContent.trim()).toBe 'This is a link'
-        expect(notification.querySelector('.description a').href).toBe 'http://atom.io/'
+        expect(notification.querySelector('.description a').href).toBe 'http://atomium.app/'
 
     describe "when the `buttons` options is used", ->
       it "displays the buttons in the .description element", ->
         clicked = []
-        atom.notifications.addSuccess 'A message',
+        atomium.notifications.addSuccess 'A message',
           buttons: [{
             text: 'Button One'
             className: 'btn-one'
@@ -266,7 +266,7 @@ describe "Notifications", ->
             onDidClick: -> clicked.push 'two'
           }]
 
-        notification = notificationContainer.querySelector('atom-notification.success')
+        notification = notificationContainer.querySelector('atomium-notification.success')
         expect(notification).toHaveClass('has-buttons')
         expect(notification.querySelector('.meta')).toBeVisible()
 
@@ -287,10 +287,10 @@ describe "Notifications", ->
       [notificationContainer, fatalError, issueTitle, issueBody] = []
       describe "when the editor is in dev mode", ->
         beforeEach ->
-          spyOn(atom, 'inDevMode').andReturn true
+          spyOn(atomium, 'inDevMode').andReturn true
           generateException()
-          notificationContainer = workspaceElement.querySelector('atom-notifications')
-          fatalError = notificationContainer.querySelector('atom-notification.fatal')
+          notificationContainer = workspaceElement.querySelector('atomium-notifications')
+          fatalError = notificationContainer.querySelector('atomium-notification.fatal')
 
         it "does not display a notification", ->
           expect(notificationContainer.childNodes.length).toBe 0
@@ -298,13 +298,13 @@ describe "Notifications", ->
 
       describe "when the exception has no core or package paths in the stack trace", ->
         it "does not display a notification", ->
-          atom.notifications.clear()
-          spyOn(atom, 'inDevMode').andReturn false
+          atomium.notifications.clear()
+          spyOn(atomium, 'inDevMode').andReturn false
           handler = jasmine.createSpy('onWillThrowErrorHandler')
-          atom.onWillThrowError(handler)
+          atomium.onWillThrowError(handler)
 
           # Fake an unhandled error with a call stack located outside of the source
-          # of Atom or an Atom package
+          # of Atomium or an Atomium package
           fs.readFile(__dirname, ->
             err = new Error()
             err.stack = 'FakeError: foo is not bar\n    at blah.fakeFunc (directory/fakefile.js:1:25)'
@@ -315,14 +315,14 @@ describe "Notifications", ->
             handler.callCount is 1
 
           runs ->
-            expect(atom.notifications.getNotifications().length).toBe 0
+            expect(atomium.notifications.getNotifications().length).toBe 0
 
       describe "when the message contains a newline", ->
         it "removes the newline when generating the issue title", ->
           message = "Uncaught Error: Cannot read property 'object' of undefined\nTypeError: Cannot read property 'object' of undefined"
-          atom.notifications.addFatalError(message)
-          notificationContainer = workspaceElement.querySelector('atom-notifications')
-          fatalError = notificationContainer.querySelector('atom-notification.fatal')
+          atomium.notifications.addFatalError(message)
+          notificationContainer = workspaceElement.querySelector('atomium-notifications')
+          fatalError = notificationContainer.querySelector('atomium-notification.fatal')
 
           waitsForPromise ->
             fatalError.getRenderPromise().then ->
@@ -334,9 +334,9 @@ describe "Notifications", ->
       describe "when the message contains continguous newlines", ->
         it "removes the newlines when generating the issue title", ->
           message = "Uncaught Error: Cannot do the thing\n\nSuper sorry about this"
-          atom.notifications.addFatalError(message)
-          notificationContainer = workspaceElement.querySelector('atom-notifications')
-          fatalError = notificationContainer.querySelector('atom-notification.fatal')
+          atomium.notifications.addFatalError(message)
+          notificationContainer = workspaceElement.querySelector('atomium-notifications')
+          fatalError = notificationContainer.querySelector('atomium-notification.fatal')
 
           waitsForPromise ->
             fatalError.getRenderPromise().then ->
@@ -348,23 +348,23 @@ describe "Notifications", ->
         beforeEach ->
           stack = """
             TypeError: undefined is not a function
-              at Object.module.exports.Pane.promptToSaveItem [as defaultSavePrompt] (/Applications/Atom.app/Contents/Resources/app/src/pane.js:490:23)
-              at Pane.promptToSaveItem (/Users/someguy/.atom/packages/save-session/lib/save-prompt.coffee:21:15)
-              at Pane.module.exports.Pane.destroyItem (/Applications/Atom.app/Contents/Resources/app/src/pane.js:442:18)
-              at HTMLDivElement.<anonymous> (/Applications/Atom.app/Contents/Resources/app/node_modules/tabs/lib/tab-bar-view.js:174:22)
-              at space-pen-ul.jQuery.event.dispatch (/Applications/Atom.app/Contents/Resources/app/node_modules/archive-view/node_modules/atom-space-pen-views/node_modules/space-pen/vendor/jquery.js:4676:9)
-              at space-pen-ul.elemData.handle (/Applications/Atom.app/Contents/Resources/app/node_modules/archive-view/node_modules/atom-space-pen-views/node_modules/space-pen/vendor/jquery.js:4360:46)
+              at Object.module.exports.Pane.promptToSaveItem [as defaultSavePrompt] (/Applications/Atomium.app/Contents/Resources/app/src/pane.js:490:23)
+              at Pane.promptToSaveItem (/Users/someguy/.atomium/packages/save-session/lib/save-prompt.coffee:21:15)
+              at Pane.module.exports.Pane.destroyItem (/Applications/Atomium.app/Contents/Resources/app/src/pane.js:442:18)
+              at HTMLDivElement.<anonymous> (/Applications/Atomium.app/Contents/Resources/app/node_modules/tabs/lib/tab-bar-view.js:174:22)
+              at space-pen-ul.jQuery.event.dispatch (/Applications/Atomium.app/Contents/Resources/app/node_modules/archive-view/node_modules/atom-space-pen-views/node_modules/space-pen/vendor/jquery.js:4676:9)
+              at space-pen-ul.elemData.handle (/Applications/Atomium.app/Contents/Resources/app/node_modules/archive-view/node_modules/atom-space-pen-views/node_modules/space-pen/vendor/jquery.js:4360:46)
           """
           detail = 'ok'
 
-          atom.notifications.addFatalError('TypeError: undefined', {detail, stack})
-          notificationContainer = workspaceElement.querySelector('atom-notifications')
-          fatalError = notificationContainer.querySelector('atom-notification.fatal')
+          atomium.notifications.addFatalError('TypeError: undefined', {detail, stack})
+          notificationContainer = workspaceElement.querySelector('atomium-notifications')
+          fatalError = notificationContainer.querySelector('atomium-notification.fatal')
 
           spyOn(fs, 'realpathSync').andCallFake (p) -> p
           spyOn(fatalError.issue, 'getPackagePathsByPackageName').andCallFake ->
-            'save-session': '/Users/someguy/.atom/packages/save-session'
-            'tabs': '/Applications/Atom.app/Contents/Resources/app/node_modules/tabs'
+            'save-session': '/Users/someguy/.atomium/packages/save-session'
+            'tabs': '/Applications/Atomium.app/Contents/Resources/app/node_modules/tabs'
 
         it "chooses the first package in the trace", ->
           expect(fatalError.issue.getPackageName()).toBe 'save-session'
@@ -373,11 +373,11 @@ describe "Notifications", ->
         beforeEach ->
           issueTitle = null
           issueBody = null
-          spyOn(atom, 'inDevMode').andReturn false
+          spyOn(atomium, 'inDevMode').andReturn false
           generateFakeFetchResponses()
           generateException()
-          notificationContainer = workspaceElement.querySelector('atom-notifications')
-          fatalError = notificationContainer.querySelector('atom-notification.fatal')
+          notificationContainer = workspaceElement.querySelector('atomium-notifications')
+          fatalError = notificationContainer.querySelector('atomium-notification.fatal')
 
         it "displays a fatal error with the package name in the error", ->
           waitsForPromise ->
@@ -396,9 +396,9 @@ describe "Notifications", ->
             button = fatalError.querySelector('.btn')
             expect(button.textContent).toContain 'Create issue on the notifications package'
 
-            expect(issueTitle).toContain '$ATOM_HOME'
-            expect(issueTitle).not.toContain process.env.ATOM_HOME
-            expect(issueBody).toMatch /Atom\*\*: [0-9].[0-9]+.[0-9]+/ig
+            expect(issueTitle).toContain '$ATOMIUM_HOME'
+            expect(issueTitle).not.toContain process.env.ATOMIUM_HOME
+            expect(issueBody).toMatch /Atomium\*\*: [0-9].[0-9]+.[0-9]+/ig
             expect(issueBody).not.toMatch /Unknown/ig
             expect(issueBody).toContain 'ReferenceError: a is not defined'
             expect(issueBody).toContain 'Thrown From**: [notifications](https://github.com/atom/notifications) package '
@@ -419,10 +419,10 @@ describe "Notifications", ->
       describe "when an exception contains the user's home directory", ->
         beforeEach ->
           issueTitle = null
-          spyOn(atom, 'inDevMode').andReturn false
+          spyOn(atomium, 'inDevMode').andReturn false
           generateFakeFetchResponses()
 
-          # Create a custom error message that contains the user profile but not ATOM_HOME
+          # Create a custom error message that contains the user profile but not ATOMIUM_HOME
           try
             a + 1
           catch e
@@ -430,8 +430,8 @@ describe "Notifications", ->
             errMsg = "#{e.toString()} in #{home}#{path.sep}somewhere"
             window.onerror.call(window, errMsg, '/dev/null', 2, 3, e)
 
-          notificationContainer = workspaceElement.querySelector('atom-notifications')
-          fatalError = notificationContainer.querySelector('atom-notification.fatal')
+          notificationContainer = workspaceElement.querySelector('atomium-notifications')
+          fatalError = notificationContainer.querySelector('atomium-notification.fatal')
 
         it "replaces the directory with a ~", ->
           waitsForPromise ->
@@ -447,11 +447,11 @@ describe "Notifications", ->
 
       describe "when an exception is thrown from a linked package", ->
         beforeEach ->
-          spyOn(atom, 'inDevMode').andReturn false
+          spyOn(atomium, 'inDevMode').andReturn false
           generateFakeFetchResponses()
 
-          packagesDir = path.join(temp.mkdirSync('atom-packages-'), '.atom', 'packages')
-          atom.packages.packageDirPaths.push(packagesDir)
+          packagesDir = path.join(temp.mkdirSync('atomium-packages-'), '.atomium', 'packages')
+          atomium.packages.packageDirPaths.push(packagesDir)
           packageDir = path.join(packagesDir, '..', '..', 'github', 'linked-package')
           fs.makeTreeSync path.dirname(path.join(packagesDir, 'linked-package'))
           fs.symlinkSync(packageDir, path.join(packagesDir, 'linked-package'), 'junction')
@@ -462,21 +462,21 @@ describe "Notifications", ->
               "repository": "https://github.com/atom/notifications"
             }
           """
-          atom.packages.enablePackage('linked-package')
+          atomium.packages.enablePackage('linked-package')
 
           stack = """
             ReferenceError: path is not defined
               at Object.module.exports.LinkedPackage.wow (#{path.join(fs.realpathSync(packageDir), 'linked-package.coffee')}:29:15)
-              at atom-workspace.subscriptions.add.atom.commands.add.linked-package:wow (#{path.join(packageDir, 'linked-package.coffee')}:18:102)
-              at CommandRegistry.module.exports.CommandRegistry.handleCommandEvent (/Applications/Atom.app/Contents/Resources/app/src/command-registry.js:238:29)
-              at /Applications/Atom.app/Contents/Resources/app/src/command-registry.js:3:61
-              at CommandPaletteView.module.exports.CommandPaletteView.confirmed (/Applications/Atom.app/Contents/Resources/app/node_modules/command-palette/lib/command-palette-view.js:159:32)
+              at atomium-workspace.subscriptions.add.atomium.commands.add.linked-package:wow (#{path.join(packageDir, 'linked-package.coffee')}:18:102)
+              at CommandRegistry.module.exports.CommandRegistry.handleCommandEvent (/Applications/Atomium.app/Contents/Resources/app/src/command-registry.js:238:29)
+              at /Applications/Atomium.app/Contents/Resources/app/src/command-registry.js:3:61
+              at CommandPaletteView.module.exports.CommandPaletteView.confirmed (/Applications/Atomium.app/Contents/Resources/app/node_modules/command-palette/lib/command-palette-view.js:159:32)
           """
           detail = "At #{path.join(packageDir, 'linked-package.coffee')}:41"
           message = "Uncaught ReferenceError: path is not defined"
-          atom.notifications.addFatalError(message, {stack, detail, dismissable: true})
-          notificationContainer = workspaceElement.querySelector('atom-notifications')
-          fatalError = notificationContainer.querySelector('atom-notification.fatal')
+          atomium.notifications.addFatalError(message, {stack, detail, dismissable: true})
+          notificationContainer = workspaceElement.querySelector('atomium-notifications')
+          fatalError = notificationContainer.querySelector('atomium-notification.fatal')
 
         it "displays a fatal error with the package name in the error", ->
           waitsForPromise ->
@@ -491,13 +491,13 @@ describe "Notifications", ->
 
       describe "when an exception is thrown from an unloaded package", ->
         beforeEach ->
-          spyOn(atom, 'inDevMode').andReturn false
+          spyOn(atomium, 'inDevMode').andReturn false
 
           generateFakeFetchResponses()
 
-          packagesDir = temp.mkdirSync('atom-packages-')
-          atom.packages.packageDirPaths.push(path.join(packagesDir, '.atom', 'packages'))
-          packageDir = path.join(packagesDir, '.atom', 'packages', 'unloaded')
+          packagesDir = temp.mkdirSync('atomium-packages-')
+          atomium.packages.packageDirPaths.push(path.join(packagesDir, '.atomium', 'packages'))
+          packageDir = path.join(packagesDir, '.atomium', 'packages', 'unloaded')
           fs.writeFileSync path.join(packageDir, 'package.json'), """
             {
               "name": "unloaded",
@@ -509,9 +509,9 @@ describe "Notifications", ->
           stack = "Error\n  at #{path.join(packageDir, 'index.js')}:1:1"
           detail = 'ReferenceError: unloaded error'
           message = "Error"
-          atom.notifications.addFatalError(message, {stack, detail, dismissable: true})
-          notificationContainer = workspaceElement.querySelector('atom-notifications')
-          fatalError = notificationContainer.querySelector('atom-notification.fatal')
+          atomium.notifications.addFatalError(message, {stack, detail, dismissable: true})
+          notificationContainer = workspaceElement.querySelector('atomium-notifications')
+          fatalError = notificationContainer.querySelector('atomium-notification.fatal')
 
         it "displays a fatal error with the package name in the error", ->
           waitsForPromise ->
@@ -526,12 +526,12 @@ describe "Notifications", ->
 
       describe "when an exception is thrown from a package trying to load", ->
         beforeEach ->
-          spyOn(atom, 'inDevMode').andReturn false
+          spyOn(atomium, 'inDevMode').andReturn false
           generateFakeFetchResponses()
 
-          packagesDir = temp.mkdirSync('atom-packages-')
-          atom.packages.packageDirPaths.push(path.join(packagesDir, '.atom', 'packages'))
-          packageDir = path.join(packagesDir, '.atom', 'packages', 'broken-load')
+          packagesDir = temp.mkdirSync('atomium-packages-')
+          atomium.packages.packageDirPaths.push(path.join(packagesDir, '.atomium', 'packages'))
+          packageDir = path.join(packagesDir, '.atomium', 'packages', 'broken-load')
           fs.writeFileSync path.join(packageDir, 'package.json'), """
             {
               "name": "broken-load",
@@ -540,12 +540,12 @@ describe "Notifications", ->
             }
           """
 
-          stack = "TypeError: Cannot read property 'prototype' of undefined\n  at __extends (<anonymous>:1:1)\n  at Object.defineProperty.value [as .coffee] (/Applications/Atom.app/Contents/Resources/app.asar/src/compile-cache.js:169:21)"
+          stack = "TypeError: Cannot read property 'prototype' of undefined\n  at __extends (<anonymous>:1:1)\n  at Object.defineProperty.value [as .coffee] (/Applications/Atomium.app/Contents/Resources/app.asar/src/compile-cache.js:169:21)"
           detail = "TypeError: Cannot read property 'prototype' of undefined"
           message = "Failed to load the broken-load package"
-          atom.notifications.addFatalError(message, {stack, detail, packageName: 'broken-load', dismissable: true})
-          notificationContainer = workspaceElement.querySelector('atom-notifications')
-          fatalError = notificationContainer.querySelector('atom-notification.fatal')
+          atomium.notifications.addFatalError(message, {stack, detail, packageName: 'broken-load', dismissable: true})
+          notificationContainer = workspaceElement.querySelector('atomium-notifications')
+          fatalError = notificationContainer.querySelector('atomium-notification.fatal')
 
         it "displays a fatal error with the package name in the error", ->
           waitsForPromise ->
@@ -560,12 +560,12 @@ describe "Notifications", ->
 
       describe "when an exception is thrown from a package trying to load a grammar", ->
         beforeEach ->
-          spyOn(atom, 'inDevMode').andReturn false
+          spyOn(atomium, 'inDevMode').andReturn false
           generateFakeFetchResponses()
 
-          packagesDir = temp.mkdirSync('atom-packages-')
-          atom.packages.packageDirPaths.push(path.join(packagesDir, '.atom', 'packages'))
-          packageDir = path.join(packagesDir, '.atom', 'packages', 'language-broken-grammar')
+          packagesDir = temp.mkdirSync('atomium-packages-')
+          atomium.packages.packageDirPaths.push(path.join(packagesDir, '.atomium', 'packages'))
+          packageDir = path.join(packagesDir, '.atomium', 'packages', 'language-broken-grammar')
           fs.writeFileSync path.join(packageDir, 'package.json'), """
             {
               "name": "language-broken-grammar",
@@ -576,7 +576,7 @@ describe "Notifications", ->
 
           stack = """
             Unexpected string
-              at nodeTransforms.Literal (/usr/share/atom/resources/app/node_modules/season/node_modules/cson-parser/lib/parse.js:100:15)
+              at nodeTransforms.Literal (/usr/share/atomium/resources/app/node_modules/season/node_modules/cson-parser/lib/parse.js:100:15)
               at #{path.join('packageDir', 'grammars', 'broken-grammar.cson')}:1:1
           """
           detail = """
@@ -590,9 +590,9 @@ describe "Notifications", ->
                    ^^^^^
           """
           message = "Failed to load a language-broken-grammar package grammar"
-          atom.notifications.addFatalError(message, {stack, detail, packageName: 'language-broken-grammar', dismissable: true})
-          notificationContainer = workspaceElement.querySelector('atom-notifications')
-          fatalError = notificationContainer.querySelector('atom-notification.fatal')
+          atomium.notifications.addFatalError(message, {stack, detail, packageName: 'language-broken-grammar', dismissable: true})
+          notificationContainer = workspaceElement.querySelector('atomium-notifications')
+          fatalError = notificationContainer.querySelector('atomium-notification.fatal')
 
         it "displays a fatal error with the package name in the error", ->
           waitsForPromise ->
@@ -607,12 +607,12 @@ describe "Notifications", ->
 
       describe "when an exception is thrown from a package trying to activate", ->
         beforeEach ->
-          spyOn(atom, 'inDevMode').andReturn false
+          spyOn(atomium, 'inDevMode').andReturn false
           generateFakeFetchResponses()
 
-          packagesDir = temp.mkdirSync('atom-packages-')
-          atom.packages.packageDirPaths.push(path.join(packagesDir, '.atom', 'packages'))
-          packageDir = path.join(packagesDir, '.atom', 'packages', 'broken-activation')
+          packagesDir = temp.mkdirSync('atomium-packages-')
+          atomium.packages.packageDirPaths.push(path.join(packagesDir, '.atomium', 'packages'))
+          packageDir = path.join(packagesDir, '.atomium', 'packages', 'broken-activation')
           fs.writeFileSync path.join(packageDir, 'package.json'), """
             {
               "name": "broken-activation",
@@ -621,12 +621,12 @@ describe "Notifications", ->
             }
           """
 
-          stack = "TypeError: Cannot read property 'command' of undefined\n  at Object.module.exports.activate (<anonymous>:7:23)\n  at Package.module.exports.Package.activateNow (/Applications/Atom.app/Contents/Resources/app.asar/src/package.js:232:19)"
+          stack = "TypeError: Cannot read property 'command' of undefined\n  at Object.module.exports.activate (<anonymous>:7:23)\n  at Package.module.exports.Package.activateNow (/Applications/Atomium.app/Contents/Resources/app.asar/src/package.js:232:19)"
           detail = "TypeError: Cannot read property 'command' of undefined"
           message = "Failed to activate the broken-activation package"
-          atom.notifications.addFatalError(message, {stack, detail, packageName: 'broken-activation', dismissable: true})
-          notificationContainer = workspaceElement.querySelector('atom-notifications')
-          fatalError = notificationContainer.querySelector('atom-notification.fatal')
+          atomium.notifications.addFatalError(message, {stack, detail, packageName: 'broken-activation', dismissable: true})
+          notificationContainer = workspaceElement.querySelector('atomium-notifications')
+          fatalError = notificationContainer.querySelector('atomium-notification.fatal')
 
         it "displays a fatal error with the package name in the error", ->
           waitsForPromise ->
@@ -642,7 +642,7 @@ describe "Notifications", ->
       describe "when an exception is thrown from a package without a trace, but with a URL", ->
         beforeEach ->
           issueBody = null
-          spyOn(atom, 'inDevMode').andReturn false
+          spyOn(atomium, 'inDevMode').andReturn false
           generateFakeFetchResponses()
           try
             a + 1
@@ -651,8 +651,8 @@ describe "Notifications", ->
             filePath = e.stack.split('\n')[1].match(/\((.+?):\d+/)[1]
             window.onerror.call(window, e.toString(), filePath, 2, 3, message: e.toString(), stack: undefined)
 
-          notificationContainer = workspaceElement.querySelector('atom-notifications')
-          fatalError = notificationContainer.querySelector('atom-notification.fatal')
+          notificationContainer = workspaceElement.querySelector('atomium-notifications')
+          fatalError = notificationContainer.querySelector('atomium-notification.fatal')
 
         it "detects the package name from the URL", ->
           waitsForPromise -> fatalError.getRenderPromise()
@@ -664,10 +664,10 @@ describe "Notifications", ->
 
       describe "when an exception is thrown from core", ->
         beforeEach ->
-          atom.commands.dispatch(workspaceElement, 'some-package:a-command')
-          atom.commands.dispatch(workspaceElement, 'some-package:a-command')
-          atom.commands.dispatch(workspaceElement, 'some-package:a-command')
-          spyOn(atom, 'inDevMode').andReturn false
+          atomium.commands.dispatch(workspaceElement, 'some-package:a-command')
+          atomium.commands.dispatch(workspaceElement, 'some-package:a-command')
+          atomium.commands.dispatch(workspaceElement, 'some-package:a-command')
+          spyOn(atomium, 'inDevMode').andReturn false
           generateFakeFetchResponses()
           try
             a + 1
@@ -676,8 +676,8 @@ describe "Notifications", ->
             e.stack = e.stack.replace(new RegExp(__filename, 'g'), '<embedded>').replace(/notifications/g, 'core')
             window.onerror.call(window, e.toString(), '/dev/null', 2, 3, e)
 
-          notificationContainer = workspaceElement.querySelector('atom-notifications')
-          fatalError = notificationContainer.querySelector('atom-notification.fatal')
+          notificationContainer = workspaceElement.querySelector('atomium-notifications')
+          fatalError = notificationContainer.querySelector('atomium-notification.fatal')
           waitsForPromise ->
             fatalError.getRenderPromise().then ->
               fatalError.issue.getIssueBody().then (result) ->
@@ -688,14 +688,14 @@ describe "Notifications", ->
           expect(fatalError).toBeDefined()
           expect(fatalError).toHaveClass 'has-close'
           expect(fatalError.innerHTML).toContain 'ReferenceError: a is not defined'
-          expect(fatalError.innerHTML).toContain 'bug in Atom'
+          expect(fatalError.innerHTML).toContain 'bug in Atomium'
           expect(fatalError.issue.getPackageName()).toBeUndefined()
 
           button = fatalError.querySelector('.btn')
           expect(button.textContent).toContain 'Create issue on atom/atom'
 
           expect(issueBody).toContain 'ReferenceError: a is not defined'
-          expect(issueBody).toContain '**Thrown From**: Atom Core'
+          expect(issueBody).toContain '**Thrown From**: Atomium Core'
 
         it "contains the commands that the user run in the issue body", ->
           expect(issueBody).toContain 'some-package:a-command'
@@ -714,10 +714,10 @@ describe "Notifications", ->
 
       describe "when the there is an error searching for the issue", ->
         beforeEach ->
-          spyOn(atom, 'inDevMode').andReturn false
+          spyOn(atomium, 'inDevMode').andReturn false
           generateFakeFetchResponses(issuesErrorResponse: '403')
           generateException()
-          fatalError = notificationContainer.querySelector('atom-notification.fatal')
+          fatalError = notificationContainer.querySelector('atomium-notification.fatal')
           waitsForPromise ->
             fatalError.getRenderPromise().then -> issueBody = fatalError.issue.issueBody
 
@@ -729,10 +729,10 @@ describe "Notifications", ->
 
       describe "when the error has not been reported", ->
         beforeEach ->
-          spyOn(atom, 'inDevMode').andReturn false
+          spyOn(atomium, 'inDevMode').andReturn false
 
         describe "when the message is longer than 100 characters", ->
-          message = "Uncaught Error: Cannot find module 'dialog'Error: Cannot find module 'dialog' at Function.Module._resolveFilename (module.js:351:15) at Function.Module._load (module.js:293:25) at Module.require (module.js:380:17) at EventEmitter.<anonymous> (/Applications/Atom.app/Contents/Resources/atom/browser/lib/rpc-server.js:128:79) at EventEmitter.emit (events.js:119:17) at EventEmitter.<anonymous> (/Applications/Atom.app/Contents/Resources/atom/browser/api/lib/web-contents.js:99:23) at EventEmitter.emit (events.js:119:17)"
+          message = "Uncaught Error: Cannot find module 'dialog'Error: Cannot find module 'dialog' at Function.Module._resolveFilename (module.js:351:15) at Function.Module._load (module.js:293:25) at Module.require (module.js:380:17) at EventEmitter.<anonymous> (/Applications/Atomium.app/Contents/Resources/atomium/browser/lib/rpc-server.js:128:79) at EventEmitter.emit (events.js:119:17) at EventEmitter.<anonymous> (/Applications/Atomium.app/Contents/Resources/atomium/browser/api/lib/web-contents.js:99:23) at EventEmitter.emit (events.js:119:17)"
           expectedIssueTitle = "Uncaught Error: Cannot find module 'dialog'Error: Cannot find module 'dialog' at Function.Module...."
 
           beforeEach ->
@@ -745,7 +745,7 @@ describe "Notifications", ->
               window.onerror.call(window, e.message, 'abc', 2, 3, e)
 
           it "truncates the issue title to 100 characters", ->
-            fatalError = notificationContainer.querySelector('atom-notification.fatal')
+            fatalError = notificationContainer.querySelector('atomium-notification.fatal')
 
             waitsForPromise ->
               fatalError.getRenderPromise()
@@ -760,7 +760,7 @@ describe "Notifications", ->
           installedVersion = '0.9.0'
           UserUtilities = require '../lib/user-utilities'
           spyOn(UserUtilities, 'getPackageVersion').andCallFake -> installedVersion
-          spyOn(atom, 'inDevMode').andReturn false
+          spyOn(atomium, 'inDevMode').andReturn false
 
         describe "when the package is a non-core package", ->
           beforeEach ->
@@ -771,7 +771,7 @@ describe "Notifications", ->
             spyOn(NotificationIssue.prototype, 'getPackageName').andCallFake -> "somepackage"
             spyOn(NotificationIssue.prototype, 'getRepoUrl').andCallFake -> "https://github.com/someguy/somepackage"
             generateException()
-            fatalError = notificationContainer.querySelector('atom-notification.fatal')
+            fatalError = notificationContainer.querySelector('atomium-notification.fatal')
             waitsForPromise ->
               fatalError.getRenderPromise().then -> issueBody = fatalError.issue.issueBody
 
@@ -783,7 +783,7 @@ describe "Notifications", ->
             expect(fatalNotification.textContent).toContain 'Upgrading to the latest'
             expect(button.getAttribute('href')).toBe '#'
 
-        describe "when the package is an atom-owned non-core package", ->
+        describe "when the package is an atomium-owned non-core package", ->
           beforeEach ->
             generateFakeFetchResponses
               packageResponse:
@@ -792,7 +792,7 @@ describe "Notifications", ->
             spyOn(NotificationIssue.prototype, 'getPackageName').andCallFake -> "sort-lines"
             spyOn(NotificationIssue.prototype, 'getRepoUrl').andCallFake -> "https://github.com/atom/sort-lines"
             generateException()
-            fatalError = notificationContainer.querySelector('atom-notification.fatal')
+            fatalError = notificationContainer.querySelector('atomium-notification.fatal')
 
             waitsForPromise ->
               fatalError.getRenderPromise().then -> issueBody = fatalError.issue.issueBody
@@ -812,14 +812,14 @@ describe "Notifications", ->
                 repository: url: 'https://github.com/atom/notifications'
                 releases: latest: '0.11.0'
 
-          describe "when the locally installed version is lower than Atom's version", ->
+          describe "when the locally installed version is lower than Atomium's version", ->
             beforeEach ->
-              versionShippedWithAtom = '0.10.0'
+              versionShippedWithAtomium = '0.10.0'
               UserUtilities = require '../lib/user-utilities'
-              spyOn(UserUtilities, 'getPackageVersionShippedWithAtom').andCallFake -> versionShippedWithAtom
+              spyOn(UserUtilities, 'getPackageVersionShippedWithAtomium').andCallFake -> versionShippedWithAtomium
 
               generateException()
-              fatalError = notificationContainer.querySelector('atom-notification.fatal')
+              fatalError = notificationContainer.querySelector('atomium-notification.fatal')
               waitsForPromise ->
                 fatalError.getRenderPromise().then -> issueBody = fatalError.issue.issueBody
 
@@ -829,38 +829,38 @@ describe "Notifications", ->
 
             it "tells the user that the package is a locally installed core package and out of date", ->
               fatalNotification = fatalError.querySelector('.fatal-notification')
-              expect(fatalNotification.textContent).toContain 'Locally installed core Atom package'
+              expect(fatalNotification.textContent).toContain 'Locally installed core Atomium package'
               expect(fatalNotification.textContent).toContain 'is out of date'
 
-          describe "when the locally installed version matches Atom's version", ->
+          describe "when the locally installed version matches Atomium's version", ->
             beforeEach ->
-              versionShippedWithAtom = '0.9.0'
+              versionShippedWithAtomium = '0.9.0'
               UserUtilities = require '../lib/user-utilities'
-              spyOn(UserUtilities, 'getPackageVersionShippedWithAtom').andCallFake -> versionShippedWithAtom
+              spyOn(UserUtilities, 'getPackageVersionShippedWithAtomium').andCallFake -> versionShippedWithAtomium
 
               generateException()
-              fatalError = notificationContainer.querySelector('atom-notification.fatal')
+              fatalError = notificationContainer.querySelector('atomium-notification.fatal')
               waitsForPromise ->
                 fatalError.getRenderPromise().then -> issueBody = fatalError.issue.issueBody
 
-            it "ignores the out of date package because they cant upgrade it without upgrading atom", ->
-              fatalError = notificationContainer.querySelector('atom-notification.fatal')
+            it "ignores the out of date package because they cant upgrade it without upgrading atomium", ->
+              fatalError = notificationContainer.querySelector('atomium-notification.fatal')
               button = fatalError.querySelector('.btn')
               expect(button.textContent).toContain 'Create issue'
 
-      describe "when Atom is out of date", ->
+      describe "when Atomium is out of date", ->
         beforeEach ->
           installedVersion = '0.179.0'
-          spyOn(atom, 'getVersion').andCallFake -> installedVersion
-          spyOn(atom, 'inDevMode').andReturn false
+          spyOn(atomium, 'getVersion').andCallFake -> installedVersion
+          spyOn(atomium, 'inDevMode').andReturn false
 
           generateFakeFetchResponses
-            atomResponse:
+            atomiumResponse:
               name: '0.180.0'
 
           generateException()
 
-          fatalError = notificationContainer.querySelector('atom-notification.fatal')
+          fatalError = notificationContainer.querySelector('atomium-notification.fatal')
           waitsForPromise ->
             fatalError.getRenderPromise().then -> issueBody = fatalError.issue.issueBody
 
@@ -868,9 +868,9 @@ describe "Notifications", ->
           button = fatalError.querySelector('.btn-issue')
           expect(button).not.toExist()
 
-        it "tells the user that Atom is out of date", ->
+        it "tells the user that Atomium is out of date", ->
           fatalNotification = fatalError.querySelector('.fatal-notification')
-          expect(fatalNotification.textContent).toContain 'Atom is out of date'
+          expect(fatalNotification.textContent).toContain 'Atomium is out of date'
 
         it "provides a link to the latest released version", ->
           fatalNotification = fatalError.querySelector('.fatal-notification')
@@ -878,7 +878,7 @@ describe "Notifications", ->
 
       describe "when the error has been reported", ->
         beforeEach ->
-          spyOn(atom, 'inDevMode').andReturn false
+          spyOn(atomium, 'inDevMode').andReturn false
 
         describe "when the issue is open", ->
           beforeEach ->
@@ -886,13 +886,13 @@ describe "Notifications", ->
               issuesResponse:
                 items: [
                   {
-                    title: 'ReferenceError: a is not defined in $ATOM_HOME/somewhere'
+                    title: 'ReferenceError: a is not defined in $ATOMIUM_HOME/somewhere'
                     html_url: 'http://url.com/ok'
                     state: 'open'
                   }
                 ]
             generateException()
-            fatalError = notificationContainer.querySelector('atom-notification.fatal')
+            fatalError = notificationContainer.querySelector('atomium-notification.fatal')
             waitsForPromise ->
               fatalError.getRenderPromise().then -> issueBody = fatalError.issue.issueBody
 
@@ -910,13 +910,13 @@ describe "Notifications", ->
               issuesResponse:
                 items: [
                   {
-                    title: 'ReferenceError: a is not defined in $ATOM_HOME/somewhere'
+                    title: 'ReferenceError: a is not defined in $ATOMIUM_HOME/somewhere'
                     html_url: 'http://url.com/closed'
                     state: 'closed'
                   }
                 ]
             generateException()
-            fatalError = notificationContainer.querySelector('atom-notification.fatal')
+            fatalError = notificationContainer.querySelector('atomium-notification.fatal')
             waitsForPromise ->
               fatalError.getRenderPromise().then -> issueBody = fatalError.issue.issueBody
 
@@ -927,18 +927,18 @@ describe "Notifications", ->
 
       describe "when a BufferedProcessError is thrown", ->
         it "adds an error to the notifications", ->
-          expect(notificationContainer.querySelector('atom-notification.error')).not.toExist()
+          expect(notificationContainer.querySelector('atomium-notification.error')).not.toExist()
 
           window.onerror('Uncaught BufferedProcessError: Failed to spawn command `bad-command`', 'abc', 2, 3, {name: 'BufferedProcessError'})
 
-          error = notificationContainer.querySelector('atom-notification.error')
+          error = notificationContainer.querySelector('atomium-notification.error')
           expect(error).toExist()
           expect(error.innerHTML).toContain 'Failed to spawn command'
           expect(error.innerHTML).not.toContain 'BufferedProcessError'
 
       describe "when a spawn ENOENT error is thrown", ->
         beforeEach ->
-          spyOn(atom, 'inDevMode').andReturn false
+          spyOn(atomium, 'inDevMode').andReturn false
 
         describe "when the binary has no path", ->
           beforeEach ->
@@ -947,20 +947,20 @@ describe "Notifications", ->
             window.onerror.call(window, error.message, 'abc', 2, 3, error)
 
           it "displays a dismissable error without the stack trace", ->
-            notificationContainer = workspaceElement.querySelector('atom-notifications')
-            error = notificationContainer.querySelector('atom-notification.error')
+            notificationContainer = workspaceElement.querySelector('atomium-notifications')
+            error = notificationContainer.querySelector('atomium-notification.error')
             expect(error.textContent).toContain "'some_binary' could not be spawned"
 
-        describe "when the binary has /atom in the path", ->
+        describe "when the binary has /atomium in the path", ->
           beforeEach ->
             try
               a + 1
             catch e
               e.code = 'ENOENT'
-              message = 'Error: spawn /opt/atom/Atom Helper (deleted) ENOENT'
+              message = 'Error: spawn /opt/atomium/Atomium Helper (deleted) ENOENT'
               window.onerror.call(window, message, 'abc', 2, 3, e)
 
           it "displays a fatal error", ->
-            notificationContainer = workspaceElement.querySelector('atom-notifications')
-            error = notificationContainer.querySelector('atom-notification.fatal')
+            notificationContainer = workspaceElement.querySelector('atomium-notifications')
+            error = notificationContainer.querySelector('atomium-notification.fatal')
             expect(error).toExist()

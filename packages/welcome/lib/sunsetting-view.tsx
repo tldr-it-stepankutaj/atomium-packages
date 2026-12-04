@@ -20,7 +20,7 @@ export default class SunsettingView {
   }
 
   didChangeShowOnStartup() {
-    atom.config.set('welcome.showSunsettingOnStartup', this.checked);
+    atomium.config.set('welcome.showSunsettingOnStartup', this.checked);
   }
 
   update() {}
@@ -111,7 +111,7 @@ export default class SunsettingView {
               <input
                 className="input-checkbox"
                 type="checkbox"
-                checked={atom.config.get('welcome.showSunsettingOnStartup')}
+                checked={atomium.config.get('welcome.showSunsettingOnStartup')}
                 onchange={this.didChangeShowOnStartup}
               />
               Show this announcement when opening Atomium
@@ -119,7 +119,7 @@ export default class SunsettingView {
           </section>
 
           <footer className="welcome-footer">
-            <a href="https://atomium.app/" dataset={{ event: 'footer-atom-io' }}>
+            <a href="https://atomium.app/" dataset={{ event: 'footer-atomium-io' }}>
               atomium.app
             </a>{' '}
             <span className="text-subtle">×</span>{' '}

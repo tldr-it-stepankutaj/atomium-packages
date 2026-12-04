@@ -3,10 +3,10 @@ describe "SQL grammar", ->
 
   beforeEach ->
     waitsForPromise ->
-      atom.packages.activatePackage("language-sql")
+      atomium.packages.activatePackage("language-sql")
 
     runs ->
-      grammar = atom.grammars.grammarForScopeName("source.sql")
+      grammar = atomium.grammars.grammarForScopeName("source.sql")
 
   it "parses the grammar", ->
     expect(grammar).toBeDefined()

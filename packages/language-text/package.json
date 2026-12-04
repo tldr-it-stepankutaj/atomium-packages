@@ -1,19 +1,20 @@
 {
   "name": "language-text",
   "version": "1.0.0",
-  "description": "Plain text support in Atom",
+  "description": "Plain text support in Atomium",
   "engines": {
-    "atom": "*",
+    "atomium": "*",
     "node": "*"
   },
-  "homepage": "http://atom.github.io/language-text",
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/language-text#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/atom/language-text.git"
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/language-text"
   },
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/atom/language-text/issues"
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
   },
   "devDependencies": {
     "coffeelint": "^1.10.1"

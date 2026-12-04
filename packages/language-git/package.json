@@ -1,19 +1,20 @@
 {
   "name": "language-git",
   "version": "1.0.0",
-  "description": "Git editing support in Atom",
+  "description": "Git editing support in Atomium",
   "engines": {
-    "atom": "*",
+    "atomium": "*",
     "node": "*"
   },
-  "homepage": "http://atom.github.io/language-git",
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/language-git#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/atom/language-git.git"
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/language-git"
   },
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/atom/language-git/issues"
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
   },
   "devDependencies": {
     "coffeelint": "^1.10.1"

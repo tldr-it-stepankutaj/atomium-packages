@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {TextBuffer} from 'atom';
+import {TextBuffer} from 'atomium';
 
 import CommitDetailItem from '../items/commit-detail-item';
 import {GitError} from '../git-shell-out-strategy';
@@ -20,7 +20,7 @@ export default class OpenCommitDialog extends React.Component {
     inProgress: PropTypes.bool,
     error: PropTypes.instanceOf(Error),
 
-    // Atom environment
+    // Atomium environment
     workspace: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,
   }

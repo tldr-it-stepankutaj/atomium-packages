@@ -9,7 +9,7 @@ describe "StatusBarView", ->
   beforeEach ->
     statusBarView = new StatusBarView()
 
-    atom.views.addViewProvider TestItem, (model) ->
+    atomium.views.addViewProvider TestItem, (model) ->
       element = document.createElement("item-view")
       element.model = model
       element

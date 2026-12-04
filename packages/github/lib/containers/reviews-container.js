@@ -35,7 +35,7 @@ export default class ReviewsContainer extends React.Component {
     workdirContextPool: WorkdirContextPoolPropType.isRequired,
     initThreadID: PropTypes.string,
 
-    // Atom environment
+    // Atomium environment
     workspace: PropTypes.object.isRequired,
     config: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,

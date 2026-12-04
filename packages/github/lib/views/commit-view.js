@@ -4,12 +4,12 @@ import {CompositeDisposable} from 'event-kit';
 import cx from 'classnames';
 import Select from 'react-select';
 
-import Tooltip from '../atom/tooltip';
-import AtomTextEditor from '../atom/atom-text-editor';
+import Tooltip from '../atomium/tooltip';
+import AtomiumTextEditor from '../atomium/atomium-text-editor';
 import CoAuthorForm from './co-author-form';
 import RecentCommitsView from './recent-commits-view';
 import StagingView from './staging-view';
-import Commands, {Command} from '../atom/commands';
+import Commands, {Command} from '../atomium/commands';
 import RefHolder from '../models/ref-holder';
 import Author from '../models/author';
 import ObserveModel from './observe-model';
@@ -147,7 +147,7 @@ export default class CommitView extends React.Component {
 
     return (
       <div className="github-CommitView" ref={this.refRoot.setter}>
-        <Commands registry={this.props.commands} target="atom-workspace">
+        <Commands registry={this.props.commands} target="atomium-workspace">
           <Command command="github:commit" callback={this.commit} />
           <Command command="github:amend-last-commit" callback={this.amendLastCommit} />
           <Command command="github:toggle-expanded-commit-message-editor"
@@ -181,7 +181,7 @@ export default class CommitView extends React.Component {
           </button>
         </div>
         <div className={cx('github-CommitView-editor', {'is-expanded': this.props.deactivateCommitBox})}>
-          <AtomTextEditor
+          <AtomiumTextEditor
             ref={this.refEditorComponent.setter}
             refModel={this.refEditorModel}
             softWrapped={true}
@@ -438,7 +438,7 @@ export default class CommitView extends React.Component {
         await this.props.commit(this.props.messageBuffer.getText(), this.props.selectedCoAuthors, amend);
       } catch (e) {
         // do nothing - error was taken care of in pipeline manager
-        if (!atom.isReleasedVersion()) {
+        if (!atomium.isReleasedVersion()) {
           throw e;
         }
       }

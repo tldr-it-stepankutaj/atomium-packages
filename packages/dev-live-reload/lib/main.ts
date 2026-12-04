@@ -1,12 +1,12 @@
 // @ts-nocheck
 module.exports = {
   activate(state) {
-    if (!atom.inDevMode() || atom.inSpecMode()) return;
+    if (!atomium.inDevMode() || atomium.inSpecMode()) return;
 
-    if (atom.packages.hasActivatedInitialPackages()) {
+    if (atomium.packages.hasActivatedInitialPackages()) {
       this.startWatching();
     } else {
-      this.activatedDisposable = atom.packages.onDidActivateInitialPackages(
+      this.activatedDisposable = atomium.packages.onDidActivateInitialPackages(
         () => this.startWatching()
       );
     }
@@ -20,9 +20,9 @@ module.exports = {
 
   startWatching() {
     const UIWatcher = require('./ui-watcher');
-    this.uiWatcher = new UIWatcher({ themeManager: atom.themes });
-    this.commandDisposable = atom.commands.add(
-      'atom-workspace',
+    this.uiWatcher = new UIWatcher({ themeManager: atomium.themes });
+    this.commandDisposable = atomium.commands.add(
+      'atomium-workspace',
       'dev-live-reload:reload-all',
       () => this.uiWatcher.reloadAll()
     );

@@ -1,5 +1,5 @@
 const fs = require('fs-plus')
-const {CompositeDisposable, Disposable} = require('atom')
+const {CompositeDisposable, Disposable} = require('atomium')
 const {dontSaveIf, shouldSave} = require('./controls')
 
 module.exports = {
@@ -16,7 +16,7 @@ module.exports = {
       if (event.target === window) {
         this.autosaveAllPaneItems()
       // TODO: We can remove the check for the editor not containing the related target once 1.18 reaches stable
-      } else if (event.target.matches('atom-text-editor:not(mini)') && !event.target.contains(event.relatedTarget)) {
+      } else if (event.target.matches('atomium-text-editor:not(mini)') && !event.target.contains(event.relatedTarget)) {
         return this.autosavePaneItem(event.target.getModel())
       }
     }
@@ -24,8 +24,8 @@ module.exports = {
     window.addEventListener('blur', handleBlur, true)
     this.subscriptions.add(new Disposable(() => window.removeEventListener('blur', handleBlur, true)))
 
-    this.subscriptions.add(atom.workspace.onDidAddPaneItem(({item}) => this.autosavePaneItem(item, true)))
-    this.subscriptions.add(atom.workspace.onWillDestroyPaneItem(({item}) => this.autosavePaneItem(item)))
+    this.subscriptions.add(atomium.workspace.onDidAddPaneItem(({item}) => this.autosavePaneItem(item, true)))
+    this.subscriptions.add(atomium.workspace.onWillDestroyPaneItem(({item}) => this.autosavePaneItem(item)))
   },
 
   deactivate () {
@@ -34,7 +34,7 @@ module.exports = {
   },
 
   autosavePaneItem (paneItem, create = false) {
-    if (!atom.config.get('autosave.enabled')) return
+    if (!atomium.config.get('autosave.enabled')) return
     if (!paneItem) return
     if (typeof paneItem.getURI !== 'function' || !paneItem.getURI()) return
     if (typeof paneItem.isModified !== 'function' || !paneItem.isModified()) return
@@ -49,7 +49,7 @@ module.exports = {
       if (!create) return
     }
 
-    const pane = atom.workspace.paneForItem(paneItem)
+    const pane = atomium.workspace.paneForItem(paneItem)
     let promise = Promise.resolve()
     if (pane) {
       promise = pane.saveItem(paneItem)
@@ -61,7 +61,7 @@ module.exports = {
 
   autosaveAllPaneItems () {
     return Promise.all(
-      atom.workspace.getPaneItems().map((paneItem) => this.autosavePaneItem(paneItem))
+      atomium.workspace.getPaneItems().map((paneItem) => this.autosavePaneItem(paneItem))
     )
   }
 }

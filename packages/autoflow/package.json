@@ -4,14 +4,18 @@
   "main": "./lib/autoflow",
   "description": "Format the current selection to have lines no longer than 80 characters.\n\nThis packages uses the config value of `editor.preferredLineLength` when set.",
   "activationCommands": {
-    "atom-text-editor": [
+    "atomium-text-editor": [
       "autoflow:reflow-selection"
     ]
   },
-  "repository": "https://github.com/atom/atom",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/autoflow"
+  },
   "license": "MIT",
   "engines": {
-    "atom": "*"
+    "atomium": "*"
   },
   "dependencies": {
     "underscore-plus": "^1.7.0"

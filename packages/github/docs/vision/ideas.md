@@ -29,7 +29,7 @@ _In no particular order_
 
 * Editable diffs.
 
-* Enhanced reflog. Pane item that displays and searches everything that `git reflog` shows you, interleaved with additional events that git is unaware of but Atom is (like discards). For each displayed, action, provide an explanation, and a collection of possible actions to "undo" its effect, along with a description of the implications of each. For example, for a commit event, offer a revert or a rebase, and advise one or the other depending on whether or not the commit has been pushed to a remote or not.
+* Enhanced reflog. Pane item that displays and searches everything that `git reflog` shows you, interleaved with additional events that git is unaware of but Atomium is (like discards). For each displayed, action, provide an explanation, and a collection of possible actions to "undo" its effect, along with a description of the implications of each. For example, for a commit event, offer a revert or a rebase, and advise one or the other depending on whether or not the commit has been pushed to a remote or not.
 
 * "Where is my code?" Given a pull request, show the tags or GitHub releases that include it. Given a commit, find the pull request that introduced it.
 

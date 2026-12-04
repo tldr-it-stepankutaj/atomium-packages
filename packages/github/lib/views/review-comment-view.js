@@ -4,7 +4,7 @@ import cx from 'classnames';
 
 import RefHolder from '../models/ref-holder';
 import Timeago from './timeago';
-import Octicon from '../atom/octicon';
+import Octicon from '../atomium/octicon';
 import GithubDotcomMarkdown from './github-dotcom-markdown';
 import EmojiReactionsController from '../controllers/emoji-reactions-controller';
 import {GHOST_USER} from '../helpers';
@@ -16,7 +16,7 @@ export default class ReviewCommentView extends React.Component {
     comment: PropTypes.object.isRequired,
     isPosting: PropTypes.bool.isRequired,
 
-    // Atom environment
+    // Atomium environment
     confirm: PropTypes.func.isRequired,
     tooltips: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,

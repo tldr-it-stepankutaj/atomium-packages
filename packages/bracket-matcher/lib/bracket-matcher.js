@@ -1,5 +1,5 @@
 const _ = require('underscore-plus')
-const {CompositeDisposable} = require('atom')
+const {CompositeDisposable} = require('atomium')
 const SelectorCache = require('./selector-cache')
 
 module.exports =
@@ -19,7 +19,7 @@ class BracketMatcher {
     _.adviseBefore(this.editor, 'backspace', this.backspace)
 
     this.subscriptions.add(
-      atom.commands.add(editorElement, 'bracket-matcher:remove-brackets-from-selection', event => {
+      atomium.commands.add(editorElement, 'bracket-matcher:remove-brackets-from-selection', event => {
         if (!this.removeBrackets()) event.abortKeyBinding()
       }),
 
@@ -275,7 +275,7 @@ class BracketMatcher {
   }
 
   getScopedSetting (key) {
-    return atom.config.get(key, {scope: this.editor.getRootScopeDescriptor()})
+    return atomium.config.get(key, {scope: this.editor.getRootScopeDescriptor()})
   }
 }
 

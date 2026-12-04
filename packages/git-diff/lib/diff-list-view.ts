@@ -1,6 +1,4 @@
 // @ts-nocheck
-'use babel';
-
 import SelectListView from 'atom-select-list';
 import repositoryForPath from './helpers';
 
@@ -41,7 +39,7 @@ export default class DiffListView {
       }
     });
     this.selectListView.element.classList.add('diff-list-view');
-    this.panel = atom.workspace.addModalPanel({
+    this.panel = atomium.workspace.addModalPanel({
       item: this.selectListView,
       visible: false
     });
@@ -69,7 +67,7 @@ export default class DiffListView {
   }
 
   async toggle() {
-    const editor = atom.workspace.getActiveTextEditor();
+    const editor = atomium.workspace.getActiveTextEditor();
     if (this.panel.isVisible()) {
       this.cancel();
     } else if (editor) {

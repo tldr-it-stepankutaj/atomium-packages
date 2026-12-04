@@ -3,10 +3,10 @@ describe "XML grammar", ->
 
   beforeEach ->
     waitsForPromise ->
-      atom.packages.activatePackage("language-xml")
+      atomium.packages.activatePackage("language-xml")
 
     runs ->
-      grammar = atom.grammars.grammarForScopeName("text.xml")
+      grammar = atomium.grammars.grammarForScopeName("text.xml")
 
   it "parses the grammar", ->
     expect(grammar).toBeTruthy()

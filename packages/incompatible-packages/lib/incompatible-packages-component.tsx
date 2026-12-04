@@ -29,10 +29,10 @@ export default class IncompatiblePackagesComponent {
       if (event.target === this.refs.rebuildButton) {
         this.rebuildIncompatiblePackages();
       } else if (event.target === this.refs.reloadButton) {
-        atom.reload();
+        atomium.reload();
       } else if (event.target.classList.contains('view-settings')) {
-        atom.workspace.open(
-          `atom://config/packages/${event.target.package.name}`
+        atomium.workspace.open(
+          `atomium://config/packages/${event.target.package.name}`
         );
       }
     });
@@ -77,7 +77,7 @@ export default class IncompatiblePackagesComponent {
         return (
           <div className="alert alert-danger icon icon-bug">
             Some installed packages could not be loaded because they contain
-            native modules that were compiled for an earlier version of Atom.
+            native modules that were compiled for an earlier version of Atomium.
             <button
               ref="rebuildButton"
               className="btn pull-right"

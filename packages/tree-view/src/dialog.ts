@@ -7,7 +7,7 @@
  * Full docs: https://github.com/decaffeinate/decaffeinate/blob/main/docs/suggestions.md
  */
 let Dialog;
-const {TextEditor, CompositeDisposable, Disposable, Emitter, Range, Point} = require('atom');
+const {TextEditor, CompositeDisposable, Disposable, Emitter, Range, Point} = require('atomium');
 const path = require('path');
 const {getFullExtension} = require("./helpers");
 
@@ -41,7 +41,7 @@ module.exports =
     this.errorMessage.classList.add('error-message');
     this.element.appendChild(this.errorMessage);
 
-    atom.commands.add(this.element, {
+    atomium.commands.add(this.element, {
       'core:confirm': () => this.onConfirm(this.miniEditor.getText()),
       'core:cancel': () => this.cancel()
     }
@@ -64,7 +64,7 @@ module.exports =
   }
 
   attach() {
-    this.panel = atom.workspace.addModalPanel({item: this});
+    this.panel = atomium.workspace.addModalPanel({item: this});
     this.miniEditor.element.focus();
     return this.miniEditor.scrollToCursorPosition();
   }
@@ -80,7 +80,7 @@ module.exports =
     this.emitter.dispose();
     this.disposables.dispose();
     this.miniEditor.destroy();
-    const activePane = atom.workspace.getCenter().getActivePane();
+    const activePane = atomium.workspace.getCenter().getActivePane();
     if (!activePane.isDestroyed()) { return activePane.activate(); }
   }
 

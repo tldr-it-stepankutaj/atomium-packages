@@ -1,6 +1,6 @@
 // @ts-nocheck
 const fs = require('fs-plus')
-const {CompositeDisposable, Emitter} = require('atom')
+const {CompositeDisposable, Emitter} = require('atomium')
 const {repoForPath} = require('./helpers')
 
 module.exports =

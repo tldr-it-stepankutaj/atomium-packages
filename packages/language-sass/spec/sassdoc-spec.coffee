@@ -3,10 +3,10 @@ describe 'SassDoc grammar', ->
 
   beforeEach ->
     waitsForPromise ->
-      atom.packages.activatePackage('language-sass')
+      atomium.packages.activatePackage('language-sass')
 
     runs ->
-      grammar = atom.grammars.grammarForScopeName('source.css.scss')
+      grammar = atomium.grammars.grammarForScopeName('source.css.scss')
 
   describe 'block tags', ->
     it 'tokenises simple tags', ->

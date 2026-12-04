@@ -20,56 +20,56 @@ jobs:
     steps:
       - uses: actions/checkout@v2
 
-      - name: Install Atom and APM (Linux)
+      - name: Install Atomium and APM (Linux)
         if: ${{ matrix.os == 'ubuntu-latest' }}
         run: |
-          curl -s -L "https://atom.io/download/deb?channel=${{ matrix.channel }}" -o "atom-amd64.deb"
+          curl -s -L "https://atomium.app/download/deb?channel=${{ matrix.channel }}" -o "atomium-amd64.deb"
           /sbin/start-stop-daemon --start --quiet --pidfile /tmp/custom_xvfb_99.pid --make-pidfile --background --exec /usr/bin/Xvfb -- :99 -ac -screen 0 1280x1024x16
-          dpkg-deb -x atom-amd64.deb ${HOME}/atom
+          dpkg-deb -x atomium-amd64.deb ${HOME}/atomium
           if [ ${{ matrix.channel }} == "stable" ]; then
-            APP_DIR="${HOME}/atom/usr/share/atom"
+            APP_DIR="${HOME}/atomium/usr/share/atomium"
           else
-            APP_DIR="${HOME}/atom/usr/share/atom-${{ matrix.channel }}"
+            APP_DIR="${HOME}/atomium/usr/share/atomium-${{ matrix.channel }}"
           fi
           echo DISPLAY=":99" >> $GITHUB_ENV
           echo "${APP_DIR}" >> $GITHUB_PATH
           echo "${APP_DIR}/resources/app/apm/node_modules/.bin" >> $GITHUB_PATH
           echo "./node_modules/.bin" >> $GITHUB_PATH
 
-      - name: Install Atom and APM (MacOS)
+      - name: Install Atomium and APM (MacOS)
         if: ${{ matrix.os == 'macos-latest' }}
         run: |
-          curl -s -L "https://atom.io/download/mac?channel=${{ matrix.channel }}" -o "atom.zip"
-          mkdir ${HOME}/.atom && unzip -q atom.zip -d ${HOME}/.atom
+          curl -s -L "https://atomium.app/download/mac?channel=${{ matrix.channel }}" -o "atomium.zip"
+          mkdir ${HOME}/.atomium && unzip -q atomium.zip -d ${HOME}/.atomium
           if [ ${{ matrix.channel }} == "stable" ]; then
-            APP_DIR="${HOME}/.atom/Atom.app/Contents/Resources/app"
+            APP_DIR="${HOME}/.atomium/Atomium.app/Contents/Resources/app"
           else
-            APP_DIR="${HOME}/.atom/Atom ${{ matrix.channel }}.app/Contents/Resources/app"
+            APP_DIR="${HOME}/.atomium/Atomium ${{ matrix.channel }}.app/Contents/Resources/app"
           fi
-          ln -s "${APP_DIR}/atom.sh" "${APP_DIR}/atom"
+          ln -s "${APP_DIR}/atomium.sh" "${APP_DIR}/atomium"
           echo "${APP_DIR}" >> $GITHUB_PATH
           echo "${APP_DIR}/apm/bin" >> $GITHUB_PATH
           echo "./node_modules/.bin" >> $GITHUB_PATH
 
-      - name: Install Atom and APM (Windows)
+      - name: Install Atomium and APM (Windows)
         if: ${{ matrix.os == 'windows-latest' }}
         run: |
-          Invoke-WebRequest -Uri "https://atom.io/download/windows_zip?channel=${{ matrix.channel }}" -OutFile "atom.zip"
-          Unzip "atom.zip"
-          $ATOM_CHANNEL = "Atom"
+          Invoke-WebRequest -Uri "https://atomium.app/download/windows_zip?channel=${{ matrix.channel }}" -OutFile "atomium.zip"
+          Unzip "atomium.zip"
+          $ATOMIUM_CHANNEL = "Atomium"
           if ("${{ matrix.channel }}" -ne "stable") {
-            $ATOM_CHANNEL += " "
-            $ATOM_CHANNEL += "${{ matrix.channel }}".substring(0, 1).toupper()
-            $ATOM_CHANNEL += "${{ matrix.channel }}".substring(1).tolower()
+            $ATOMIUM_CHANNEL += " "
+            $ATOMIUM_CHANNEL += "${{ matrix.channel }}".substring(0, 1).toupper()
+            $ATOMIUM_CHANNEL += "${{ matrix.channel }}".substring(1).tolower()
           }
           echo npm_config_msvs_version="2019" >> ${env:GITHUB_ENV}
-          echo "$ATOM_CHANNEL/resources/cli" >> ${env:GITHUB_PATH}
-          echo "$ATOM_CHANNEL/resources/app/apm/bin" >> ${env:GITHUB_PATH}
+          echo "$ATOMIUM_CHANNEL/resources/cli" >> ${env:GITHUB_PATH}
+          echo "$ATOMIUM_CHANNEL/resources/app/apm/bin" >> ${env:GITHUB_PATH}
           echo "./node_modules/.bin" >> ${env:GITHUB_PATH}
 
-      - name: Print Atom and APM versions
+      - name: Print Atomium and APM versions
         run: |
-          atom -v
+          atomium -v
           apm -v
 
       - name: Install dependencies
@@ -80,7 +80,7 @@ jobs:
 
       - name: Test
         run: |
-          atom --test spec
+          atomium --test spec
 
       - name: Lint
         run: |

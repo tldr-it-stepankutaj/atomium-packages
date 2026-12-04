@@ -14,7 +14,7 @@ const sortOrders = {
 };
 
 export default class GitCacheView extends React.Component {
-  static uriPattern = 'atom-github://debug/cache'
+  static uriPattern = 'atomium-github://debug/cache'
 
   static buildURI() {
     return this.uriPattern;
@@ -34,7 +34,7 @@ export default class GitCacheView extends React.Component {
   }
 
   getURI() {
-    return 'atom-github://debug/cache';
+    return 'atomium-github://debug/cache';
   }
 
   getTitle() {

@@ -8,7 +8,7 @@ const {it, fit, ffit, afterEach, beforeEach, conditionPromise} = require('./asyn
 describe('Package Generator', () => {
   let packageGeneratorView = null
 
-  const getWorkspaceView = () => atom.views.getView(atom.workspace)
+  const getWorkspaceView = () => atomium.views.getView(atomium.workspace)
 
   const typeToPackageNameMap = new Map([
     ['package', 'my-package'],
@@ -23,7 +23,7 @@ describe('Package Generator', () => {
   ])
 
   beforeEach(async () => {
-    await atom.workspace.open('sample.js')
+    await atomium.workspace.open('sample.js')
 
     packageGeneratorView = new PackageGeneratorView()
   })
@@ -34,26 +34,26 @@ describe('Package Generator', () => {
         packageGeneratorView.attach(type)
         const editor = packageGeneratorView.miniEditor
         expect(editor.getSelectedText()).toEqual(typeToSelectedTextMap.get(type))
-        const base = atom.config.get('core.projectHome')
+        const base = atomium.config.get('core.projectHome')
         expect(editor.getText()).toEqual(path.join(base, name))
       })
     })
   }
 
-  describe('when ATOM_REPOS_HOME is set', () => {
+  describe('when ATOMIUM_REPOS_HOME is set', () => {
     beforeEach(() => {
-      process.env.ATOM_REPOS_HOME = '/atom/repos/home'
+      process.env.ATOMIUM_REPOS_HOME = '/atomium/repos/home'
     })
 
     afterEach(() => {
-      delete process.env.ATOM_REPOS_HOME
+      delete process.env.ATOMIUM_REPOS_HOME
     })
 
     it('overrides the default path', () => {
       packageGeneratorView.attach('package')
       const editor = packageGeneratorView.miniEditor
       expect(editor.getSelectedText()).toEqual('my-package')
-      const base = '/atom/repos/home'
+      const base = '/atomium/repos/home'
       expect(editor.getText()).toEqual(path.join(base, 'my-package'))
     })
   })
@@ -64,18 +64,18 @@ describe('Package Generator', () => {
       packageGeneratorView.attach('theme')
       expect(packageGeneratorView.previouslyFocusedElement).not.toBeUndefined()
 
-      expect(document.activeElement.closest('atom-text-editor')).toBe(packageGeneratorView.element.querySelector('atom-text-editor'))
+      expect(document.activeElement.closest('atomium-text-editor')).toBe(packageGeneratorView.element.querySelector('atomium-text-editor'))
 
       packageGeneratorView.close()
-      expect(atom.workspace.getModalPanels()[0].isVisible()).toBe(false)
-      expect(document.activeElement.closest('atom-text-editor')).toBe(atom.views.getView(atom.workspace.getActiveTextEditor()))
+      expect(atomium.workspace.getModalPanels()[0].isVisible()).toBe(false)
+      expect(document.activeElement.closest('atomium-text-editor')).toBe(atomium.views.getView(atomium.workspace.getActiveTextEditor()))
     })
   })
 
   describe('when a package is generated', () => {
     let [packageName, packagePath, packageRoot] = []
 
-    const packageInitCommandFor = (path, type = 'package', syntax = atom.config.get('package-generator.packageSyntax')) => {
+    const packageInitCommandFor = (path, type = 'package', syntax = atomium.config.get('package-generator.packageSyntax')) => {
       if (type !== 'theme') {
         return ['init', `--${type}`, path, '--syntax', syntax]
       } else {
@@ -84,9 +84,9 @@ describe('Package Generator', () => {
     }
 
     beforeEach(() => {
-      spyOn(atom, 'open')
+      spyOn(atomium, 'open')
 
-      packageRoot = temp.mkdirSync('atom')
+      packageRoot = temp.mkdirSync('atomium')
       packageName = 'sweet-package-dude'
       packagePath = path.join(packageRoot, packageName)
       fs.removeSync(packageRoot)
@@ -105,7 +105,7 @@ describe('Package Generator', () => {
       packageGeneratorView.confirm()
 
       expect(apmExecute).toHaveBeenCalled()
-      expect(apmExecute.mostRecentCall.args[0]).toBe(atom.packages.getApmPath())
+      expect(apmExecute.mostRecentCall.args[0]).toBe(atomium.packages.getApmPath())
       expect(apmExecute.mostRecentCall.args[1]).toEqual(packageInitCommandFor(`${path.join(path.dirname(packagePath), 'camel-case-is-for-the-birds')}`))
     })
 
@@ -119,7 +119,7 @@ describe('Package Generator', () => {
       packageGeneratorView.confirm()
 
       expect(apmExecute).toHaveBeenCalled()
-      expect(apmExecute.mostRecentCall.args[0]).toBe(atom.packages.getApmPath())
+      expect(apmExecute.mostRecentCall.args[0]).toBe(atomium.packages.getApmPath())
       expect(apmExecute.mostRecentCall.args[1]).toEqual(packageInitCommandFor(`${fs.normalize(packagePath)}`))
     })
 
@@ -129,13 +129,13 @@ describe('Package Generator', () => {
 
         const generatePackage = async (insidePackagesDirectory) => {
           const editor = packageGeneratorView.miniEditor
-          spyOn(packageGeneratorView, 'isStoredInDotAtom').andReturn(insidePackagesDirectory)
+          spyOn(packageGeneratorView, 'isStoredInDotAtomium').andReturn(insidePackagesDirectory)
           expect(packageGeneratorView.element.parentElement).toBeTruthy()
           editor.setText(packagePath)
           apmExecute = spyOn(packageGeneratorView, 'runCommand').andCallFake((command, args, exit) => process.nextTick(() => exit()))
           packageGeneratorView.confirm()
-          await conditionPromise(() => atom.open.callCount === 1)
-          expect(atom.open).toHaveBeenCalledWith({pathsToOpen: [packagePath]})
+          await conditionPromise(() => atomium.open.callCount === 1)
+          expect(atomium.open).toHaveBeenCalledWith({pathsToOpen: [packagePath]})
         }
 
         beforeEach(() => {
@@ -147,24 +147,24 @@ describe('Package Generator', () => {
         describe(`when the ${type} is created outside of the packages directory`, () => {
           describe('when package-generator.createInDevMode is set to false', () => {
             it('calls `apm init` and `apm link`', async () => {
-              atom.config.set('package-generator.createInDevMode', false)
+              atomium.config.set('package-generator.createInDevMode', false)
 
               await generatePackage(false)
-              expect(apmExecute.argsForCall[0][0]).toBe(atom.packages.getApmPath())
+              expect(apmExecute.argsForCall[0][0]).toBe(atomium.packages.getApmPath())
               expect(apmExecute.argsForCall[0][1]).toEqual(packageInitCommandFor(`${packagePath}`, type))
-              expect(apmExecute.argsForCall[1][0]).toBe(atom.packages.getApmPath())
+              expect(apmExecute.argsForCall[1][0]).toBe(atomium.packages.getApmPath())
               expect(apmExecute.argsForCall[1][1]).toEqual(['link', `${packagePath}`])
             })
           })
 
           describe('when package-generator.createInDevMode is set to true', () => {
             it('calls `apm init` and `apm link --dev`', async () => {
-              atom.config.set('package-generator.createInDevMode', true)
+              atomium.config.set('package-generator.createInDevMode', true)
 
               await generatePackage(false)
-              expect(apmExecute.argsForCall[0][0]).toBe(atom.packages.getApmPath())
+              expect(apmExecute.argsForCall[0][0]).toBe(atomium.packages.getApmPath())
               expect(apmExecute.argsForCall[0][1]).toEqual(packageInitCommandFor(`${packagePath}`, type))
-              expect(apmExecute.argsForCall[1][0]).toBe(atom.packages.getApmPath())
+              expect(apmExecute.argsForCall[1][0]).toBe(atomium.packages.getApmPath())
               expect(apmExecute.argsForCall[1][1]).toEqual(['link', '--dev', `${packagePath}`])
             })
           })
@@ -173,27 +173,27 @@ describe('Package Generator', () => {
         describe(`when the ${type} is created inside the packages directory`, () => {
           it('calls `apm init`', async () => {
             await generatePackage(true)
-            expect(apmExecute.argsForCall[0][0]).toBe(atom.packages.getApmPath())
+            expect(apmExecute.argsForCall[0][0]).toBe(atomium.packages.getApmPath())
             expect(apmExecute.argsForCall[0][1]).toEqual(packageInitCommandFor(`${packagePath}`, type))
-            expect(atom.open.argsForCall[0][0].pathsToOpen[0]).toBe(packagePath)
+            expect(atomium.open.argsForCall[0][0].pathsToOpen[0]).toBe(packagePath)
             expect(apmExecute.argsForCall[1]).toBeUndefined()
           })
         })
 
         describe(`when the ${type} is a coffeescript package`, () => {
           it('calls `apm init` with the correct syntax option', async () => {
-            atom.config.set('package-generator.packageSyntax', 'coffeescript')
+            atomium.config.set('package-generator.packageSyntax', 'coffeescript')
             await generatePackage(true)
-            expect(apmExecute.argsForCall[0][0]).toBe(atom.packages.getApmPath())
+            expect(apmExecute.argsForCall[0][0]).toBe(atomium.packages.getApmPath())
             expect(apmExecute.argsForCall[0][1]).toEqual(packageInitCommandFor(`${packagePath}`, type, 'coffeescript'))
           })
         })
 
         describe(`when the ${type} is a javascript package`, () => {
           it('calls `apm init` with the correct syntax option', async () => {
-            atom.config.set('package-generator.packageSyntax', 'javascript')
+            atomium.config.set('package-generator.packageSyntax', 'javascript')
             await generatePackage(true)
-            expect(apmExecute.argsForCall[0][0]).toBe(atom.packages.getApmPath())
+            expect(apmExecute.argsForCall[0][0]).toBe(atomium.packages.getApmPath())
             expect(apmExecute.argsForCall[0][1]).toEqual(packageInitCommandFor(`${packagePath}`, type, 'javascript'))
           })
         })

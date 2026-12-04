@@ -7,7 +7,7 @@ import url from 'url'
 import _ from 'underscore-plus'
 import fs from 'fs-plus'
 import {shell} from 'electron'
-import {CompositeDisposable, Disposable} from 'atom'
+import {CompositeDisposable, Disposable} from 'atomium'
 import etch from 'etch'
 
 import PackageCard from './package-card'
@@ -29,7 +29,7 @@ export default class PackageDetailView {
     etch.initialize(this)
     this.loadPackage()
 
-    this.disposables.add(atom.commands.add(this.element, {
+    this.disposables.add(atomium.commands.add(this.element, {
       'core:move-up': () => { this.scrollUp() },
       'core:move-down': () => { this.scrollDown() },
       'core:page-up': () => { this.pageUp() },
@@ -42,7 +42,7 @@ export default class PackageDetailView {
       event.preventDefault()
       const repoUrl = this.packageManager.getRepositoryUrl(this.pack)
       if (typeof repoUrl === 'string') {
-        if (url.parse(repoUrl).pathname === '/atom/atom') {
+        if (url.parse(repoUrl).pathname === '/atomium/atomium') {
           shell.openExternal(`${repoUrl}/tree/master/packages/${this.pack.name}`)
         } else {
           shell.openExternal(repoUrl)
@@ -83,7 +83,7 @@ export default class PackageDetailView {
     const openButtonClickHandler = (event) => {
       event.preventDefault()
       if (fs.existsSync(this.pack.path)) {
-        atom.open({pathsToOpen: [this.pack.path]})
+        atomium.open({pathsToOpen: [this.pack.path]})
       }
     }
     this.refs.openButton.addEventListener('click', openButtonClickHandler)
@@ -91,7 +91,7 @@ export default class PackageDetailView {
 
     const learnMoreButtonClickHandler = (event) => {
       event.preventDefault()
-      shell.openExternal(`https://atom.io/packages/${this.pack.name}`)
+      shell.openExternal(`https://atomium.app/packages/${this.pack.name}`)
     }
     this.refs.learnMoreButton.addEventListener('click', learnMoreButtonClickHandler)
     this.disposables.add(new Disposable(() => { this.refs.learnMoreButton.removeEventListener('click', learnMoreButtonClickHandler) }))
@@ -123,7 +123,7 @@ export default class PackageDetailView {
   }
 
   loadPackage () {
-    const loadedPackage = atom.packages.getLoadedPackage(this.pack.name)
+    const loadedPackage = atomium.packages.getLoadedPackage(this.pack.name)
     if (loadedPackage) {
       this.pack = loadedPackage
       this.completeInitialization()
@@ -171,7 +171,7 @@ export default class PackageDetailView {
 
   activateConfig () {
     // Package.activateConfig() is part of the Private package API and should not be used outside of core.
-    if (atom.packages.isPackageLoaded(this.pack.name) && !atom.packages.isPackageActive(this.pack.name)) {
+    if (atomium.packages.isPackageLoaded(this.pack.name) && !atomium.packages.isPackageActive(this.pack.name)) {
       this.pack.activateConfig()
     }
   }
@@ -273,7 +273,7 @@ export default class PackageDetailView {
               <p ref='startupTime' className='text icon icon-dashboard hidden' tabIndex='-1' />
 
               <div ref='buttons' className='btn-wrap-group hidden'>
-                <button ref='learnMoreButton' className='btn btn-default icon icon-link'>View on Atom.io</button>
+                <button ref='learnMoreButton' className='btn btn-default icon icon-link'>View on Atomium.app</button>
                 <button ref='issueButton' className='btn btn-default icon icon-bug'>Report Issue</button>
                 <button ref='changelogButton' className='btn btn-default icon icon-squirrel'>CHANGELOG</button>
                 <button ref='licenseButton' className='btn btn-default icon icon-law'>LICENSE</button>
@@ -337,8 +337,8 @@ export default class PackageDetailView {
     this.activateConfig()
     this.refs.startupTime.style.display = 'none'
 
-    if (atom.packages.isPackageLoaded(this.pack.name)) {
-      if (!atom.packages.isPackageDisabled(this.pack.name)) {
+    if (atomium.packages.isPackageLoaded(this.pack.name)) {
+      if (!atomium.packages.isPackageDisabled(this.pack.name)) {
         this.settingsPanel = new SettingsPanel({namespace: this.pack.name, includeTitle: false})
         this.keymapView = new PackageKeymapView(this.pack)
         this.refs.sections.appendChild(this.settingsPanel.element)
@@ -357,7 +357,7 @@ export default class PackageDetailView {
       }
     }
 
-    const sourceIsAvailable = this.packageManager.isPackageInstalled(this.pack.name) && !atom.packages.isBundledPackage(this.pack.name)
+    const sourceIsAvailable = this.packageManager.isPackageInstalled(this.pack.name) && !atomium.packages.isBundledPackage(this.pack.name)
     if (sourceIsAvailable) {
       this.refs.openButton.style.display = ''
     } else {
@@ -428,10 +428,10 @@ export default class PackageDetailView {
   }
 
   openMarkdownFile (path) {
-    if (atom.packages.isPackageActive('markdown-preview')) {
-      atom.workspace.open(encodeURI(`markdown-preview://${path}`))
+    if (atomium.packages.isPackageActive('markdown-preview')) {
+      atomium.workspace.open(encodeURI(`markdown-preview://${path}`))
     } else {
-      atom.workspace.open(path)
+      atomium.workspace.open(path)
     }
   }
 
@@ -440,7 +440,7 @@ export default class PackageDetailView {
     this.licensePath = null
     this.readmePath = null
 
-    const packagePath = this.pack.path != null ? this.pack.path : atom.packages.resolvePackagePath(this.pack.name)
+    const packagePath = this.pack.path != null ? this.pack.path : atomium.packages.resolvePackagePath(this.pack.name)
     for (const child of fs.listSync(packagePath)) {
       switch (path.basename(child, path.extname(child)).toLowerCase()) {
         case 'changelog':

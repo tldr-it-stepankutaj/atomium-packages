@@ -16,10 +16,10 @@ export default class CommitPreviewItem extends React.Component {
     surfaceToCommitPreviewButton: PropTypes.func.isRequired,
   }
 
-  static uriPattern = 'atom-github://commit-preview?workdir={workingDirectory}'
+  static uriPattern = 'atomium-github://commit-preview?workdir={workingDirectory}'
 
   static buildURI(workingDirectory) {
-    return `atom-github://commit-preview?workdir=${encodeURIComponent(workingDirectory)}`;
+    return `atomium-github://commit-preview?workdir=${encodeURIComponent(workingDirectory)}`;
   }
 
   constructor(props) {

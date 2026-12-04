@@ -2,7 +2,7 @@ os = require 'os'
 fs = require 'fs'
 path = require 'path'
 semver = require 'semver'
-{BufferedProcess} = require 'atom'
+{BufferedProcess} = require 'atomium'
 
 ###
 A collection of methods for retrieving information about the user's system for
@@ -99,38 +99,38 @@ module.exports =
 
   getNonCorePackages: ->
     new Promise (resolve, reject) ->
-      nonCorePackages = atom.packages.getAvailablePackageMetadata().filter((p) -> not atom.packages.isBundledPackage(p.name))
-      devPackageNames = atom.packages.getAvailablePackagePaths().filter((p) -> p.includes(DEV_PACKAGE_PATH)).map((p) -> path.basename(p))
+      nonCorePackages = atomium.packages.getAvailablePackageMetadata().filter((p) -> not atomium.packages.isBundledPackage(p.name))
+      devPackageNames = atomium.packages.getAvailablePackagePaths().filter((p) -> p.includes(DEV_PACKAGE_PATH)).map((p) -> path.basename(p))
       resolve("#{pack.name} #{pack.version} #{if pack.name in devPackageNames then '(dev)' else ''}" for pack in nonCorePackages)
 
-  getLatestAtomData: ->
+  getLatestAtomiumData: ->
     githubHeaders = new Headers({
       accept: 'application/vnd.github.v3+json',
       contentType: "application/json"
     })
-    fetch 'https://atom.io/api/updates', {headers: githubHeaders}
+    fetch 'https://atomium.app/api/updates', {headers: githubHeaders}
       .then (r) -> if r.ok then r.json() else Promise.reject r.statusCode
 
-  checkAtomUpToDate: ->
-    @getLatestAtomData().then (latestAtomData) ->
-      installedVersion = atom.getVersion()?.replace(/-.*$/, '')
-      latestVersion = latestAtomData.name
+  checkAtomiumUpToDate: ->
+    @getLatestAtomiumData().then (latestAtomiumData) ->
+      installedVersion = atomium.getVersion()?.replace(/-.*$/, '')
+      latestVersion = latestAtomiumData.name
       upToDate = installedVersion? and semver.gte(installedVersion, latestVersion)
       {upToDate, latestVersion, installedVersion}
 
   getPackageVersion: (packageName) ->
-    pack = atom.packages.getLoadedPackage(packageName)
+    pack = atomium.packages.getLoadedPackage(packageName)
     pack?.metadata.version
 
-  getPackageVersionShippedWithAtom: (packageName) ->
-    require(path.join(atom.getLoadSettings().resourcePath, 'package.json')).packageDependencies[packageName]
+  getPackageVersionShippedWithAtomium: (packageName) ->
+    require(path.join(atomium.getLoadSettings().resourcePath, 'package.json')).packageDependencies[packageName]
 
   getLatestPackageData: (packageName) ->
     githubHeaders = new Headers({
       accept: 'application/vnd.github.v3+json',
       contentType: "application/json"
     })
-    fetch "https://atom.io/api/packages/#{packageName}", {headers: githubHeaders}
+    fetch "https://atomium.app/api/packages/#{packageName}", {headers: githubHeaders}
       .then (r) -> if r.ok then r.json() else Promise.reject r.statusCode
 
   checkPackageUpToDate: (packageName) ->
@@ -138,13 +138,13 @@ module.exports =
       installedVersion = @getPackageVersion(packageName)
       upToDate = installedVersion? and semver.gte(installedVersion, latestPackageData.releases.latest)
       latestVersion = latestPackageData.releases.latest
-      versionShippedWithAtom = @getPackageVersionShippedWithAtom(packageName)
+      versionShippedWithAtomium = @getPackageVersionShippedWithAtomium(packageName)
 
-      if isCore = versionShippedWithAtom?
+      if isCore = versionShippedWithAtomium?
         # A core package is out of date if the version which is being used
         # is lower than the version which normally ships with the version
-        # of Atom which is running. This will happen when there's a locally
-        # installed version of the package with a lower version than Atom's.
-        upToDate = installedVersion? and semver.gte(installedVersion, versionShippedWithAtom)
+        # of Atomium which is running. This will happen when there's a locally
+        # installed version of the package with a lower version than Atomium's.
+        upToDate = installedVersion? and semver.gte(installedVersion, versionShippedWithAtomium)
 
-      {isCore, upToDate, latestVersion, installedVersion, versionShippedWithAtom}
+      {isCore, upToDate, latestVersion, installedVersion, versionShippedWithAtomium}

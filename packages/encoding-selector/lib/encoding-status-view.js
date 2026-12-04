@@ -1,4 +1,4 @@
-const {Disposable} = require('atom')
+const {Disposable} = require('atomium')
 
 module.exports =
 class EncodingStatusView {
@@ -11,10 +11,10 @@ class EncodingStatusView {
     this.encodingLink.classList.add('inline-block')
     this.element.appendChild(this.encodingLink)
 
-    this.activeItemSubscription = atom.workspace.observeActiveTextEditor(this.subscribeToActiveTextEditor.bind(this))
+    this.activeItemSubscription = atomium.workspace.observeActiveTextEditor(this.subscribeToActiveTextEditor.bind(this))
     const clickHandler = (event) => {
       event.preventDefault()
-      atom.commands.dispatch(atom.workspace.getActiveTextEditor().element, 'encoding-selector:show')
+      atomium.commands.dispatch(atomium.workspace.getActiveTextEditor().element, 'encoding-selector:show')
     }
     this.element.addEventListener('click', clickHandler)
     this.clickSubscription = new Disposable(() => this.element.removeEventListener('click', clickHandler))
@@ -51,7 +51,7 @@ class EncodingStatusView {
       this.encodingSubscription.dispose()
     }
 
-    const editor = atom.workspace.getActiveTextEditor()
+    const editor = atomium.workspace.getActiveTextEditor()
     if (editor) {
       this.encodingSubscription = editor.onDidChangeEncoding(this.updateEncodingText.bind(this))
     }
@@ -59,8 +59,8 @@ class EncodingStatusView {
   }
 
   updateEncodingText () {
-    atom.views.updateDocument(() => {
-      const editor = atom.workspace.getActiveTextEditor()
+    atomium.views.updateDocument(() => {
+      const editor = atomium.workspace.getActiveTextEditor()
       if (editor && editor.getEncoding()) {
         const editorEncoding = editor.getEncoding().toLowerCase().replace(/[^0-9a-z]|:\d{4}$/g, '')
         const encodingLabel = this.encodings[editorEncoding] || {status: editorEncoding}
@@ -71,7 +71,7 @@ class EncodingStatusView {
         if (this.tooltip) {
           this.tooltip.dispose()
         }
-        this.tooltip = atom.tooltips.add(this.encodingLink, {title: `This file uses ${encodingLabel.list} encoding`})
+        this.tooltip = atomium.tooltips.add(this.encodingLink, {title: `This file uses ${encodingLabel.list} encoding`})
       } else {
         this.element.style.display = 'none'
       }

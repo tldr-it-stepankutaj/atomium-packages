@@ -230,7 +230,7 @@ export default class Repository {
     if (this.isDestroyed()) {
       return;
     }
-    await this.setConfig('atomGithub.historySha', historySha);
+    await this.setConfig('atomiumGithub.historySha', historySha);
   }
 
   async getCommitter(options = {}) {
@@ -251,7 +251,7 @@ export default class Repository {
     const remotes = await this.getRemotes();
 
     const gitHubRemotes = remotes.filter(remote => remote.isGithubRepo());
-    const selectedRemoteName = await this.getConfig('atomGithub.currentRemote');
+    const selectedRemoteName = await this.getConfig('atomiumGithub.currentRemote');
     currentRemote = gitHubRemotes.withName(selectedRemoteName);
 
     if (!currentRemote.isPresent() && gitHubRemotes.size() === 1) {

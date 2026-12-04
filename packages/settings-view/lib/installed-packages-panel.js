@@ -1,7 +1,7 @@
 /** @babel */
 /** @jsx etch.dom */
 
-import {CompositeDisposable, TextEditor} from 'atom'
+import {CompositeDisposable, TextEditor} from 'atomium'
 import etch from 'etch'
 import fuzzaldrin from 'fuzzaldrin'
 
@@ -57,7 +57,7 @@ export default class InstalledPackagesPanel extends CollapsibleSectionPanel {
     )
 
     this.subscriptions.add(this.handleEvents())
-    this.subscriptions.add(atom.commands.add(this.element, {
+    this.subscriptions.add(atomium.commands.add(this.element, {
       'core:move-up': () => { this.scrollUp() },
       'core:move-down': () => { this.scrollDown() },
       'core:page-up': () => { this.pageUp() },
@@ -104,7 +104,7 @@ export default class InstalledPackagesPanel extends CollapsibleSectionPanel {
                 Deprecated Packages
                 <span ref='deprecatedCount' className='section-heading-count badge badge-flexible'>…</span>
               </h3>
-              <p>Atom does not load deprecated packages. These packages may have updates available.</p>
+              <p>Atomium does not load deprecated packages. These packages may have updates available.</p>
               <div ref='deprecatedPackages' className='container package-container'>
                 <div ref='deprecatedLoadingArea' className='alert alert-info loading-area icon icon-hourglass'>Loading packages…</div>
               </div>
@@ -158,7 +158,7 @@ export default class InstalledPackagesPanel extends CollapsibleSectionPanel {
   filterPackages (packages) {
     packages.dev = packages.dev.filter(({theme}) => !theme)
     packages.user = packages.user.filter(({theme}) => !theme)
-    packages.deprecated = packages.user.filter(({name, version}) => atom.packages.isDeprecatedPackage(name, version))
+    packages.deprecated = packages.user.filter(({name, version}) => atomium.packages.isDeprecatedPackage(name, version))
     packages.core = packages.core.filter(({theme}) => !theme)
     packages.git = (packages.git || []).filter(({theme}) => !theme)
 

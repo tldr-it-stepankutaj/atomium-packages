@@ -1,19 +1,20 @@
 {
   "name": "language-objective-c",
   "version": "1.0.0",
-  "description": "Objective-C language support in Atom",
+  "description": "Objective-C language support in Atomium",
   "engines": {
-    "atom": "*",
+    "atomium": "*",
     "node": "*"
   },
-  "homepage": "http://atom.github.io/language-objective-c",
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/language-objective-c#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/atom/language-objective-c.git"
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/language-objective-c"
   },
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/atom/language-objective-c/issues"
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
   },
   "devDependencies": {
     "coffeelint": "^1.10.1"

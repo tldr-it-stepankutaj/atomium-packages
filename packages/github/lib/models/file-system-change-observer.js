@@ -1,5 +1,5 @@
 import {Emitter} from 'event-kit';
-import {watchPath} from 'atom';
+import {watchPath} from 'atomium';
 
 import path from 'path';
 
@@ -80,7 +80,7 @@ export default class FileSystemChangeObserver {
     };
 
     this.currentFileWatcher = await watchPath(this.repository.getWorkingDirectoryPath(), {}, handleEvents);
-    this.logger.showStarted(this.repository.getWorkingDirectoryPath(), 'Atom watchPath');
+    this.logger.showStarted(this.repository.getWorkingDirectoryPath(), 'Atomium watchPath');
   }
 
   stopCurrentFileWatcher() {

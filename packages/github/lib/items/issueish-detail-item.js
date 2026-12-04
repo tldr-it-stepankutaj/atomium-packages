@@ -34,7 +34,7 @@ export default class IssueishDetailItem extends Component {
       Object.keys(IssueishDetailItem.tabs).map(k => IssueishDetailItem.tabs[k]),
     ),
 
-    // Atom environment
+    // Atomium environment
     workspace: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,
     keymaps: PropTypes.object.isRequired,
@@ -49,12 +49,12 @@ export default class IssueishDetailItem extends Component {
     initSelectedTab: IssueishDetailItem.tabs.OVERVIEW,
   }
 
-  static uriPattern = 'atom-github://issueish/{host}/{owner}/{repo}/{issueishNumber}?workdir={workingDirectory}'
+  static uriPattern = 'atomium-github://issueish/{host}/{owner}/{repo}/{issueishNumber}?workdir={workingDirectory}'
 
   static buildURI({host, owner, repo, number, workdir}) {
     const encodeOptionalParam = param => (param ? encodeURIComponent(param) : '');
 
-    return 'atom-github://issueish/' +
+    return 'atomium-github://issueish/' +
       encodeURIComponent(host) + '/' +
       encodeURIComponent(owner) + '/' +
       encodeURIComponent(repo) + '/' +

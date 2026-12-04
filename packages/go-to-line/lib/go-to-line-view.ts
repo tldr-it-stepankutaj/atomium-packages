@@ -1,9 +1,13 @@
 // @ts-nocheck
-'use babel';
-
-import { Point, TextEditor } from 'atom';
+import { Point, TextEditor } from 'atomium';
 
 class GoToLineView {
+  miniEditor: TextEditor;
+  message: HTMLDivElement;
+  element: HTMLDivElement;
+  panel: ReturnType<typeof atomium.workspace.addModalPanel>;
+  previouslyFocusedElement: Element | null = null;
+
   constructor() {
     this.miniEditor = new TextEditor({ mini: true });
     this.miniEditor.element.addEventListener('blur', this.close.bind(this));
@@ -16,21 +20,21 @@ class GoToLineView {
     this.element.appendChild(this.miniEditor.element);
     this.element.appendChild(this.message);
 
-    this.panel = atom.workspace.addModalPanel({
+    this.panel = atomium.workspace.addModalPanel({
       item: this,
-      visible: false
+      visible: false,
     });
-    atom.commands.add('atom-text-editor', 'go-to-line:toggle', () => {
+    atomium.commands.add('atomium-text-editor', 'go-to-line:toggle', () => {
       this.toggle();
       return false;
     });
-    atom.commands.add(this.miniEditor.element, 'core:confirm', () => {
+    atomium.commands.add(this.miniEditor.element, 'core:confirm', () => {
       this.navigate();
     });
-    atom.commands.add(this.miniEditor.element, 'core:cancel', () => {
+    atomium.commands.add(this.miniEditor.element, 'core:cancel', () => {
       this.close();
     });
-    this.miniEditor.onWillInsertText(arg => {
+    this.miniEditor.onWillInsertText((arg) => {
       if (arg.text.match(/[^0-9:]/)) {
         arg.cancel();
       }
@@ -41,7 +45,8 @@ class GoToLineView {
   }
 
   toggle() {
-    this.panel.isVisible() ? this.close() : this.open();
+    if (this.panel.isVisible()) this.close();
+    else this.open();
   }
 
   close() {
@@ -53,9 +58,9 @@ class GoToLineView {
     }
   }
 
-  navigate(options = {}) {
+  navigate(options: { keepOpen?: boolean } = {}) {
     const lineNumber = this.miniEditor.getText();
-    const editor = atom.workspace.getActiveTextEditor();
+    const editor = atomium.workspace.getActiveTextEditor();
     if (!options.keepOpen) {
       this.close();
     }
@@ -63,11 +68,9 @@ class GoToLineView {
 
     const currentRow = editor.getCursorBufferPosition().row;
     const rowLineNumber = lineNumber.split(/:+/)[0] || '';
-    const row =
-      rowLineNumber.length > 0 ? parseInt(rowLineNumber) - 1 : currentRow;
+    const row = rowLineNumber.length > 0 ? parseInt(rowLineNumber) - 1 : currentRow;
     const columnLineNumber = lineNumber.split(/:+/)[1] || '';
-    const column =
-      columnLineNumber.length > 0 ? parseInt(columnLineNumber) - 1 : -1;
+    const column = columnLineNumber.length > 0 ? parseInt(columnLineNumber) - 1 : -1;
 
     const position = new Point(row, column);
     editor.setCursorBufferPosition(position);
@@ -76,7 +79,7 @@ class GoToLineView {
       editor.moveToFirstCharacterOfLine();
     }
     editor.scrollToBufferPosition(position, {
-      center: true
+      center: true,
     });
   }
 
@@ -86,17 +89,14 @@ class GoToLineView {
   }
 
   restoreFocus() {
-    if (
-      this.previouslyFocusedElement &&
-      this.previouslyFocusedElement.parentElement
-    ) {
-      return this.previouslyFocusedElement.focus();
+    if (this.previouslyFocusedElement && this.previouslyFocusedElement.parentElement) {
+      return (this.previouslyFocusedElement as HTMLElement).focus();
     }
-    atom.views.getView(atom.workspace).focus();
+    atomium.views.getView(atomium.workspace).focus();
   }
 
   open() {
-    if (this.panel.isVisible() || !atom.workspace.getActiveTextEditor()) return;
+    if (this.panel.isVisible() || !atomium.workspace.getActiveTextEditor()) return;
     this.storeFocusedElement();
     this.panel.show();
     this.message.textContent =
@@ -108,5 +108,5 @@ class GoToLineView {
 export default {
   activate() {
     return new GoToLineView();
-  }
+  },
 };

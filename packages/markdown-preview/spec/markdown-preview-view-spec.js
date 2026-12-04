@@ -8,7 +8,7 @@ const path = require('path')
 const fs = require('fs-plus')
 const temp = require('temp').track()
 const url = require('url')
-const { TextEditor } = require('atom')
+const { TextEditor } = require('atomium')
 const MarkdownPreviewView = require('../lib/markdown-preview-view')
 const TextMateLanguageMode = new TextEditor().getBuffer().getLanguageMode()
   .constructor
@@ -22,19 +22,19 @@ describe('MarkdownPreviewView', function () {
 
     jasmine.unspy(TextMateLanguageMode.prototype, 'tokenizeInBackground')
 
-    spyOn(atom.packages, 'hasActivatedInitialPackages').andReturn(true)
+    spyOn(atomium.packages, 'hasActivatedInitialPackages').andReturn(true)
 
-    const filePath = atom.project
+    const filePath = atomium.project
       .getDirectories()[0]
       .resolve('subdir/file.markdown')
     preview = new MarkdownPreviewView({ filePath })
     jasmine.attachToDOM(preview.element)
 
-    waitsForPromise(() => atom.packages.activatePackage('language-ruby'))
+    waitsForPromise(() => atomium.packages.activatePackage('language-ruby'))
 
-    waitsForPromise(() => atom.packages.activatePackage('language-javascript'))
+    waitsForPromise(() => atomium.packages.activatePackage('language-javascript'))
 
-    waitsForPromise(() => atom.packages.activatePackage('markdown-preview'))
+    waitsForPromise(() => atomium.packages.activatePackage('markdown-preview'))
   })
 
   afterEach(() => preview.destroy())
@@ -79,7 +79,7 @@ describe('MarkdownPreviewView', function () {
     })
 
     it('recreates the preview when serialized/deserialized', function () {
-      newPreview = atom.deserializers.deserialize(preview.serialize())
+      newPreview = atomium.deserializers.deserialize(preview.serialize())
       jasmine.attachToDOM(newPreview.element)
       expect(newPreview.getPath()).toBe(preview.getPath())
     })
@@ -93,40 +93,40 @@ describe('MarkdownPreviewView', function () {
       const serialized = preview.serialize()
       fs.removeSync(filePath)
 
-      newPreview = atom.deserializers.deserialize(serialized)
+      newPreview = atomium.deserializers.deserialize(serialized)
       expect(newPreview).toBeUndefined()
     })
 
     it('serializes the editor id when opened for an editor', function () {
       preview.destroy()
 
-      waitsForPromise(() => atom.workspace.open('new.markdown'))
+      waitsForPromise(() => atomium.workspace.open('new.markdown'))
 
       runs(function () {
         preview = new MarkdownPreviewView({
-          editorId: atom.workspace.getActiveTextEditor().id
+          editorId: atomium.workspace.getActiveTextEditor().id
         })
 
         jasmine.attachToDOM(preview.element)
         expect(preview.getPath()).toBe(
-          atom.workspace.getActiveTextEditor().getPath()
+          atomium.workspace.getActiveTextEditor().getPath()
         )
 
-        newPreview = atom.deserializers.deserialize(preview.serialize())
+        newPreview = atomium.deserializers.deserialize(preview.serialize())
         jasmine.attachToDOM(newPreview.element)
         expect(newPreview.getPath()).toBe(preview.getPath())
       })
     })
   })
 
-  describe('code block conversion to atom-text-editor tags', function () {
+  describe('code block conversion to atomium-text-editor tags', function () {
     beforeEach(function () {
       waitsForPromise(() => preview.renderMarkdown())
     })
 
     it('removes line decorations on rendered code blocks', function () {
       const editor = preview.element.querySelector(
-        "atom-text-editor[data-grammar='text plain null-grammar']"
+        "atomium-text-editor[data-grammar='text plain null-grammar']"
       )
       const decorations = editor
         .getModel()
@@ -136,16 +136,16 @@ describe('MarkdownPreviewView', function () {
 
     it('sets the editors as read-only', function () {
       preview.element
-        .querySelectorAll('atom-text-editor')
+        .querySelectorAll('atomium-text-editor')
         .forEach(editorElement =>
           expect(editorElement.getAttribute('tabindex')).toBeNull()
         )
     })
 
     describe("when the code block's fence name has a matching grammar", function () {
-      it('assigns the grammar on the atom-text-editor', function () {
+      it('assigns the grammar on the atomium-text-editor', function () {
         const rubyEditor = preview.element.querySelector(
-          "atom-text-editor[data-grammar='source ruby']"
+          "atomium-text-editor[data-grammar='source ruby']"
         )
         expect(rubyEditor.getModel().getText()).toBe(`\
 def func
@@ -155,7 +155,7 @@ end\
 
         // nested in a list item
         const jsEditor = preview.element.querySelector(
-          "atom-text-editor[data-grammar='source js']"
+          "atomium-text-editor[data-grammar='source js']"
         )
         expect(jsEditor.getModel().getText()).toBe(`\
 if a === 3 {
@@ -168,7 +168,7 @@ b = 5
     describe("when the code block's fence name doesn't have a matching grammar", function () {
       it('does not assign a specific grammar', function () {
         const plainEditor = preview.element.querySelector(
-          "atom-text-editor[data-grammar='text plain null-grammar']"
+          "atomium-text-editor[data-grammar='text plain null-grammar']"
         )
         expect(plainEditor.getModel().getText()).toBe(`\
 function f(x) {
@@ -182,16 +182,16 @@ function f(x) {
       it('updates the editor grammar', function () {
         let renderSpy = null
 
-        if (typeof atom.grammars.onDidRemoveGrammar !== 'function') {
-          // TODO: Remove once atom.grammars.onDidRemoveGrammar is released
-          waitsForPromise(() => atom.packages.activatePackage('language-gfm'))
+        if (typeof atomium.grammars.onDidRemoveGrammar !== 'function') {
+          // TODO: Remove once atomium.grammars.onDidRemoveGrammar is released
+          waitsForPromise(() => atomium.packages.activatePackage('language-gfm'))
         }
 
         runs(
           () => (renderSpy = spyOn(preview, 'renderMarkdown').andCallThrough())
         )
 
-        waitsForPromise(() => atom.packages.deactivatePackage('language-ruby'))
+        waitsForPromise(() => atomium.packages.deactivatePackage('language-ruby'))
 
         waitsFor(
           'renderMarkdown to be called after disabling a language',
@@ -200,12 +200,12 @@ function f(x) {
 
         runs(function () {
           const rubyEditor = preview.element.querySelector(
-            "atom-text-editor[data-grammar='source ruby']"
+            "atomium-text-editor[data-grammar='source ruby']"
           )
           expect(rubyEditor).toBeNull()
         })
 
-        waitsForPromise(() => atom.packages.activatePackage('language-ruby'))
+        waitsForPromise(() => atomium.packages.activatePackage('language-ruby'))
 
         waitsFor(
           'renderMarkdown to be called after enabling a language',
@@ -214,7 +214,7 @@ function f(x) {
 
         runs(function () {
           const rubyEditor = preview.element.querySelector(
-            "atom-text-editor[data-grammar='source ruby']"
+            "atomium-text-editor[data-grammar='source ruby']"
           )
           expect(rubyEditor.getModel().getText()).toBe(`\
 def func
@@ -235,7 +235,7 @@ end\
       it('resolves to a path relative to the file', function () {
         const image = preview.element.querySelector('img[alt=Image1]')
         expect(image.getAttribute('src')).toBe(
-          atom.project.getDirectories()[0].resolve('subdir/image1.png')
+          atomium.project.getDirectories()[0].resolve('subdir/image1.png')
         )
       })
     })
@@ -244,7 +244,7 @@ end\
       it('resolves to a path relative to the project root', function () {
         const image = preview.element.querySelector('img[alt=Image2]')
         expect(image.src).toMatch(
-          url.parse(atom.project.getDirectories()[0].resolve('tmp/image2.png'))
+          url.parse(atomium.project.getDirectories()[0].resolve('tmp/image2.png'))
         )
       })
     })
@@ -253,9 +253,9 @@ end\
       it("doesn't change the URL when allowUnsafeProtocols is true", function () {
         preview.destroy()
 
-        atom.config.set('markdown-preview.allowUnsafeProtocols', true)
+        atomium.config.set('markdown-preview.allowUnsafeProtocols', true)
 
-        const filePath = path.join(temp.mkdirSync('atom'), 'foo.md')
+        const filePath = path.join(temp.mkdirSync('atomium'), 'foo.md')
         fs.writeFileSync(filePath, `![absolute](${filePath})`)
         preview = new MarkdownPreviewView({ filePath })
         jasmine.attachToDOM(preview.element)
@@ -273,9 +273,9 @@ end\
     it('removes the URL when allowUnsafeProtocols is false', function () {
       preview.destroy()
 
-      atom.config.set('markdown-preview.allowUnsafeProtocols', false)
+      atomium.config.set('markdown-preview.allowUnsafeProtocols', false)
 
-      const filePath = path.join(temp.mkdirSync('atom'), 'foo.md')
+      const filePath = path.join(temp.mkdirSync('atomium'), 'foo.md')
       fs.writeFileSync(filePath, `![absolute](${filePath})`)
       preview = new MarkdownPreviewView({ filePath })
       jasmine.attachToDOM(preview.element)
@@ -300,7 +300,7 @@ end\
   describe('gfm newlines', function () {
     describe('when gfm newlines are not enabled', function () {
       it('creates a single paragraph with <br>', function () {
-        atom.config.set('markdown-preview.breakOnSingleNewline', false)
+        atomium.config.set('markdown-preview.breakOnSingleNewline', false)
 
         waitsForPromise(() => preview.renderMarkdown())
 
@@ -314,7 +314,7 @@ end\
 
     describe('when gfm newlines are enabled', function () {
       it('creates a single paragraph with no <br>', function () {
-        atom.config.set('markdown-preview.breakOnSingleNewline', true)
+        atomium.config.set('markdown-preview.breakOnSingleNewline', true)
 
         waitsForPromise(() => preview.renderMarkdown())
 
@@ -329,7 +329,7 @@ end\
 
   describe('yaml front matter', function () {
     it('creates a table with the YAML variables', function () {
-      atom.config.set('markdown-preview.breakOnSingleNewline', true)
+      atomium.config.set('markdown-preview.breakOnSingleNewline', true)
 
       waitsForPromise(() => preview.renderMarkdown())
 
@@ -354,7 +354,7 @@ end\
 
       const selection = window.getSelection()
       selection.removeAllRanges()
-      selection.selectAllChildren(document.querySelector('atom-text-editor'))
+      selection.selectAllChildren(document.querySelector('atomium-text-editor'))
 
       waitsFor(
         () => preview.element.classList.contains('has-selection') === true
@@ -371,13 +371,13 @@ end\
   describe('when core:save-as is triggered', function () {
     beforeEach(function () {
       preview.destroy()
-      const filePath = atom.project
+      const filePath = atomium.project
         .getDirectories()[0]
         .resolve('subdir/code-block.md')
       preview = new MarkdownPreviewView({ filePath })
       // Add to workspace for core:save-as command to be propagated up to the workspace
-      waitsForPromise(() => atom.workspace.open(preview))
-      runs(() => jasmine.attachToDOM(atom.views.getView(atom.workspace)))
+      waitsForPromise(() => atomium.workspace.open(preview))
+      runs(() => jasmine.attachToDOM(atomium.views.getView(atomium.workspace)))
     })
 
     it('saves the rendered HTML and opens it', function () {
@@ -399,10 +399,10 @@ end\
         }
       ]
 
-      const atomTextEditorStyles = [
-        'atom-text-editor .line { color: brown; }\natom-text-editor .number { color: cyan; }',
-        'atom-text-editor :host .something { color: black; }',
-        'atom-text-editor .hr { background: url(atom://markdown-preview/assets/hr.png); }'
+      const atomiumTextEditorStyles = [
+        'atomium-text-editor .line { color: brown; }\natomium-text-editor .number { color: cyan; }',
+        'atomium-text-editor :host .something { color: black; }',
+        'atomium-text-editor .hr { background: url(atomium://markdown-preview/assets/hr.png); }'
       ]
 
       waitsForPromise(() => preview.renderMarkdown())
@@ -412,7 +412,7 @@ end\
         spyOn(preview, 'getSaveDialogOptions').andReturn({
           defaultPath: outputPath
         })
-        spyOn(atom.applicationDelegate, 'showSaveDialog').andCallFake(function (
+        spyOn(atomium.applicationDelegate, 'showSaveDialog').andCallFake(function (
           options,
           callback
         ) {
@@ -426,15 +426,15 @@ end\
         spyOn(preview, 'getDocumentStyleSheets').andReturn(
           markdownPreviewStyles
         )
-        spyOn(preview, 'getTextEditorStyles').andReturn(atomTextEditorStyles)
+        spyOn(preview, 'getTextEditorStyles').andReturn(atomiumTextEditorStyles)
       })
 
       waitsForPromise(() =>
-        atom.commands.dispatch(preview.element, 'core:save-as')
+        atomium.commands.dispatch(preview.element, 'core:save-as')
       )
 
       waitsFor(() => {
-        const activeEditor = atom.workspace.getActiveTextEditor()
+        const activeEditor = atomium.workspace.getActiveTextEditor()
         return activeEditor && activeEditor.getPath() === outputPath
       })
 
@@ -467,18 +467,18 @@ end\
       const unrelatedStyle = '.something else { color: red; }'
 
       beforeEach(function () {
-        atom.styles.addStyleSheet(textEditorStyle, {
-          context: 'atom-text-editor'
+        atomium.styles.addStyleSheet(textEditorStyle, {
+          context: 'atomium-text-editor'
         })
 
-        atom.styles.addStyleSheet(unrelatedStyle, {
+        atomium.styles.addStyleSheet(unrelatedStyle, {
           context: 'unrelated-context'
         })
 
         return (extractedStyles = preview.getTextEditorStyles())
       })
 
-      it('returns an array containing atom-text-editor css style strings', function () {
+      it('returns an array containing atomium-text-editor css style strings', function () {
         expect(extractedStyles.indexOf(textEditorStyle)).toBeGreaterThan(-1)
       })
 
@@ -493,7 +493,7 @@ end\
       preview.destroy()
       preview.element.remove()
 
-      const filePath = atom.project
+      const filePath = atomium.project
         .getDirectories()[0]
         .resolve('subdir/code-block.md')
       preview = new MarkdownPreviewView({ filePath })
@@ -504,15 +504,15 @@ end\
 
     describe('when there is no text selected', function () {
       it('copies the rendered HTML of the entire Markdown document to the clipboard', function () {
-        expect(atom.clipboard.read()).toBe('initial clipboard content')
+        expect(atomium.clipboard.read()).toBe('initial clipboard content')
 
         waitsForPromise(() =>
-          atom.commands.dispatch(preview.element, 'core:copy')
+          atomium.commands.dispatch(preview.element, 'core:copy')
         )
 
         runs(() => {
           const element = document.createElement('div')
-          element.innerHTML = atom.clipboard.read()
+          element.innerHTML = atomium.clipboard.read()
           expect(element.querySelector('h1').innerText).toBe('Code Block')
           expect(
             element.querySelector(
@@ -538,12 +538,12 @@ end\
         const selection = window.getSelection()
         selection.removeAllRanges()
         const range = document.createRange()
-        range.setStart(document.querySelector('atom-text-editor'), 0)
+        range.setStart(document.querySelector('atomium-text-editor'), 0)
         range.setEnd(document.querySelector('p').firstChild, 3)
         selection.addRange(range)
 
-        atom.commands.dispatch(preview.element, 'core:copy')
-        const clipboardText = atom.clipboard.read()
+        atomium.commands.dispatch(preview.element, 'core:copy')
+        const clipboardText = atomium.clipboard.read()
 
         expect(clipboardText).toBe(`\
 if a === 3 {
@@ -558,7 +558,7 @@ enc\
 
   describe('when markdown-preview:select-all is triggered', function () {
     it('selects the entire Markdown preview', function () {
-      const filePath = atom.project
+      const filePath = atomium.project
         .getDirectories()[0]
         .resolve('subdir/code-block.md')
       const preview2 = new MarkdownPreviewView({ filePath })
@@ -567,7 +567,7 @@ enc\
       waitsForPromise(() => preview.renderMarkdown())
 
       runs(function () {
-        atom.commands.dispatch(preview.element, 'markdown-preview:select-all')
+        atomium.commands.dispatch(preview.element, 'markdown-preview:select-all')
         const { commonAncestorContainer } = window.getSelection().getRangeAt(0)
         expect(commonAncestorContainer).toEqual(preview.element)
       })
@@ -575,7 +575,7 @@ enc\
       waitsForPromise(() => preview2.renderMarkdown())
 
       runs(() => {
-        atom.commands.dispatch(preview2.element, 'markdown-preview:select-all')
+        atomium.commands.dispatch(preview2.element, 'markdown-preview:select-all')
         const selection = window.getSelection()
         expect(selection.rangeCount).toBe(1)
         const { commonAncestorContainer } = selection.getRangeAt(0)
@@ -592,11 +592,11 @@ enc\
 
       runs(function () {
         const originalZoomLevel = getComputedStyle(preview.element).zoom
-        atom.commands.dispatch(preview.element, 'markdown-preview:zoom-in')
+        atomium.commands.dispatch(preview.element, 'markdown-preview:zoom-in')
         expect(getComputedStyle(preview.element).zoom).toBeGreaterThan(
           originalZoomLevel
         )
-        atom.commands.dispatch(preview.element, 'markdown-preview:zoom-out')
+        atomium.commands.dispatch(preview.element, 'markdown-preview:zoom-out')
         expect(getComputedStyle(preview.element).zoom).toBe(originalZoomLevel)
       })
     })

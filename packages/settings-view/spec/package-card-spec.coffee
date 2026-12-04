@@ -76,7 +76,7 @@ describe "PackageCard", ->
     jasmine.attachToDOM(card.element)
 
     expect(card.refs.loginLink.textContent).toBe(authorName)
-    expect(card.refs.loginLink.href).toBe("https://atom.io/users/#{authorName}")
+    expect(card.refs.loginLink.href).toBe("https://atomium.app/users/#{authorName}")
 
   describe "when the package is not installed", ->
     it "shows the settings, uninstall, and disable buttons", ->
@@ -104,14 +104,14 @@ describe "PackageCard", ->
       card.refs.installButton.click()
       expect(packageManager.install).toHaveBeenCalled()
 
-    it "can be installed if currently not installed and package latest release engine match atom version", ->
+    it "can be installed if currently not installed and package latest release engine match atomium version", ->
       spyOn(packageManager, 'install')
       spyOn(packageManager, 'loadCompatiblePackageVersion').andCallFake (packageName, callback) ->
         pack =
           name: packageName
           version: '0.1.0'
           engines:
-            atom: '>0.50.0'
+            atomium: '>0.50.0'
 
         callback(null, pack)
 
@@ -121,7 +121,7 @@ describe "PackageCard", ->
         name: 'test-package'
         version: '0.1.0'
         engines:
-          atom: '>0.50.0'
+          atomium: '>0.50.0'
       }, new SettingsView(), packageManager
 
       # In that case there's no need to make a request to get all the versions
@@ -135,17 +135,17 @@ describe "PackageCard", ->
         name: 'test-package'
         version: '0.1.0'
         engines:
-          atom: '>0.50.0'
+          atomium: '>0.50.0'
       })
 
-    it "can be installed with a previous version whose engine match the current atom version", ->
+    it "can be installed with a previous version whose engine match the current atomium version", ->
       spyOn(packageManager, 'install')
       spyOn(packageManager, 'loadCompatiblePackageVersion').andCallFake (packageName, callback) ->
         pack =
           name: packageName
           version: '0.0.1'
           engines:
-            atom: '>0.50.0'
+            atomium: '>0.50.0'
 
         callback(null, pack)
 
@@ -155,7 +155,7 @@ describe "PackageCard", ->
         name: 'test-package'
         version: '0.1.0'
         engines:
-          atom: '>99.0.0'
+          atomium: '>99.0.0'
       }, new SettingsView(), packageManager
 
       expect(card.refs.installButton.style.display).not.toBe('none')
@@ -169,10 +169,10 @@ describe "PackageCard", ->
         name: 'test-package'
         version: '0.0.1'
         engines:
-          atom: '>0.50.0'
+          atomium: '>0.50.0'
       })
 
-    it "can't be installed if there is no version compatible with the current atom version", ->
+    it "can't be installed if there is no version compatible with the current atomium version", ->
       spyOn(packageManager, 'loadCompatiblePackageVersion').andCallFake (packageName, callback) ->
         pack =
           name: packageName
@@ -184,7 +184,7 @@ describe "PackageCard", ->
       pack =
         name: 'test-package'
         engines:
-          atom: '>=99.0.0'
+          atomium: '>=99.0.0'
       card = new PackageCard(pack , new SettingsView(), packageManager)
       jasmine.attachToDOM(card.element)
 
@@ -195,21 +195,21 @@ describe "PackageCard", ->
 
   describe "when the package is installed", ->
     beforeEach ->
-      atom.packages.loadPackage(path.join(__dirname, 'fixtures', 'package-with-config'))
+      atomium.packages.loadPackage(path.join(__dirname, 'fixtures', 'package-with-config'))
       waitsFor ->
-        atom.packages.isPackageLoaded('package-with-config') is true
+        atomium.packages.isPackageLoaded('package-with-config') is true
 
     it "can be disabled if installed", ->
       setPackageStatusSpies {installed: true, disabled: false}
-      spyOn(atom.packages, 'disablePackage').andReturn(true)
+      spyOn(atomium.packages, 'disablePackage').andReturn(true)
 
       card = new PackageCard {name: 'test-package'}, new SettingsView(), packageManager
       expect(card.refs.enablementButton.querySelector('.disable-text').textContent).toBe('Disable')
       card.refs.enablementButton.click()
-      expect(atom.packages.disablePackage).toHaveBeenCalled()
+      expect(atomium.packages.disablePackage).toHaveBeenCalled()
 
     it "can be updated", ->
-      pack = atom.packages.getLoadedPackage('package-with-config')
+      pack = atomium.packages.getLoadedPackage('package-with-config')
       pack.latestVersion = '1.1.0'
       packageUpdated = false
 
@@ -218,9 +218,9 @@ describe "PackageCard", ->
         callback(0, '', '')
         onWillThrowError: ->
 
-      originalLoadPackage = atom.packages.loadPackage
-      spyOn(atom.packages, 'loadPackage').andCallFake ->
-        originalLoadPackage.call(atom.packages, path.join(__dirname, 'fixtures', 'package-with-config'))
+      originalLoadPackage = atomium.packages.loadPackage
+      spyOn(atomium.packages, 'loadPackage').andCallFake ->
+        originalLoadPackage.call(atomium.packages, path.join(__dirname, 'fixtures', 'package-with-config'))
 
       card = new PackageCard(pack, new SettingsView(), packageManager)
       jasmine.attachToDOM(card.element)
@@ -235,7 +235,7 @@ describe "PackageCard", ->
         expect(card.refs.updateButton).not.toBeVisible()
 
     it 'keeps the update button visible if the update failed', ->
-      pack = atom.packages.getLoadedPackage('package-with-config')
+      pack = atomium.packages.getLoadedPackage('package-with-config')
       pack.latestVersion = '1.1.0'
       updateFailed = false
 
@@ -244,9 +244,9 @@ describe "PackageCard", ->
         callback(1, '', '')
         onWillThrowError: ->
 
-      originalLoadPackage = atom.packages.loadPackage
-      spyOn(atom.packages, 'loadPackage').andCallFake ->
-        originalLoadPackage.call(atom.packages, path.join(__dirname, 'fixtures', 'package-with-config'))
+      originalLoadPackage = atomium.packages.loadPackage
+      spyOn(atomium.packages, 'loadPackage').andCallFake ->
+        originalLoadPackage.call(atomium.packages, path.join(__dirname, 'fixtures', 'package-with-config'))
 
       card = new PackageCard(pack, new SettingsView(), packageManager)
       jasmine.attachToDOM(card.element)
@@ -265,11 +265,11 @@ describe "PackageCard", ->
       # updates can still be triggered through the Updates panel's Update All button
       # https://github.com/atom/settings-view/issues/879
 
-      pack = atom.packages.getLoadedPackage('package-with-config')
+      pack = atomium.packages.getLoadedPackage('package-with-config')
 
-      originalLoadPackage = atom.packages.loadPackage
-      spyOn(atom.packages, 'loadPackage').andCallFake ->
-        originalLoadPackage.call(atom.packages, path.join(__dirname, 'fixtures', 'package-with-config'))
+      originalLoadPackage = atomium.packages.loadPackage
+      spyOn(atomium.packages, 'loadPackage').andCallFake ->
+        originalLoadPackage.call(atomium.packages, path.join(__dirname, 'fixtures', 'package-with-config'))
 
       card = new PackageCard(pack, new SettingsView(), packageManager)
       jasmine.attachToDOM(card.element)
@@ -281,7 +281,7 @@ describe "PackageCard", ->
         expect(card.refs.updateButton).not.toBeVisible()
 
     it "will stay disabled after an update", ->
-      pack = atom.packages.getLoadedPackage('package-with-config')
+      pack = atomium.packages.getLoadedPackage('package-with-config')
       pack.latestVersion = '1.1.0'
       packageUpdated = false
 
@@ -290,20 +290,20 @@ describe "PackageCard", ->
         callback(0, '', '')
         onWillThrowError: ->
 
-      originalLoadPackage = atom.packages.loadPackage
-      spyOn(atom.packages, 'loadPackage').andCallFake ->
-        originalLoadPackage.call(atom.packages, path.join(__dirname, 'fixtures', 'package-with-config'))
+      originalLoadPackage = atomium.packages.loadPackage
+      spyOn(atomium.packages, 'loadPackage').andCallFake ->
+        originalLoadPackage.call(atomium.packages, path.join(__dirname, 'fixtures', 'package-with-config'))
 
       pack.disable()
       card = new PackageCard(pack, new SettingsView(), packageManager)
-      expect(atom.packages.isPackageDisabled('package-with-config')).toBe true
+      expect(atomium.packages.isPackageDisabled('package-with-config')).toBe true
       card.update()
 
       waitsFor ->
         packageUpdated
 
       runs ->
-        expect(atom.packages.isPackageDisabled('package-with-config')).toBe true
+        expect(atomium.packages.isPackageDisabled('package-with-config')).toBe true
 
     it "is uninstalled when the uninstallButton is clicked", ->
       setPackageStatusSpies {installed: true, disabled: false}
@@ -317,7 +317,7 @@ describe "PackageCard", ->
       spyOn(packageManager, 'install').andCallThrough()
       spyOn(packageManager, 'uninstall').andCallThrough()
 
-      pack = atom.packages.getLoadedPackage('package-with-config')
+      pack = atomium.packages.getLoadedPackage('package-with-config')
       card = new PackageCard(pack, new SettingsView(), packageManager)
       jasmine.attachToDOM(card.element)
 
@@ -346,9 +346,9 @@ describe "PackageCard", ->
         expect(card.refs.installAlternativeButtonGroup).not.toBeVisible()
 
     it "shows the settings, uninstall, and enable buttons when disabled", ->
-      atom.config.set('package-with-config.setting', 'something')
-      pack = atom.packages.getLoadedPackage('package-with-config')
-      spyOn(atom.packages, 'isPackageDisabled').andReturn(true)
+      atomium.config.set('package-with-config.setting', 'something')
+      pack = atomium.packages.getLoadedPackage('package-with-config')
+      spyOn(atomium.packages, 'isPackageDisabled').andReturn(true)
       card = new PackageCard(pack, new SettingsView(), packageManager)
       jasmine.attachToDOM(card.element)
 
@@ -362,8 +362,8 @@ describe "PackageCard", ->
       expect(card.refs.enablementButton.textContent).toBe 'Enable'
 
     it "shows the settings, uninstall, and disable buttons", ->
-      atom.config.set('package-with-config.setting', 'something')
-      pack = atom.packages.getLoadedPackage('package-with-config')
+      atomium.config.set('package-with-config.setting', 'something')
+      pack = atomium.packages.getLoadedPackage('package-with-config')
       spyOn(PackageCard::, 'isDeprecated').andReturn(false)
       card = new PackageCard(pack, new SettingsView(), packageManager)
 
@@ -379,7 +379,7 @@ describe "PackageCard", ->
       expect(card.refs.enablementButton.textContent).toBe 'Disable'
 
     it "does not show the settings button when there are no settings", ->
-      pack = atom.packages.getLoadedPackage('package-with-config')
+      pack = atomium.packages.getLoadedPackage('package-with-config')
       spyOn(PackageCard::, 'isDeprecated').andReturn(false)
       spyOn(PackageCard::, 'hasSettings').andReturn(false)
       card = new PackageCard(pack, new SettingsView(), packageManager)
@@ -400,13 +400,13 @@ describe "PackageCard", ->
   ###
   describe "when the package has deprecations", ->
     beforeEach ->
-      atom.packages.loadPackage(path.join(__dirname, 'fixtures', 'package-with-config'))
+      atomium.packages.loadPackage(path.join(__dirname, 'fixtures', 'package-with-config'))
 
       waitsFor ->
-        atom.packages.isPackageLoaded('package-with-config') is true
+        atomium.packages.isPackageLoaded('package-with-config') is true
 
       runs ->
-        atom.config.set('package-with-config.setting', 'something')
+        atomium.config.set('package-with-config.setting', 'something')
 
     describe "when hasDeprecations is true and NO update is available", ->
       beforeEach ->
@@ -415,13 +415,13 @@ describe "PackageCard", ->
         spyOn(PackageCard::, 'getDeprecatedPackageMetadata').andReturn
           hasDeprecations: true
           version: '<=1.0.0'
-        pack = atom.packages.getLoadedPackage('package-with-config')
+        pack = atomium.packages.getLoadedPackage('package-with-config')
         pack.version = pack.metadata.version
         card = new PackageCard(pack, new SettingsView(), packageManager)
         jasmine.attachToDOM(card.element)
 
       it "shows the correct state", ->
-        spyOn(atom.packages, 'isPackageDisabled').andReturn false
+        spyOn(atomium.packages, 'isPackageDisabled').andReturn false
         card.updateInterfaceState()
         expect(card.refs.updateButtonGroup).not.toBeVisible()
         expect(card.refs.installButtonGroup).not.toBeVisible()
@@ -437,7 +437,7 @@ describe "PackageCard", ->
         expect(card.refs.enablementButton.disabled).toBe false
 
       it "displays a disabled enable button when the package is disabled", ->
-        spyOn(atom.packages, 'isPackageDisabled').andReturn true
+        spyOn(atomium.packages, 'isPackageDisabled').andReturn true
         card.updateInterfaceState()
         expect(card.refs.updateButtonGroup).not.toBeVisible()
         expect(card.refs.installButtonGroup).not.toBeVisible()
@@ -462,7 +462,7 @@ describe "PackageCard", ->
         spyOn(PackageCard::, 'getDeprecatedPackageMetadata').andReturn
           hasDeprecations: true
           version: '<=1.0.1'
-        pack = atom.packages.getLoadedPackage('package-with-config')
+        pack = atomium.packages.getLoadedPackage('package-with-config')
         pack.version = pack.metadata.version
         card = new PackageCard(pack, new SettingsView(), packageManager)
         jasmine.attachToDOM(card.element)
@@ -487,7 +487,7 @@ describe "PackageCard", ->
           expect(card.refs.enablementButton.textContent).toBe 'Disable'
 
         it "updates the package and shows a restart notification when the update button is clicked", ->
-          expect(atom.packages.getLoadedPackage('package-with-config')).toBeTruthy()
+          expect(atomium.packages.getLoadedPackage('package-with-config')).toBeTruthy()
 
           [updateCallback] = []
           packageManager.runCommand.andCallFake (args, callback) ->
@@ -495,9 +495,9 @@ describe "PackageCard", ->
             onWillThrowError: ->
           spyOn(packageManager, 'update').andCallThrough()
 
-          originalLoadPackage = atom.packages.loadPackage
-          spyOn(atom.packages, 'loadPackage').andCallFake ->
-            pack = originalLoadPackage.call(atom.packages, path.join(__dirname, 'fixtures', 'package-with-config'))
+          originalLoadPackage = atomium.packages.loadPackage
+          spyOn(atomium.packages, 'loadPackage').andCallFake ->
+            pack = originalLoadPackage.call(atomium.packages, path.join(__dirname, 'fixtures', 'package-with-config'))
             pack.metadata.version = '1.1.0' if pack?
             pack
 
@@ -505,7 +505,7 @@ describe "PackageCard", ->
           card.displayAvailableUpdate('1.1.0')
           expect(card.refs.updateButtonGroup).toBeVisible()
 
-          expect(atom.packages.getLoadedPackage('package-with-config')).toBeTruthy()
+          expect(atomium.packages.getLoadedPackage('package-with-config')).toBeTruthy()
           card.refs.updateButton.click()
 
           expect(card.refs.updateButton.disabled).toBe true
@@ -533,23 +533,23 @@ describe "PackageCard", ->
             expect(card.refs.installAlternativeButtonGroup).not.toBeVisible()
             expect(card.refs.versionValue.textContent).toBe '1.0.0' # Does not update until restart
 
-            notifications = atom.notifications.getNotifications()
+            notifications = atomium.notifications.getNotifications()
             expect(notifications.length).toBe 1
             notif = notifications[0]
             
             expect(notif.options.detail).toBe "1.0.0 -> 1.1.0"
             expect(notif.options.buttons.length).toBe(2)
 
-            spyOn(atom, 'restartApplication')
+            spyOn(atomium, 'restartApplication')
             notif.options.buttons[0].onDidClick()
-            expect(atom.restartApplication).toHaveBeenCalled()
+            expect(atomium.restartApplication).toHaveBeenCalled()
 
             spyOn(notif, 'dismiss')
             notif.options.buttons[1].onDidClick()
             expect(notif.dismiss).toHaveBeenCalled()
 
         it "shows the sha in the notification when a git url package is updated", ->
-          expect(atom.packages.getLoadedPackage('package-with-config')).toBeTruthy()
+          expect(atomium.packages.getLoadedPackage('package-with-config')).toBeTruthy()
 
           [updateCallback] = []
           packageManager.runCommand.andCallFake (args, callback) ->
@@ -563,7 +563,7 @@ describe "PackageCard", ->
           card.displayAvailableUpdate('1.1.0')
           expect(card.refs.updateButtonGroup).toBeVisible()
 
-          expect(atom.packages.getLoadedPackage('package-with-config')).toBeTruthy()
+          expect(atomium.packages.getLoadedPackage('package-with-config')).toBeTruthy()
           card.refs.updateButton.click()
 
           updateCallback(0, '', '')
@@ -571,20 +571,20 @@ describe "PackageCard", ->
           waits 0 # Wait for PackageCard.update promise to resolve
 
           runs ->
-            notifications = atom.notifications.getNotifications()
+            notifications = atomium.notifications.getNotifications()
             expect(notifications.length).toBe 1
             expect(notifications[0].options.detail).toBe "cf23df22 -> a296114f"
 
     describe "when hasAlternative is true and alternative is core", ->
       beforeEach ->
-        spyOn(atom.packages, 'isDeprecatedPackage').andReturn true
-        spyOn(atom.packages, 'isPackageLoaded').andReturn false
-        spyOn(atom.packages, 'isPackageDisabled').andReturn false
-        spyOn(atom.packages, 'getAvailablePackageNames').andReturn(['package-with-config'])
+        spyOn(atomium.packages, 'isDeprecatedPackage').andReturn true
+        spyOn(atomium.packages, 'isPackageLoaded').andReturn false
+        spyOn(atomium.packages, 'isPackageDisabled').andReturn false
+        spyOn(atomium.packages, 'getAvailablePackageNames').andReturn(['package-with-config'])
         spyOn(PackageCard::, 'getDeprecatedPackageMetadata').andReturn
           hasAlternative: true
           alternative: 'core'
-        pack = atom.packages.getLoadedPackage('package-with-config')
+        pack = atomium.packages.getLoadedPackage('package-with-config')
         card = new PackageCard(pack, new SettingsView(), packageManager)
         jasmine.attachToDOM(card.element)
 
@@ -606,7 +606,7 @@ describe "PackageCard", ->
         spyOn(PackageCard::, 'getDeprecatedPackageMetadata').andReturn
           hasAlternative: true
           alternative: 'not-installed-package'
-        pack = atom.packages.getLoadedPackage('package-with-config')
+        pack = atomium.packages.getLoadedPackage('package-with-config')
         card = new PackageCard(pack, new SettingsView(), packageManager)
         jasmine.attachToDOM(card.element)
 
@@ -635,7 +635,7 @@ describe "PackageCard", ->
 
         spyOn(packageManager, 'install').andCallThrough()
         spyOn(packageManager, 'uninstall').andCallThrough()
-        spyOn(atom.packages, 'activatePackage')
+        spyOn(atomium.packages, 'activatePackage')
 
         card.refs.installAlternativeButton.click()
 
@@ -667,16 +667,16 @@ describe "PackageCard", ->
 
     describe "when hasAlternative is true and alternative is an installed package", ->
       beforeEach ->
-        atom.packages.loadPackage(path.join(__dirname, 'fixtures', 'language-test'))
+        atomium.packages.loadPackage(path.join(__dirname, 'fixtures', 'language-test'))
         waitsFor ->
-          atom.packages.isPackageLoaded('language-test') is true
+          atomium.packages.isPackageLoaded('language-test') is true
 
         runs ->
           spyOn(PackageCard::, 'isDeprecated').andReturn true
           spyOn(PackageCard::, 'getDeprecatedPackageMetadata').andReturn
             hasAlternative: true
             alternative: 'language-test'
-          pack = atom.packages.getLoadedPackage('package-with-config')
+          pack = atomium.packages.getLoadedPackage('package-with-config')
           card = new PackageCard(pack, new SettingsView(), packageManager)
           jasmine.attachToDOM(card.element)
 

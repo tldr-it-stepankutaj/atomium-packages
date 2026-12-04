@@ -9,7 +9,7 @@ Toolkit.run(async tools => {
   const actorLogin = tools.context.actor;
   const teamResponse = await tools.github.graphql(`
     query {
-      organization(login: "atom") {
+      organization(login: "atomium") {
         team(slug: "github-package") {
           members(first: 100) {
             nodes {
@@ -27,7 +27,7 @@ Toolkit.run(async tools => {
   // Identify the active release board and its "In progress" column
   const projectQuery = await tools.github.graphql(`
     query {
-      repository(owner: "atom", name: "github") {
+      repository(owner: "atomium", name: "github") {
         projects(
           search: "Release"
           states: [OPEN]

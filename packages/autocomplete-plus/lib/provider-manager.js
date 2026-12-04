@@ -1,4 +1,4 @@
-const {CompositeDisposable, Disposable} = require('atom')
+const {CompositeDisposable, Disposable} = require('atomium')
 const {isFunction, isString} = require('./type-helpers')
 const {Selector} = require('selector-kit')
 const stableSort = require('stable')
@@ -32,8 +32,8 @@ class ProviderManager {
     this.globalBlacklist = new CompositeDisposable()
     this.subscriptions.add(this.globalBlacklist)
 
-    this.subscriptions.add(atom.config.observe('autocomplete-plus.enableBuiltinProvider', value => this.toggleDefaultProvider(value)))
-    this.subscriptions.add(atom.config.observe('autocomplete-plus.scopeBlacklist', value => this.setGlobalBlacklist(value)))
+    this.subscriptions.add(atomium.config.observe('autocomplete-plus.enableBuiltinProvider', value => this.toggleDefaultProvider(value)))
+    this.subscriptions.add(atomium.config.observe('autocomplete-plus.scopeBlacklist', value => this.setGlobalBlacklist(value)))
   }
 
   dispose () {

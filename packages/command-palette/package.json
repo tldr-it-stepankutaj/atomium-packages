@@ -4,16 +4,20 @@
   "main": "./lib/command-palette-package",
   "description": "Find and run available commands using `cmd-shift-p` (macOS) or `ctrl-shift-p` (Linux/Windows).",
   "activationCommands": {
-    "atom-workspace": [
+    "atomium-workspace": [
       "command-palette:toggle"
     ]
   },
-  "repository": "https://github.com/atom/command-palette",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/command-palette"
+  },
   "license": "MIT",
   "engines": {
-    "atom": "*"
+    "atomium": "*"
   },
-  "atomTestRunner": "atom-mocha-test-runner",
+  "atomiumTestRunner": "atom-mocha-test-runner",
   "dependencies": {
     "atom-select-list": "^0.7.1",
     "fuzzaldrin": "^2.1.0",

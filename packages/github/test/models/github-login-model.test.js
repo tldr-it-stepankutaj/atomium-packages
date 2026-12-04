@@ -33,7 +33,7 @@ describe('GithubLoginModel', function() {
           assert.equal(await loginModel.getToken('test-account'), UNAUTHENTICATED);
         } else {
           // eslint-disable-next-line no-console
-          console.warn(`Skipping tests for ${Strategy.name} as they are not supported on this platform (or maybe your Atom is unsigned?)`);
+          console.warn(`Skipping tests for ${Strategy.name} as they are not supported on this platform (or maybe your Atomium is unsigned?)`);
         }
       });
     });

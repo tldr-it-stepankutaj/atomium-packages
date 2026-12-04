@@ -1,7 +1,7 @@
 # Wrap Guide package
-[![macOS Build Status](https://travis-ci.org/atom/wrap-guide.svg?branch=master)](https://travis-ci.org/atom/wrap-guide)
-[![Windows Build Status](https://ci.appveyor.com/api/projects/status/5qk1io3uar5j8hol/branch/master?svg=true)](https://ci.appveyor.com/project/Atom/wrap-guide/branch/master)
-[![Dependency Status](https://david-dm.org/atom/wrap-guide.svg)](https://david-dm.org/atom/wrap-guide)
+[![macOS Build Status](https://travis-ci.org/atomium/wrap-guide.svg?branch=master)](https://travis-ci.org/atomium/wrap-guide)
+[![Windows Build Status](https://ci.appveyor.com/api/projects/status/5qk1io3uar5j8hol/branch/master?svg=true)](https://ci.appveyor.com/project/Atomium/wrap-guide/branch/master)
+[![Dependency Status](https://david-dm.org/atomium/wrap-guide.svg)](https://david-dm.org/atomium/wrap-guide)
 
 The `wrap-guide` package places a vertical line in each editor at a certain column to guide your formatting, so lines do not exceed a certain width.
 
@@ -22,7 +22,7 @@ You can customize where the column is placed for different file types by opening
 It is possible to configure the color and/or width of the line by adding the following CSS/LESS to your `styles.less`:
 
 ```css
-atom-text-editor .wrap-guide {
+atomium-text-editor .wrap-guide {
   width: 10px;
   background-color: red;
 }

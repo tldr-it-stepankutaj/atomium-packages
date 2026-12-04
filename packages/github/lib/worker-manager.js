@@ -71,7 +71,7 @@ export default class WorkerManager {
   }
 
   onSick(sickWorker) {
-    if (!atom.inSpecMode()) {
+    if (!atomium.inSpecMode()) {
       // eslint-disable-next-line no-console
       console.warn(`Sick worker detected.
         operationCountLimit: ${sickWorker.getOperationCountLimit()},
@@ -267,7 +267,7 @@ export class RendererProcess {
     this.onStdinError = onStdinError;
     this.onExecStarted = onExecStarted;
 
-    this.win = new BrowserWindow({show: !!process.env.ATOM_GITHUB_SHOW_RENDERER_WINDOW,
+    this.win = new BrowserWindow({show: !!process.env.ATOMIUM_GITHUB_SHOW_RENDERER_WINDOW,
       webPreferences: {nodeIntegration: true, contextIsolation: false, sandbox: false}});
     this.webContents = this.win.webContents;
     // this.webContents.openDevTools();

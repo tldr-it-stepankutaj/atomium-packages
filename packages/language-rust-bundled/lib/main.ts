@@ -1,7 +1,6 @@
-// @ts-nocheck
 exports.activate = function() {
   for (const nodeType of ['macro_invocation', 'macro_rule']) {
-    atom.grammars.addInjectionPoint('source.rust', {
+    atomium.grammars.addInjectionPoint('source.rust', {
       type: nodeType,
       language() {
         return 'rust';

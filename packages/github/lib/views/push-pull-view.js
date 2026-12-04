@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import cx from 'classnames';
 
 import {RemotePropType, BranchPropType} from '../prop-types';
-import Tooltip from '../atom/tooltip';
+import Tooltip from '../atomium/tooltip';
 import RefHolder from '../models/ref-holder';
 
 function getIconClass(icon, animation) {
@@ -217,8 +217,8 @@ export default class PushPullView extends React.Component {
               manager={this.props.tooltipManager}
               target={this.refTileNode}
               title={`<div style="text-align: left; line-height: 1.2em;">${tileState.tooltip}</div>`}
-              showDelay={atom.tooltips.hoverDefaults.delay.show}
-              hideDelay={atom.tooltips.hoverDefaults.delay.hide}
+              showDelay={atomium.tooltips.hoverDefaults.delay.show}
+              hideDelay={atomium.tooltips.hoverDefaults.delay.hide}
             />
           </Fragment>
         )}

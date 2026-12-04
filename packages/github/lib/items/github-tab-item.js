@@ -26,7 +26,7 @@ export default class GitHubTabItem extends React.Component {
     documentActiveElement: /* istanbul ignore next */ () => document.activeElement,
   }
 
-  static uriPattern = 'atom-github://dock-item/github';
+  static uriPattern = 'atomium-github://dock-item/github';
 
   static buildURI() {
     return this.uriPattern;

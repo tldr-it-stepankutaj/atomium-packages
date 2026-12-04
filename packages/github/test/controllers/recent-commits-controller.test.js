@@ -8,28 +8,28 @@ import {cloneRepository, buildRepository, registerGitHubOpener} from '../helpers
 import * as reporterProxy from '../../lib/reporter-proxy';
 
 describe('RecentCommitsController', function() {
-  let atomEnv, workdirPath, app;
+  let atomiumEnv, workdirPath, app;
 
   beforeEach(async function() {
     workdirPath = await cloneRepository('three-files');
     const repository = await buildRepository(workdirPath);
 
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
 
     app = (
       <RecentCommitsController
         commits={[]}
         isLoading={false}
         undoLastCommit={() => { }}
-        workspace={atomEnv.workspace}
-        commands={atomEnv.commands}
+        workspace={atomiumEnv.workspace}
+        commands={atomiumEnv.commands}
         repository={repository}
       />
     );
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   it('passes recent commits to the RecentCommitsView', function() {
@@ -48,12 +48,12 @@ describe('RecentCommitsController', function() {
   it('passes the clipboard to the RecentCommitsView', function() {
     app = React.cloneElement(app);
     const wrapper = shallow(app);
-    assert.deepEqual(wrapper.find('RecentCommitsView').prop('clipboard'), atom.clipboard);
+    assert.deepEqual(wrapper.find('RecentCommitsView').prop('clipboard'), atomium.clipboard);
   });
 
   describe('openCommit({sha, preserveFocus})', function() {
     it('opens a commit detail item', async function() {
-      sinon.stub(atomEnv.workspace, 'open').resolves();
+      sinon.stub(atomiumEnv.workspace, 'open').resolves();
 
       const sha = 'asdf1234';
       const commits = [commitBuilder().sha(sha).build()];
@@ -62,15 +62,15 @@ describe('RecentCommitsController', function() {
       const wrapper = shallow(app);
       await wrapper.find('RecentCommitsView').prop('openCommit')({sha: 'asdf1234', preserveFocus: false});
 
-      assert.isTrue(atomEnv.workspace.open.calledWith(
-        `atom-github://commit-detail?workdir=${encodeURIComponent(workdirPath)}` +
+      assert.isTrue(atomiumEnv.workspace.open.calledWith(
+        `atomium-github://commit-detail?workdir=${encodeURIComponent(workdirPath)}` +
         `&sha=${encodeURIComponent(sha)}`,
       ));
     });
 
     it('preserves keyboard focus within the RecentCommitsView when requested', async function() {
       const preventFocus = sinon.spy();
-      sinon.stub(atomEnv.workspace, 'open').resolves({preventFocus});
+      sinon.stub(atomiumEnv.workspace, 'open').resolves({preventFocus});
 
       const sha = 'asdf1234';
       const commits = [commitBuilder().sha(sha).build()];
@@ -85,7 +85,7 @@ describe('RecentCommitsController', function() {
     });
 
     it('records an event', async function() {
-      sinon.stub(atomEnv.workspace, 'open').resolves({preventFocus() {}});
+      sinon.stub(atomiumEnv.workspace, 'open').resolves({preventFocus() {}});
       sinon.stub(reporterProxy, 'addEvent');
 
       const sha = 'asdf1234';
@@ -215,24 +215,24 @@ describe('RecentCommitsController', function() {
 
   describe('workspace tracking', function() {
     beforeEach(function() {
-      registerGitHubOpener(atomEnv);
+      registerGitHubOpener(atomiumEnv);
     });
 
     it('updates the selected sha when its CommitDetailItem is activated', async function() {
       const wrapper = shallow(app);
-      await atomEnv.workspace.open(CommitDetailItem.buildURI(workdirPath, 'abcdef'));
+      await atomiumEnv.workspace.open(CommitDetailItem.buildURI(workdirPath, 'abcdef'));
       assert.strictEqual(wrapper.find('RecentCommitsView').prop('selectedCommitSha'), 'abcdef');
     });
 
     it('silently disregards items with no getURI method', async function() {
       const wrapper = shallow(app);
-      await atomEnv.workspace.open({item: {}});
+      await atomiumEnv.workspace.open({item: {}});
       assert.strictEqual(wrapper.find('RecentCommitsView').prop('selectedCommitSha'), '');
     });
 
     it('silently disregards items that do not match the CommitDetailItem URI pattern', async function() {
       const wrapper = shallow(app);
-      await atomEnv.workspace.open(__filename);
+      await atomiumEnv.workspace.open(__filename);
       assert.strictEqual(wrapper.find('RecentCommitsView').prop('selectedCommitSha'), '');
     });
   });

@@ -2,13 +2,13 @@ describe "JSON grammar", ->
   grammar = null
 
   beforeEach ->
-    atom.config.set('core.useTreeSitterParsers', false)
+    atomium.config.set('core.useTreeSitterParsers', false)
 
     waitsForPromise ->
-      atom.packages.activatePackage('language-json')
+      atomium.packages.activatePackage('language-json')
 
     runs ->
-      grammar = atom.grammars.grammarForScopeName('source.json')
+      grammar = atomium.grammars.grammarForScopeName('source.json')
 
   it "parses the grammar", ->
     expect(grammar).toBeDefined()

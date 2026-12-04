@@ -78,10 +78,10 @@ describe 'UpdatesPanel', ->
       spyOn(cardB, 'update').andReturn(new Promise((resolve, reject) -> [resolveB, rejectB] = [resolve, reject]))
       spyOn(cardC, 'update').andReturn(new Promise((resolve, reject) -> [resolveC, rejectC] = [resolve, reject]))
 
-      atom.config.set("settings-view.packageUpdateConcurrency", -1)
+      atomium.config.set("settings-view.packageUpdateConcurrency", -1)
 
     it 'attempts to update all packages and prompts to restart if at least one package updates successfully', ->
-      expect(atom.notifications.getNotifications().length).toBe 0
+      expect(atomium.notifications.getNotifications().length).toBe 0
       expect(panel.refs.updateAllButton).toBeVisible()
 
       panel.updateAll()
@@ -91,15 +91,15 @@ describe 'UpdatesPanel', ->
 
       waits 0
       runs ->
-        expect(atom.notifications.getNotifications().length).toBe 0
+        expect(atomium.notifications.getNotifications().length).toBe 0
 
         resolveC()
 
       waitsFor ->
-        atom.notifications.getNotifications().length is 1
+        atomium.notifications.getNotifications().length is 1
 
       runs ->
-        notifications = atom.notifications.getNotifications()
+        notifications = atomium.notifications.getNotifications()
         expect(notifications.length).toBe 1
         notif = notifications[0]
 
@@ -107,9 +107,9 @@ describe 'UpdatesPanel', ->
 
         expect(notif.options.buttons.length).toBe(2)
 
-        spyOn(atom, 'restartApplication')
+        spyOn(atomium, 'restartApplication')
         notif.options.buttons[0].onDidClick()
-        expect(atom.restartApplication).toHaveBeenCalled()
+        expect(atomium.restartApplication).toHaveBeenCalled()
 
         spyOn(notif, 'dismiss')
         notif.options.buttons[1].onDidClick()
@@ -117,7 +117,7 @@ describe 'UpdatesPanel', ->
 
     it 'works with queue enabled', ->
       expect(panel.refs.updateAllButton).not.toBeDisabled()
-      atom.config.set("settings-view.packageUpdateConcurrency", 2)
+      atomium.config.set("settings-view.packageUpdateConcurrency", 2)
 
       panel.updateAll()
 

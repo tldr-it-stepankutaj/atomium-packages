@@ -5,19 +5,19 @@ import {makeTabbable, TabbableSelect} from '../../lib/views/tabbable';
 import TabGroup from '../../lib/tab-group';
 
 describe('makeTabbable', function() {
-  let atomEnv, tabGroup;
+  let atomiumEnv, tabGroup;
 
   const fakeEvent = {
     stopPropagation() {},
   };
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
     tabGroup = new TabGroup();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   it('accepts an HTML tag', function() {
@@ -25,7 +25,7 @@ describe('makeTabbable', function() {
     const wrapper = shallow(
       <TabbableDiv
         tabGroup={tabGroup}
-        commands={atomEnv.commands}
+        commands={atomiumEnv.commands}
         other="value"
       />,
     );
@@ -56,7 +56,7 @@ describe('makeTabbable', function() {
     const wrapper = shallow(
       <TabbableExample
         tabGroup={tabGroup}
-        commands={atomEnv.commands}
+        commands={atomiumEnv.commands}
         other="value"
       />,
     );
@@ -73,7 +73,7 @@ describe('makeTabbable', function() {
     sinon.stub(tabGroup, 'removeElement');
 
     const TabbableExample = makeTabbable(Example);
-    const wrapper = mount(<TabbableExample tabGroup={tabGroup} commands={atomEnv.commands} />);
+    const wrapper = mount(<TabbableExample tabGroup={tabGroup} commands={atomiumEnv.commands} />);
 
     const instance = wrapper.find(Example).instance();
     assert.isTrue(tabGroup.appendElement.calledWith(instance, false));
@@ -85,7 +85,7 @@ describe('makeTabbable', function() {
 
   it('customizes the ref used to register commands', function() {
     const TabbableExample = makeTabbable(Example, {rootRefProp: 'arbitraryName'});
-    const wrapper = shallow(<TabbableExample tabGroup={tabGroup} commands={atomEnv.commands} />);
+    const wrapper = shallow(<TabbableExample tabGroup={tabGroup} commands={atomiumEnv.commands} />);
 
     const rootRef = wrapper.find(Example).prop('arbitraryName');
     assert.strictEqual(wrapper.find('Commands').prop('target'), rootRef);
@@ -93,13 +93,13 @@ describe('makeTabbable', function() {
 
   it('passes commands to the wrapped component', function() {
     const TabbableExample = makeTabbable(Example, {passCommands: true});
-    const wrapper = shallow(<TabbableExample tabGroup={tabGroup} commands={atomEnv.commands} />);
-    assert.strictEqual(wrapper.find(Example).prop('commands'), atomEnv.commands);
+    const wrapper = shallow(<TabbableExample tabGroup={tabGroup} commands={atomiumEnv.commands} />);
+    assert.strictEqual(wrapper.find(Example).prop('commands'), atomiumEnv.commands);
   });
 
   describe('TabbableSelect', function() {
     it('proxies keydown events', function() {
-      const wrapper = mount(<TabbableSelect tabGroup={tabGroup} commands={atomEnv.commands} />);
+      const wrapper = mount(<TabbableSelect tabGroup={tabGroup} commands={atomiumEnv.commands} />);
       const div = wrapper.find('div.github-TabbableWrapper').getDOMNode();
       const select = wrapper.find('Select').instance();
       let lastCode = null;
@@ -123,13 +123,13 @@ describe('makeTabbable', function() {
 
       for (const [command, code] of codes) {
         lastCode = null;
-        atomEnv.commands.dispatch(div, command);
+        atomiumEnv.commands.dispatch(div, command);
         assert.strictEqual(lastCode, code);
       }
     });
 
     it('passes focus() to the Select component', function() {
-      const wrapper = mount(<TabbableSelect tabGroup={tabGroup} commands={atomEnv.commands} />);
+      const wrapper = mount(<TabbableSelect tabGroup={tabGroup} commands={atomiumEnv.commands} />);
       const select = wrapper.find('Select').instance();
       sinon.stub(select, 'focus');
 

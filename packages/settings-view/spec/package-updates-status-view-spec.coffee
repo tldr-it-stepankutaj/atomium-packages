@@ -16,16 +16,16 @@ describe "PackageUpdatesStatusView", ->
     spyOn(PackageManager.prototype, 'getInstalled').andCallFake -> Promise.resolve([installedPackage])
     spyOn(PackageManager.prototype, 'getOutdated').andCallFake -> Promise.resolve([outdatedPackage1, outdatedPackage2])
     spyOn(PackageUpdatesStatusView.prototype, 'initialize').andCallThrough()
-    jasmine.attachToDOM(atom.views.getView(atom.workspace))
+    jasmine.attachToDOM(atomium.views.getView(atomium.workspace))
 
     waitsForPromise ->
-      atom.packages.activatePackage('status-bar')
+      atomium.packages.activatePackage('status-bar')
 
     waitsForPromise ->
-      atom.packages.activatePackage('settings-view')
+      atomium.packages.activatePackage('settings-view')
 
     runs ->
-      atom.packages.emitter.emit('did-activate-all')
+      atomium.packages.emitter.emit('did-activate-all')
       expect(document.querySelector('status-bar .package-updates-status-view')).toExist()
 
       packageManager = PackageUpdatesStatusView.prototype.initialize.mostRecentCall.args[1]
@@ -36,10 +36,10 @@ describe "PackageUpdatesStatusView", ->
 
   describe "when the tile is clicked", ->
     it "opens the Available Updates panel", ->
-      spyOn(atom.commands, 'dispatch').andCallFake ->
+      spyOn(atomium.commands, 'dispatch').andCallFake ->
 
       document.querySelector('status-bar .package-updates-status-view').click()
-      expect(atom.commands.dispatch).toHaveBeenCalledWith(atom.views.getView(atom.workspace), 'settings-view:check-for-package-updates')
+      expect(atomium.commands.dispatch).toHaveBeenCalledWith(atomium.views.getView(atomium.workspace), 'settings-view:check-for-package-updates')
 
     it "does not destroy the tile", ->
       document.querySelector('status-bar .package-updates-status-view').click()

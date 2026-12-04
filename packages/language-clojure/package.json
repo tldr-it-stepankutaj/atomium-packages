@@ -1,19 +1,20 @@
 {
   "name": "language-clojure",
   "version": "1.0.0",
-  "description": "Clojure language support in Atom",
+  "description": "Clojure language support in Atomium",
   "engines": {
-    "atom": "*",
+    "atomium": "*",
     "node": "*"
   },
-  "homepage": "http://atom.github.io/language-clojure",
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/language-clojure#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/atom/language-clojure"
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/language-clojure"
   },
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/atom/language-clojure/issues"
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
   },
   "devDependencies": {
     "coffeelint": "^1.10.1"

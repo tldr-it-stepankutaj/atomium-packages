@@ -3,7 +3,11 @@
   "version": "1.0.0",
   "main": "./lib/main",
   "description": "Open an editor to a file in the project with `cmd-t`.",
-  "repository": "https://github.com/atom/fuzzy-finder",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/fuzzy-finder"
+  },
   "license": "MIT",
   "dependencies": {
     "async": "0.2.6",
@@ -11,7 +15,7 @@
     "fs-plus": "^3.0.0",
     "fuzzaldrin": "^2.0",
     "fuzzaldrin-plus": "^0.6.0",
-    "@atom/fuzzy-native": "^1.1.2",
+    "@atomium/fuzzy-native": "^1.1.2",
     "humanize-plus": "~1.8.2",
     "minimatch": "~3.0.3",
     "temp": "~0.8.1",
@@ -20,25 +24,10 @@
     "wrench": "^1.5"
   },
   "devDependencies": {
-    "sinon": "9.0.3",
-    "standard": "^10.0.3"
-  },
-  "standard": {
-    "env": {
-      "atomtest": true,
-      "browser": true,
-      "jasmine": true,
-      "node": true
-    },
-    "globals": [
-      "atom"
-    ],
-    "ignore": [
-      "spec/fixtures"
-    ]
+    "sinon": "9.0.3"
   },
   "engines": {
-    "atom": "*"
+    "atomium": "*"
   },
   "consumedServices": {
     "teletype": {
@@ -46,7 +35,7 @@
         "0.0.1": "consumeTeletype"
       }
     },
-    "atom.file-icons": {
+    "atomium.file-icons": {
       "versions": {
         "1.0.0": "consumeFileIcons"
       }
@@ -81,7 +70,7 @@
     "scoringSystem": {
       "type": "string",
       "default": "fast",
-      "description": "Scoring system to use. \"standard\" is the system used by other modals in Atom. \"alternate\" is an improved scoring system. \"fast\" is a much faster system, specially suitable for large projects. Default: \"fast\"",
+      "description": "Scoring system to use. \"standard\" is the system used by other modals in Atomium. \"alternate\" is an improved scoring system. \"fast\" is a much faster system, specially suitable for large projects. Default: \"fast\"",
       "enum": [
         "standard",
         "alternate",

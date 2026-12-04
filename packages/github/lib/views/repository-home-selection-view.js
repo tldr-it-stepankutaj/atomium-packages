@@ -43,7 +43,7 @@ export class BareRepositoryHomeSelectionView extends React.Component {
     // Selection callback
     didChangeOwnerID: PropTypes.func.isRequired,
 
-    // Atom environment
+    // Atomium environment
     commands: PropTypes.object.isRequired,
   }
 

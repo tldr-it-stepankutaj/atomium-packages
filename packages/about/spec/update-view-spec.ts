@@ -21,17 +21,17 @@ describe('UpdateView', () => {
       return storage[key];
     });
 
-    workspaceElement = atom.views.getView(atom.workspace);
-    await atom.packages.activatePackage('about');
-    spyOn(atom.autoUpdater, 'getState').andReturn('idle');
-    spyOn(atom.autoUpdater, 'checkForUpdate');
-    spyOn(atom.autoUpdater, 'platformSupportsUpdates').andReturn(true);
+    workspaceElement = atomium.views.getView(atomium.workspace);
+    await atomium.packages.activatePackage('about');
+    spyOn(atomium.autoUpdater, 'getState').andReturn('idle');
+    spyOn(atomium.autoUpdater, 'checkForUpdate');
+    spyOn(atomium.autoUpdater, 'platformSupportsUpdates').andReturn(true);
   });
 
   describe('when the About page is open', () => {
     beforeEach(async () => {
       jasmine.attachToDOM(workspaceElement);
-      await atom.workspace.open('atom://about');
+      await atomium.workspace.open('atomium://about');
       aboutElement = workspaceElement.querySelector('.about');
       updateManager = main.model.state.updateManager;
       scheduler = AboutView.getScheduler();
@@ -39,7 +39,7 @@ describe('UpdateView', () => {
 
     describe('when the updates are not supported by the platform', () => {
       beforeEach(async () => {
-        atom.autoUpdater.platformSupportsUpdates.andReturn(false);
+        atomium.autoUpdater.platformSupportsUpdates.andReturn(false);
         updateManager.resetState();
         await scheduler.getNextUpdatePromise();
       });
@@ -62,13 +62,13 @@ describe('UpdateView', () => {
 
         let args = shell.openExternal.mostRecentCall.args;
         expect(shell.openExternal).toHaveBeenCalled();
-        expect(args[0]).toContain('installing-atom');
+        expect(args[0]).toContain('installing-atomium');
       });
     });
 
     describe('when updates are supported by the platform', () => {
       beforeEach(async () => {
-        atom.autoUpdater.platformSupportsUpdates.andReturn(true);
+        atomium.autoUpdater.platformSupportsUpdates.andReturn(true);
         updateManager.resetState();
         await scheduler.getNextUpdatePromise();
       });
@@ -109,7 +109,7 @@ describe('UpdateView', () => {
           aboutElement.querySelector('.app-checking-for-updates')
         ).toBeVisible();
 
-        spyOn(atom.autoUpdater, 'getErrorMessage').andReturn(
+        spyOn(atomium.autoUpdater, 'getErrorMessage').andReturn(
           'an error message'
         );
         MockUpdater.updateError();
@@ -210,21 +210,21 @@ describe('UpdateView', () => {
       it('executes checkForUpdate() when the check for update button is clicked', () => {
         let button = aboutElement.querySelector('.about-update-action-button');
         button.click();
-        expect(atom.autoUpdater.checkForUpdate).toHaveBeenCalled();
+        expect(atomium.autoUpdater.checkForUpdate).toHaveBeenCalled();
       });
 
       it('executes restartAndInstallUpdate() when the restart and install button is clicked', async () => {
-        spyOn(atom.autoUpdater, 'restartAndInstallUpdate');
+        spyOn(atomium.autoUpdater, 'restartAndInstallUpdate');
         MockUpdater.finishDownloadingUpdate('42.0.0');
         await scheduler.getNextUpdatePromise();
 
         let button = aboutElement.querySelector('.about-update-action-button');
         button.click();
-        expect(atom.autoUpdater.restartAndInstallUpdate).toHaveBeenCalled();
+        expect(atomium.autoUpdater.restartAndInstallUpdate).toHaveBeenCalled();
       });
 
-      it("starts in the same state as atom's AutoUpdateManager", async () => {
-        atom.autoUpdater.getState.andReturn('downloading');
+      it("starts in the same state as atomium's AutoUpdateManager", async () => {
+        atomium.autoUpdater.getState.andReturn('downloading');
         updateManager.resetState();
 
         await scheduler.getNextUpdatePromise();
@@ -244,8 +244,8 @@ describe('UpdateView', () => {
 
       describe('when core.automaticallyUpdate is toggled', () => {
         beforeEach(async () => {
-          expect(atom.config.get('core.automaticallyUpdate')).toBe(true);
-          atom.autoUpdater.checkForUpdate.reset();
+          expect(atomium.config.get('core.automaticallyUpdate')).toBe(true);
+          atomium.autoUpdater.checkForUpdate.reset();
         });
 
         it('shows the auto update UI', async () => {
@@ -258,9 +258,9 @@ describe('UpdateView', () => {
           expect(
             aboutElement.querySelector('.about-default-update-message')
               .textContent
-          ).toBe('Atom will check for updates automatically');
+          ).toBe('Atomium will check for updates automatically');
 
-          atom.config.set('core.automaticallyUpdate', false);
+          atomium.config.set('core.automaticallyUpdate', false);
           await scheduler.getNextUpdatePromise();
 
           expect(
@@ -283,7 +283,7 @@ describe('UpdateView', () => {
           aboutElement.querySelector('.about-auto-updates input').click();
           await scheduler.getNextUpdatePromise();
 
-          expect(atom.config.get('core.automaticallyUpdate')).toBe(false);
+          expect(atomium.config.get('core.automaticallyUpdate')).toBe(false);
           expect(
             aboutElement.querySelector('.about-auto-updates input').checked
           ).toBe(false);
@@ -298,7 +298,7 @@ describe('UpdateView', () => {
           aboutElement.querySelector('.about-auto-updates input').click();
           await scheduler.getNextUpdatePromise();
 
-          expect(atom.config.get('core.automaticallyUpdate')).toBe(true);
+          expect(atomium.config.get('core.automaticallyUpdate')).toBe(true);
           expect(
             aboutElement.querySelector('.about-auto-updates input').checked
           ).toBe(true);
@@ -308,7 +308,7 @@ describe('UpdateView', () => {
           expect(
             aboutElement.querySelector('.about-default-update-message')
               .textContent
-          ).toBe('Atom will check for updates automatically');
+          ).toBe('Atomium will check for updates automatically');
         });
 
         describe('checking for updates', function() {
@@ -317,7 +317,7 @@ describe('UpdateView', () => {
           });
 
           it('checks for update when the about page is shown', () => {
-            expect(atom.autoUpdater.checkForUpdate).not.toHaveBeenCalled();
+            expect(atomium.autoUpdater.checkForUpdate).not.toHaveBeenCalled();
 
             this.updateView = new UpdateView({
               updateManager: updateManager,
@@ -325,13 +325,13 @@ describe('UpdateView', () => {
               viewUpdateReleaseNotes: () => {}
             });
 
-            expect(atom.autoUpdater.checkForUpdate).toHaveBeenCalled();
+            expect(atomium.autoUpdater.checkForUpdate).toHaveBeenCalled();
           });
 
           it('does not check for update when the about page is shown and the update manager is not in the idle state', () => {
-            atom.autoUpdater.getState.andReturn('downloading');
+            atomium.autoUpdater.getState.andReturn('downloading');
             updateManager.resetState();
-            expect(atom.autoUpdater.checkForUpdate).not.toHaveBeenCalled();
+            expect(atomium.autoUpdater.checkForUpdate).not.toHaveBeenCalled();
 
             this.updateView = new UpdateView({
               updateManager: updateManager,
@@ -339,12 +339,12 @@ describe('UpdateView', () => {
               viewUpdateReleaseNotes: () => {}
             });
 
-            expect(atom.autoUpdater.checkForUpdate).not.toHaveBeenCalled();
+            expect(atomium.autoUpdater.checkForUpdate).not.toHaveBeenCalled();
           });
 
           it('does not check for update when the about page is shown and auto updates are turned off', () => {
-            atom.config.set('core.automaticallyUpdate', false);
-            expect(atom.autoUpdater.checkForUpdate).not.toHaveBeenCalled();
+            atomium.config.set('core.automaticallyUpdate', false);
+            expect(atomium.autoUpdater.checkForUpdate).not.toHaveBeenCalled();
 
             this.updateView = new UpdateView({
               updateManager: updateManager,
@@ -352,7 +352,7 @@ describe('UpdateView', () => {
               viewUpdateReleaseNotes: () => {}
             });
 
-            expect(atom.autoUpdater.checkForUpdate).not.toHaveBeenCalled();
+            expect(atomium.autoUpdater.checkForUpdate).not.toHaveBeenCalled();
           });
         });
       });
@@ -364,7 +364,7 @@ describe('UpdateView', () => {
       MockUpdater.finishDownloadingUpdate('42.0.0');
 
       jasmine.attachToDOM(workspaceElement);
-      await atom.workspace.open('atom://about');
+      await atomium.workspace.open('atomium://about');
       aboutElement = workspaceElement.querySelector('.about');
       updateManager = main.model.state.updateManager;
       scheduler = AboutView.getScheduler();

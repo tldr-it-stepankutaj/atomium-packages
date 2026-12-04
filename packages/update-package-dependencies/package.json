@@ -4,13 +4,17 @@
   "version": "1.0.0",
   "private": true,
   "description": "Runs `apm install` for the current project",
-  "repository": "https://github.com/atom/atom",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/update-package-dependencies"
+  },
   "license": "MIT",
   "engines": {
-    "atom": ">0.39.0"
+    "atomium": ">0.39.0"
   },
   "activationCommands": {
-    "atom-workspace": [
+    "atomium-workspace": [
       "update-package-dependencies:update"
     ]
   },
@@ -21,19 +25,5 @@
       }
     }
   },
-  "dependencies": {},
-  "devDependencies": {
-    "standard": "^17.1.2"
-  },
-  "standard": {
-    "env": {
-      "atomtest": true,
-      "browser": true,
-      "jasmine": true,
-      "node": true
-    },
-    "globals": [
-      "atom"
-    ]
-  }
+  "dependencies": {}
 }

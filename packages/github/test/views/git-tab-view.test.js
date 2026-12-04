@@ -1,25 +1,25 @@
 import React from 'react';
 import {shallow, mount} from 'enzyme';
-import {TextBuffer} from 'atom';
+import {TextBuffer} from 'atomium';
 
 import {cloneRepository, buildRepository} from '../helpers';
 import GitTabView from '../../lib/views/git-tab-view';
 import {gitTabViewProps} from '../fixtures/props/git-tab-props';
 
 describe('GitTabView', function() {
-  let atomEnv, repository;
+  let atomiumEnv, repository;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
     repository = await buildRepository(await cloneRepository());
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   async function buildApp(overrides = {}) {
-    return <GitTabView {...await gitTabViewProps(atomEnv, repository, overrides)} />;
+    return <GitTabView {...await gitTabViewProps(atomiumEnv, repository, overrides)} />;
   }
 
   it('gets the current focus', async function() {
@@ -30,7 +30,7 @@ describe('GitTabView', function() {
       GitTabView.focus.STAGING,
     );
 
-    const editorNode = wrapper.find('AtomTextEditor').getDOMNode().querySelector('atom-text-editor');
+    const editorNode = wrapper.find('AtomiumTextEditor').getDOMNode().querySelector('atomium-text-editor');
     assert.strictEqual(
       wrapper.instance().getFocus(editorNode),
       GitTabView.focus.EDITOR,
@@ -42,7 +42,7 @@ describe('GitTabView', function() {
   it('sets a new focus', async function() {
     const wrapper = mount(await buildApp());
     const stagingElement = wrapper.find('div.github-StagingView').getDOMNode();
-    const editorElement = wrapper.find('AtomTextEditor').getDOMNode().querySelector('atom-text-editor');
+    const editorElement = wrapper.find('AtomiumTextEditor').getDOMNode().querySelector('atomium-text-editor');
 
     sinon.spy(stagingElement, 'focus');
     assert.isTrue(wrapper.instance().setFocus(GitTabView.focus.STAGING));
@@ -56,14 +56,14 @@ describe('GitTabView', function() {
   });
 
   it('blurs by focusing the workspace center', async function() {
-    const editor = await atomEnv.workspace.open(__filename);
-    atomEnv.workspace.getLeftDock().activate();
-    assert.notStrictEqual(atomEnv.workspace.getActivePaneItem(), editor);
+    const editor = await atomiumEnv.workspace.open(__filename);
+    atomiumEnv.workspace.getLeftDock().activate();
+    assert.notStrictEqual(atomiumEnv.workspace.getActivePaneItem(), editor);
 
     const wrapper = shallow(await buildApp());
     wrapper.instance().blur();
 
-    assert.strictEqual(atomEnv.workspace.getActivePaneItem(), editor);
+    assert.strictEqual(atomiumEnv.workspace.getActivePaneItem(), editor);
   });
 
   it('no-ops focus management methods when refs are unavailable', async function() {

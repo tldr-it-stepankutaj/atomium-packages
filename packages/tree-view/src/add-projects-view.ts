@@ -18,9 +18,9 @@ class AddProjectView {
     this.addProjectsButton.classList.add('btn', 'btn-primary')
     this.addProjectsButton.innerText = 'Add folders'
     this.addProjectsButton.addEventListener('click', () => {
-      atom.pickFolder(paths => {
+      atomium.pickFolder(paths => {
         if (paths) {
-          atom.project.setPaths(paths)
+          atomium.project.setPaths(paths)
         }
       })
     })
@@ -30,7 +30,7 @@ class AddProjectView {
     this.reopenProjectButton.classList.add('btn')
     this.reopenProjectButton.innerText = 'Reopen a project'
     this.reopenProjectButton.addEventListener('click', () => {
-      atom.commands.dispatch(this.element, 'application:reopen-project')
+      atomium.commands.dispatch(this.element, 'application:reopen-project')
     })
     this.element.appendChild(this.reopenProjectButton)
   }

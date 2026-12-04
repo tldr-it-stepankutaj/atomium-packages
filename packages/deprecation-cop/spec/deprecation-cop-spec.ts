@@ -11,29 +11,29 @@ describe("DeprecationCop", function() {
   let [activationPromise, workspaceElement] = Array.from([]);
 
   beforeEach(function() {
-    workspaceElement = atom.views.getView(atom.workspace);
-    activationPromise = atom.packages.activatePackage('deprecation-cop');
-    return expect(atom.workspace.getActivePane().getActiveItem()).not.toExist();
+    workspaceElement = atomium.views.getView(atomium.workspace);
+    activationPromise = atomium.packages.activatePackage('deprecation-cop');
+    return expect(atomium.workspace.getActivePane().getActiveItem()).not.toExist();
   });
 
   describe("when the deprecation-cop:view event is triggered", () => it("displays the deprecation cop pane", function() {
-    atom.commands.dispatch(workspaceElement, 'deprecation-cop:view');
+    atomium.commands.dispatch(workspaceElement, 'deprecation-cop:view');
 
     waitsForPromise(() => activationPromise);
 
     let deprecationCopView = null;
-    waitsFor(() => deprecationCopView = atom.workspace.getActivePane().getActiveItem());
+    waitsFor(() => deprecationCopView = atomium.workspace.getActivePane().getActiveItem());
 
     return runs(() => expect(deprecationCopView instanceof DeprecationCopView).toBeTruthy());
   }));
 
   return describe("deactivating the package", () => it("removes the deprecation cop pane item", function() {
-    atom.commands.dispatch(workspaceElement, 'deprecation-cop:view');
+    atomium.commands.dispatch(workspaceElement, 'deprecation-cop:view');
 
     waitsForPromise(() => activationPromise);
 
-    waitsForPromise(() => Promise.resolve(atom.packages.deactivatePackage('deprecation-cop'))); // Wrapped for Promise & non-Promise deactivate
+    waitsForPromise(() => Promise.resolve(atomium.packages.deactivatePackage('deprecation-cop'))); // Wrapped for Promise & non-Promise deactivate
 
-    return runs(() => expect(atom.workspace.getActivePane().getActiveItem()).not.toExist());
+    return runs(() => expect(atomium.workspace.getActivePane().getActiveItem()).not.toExist());
   }));
 });

@@ -1,4 +1,4 @@
-{Notification} = require 'atom'
+{Notification} = require 'atomium'
 NotificationElement = require '../lib/notification-element'
 NotificationIssue = require '../lib/notification-issue'
 NotificationsLog = require '../lib/notifications-log'
@@ -8,38 +8,38 @@ describe "Notifications Log", ->
   workspaceElement = null
 
   beforeEach ->
-    workspaceElement = atom.views.getView(atom.workspace)
-    atom.notifications.clear()
+    workspaceElement = atomium.views.getView(atomium.workspace)
+    atomium.notifications.clear()
     jasmine.attachToDOM(workspaceElement)
 
     waitsForPromise ->
-      atom.packages.activatePackage('notifications')
+      atomium.packages.activatePackage('notifications')
 
     waitsForPromise ->
-      atom.workspace.open(NotificationsLog::getURI())
+      atomium.workspace.open(NotificationsLog::getURI())
 
   describe "when the package is activated", ->
-    it "attaches an atom-notifications element to the dom", ->
+    it "attaches an atomium-notifications element to the dom", ->
       expect(workspaceElement.querySelector('.notifications-log-items')).toBeDefined()
 
   describe "when there are notifications before activation", ->
     beforeEach ->
       waitsForPromise ->
-        atom.packages.deactivatePackage('notifications')
+        atomium.packages.deactivatePackage('notifications')
 
     it "displays all non displayed notifications", ->
       warning = new Notification('warning', 'Un-displayed warning')
       error = new Notification('error', 'Displayed error')
       error.setDisplayed(true)
 
-      atom.notifications.addNotification(error)
-      atom.notifications.addNotification(warning)
+      atomium.notifications.addNotification(error)
+      atomium.notifications.addNotification(warning)
 
       waitsForPromise ->
-        atom.packages.activatePackage('notifications')
+        atomium.packages.activatePackage('notifications')
 
       waitsForPromise ->
-        atom.workspace.open(NotificationsLog::getURI())
+        atomium.workspace.open(NotificationsLog::getURI())
 
       runs ->
         notificationsLogContainer = workspaceElement.querySelector('.notifications-log-items')
@@ -48,11 +48,11 @@ describe "Notifications Log", ->
         notification = notificationsLogContainer.querySelector('.notifications-log-notification.error')
         expect(notification).toExist()
 
-  describe "when notifications are added to atom.notifications", ->
+  describe "when notifications are added to atomium.notifications", ->
     notificationsLogContainer = null
 
     beforeEach ->
-      enableInitNotification = atom.notifications.addSuccess('A message to trigger initialization', dismissable: true)
+      enableInitNotification = atomium.notifications.addSuccess('A message to trigger initialization', dismissable: true)
       enableInitNotification.dismiss()
       advanceClock(NotificationElement::visibilityDuration)
       advanceClock(NotificationElement::animationDuration)
@@ -63,25 +63,25 @@ describe "Notifications Log", ->
       generateFakeFetchResponses()
 
     it "adds an .notifications-log-item element to the container with a class corresponding to the type", ->
-      atom.notifications.addSuccess('A message')
+      atomium.notifications.addSuccess('A message')
       notification = notificationsLogContainer.querySelector('.notifications-log-item.success')
       expect(notificationsLogContainer.childNodes).toHaveLength 2
       expect(notification.querySelector('.message').textContent.trim()).toBe 'A message'
       expect(notification.querySelector('.btn-toolbar')).toBeEmpty()
 
-      atom.notifications.addInfo('A message')
+      atomium.notifications.addInfo('A message')
       expect(notificationsLogContainer.childNodes).toHaveLength 3
       expect(notificationsLogContainer.querySelector('.notifications-log-item.info')).toBeDefined()
 
-      atom.notifications.addWarning('A message')
+      atomium.notifications.addWarning('A message')
       expect(notificationsLogContainer.childNodes).toHaveLength 4
       expect(notificationsLogContainer.querySelector('.notifications-log-item.warning')).toBeDefined()
 
-      atom.notifications.addError('A message')
+      atomium.notifications.addError('A message')
       expect(notificationsLogContainer.childNodes).toHaveLength 5
       expect(notificationsLogContainer.querySelector('.notifications-log-item.error')).toBeDefined()
 
-      atom.notifications.addFatalError('A message')
+      atomium.notifications.addFatalError('A message')
       notification = notificationsLogContainer.querySelector('.notifications-log-item.fatal')
       expect(notificationsLogContainer.childNodes).toHaveLength 6
       expect(notification).toBeDefined()
@@ -90,7 +90,7 @@ describe "Notifications Log", ->
     describe "when the `buttons` options is used", ->
       it "displays the buttons in the .btn-toolbar element", ->
         clicked = []
-        atom.notifications.addSuccess 'A message',
+        atomium.notifications.addSuccess 'A message',
           buttons: [{
             text: 'Button One'
             className: 'btn-one'
@@ -122,7 +122,7 @@ describe "Notifications Log", ->
 
       describe "when the there is an error searching for the issue", ->
         beforeEach ->
-          spyOn(atom, 'inDevMode').andReturn false
+          spyOn(atomium, 'inDevMode').andReturn false
           generateFakeFetchResponses(issuesErrorResponse: '403')
           generateException()
           fatalError = notificationsLogContainer.querySelector('.notifications-log-item.fatal')
@@ -141,7 +141,7 @@ describe "Notifications Log", ->
           installedVersion = '0.9.0'
           UserUtilities = require '../lib/user-utilities'
           spyOn(UserUtilities, 'getPackageVersion').andCallFake -> installedVersion
-          spyOn(atom, 'inDevMode').andReturn false
+          spyOn(atomium, 'inDevMode').andReturn false
           generateFakeFetchResponses
             packageResponse:
               repository: url: 'https://github.com/someguy/somepackage'
@@ -161,12 +161,12 @@ describe "Notifications Log", ->
 
       describe "when the error has been reported", ->
         beforeEach ->
-          spyOn(atom, 'inDevMode').andReturn false
+          spyOn(atomium, 'inDevMode').andReturn false
           generateFakeFetchResponses
             issuesResponse:
               items: [
                 {
-                  title: 'ReferenceError: a is not defined in $ATOM_HOME/somewhere'
+                  title: 'ReferenceError: a is not defined in $ATOMIUM_HOME/somewhere'
                   html_url: 'http://url.com/ok'
                   state: 'open'
                 }
@@ -189,8 +189,8 @@ describe "Notifications Log", ->
         describe "when the notification is not dismissable", ->
 
           beforeEach ->
-            notification = atom.notifications.addInfo('A message')
-            notificationView = atom.views.getView(notification)
+            notification = atomium.notifications.addInfo('A message')
+            notificationView = atomium.views.getView(notification)
             logItem = notificationsLogContainer.querySelector('.notifications-log-item.info')
 
           it "makes the notification dismissable", ->
@@ -205,8 +205,8 @@ describe "Notifications Log", ->
       describe "when the notification is dismissed", ->
 
         beforeEach ->
-          notification = atom.notifications.addInfo('A message', dismissable: true)
-          notificationView = atom.views.getView(notification)
+          notification = atomium.notifications.addInfo('A message', dismissable: true)
+          notificationView = atomium.views.getView(notification)
           logItem = notificationsLogContainer.querySelector('.notifications-log-item.info')
           notification.dismiss()
           advanceClock(NotificationElement::animationDuration)
@@ -238,13 +238,13 @@ describe "Notifications Log", ->
 
     beforeEach ->
       clearButton = workspaceElement.querySelector('.notifications-log .notifications-clear-log')
-      atom.notifications.addInfo('A message', dismissable: true)
-      atom.notifications.addInfo('non-dismissable')
+      atomium.notifications.addInfo('A message', dismissable: true)
+      atomium.notifications.addInfo('non-dismissable')
       clearButton.click()
 
     it "clears the notifications", ->
-      expect(atom.notifications.getNotifications()).toHaveLength 0
-      notifications = workspaceElement.querySelector('atom-notifications')
+      expect(atomium.notifications.getNotifications()).toHaveLength 0
+      notifications = workspaceElement.querySelector('atomium-notifications')
       advanceClock(NotificationElement::animationDuration)
       expect(notifications.children).toHaveLength 0
       logItems = workspaceElement.querySelector('.notifications-log-items')
@@ -254,14 +254,14 @@ describe "Notifications Log", ->
     notificationsLogPane = null
 
     beforeEach ->
-      notificationsLogPane = atom.workspace.paneForURI(NotificationsLog::getURI())
+      notificationsLogPane = atomium.workspace.paneForURI(NotificationsLog::getURI())
 
     describe "when notifications:toggle-log is dispatched", ->
       it "toggles the pane URI", ->
-        spyOn(atom.workspace, "toggle")
+        spyOn(atomium.workspace, "toggle")
 
-        atom.commands.dispatch(workspaceElement, "notifications:toggle-log")
-        expect(atom.workspace.toggle).toHaveBeenCalledWith(NotificationsLog::getURI())
+        atomium.commands.dispatch(workspaceElement, "notifications:toggle-log")
+        expect(atomium.workspace.toggle).toHaveBeenCalledWith(NotificationsLog::getURI())
 
       describe "when the pane is destroyed", ->
 
@@ -272,7 +272,7 @@ describe "Notifications Log", ->
           [notificationsLog] = []
 
           waitsForPromise ->
-            atom.workspace.toggle(NotificationsLog::getURI()).then (paneItem) ->
+            atomium.workspace.toggle(NotificationsLog::getURI()).then (paneItem) ->
               notificationsLog = paneItem
 
           runs ->
@@ -281,11 +281,11 @@ describe "Notifications Log", ->
         describe "when notifications are displayed", ->
 
           beforeEach ->
-            atom.notifications.addSuccess("success")
+            atomium.notifications.addSuccess("success")
 
           it "lists all notifications", ->
             waitsForPromise ->
-              atom.workspace.toggle(NotificationsLog::getURI())
+              atomium.workspace.toggle(NotificationsLog::getURI())
 
             runs ->
               notificationsLogContainer = workspaceElement.querySelector('.notifications-log-items')
@@ -294,13 +294,13 @@ describe "Notifications Log", ->
       describe "when the pane is hidden", ->
 
         beforeEach ->
-          atom.workspace.hide(NotificationsLog::getURI())
+          atomium.workspace.hide(NotificationsLog::getURI())
 
         it "opens the pane", ->
           [notificationsLog] = []
 
           waitsForPromise ->
-            atom.workspace.toggle(NotificationsLog::getURI()).then (paneItem) ->
+            atomium.workspace.toggle(NotificationsLog::getURI()).then (paneItem) ->
               notificationsLog = paneItem
 
           runs ->
@@ -310,13 +310,13 @@ describe "Notifications Log", ->
 
         beforeEach ->
           waitsForPromise ->
-            atom.workspace.open(NotificationsLog::getURI())
+            atomium.workspace.open(NotificationsLog::getURI())
 
         it "closes the pane", ->
           notificationsLog = null
 
           waitsForPromise ->
-            atom.workspace.toggle(NotificationsLog::getURI()).then (paneItem) ->
+            atomium.workspace.toggle(NotificationsLog::getURI()).then (paneItem) ->
               notificationsLog = paneItem
 
           runs ->

@@ -11,13 +11,13 @@ describe "Tabs package main", ->
   centerElement = null
 
   beforeEach ->
-    centerElement = atom.workspace.getCenter().paneContainer.getElement()
+    centerElement = atomium.workspace.getCenter().paneContainer.getElement()
 
     waitsForPromise ->
-      atom.workspace.open('sample.js')
+      atomium.workspace.open('sample.js')
 
     waitsForPromise ->
-      atom.packages.activatePackage("tabs")
+      atomium.packages.activatePackage("tabs")
 
   describe ".activate()", ->
     it "appends a tab bar all existing and new panes", ->
@@ -25,7 +25,7 @@ describe "Tabs package main", ->
       expect(centerElement.querySelectorAll('.pane').length).toBe 1
       expect(centerElement.querySelectorAll('.pane > .tab-bar').length).toBe 1
 
-      pane = atom.workspace.getActivePane()
+      pane = atomium.workspace.getActivePane()
       pane.splitRight()
 
       expect(centerElement.querySelectorAll('.pane').length).toBe 2
@@ -35,14 +35,14 @@ describe "Tabs package main", ->
 
   describe ".deactivate()", ->
     it "removes all tab bar views and stops adding them to new panes", ->
-      pane = atom.workspace.getActivePane()
+      pane = atomium.workspace.getActivePane()
       pane.splitRight()
       jasmine.attachToDOM(centerElement)
       expect(centerElement.querySelectorAll('.pane').length).toBe 2
       expect(centerElement.querySelectorAll('.pane > .tab-bar').length).toBe 2
 
       waitsForPromise ->
-        Promise.resolve(atom.packages.deactivatePackage('tabs')) # Wrapped so works with Promise & non-Promise deactivate
+        Promise.resolve(atomium.packages.deactivatePackage('tabs')) # Wrapped so works with Promise & non-Promise deactivate
 
       runs ->
         expect(centerElement.querySelectorAll('.pane').length).toBe 2
@@ -85,16 +85,16 @@ describe "TabBarView", ->
       dispose: ->
 
   beforeEach ->
-    deserializerDisposable = atom.deserializers.add(TestView)
+    deserializerDisposable = atomium.deserializers.add(TestView)
     item1 = new TestView('Item 1', undefined, "squirrel", "sample.js")
     item2 = new TestView('Item 2')
 
     waitsForPromise ->
-      atom.workspace.open('sample.js')
+      atomium.workspace.open('sample.js')
 
     runs ->
-      editor1 = atom.workspace.getActiveTextEditor()
-      pane = atom.workspace.getActivePane()
+      editor1 = atomium.workspace.getActiveTextEditor()
+      pane = atomium.workspace.getActivePane()
       pane.addItem(item1, index: 0)
       pane.addItem(item2, index: 2)
       pane.activateItem(item2)
@@ -207,10 +207,10 @@ describe "TabBarView", ->
       editor2 = null
 
       waitsForPromise ->
-        if atom.workspace.createItemForURI?
-          atom.workspace.createItemForURI('sample.txt').then (o) -> editor2 = o
+        if atomium.workspace.createItemForURI?
+          atomium.workspace.createItemForURI('sample.txt').then (o) -> editor2 = o
         else
-          atom.workspace.open('sample.txt', {activateItem: false}).then (o) -> editor2 = o
+          atomium.workspace.open('sample.txt', {activateItem: false}).then (o) -> editor2 = o
 
       runs ->
         editor2.insertText('x')
@@ -219,14 +219,14 @@ describe "TabBarView", ->
 
     describe "when addNewTabsAtEnd is set to true in package settings", ->
       it "adds a tab for the new item at the end of the tab bar", ->
-        atom.config.set("tabs.addNewTabsAtEnd", true)
+        atomium.config.set("tabs.addNewTabsAtEnd", true)
         item3 = new TestView('Item 3')
         pane.activateItem(item3)
         expect(tabBar.element.querySelectorAll('.tab').length).toBe 4
         expect(tabBar.tabAtIndex(3).element.querySelector('.title').textContent).toMatch 'Item 3'
 
       it "puts the new tab at the last index of the pane's items", ->
-        atom.config.set("tabs.addNewTabsAtEnd", true)
+        atomium.config.set("tabs.addNewTabsAtEnd", true)
         item3 = new TestView('Item 3')
         # activate item1 so default is to add immediately after
         pane.activateItem(item1)
@@ -235,7 +235,7 @@ describe "TabBarView", ->
 
     describe "when addNewTabsAtEnd is set to false in package settings", ->
       it "adds a tab for the new item at the same index as the item in the pane", ->
-        atom.config.set("tabs.addNewTabsAtEnd", false)
+        atomium.config.set("tabs.addNewTabsAtEnd", false)
         pane.activateItem(item1)
         item3 = new TestView('Item 3')
         pane.activateItem(item3)
@@ -392,10 +392,10 @@ describe "TabBarView", ->
       expect(tabs[3].querySelector('.close-icon')).not.toEqual(null)
       expect(tabs[4].querySelector('.close-icon')).not.toEqual(null)
 
-    return unless atom.workspace.getRightDock?
+    return unless atomium.workspace.getRightDock?
     describe "in docks", ->
       beforeEach ->
-        pane = atom.workspace.getRightDock().getActivePane()
+        pane = atomium.workspace.getRightDock().getActivePane()
         tabBar = new TabBarView(pane, 'right')
 
       it "isn't shown if the method returns true", ->
@@ -440,7 +440,7 @@ describe "TabBarView", ->
       beforeEach ->
         spyOn(tabBar.tabForItem(item1), 'updateIconVisibility').andCallThrough()
 
-        atom.config.set("tabs.showIcons", true)
+        atomium.config.set("tabs.showIcons", true)
 
         waitsFor ->
           tabBar.tabForItem(item1).updateIconVisibility.callCount > 0
@@ -452,7 +452,7 @@ describe "TabBarView", ->
         expect(tabBar.element.querySelectorAll('.tab')[0].querySelector('.title')).not.toHaveClass "hide-icon"
 
       it "hides the icon from the tab when showIcon is changed to false", ->
-        atom.config.set("tabs.showIcons", false)
+        atomium.config.set("tabs.showIcons", false)
 
         waitsFor ->
           tabBar.tabForItem(item1).updateIconVisibility.callCount > 0
@@ -464,7 +464,7 @@ describe "TabBarView", ->
       beforeEach ->
         spyOn(tabBar.tabForItem(item1), 'updateIconVisibility').andCallThrough()
 
-        atom.config.set("tabs.showIcons", false)
+        atomium.config.set("tabs.showIcons", false)
 
         waitsFor ->
           tabBar.tabForItem(item1).updateIconVisibility.callCount > 0
@@ -476,7 +476,7 @@ describe "TabBarView", ->
         expect(tabBar.element.querySelectorAll('.tab')[0].querySelector('.title')).toHaveClass "hide-icon"
 
       it "shows the icon on the tab when showIcon is changed to true", ->
-        atom.config.set("tabs.showIcons", true)
+        atomium.config.set("tabs.showIcons", true)
 
         waitsFor ->
           tabBar.tabForItem(item1).updateIconVisibility.callCount > 0
@@ -514,7 +514,7 @@ describe "TabBarView", ->
     # behavior is independent of addNewTabs config
     describe "when addNewTabsAtEnd is set to true in package settings", ->
       it "updates the order of the tabs to match the new item order", ->
-        atom.config.set("tabs.addNewTabsAtEnd", true)
+        atomium.config.set("tabs.addNewTabsAtEnd", true)
         expect(tabBar.getTabs().map (tab) -> tab.element.textContent).toEqual ["Item 1", "sample.js", "Item 2"]
         pane.moveItem(item2, 1)
         expect(tabBar.getTabs().map (tab) -> tab.element.textContent).toEqual ["Item 1", "Item 2", "sample.js"]
@@ -525,7 +525,7 @@ describe "TabBarView", ->
 
     describe "when addNewTabsAtEnd is set to false in package settings", ->
       it "updates the order of the tabs to match the new item order", ->
-        atom.config.set("tabs.addNewTabsAtEnd", false)
+        atomium.config.set("tabs.addNewTabsAtEnd", false)
         expect(tabBar.getTabs().map (tab) -> tab.element.textContent).toEqual ["Item 1", "sample.js", "Item 2"]
         pane.moveItem(item2, 1)
         expect(tabBar.getTabs().map (tab) -> tab.element.textContent).toEqual ["Item 1", "Item 2", "sample.js"]
@@ -542,7 +542,7 @@ describe "TabBarView", ->
     describe "when tabs:close-tab is fired", ->
       it "closes the active tab", ->
         triggerClickEvent(tabBar.tabForItem(item2).element, button: 2)
-        atom.commands.dispatch(tabBar.element, 'tabs:close-tab')
+        atomium.commands.dispatch(tabBar.element, 'tabs:close-tab')
         expect(pane.getItems().length).toBe 2
         expect(pane.getItems().indexOf(item2)).toBe -1
         expect(tabBar.getTabs().length).toBe 2
@@ -551,7 +551,7 @@ describe "TabBarView", ->
     describe "when tabs:close-other-tabs is fired", ->
       it "closes all other tabs except the active tab", ->
         triggerClickEvent(tabBar.tabForItem(item2).element, button: 2)
-        atom.commands.dispatch(tabBar.element, 'tabs:close-other-tabs')
+        atomium.commands.dispatch(tabBar.element, 'tabs:close-other-tabs')
         expect(pane.getItems().length).toBe 1
         expect(tabBar.getTabs().length).toBe 1
         expect(tabBar.element.textContent).not.toMatch('sample.js')
@@ -561,7 +561,7 @@ describe "TabBarView", ->
       it "closes only the tabs to the right of the active tab", ->
         pane.activateItem(editor1)
         triggerClickEvent(tabBar.tabForItem(editor1).element, button: 2)
-        atom.commands.dispatch(tabBar.element, 'tabs:close-tabs-to-right')
+        atomium.commands.dispatch(tabBar.element, 'tabs:close-tabs-to-right')
         expect(pane.getItems().length).toBe 2
         expect(tabBar.getTabs().length).toBe 2
         expect(tabBar.element.textContent).not.toMatch('Item 2')
@@ -571,7 +571,7 @@ describe "TabBarView", ->
       it "closes only the tabs to the left of the active tab", ->
         pane.activateItem(editor1)
         triggerClickEvent(tabBar.tabForItem(editor1).element, button: 2)
-        atom.commands.dispatch(tabBar.element, 'tabs:close-tabs-to-left')
+        atomium.commands.dispatch(tabBar.element, 'tabs:close-tabs-to-left')
         expect(pane.getItems().length).toBe 2
         expect(tabBar.getTabs().length).toBe 2
         expect(tabBar.element.textContent).toMatch('Item 2')
@@ -580,66 +580,66 @@ describe "TabBarView", ->
     describe "when tabs:close-all-tabs is fired", ->
       it "closes all the tabs", ->
         expect(pane.getItems().length).toBeGreaterThan 0
-        atom.commands.dispatch(tabBar.element, 'tabs:close-all-tabs')
+        atomium.commands.dispatch(tabBar.element, 'tabs:close-all-tabs')
         expect(pane.getItems().length).toBe 0
 
     describe "when tabs:close-saved-tabs is fired", ->
       it "closes all the saved tabs", ->
         item1.isModified = -> true
-        atom.commands.dispatch(tabBar.element, 'tabs:close-saved-tabs')
+        atomium.commands.dispatch(tabBar.element, 'tabs:close-saved-tabs')
         expect(pane.getItems().length).toBe 1
         expect(pane.getItems()[0]).toBe item1
 
     describe "when tabs:split-up is fired", ->
       it "splits the selected tab up", ->
         triggerClickEvent(tabBar.tabForItem(item2).element, button: 2)
-        expect(atom.workspace.getCenter().getPanes().length).toBe 1
+        expect(atomium.workspace.getCenter().getPanes().length).toBe 1
 
-        atom.commands.dispatch(tabBar.element, 'tabs:split-up')
-        expect(atom.workspace.getCenter().getPanes().length).toBe 2
-        expect(atom.workspace.getCenter().getPanes()[1]).toBe pane
-        expect(atom.workspace.getCenter().getPanes()[0].getItems()[0].getTitle()).toBe item2.getTitle()
+        atomium.commands.dispatch(tabBar.element, 'tabs:split-up')
+        expect(atomium.workspace.getCenter().getPanes().length).toBe 2
+        expect(atomium.workspace.getCenter().getPanes()[1]).toBe pane
+        expect(atomium.workspace.getCenter().getPanes()[0].getItems()[0].getTitle()).toBe item2.getTitle()
 
     describe "when tabs:split-down is fired", ->
       it "splits the selected tab down", ->
         triggerClickEvent(tabBar.tabForItem(item2).element, button: 2)
-        expect(atom.workspace.getCenter().getPanes().length).toBe 1
+        expect(atomium.workspace.getCenter().getPanes().length).toBe 1
 
-        atom.commands.dispatch(tabBar.element, 'tabs:split-down')
-        expect(atom.workspace.getCenter().getPanes().length).toBe 2
-        expect(atom.workspace.getCenter().getPanes()[0]).toBe pane
-        expect(atom.workspace.getCenter().getPanes()[1].getItems()[0].getTitle()).toBe item2.getTitle()
+        atomium.commands.dispatch(tabBar.element, 'tabs:split-down')
+        expect(atomium.workspace.getCenter().getPanes().length).toBe 2
+        expect(atomium.workspace.getCenter().getPanes()[0]).toBe pane
+        expect(atomium.workspace.getCenter().getPanes()[1].getItems()[0].getTitle()).toBe item2.getTitle()
 
     describe "when tabs:split-left is fired", ->
       it "splits the selected tab to the left", ->
         triggerClickEvent(tabBar.tabForItem(item2).element, button: 2)
-        expect(atom.workspace.getCenter().getPanes().length).toBe 1
+        expect(atomium.workspace.getCenter().getPanes().length).toBe 1
 
-        atom.commands.dispatch(tabBar.element, 'tabs:split-left')
-        expect(atom.workspace.getCenter().getPanes().length).toBe 2
-        expect(atom.workspace.getCenter().getPanes()[1]).toBe pane
-        expect(atom.workspace.getCenter().getPanes()[0].getItems()[0].getTitle()).toBe item2.getTitle()
+        atomium.commands.dispatch(tabBar.element, 'tabs:split-left')
+        expect(atomium.workspace.getCenter().getPanes().length).toBe 2
+        expect(atomium.workspace.getCenter().getPanes()[1]).toBe pane
+        expect(atomium.workspace.getCenter().getPanes()[0].getItems()[0].getTitle()).toBe item2.getTitle()
 
     describe "when tabs:split-right is fired", ->
       it "splits the selected tab to the right", ->
         triggerClickEvent(tabBar.tabForItem(item2).element, button: 2)
-        expect(atom.workspace.getCenter().getPanes().length).toBe 1
+        expect(atomium.workspace.getCenter().getPanes().length).toBe 1
 
-        atom.commands.dispatch(tabBar.element, 'tabs:split-right')
-        expect(atom.workspace.getCenter().getPanes().length).toBe 2
-        expect(atom.workspace.getCenter().getPanes()[0]).toBe pane
-        expect(atom.workspace.getCenter().getPanes()[1].getItems()[0].getTitle()).toBe item2.getTitle()
+        atomium.commands.dispatch(tabBar.element, 'tabs:split-right')
+        expect(atomium.workspace.getCenter().getPanes().length).toBe 2
+        expect(atomium.workspace.getCenter().getPanes()[0]).toBe pane
+        expect(atomium.workspace.getCenter().getPanes()[1].getItems()[0].getTitle()).toBe item2.getTitle()
 
     describe "when tabs:open-in-new-window is fired", ->
       describe "by right-clicking on a tab", ->
         beforeEach ->
           triggerClickEvent(tabBar.tabForItem(item1).element, button: 2)
-          expect(atom.workspace.getCenter().getPanes().length).toBe 1
-          spyOn(atom, 'open')
+          expect(atomium.workspace.getCenter().getPanes().length).toBe 1
+          spyOn(atomium, 'open')
 
         it "opens new window, closes current tab", ->
-          atom.commands.dispatch(tabBar.element, 'tabs:open-in-new-window')
-          expect(atom.open).toHaveBeenCalled()
+          atomium.commands.dispatch(tabBar.element, 'tabs:open-in-new-window')
+          expect(atomium.open).toHaveBeenCalled()
 
           expect(pane.getItems().length).toBe 2
           expect(tabBar.getTabs().length).toBe 2
@@ -650,7 +650,7 @@ describe "TabBarView", ->
           # mouseenter (which will get emitted when going to right-click the tab) fixes the tab widths
           # Make sure after the command is executed the widths are reset
           triggerMouseEvent('mouseenter', tabBar.element)
-          atom.commands.dispatch(tabBar.element, 'tabs:open-in-new-window')
+          atomium.commands.dispatch(tabBar.element, 'tabs:open-in-new-window')
 
           jasmine.attachToDOM(tabBar.element)
           expect(tabBar.tabAtIndex(0).element.style.maxWidth).toBe ''
@@ -660,9 +660,9 @@ describe "TabBarView", ->
         # See #309 for background
 
         it "does nothing", ->
-          spyOn(atom, 'open')
-          atom.commands.dispatch(tabBar.element, 'tabs:open-in-new-window')
-          expect(atom.open).not.toHaveBeenCalled()
+          spyOn(atomium, 'open')
+          atomium.commands.dispatch(tabBar.element, 'tabs:open-in-new-window')
+          expect(atomium.open).not.toHaveBeenCalled()
 
   describe "command palette commands", ->
     paneElement = null
@@ -672,22 +672,22 @@ describe "TabBarView", ->
 
     describe "when tabs:close-tab is fired", ->
       it "closes the active tab", ->
-        atom.commands.dispatch(paneElement, 'tabs:close-tab')
+        atomium.commands.dispatch(paneElement, 'tabs:close-tab')
         expect(pane.getItems().length).toBe 2
         expect(pane.getItems().indexOf(item2)).toBe -1
         expect(tabBar.getTabs().length).toBe 2
         expect(tabBar.element.textContent).not.toMatch('Item 2')
 
       it "does nothing if no tabs are open", ->
-        atom.commands.dispatch(paneElement, 'tabs:close-tab')
-        atom.commands.dispatch(paneElement, 'tabs:close-tab')
-        atom.commands.dispatch(paneElement, 'tabs:close-tab')
+        atomium.commands.dispatch(paneElement, 'tabs:close-tab')
+        atomium.commands.dispatch(paneElement, 'tabs:close-tab')
+        atomium.commands.dispatch(paneElement, 'tabs:close-tab')
         expect(pane.getItems().length).toBe 0
         expect(tabBar.getTabs().length).toBe 0
 
     describe "when tabs:close-other-tabs is fired", ->
       it "closes all other tabs except the active tab", ->
-        atom.commands.dispatch(paneElement, 'tabs:close-other-tabs')
+        atomium.commands.dispatch(paneElement, 'tabs:close-other-tabs')
         expect(pane.getItems().length).toBe 1
         expect(tabBar.getTabs().length).toBe 1
         expect(tabBar.element.textContent).not.toMatch('sample.js')
@@ -696,7 +696,7 @@ describe "TabBarView", ->
     describe "when tabs:close-tabs-to-right is fired", ->
       it "closes only the tabs to the right of the active tab", ->
         pane.activateItem(editor1)
-        atom.commands.dispatch(paneElement, 'tabs:close-tabs-to-right')
+        atomium.commands.dispatch(paneElement, 'tabs:close-tabs-to-right')
         expect(pane.getItems().length).toBe 2
         expect(tabBar.getTabs().length).toBe 2
         expect(tabBar.element.textContent).not.toMatch('Item 2')
@@ -705,13 +705,13 @@ describe "TabBarView", ->
     describe "when tabs:close-all-tabs is fired", ->
       it "closes all the tabs", ->
         expect(pane.getItems().length).toBeGreaterThan 0
-        atom.commands.dispatch(paneElement, 'tabs:close-all-tabs')
+        atomium.commands.dispatch(paneElement, 'tabs:close-all-tabs')
         expect(pane.getItems().length).toBe 0
 
     describe "when tabs:close-saved-tabs is fired", ->
       it "closes all the saved tabs", ->
         item1.isModified = -> true
-        atom.commands.dispatch(paneElement, 'tabs:close-saved-tabs')
+        atomium.commands.dispatch(paneElement, 'tabs:close-saved-tabs')
         expect(pane.getItems().length).toBe 1
         expect(pane.getItems()[0]).toBe item1
 
@@ -858,7 +858,7 @@ describe "TabBarView", ->
 
       describe "when addNewTabsAtEnd is set to true in package settings", ->
         it "moves the dragged tab to the desired index in the new pane", ->
-          atom.config.set("tabs.addNewTabsAtEnd", true)
+          atomium.config.set("tabs.addNewTabsAtEnd", true)
           expect(tabBar.getTabs().map (tab) -> tab.element.textContent).toEqual ["Item 1", "sample.js", "Item 2"]
           expect(pane.getItems()).toEqual [item1, editor1, item2]
           expect(pane.getActiveItem()).toBe item2
@@ -876,11 +876,11 @@ describe "TabBarView", ->
           expect(pane.getItems()).toEqual [item1, item2b, editor1, item2]
           expect(pane.getActiveItem()).toBe item2b
 
-          atom.config.set("tabs.addNewTabsAtEnd", false)
+          atomium.config.set("tabs.addNewTabsAtEnd", false)
 
       describe "when alwaysShowTabBar is set to true in package settings", ->
         it "always shows the tab bar in the new pane", ->
-          atom.config.set("tabs.alwaysShowTabBar", true)
+          atomium.config.set("tabs.alwaysShowTabBar", true)
           expect(pane2.getItems().length).toBe 1
           expect(tabBar2.element).not.toHaveClass('hidden')
 
@@ -894,7 +894,7 @@ describe "TabBarView", ->
 
       describe "when alwaysShowTabBar is set to false in package settings", ->
         beforeEach ->
-          atom.config.set("tabs.alwaysShowTabBar", false)
+          atomium.config.set("tabs.alwaysShowTabBar", false)
           expect(pane2.getItems().length).toBe 1
           expect(tabBar2.element).toHaveClass('hidden')
 
@@ -920,8 +920,8 @@ describe "TabBarView", ->
 
         it "does not toggle the tab bar if the item being dragged is not a tab", ->
           [dragEnterEvent, dragLeaveEvent] = buildDragEnterLeaveEvents(pane2.getElement(), pane.getElement())
-          dragEnterEvent.dataTransfer.clearData('atom-tab-event')
-          dragLeaveEvent.dataTransfer.clearData('atom-tab-event')
+          dragEnterEvent.dataTransfer.clearData('atomium-tab-event')
+          dragLeaveEvent.dataTransfer.clearData('atomium-tab-event')
 
           tabBar2.onPaneDragEnter(dragEnterEvent)
           expect(tabBar2.element).toHaveClass('hidden')
@@ -931,7 +931,7 @@ describe "TabBarView", ->
 
     describe "when a tab is dragged over a pane item", ->
       beforeEach ->
-        jasmine.attachToDOM(atom.workspace.getElement())
+        jasmine.attachToDOM(atomium.workspace.getElement())
         layout.activate()
 
       afterEach ->
@@ -967,9 +967,9 @@ describe "TabBarView", ->
 
         tab.ondrag target: tab, clientX: 80, clientY: 50
         tab.ondragend target: tab, clientX: 80, clientY: 50
-        expect(atom.workspace.getCenter().getPanes().length).toEqual(2)
+        expect(atomium.workspace.getCenter().getPanes().length).toEqual(2)
         expect(tabBar.getTabs().map (tab) -> tab.element.textContent).toEqual ["Item 1", "sample.js"]
-        expect(atom.workspace.getActivePane().getItems().length).toEqual(1)
+        expect(atomium.workspace.getActivePane().getItems().length).toEqual(1)
 
       describe "when the dragged tab is the only one in the pane", ->
         it "does nothing", ->
@@ -984,7 +984,7 @@ describe "TabBarView", ->
 
           tab.ondrag target: tab, clientX: 80, clientY: 50
           tab.ondragend target: tab, clientX: 80, clientY: 50
-          expect(atom.workspace.getCenter().getPanes().length).toEqual(1)
+          expect(atomium.workspace.getCenter().getPanes().length).toEqual(1)
           expect(tabBar.getTabs().map (tab) -> tab.element.textContent).toEqual ["sample.js"]
 
       describe "when the pane is empty", ->
@@ -1000,9 +1000,9 @@ describe "TabBarView", ->
 
           tab.ondrag target: tab, clientX: 80, clientY: 50
           tab.ondragend target: tab, clientX: 80, clientY: 50
-          expect(atom.workspace.getCenter().getPanes().length).toEqual(2)
+          expect(atomium.workspace.getCenter().getPanes().length).toEqual(2)
           expect(tabBar.getTabs().map (tab) -> tab.element.textContent).toEqual ["Item 1", "sample.js"]
-          expect(atom.workspace.getActivePane().getItems().length).toEqual(1)
+          expect(atomium.workspace.getActivePane().getItems().length).toEqual(1)
 
       describe "when the tab is not allowed in that pane", ->
         it "does not move the tab, nor does it create a split", ->
@@ -1045,14 +1045,14 @@ describe "TabBarView", ->
         if process.platform is 'darwin'
           expect(dragStartEvent.dataTransfer.getData("text/uri-list")).toEqual "file://#{editor1.getPath()}"
 
-    describe "when a tab is dragged to another Atom window", ->
+    describe "when a tab is dragged to another Atomium window", ->
       beforeEach ->
         spyOn(pane, 'destroyItem').andCallThrough()
 
       it "closes the tab in the first window and opens the tab in the second window", ->
         [dragStartEvent, dropEvent] = buildDragEvents(tabBar.tabAtIndex(1).element, tabBar.tabAtIndex(0).element)
         tabBar.onDragStart(dragStartEvent)
-        atom.getCurrentWindow().webContents.send('tab:dropped', pane.id, 1)
+        atomium.getCurrentWindow().webContents.send('tab:dropped', pane.id, 1)
 
         # Can't spy on onDropOnOtherWindow since it's binded
         waitsFor 'dragged pane item to be destroyed', ->
@@ -1071,7 +1071,7 @@ describe "TabBarView", ->
           tabBar.moveItemBetweenPanes.callCount > 0
 
         runs ->
-          editor = atom.workspace.getActiveTextEditor()
+          editor = atomium.workspace.getActiveTextEditor()
           expect(editor.getPath()).toBe editor1.getPath()
           expect(pane.getItems()).toEqual [item1, editor, item2]
 
@@ -1079,7 +1079,7 @@ describe "TabBarView", ->
         editor1.setText('I came from another window')
         [dragStartEvent, dropEvent] = buildDragEvents(tabBar.tabAtIndex(1).element, tabBar.tabAtIndex(0).element)
         tabBar.onDragStart(dragStartEvent)
-        atom.getCurrentWindow().webContents.send('tab:dropped', pane.id, 1)
+        atomium.getCurrentWindow().webContents.send('tab:dropped', pane.id, 1)
 
         # Can't spy on onDropOnOtherWindow since it's binded
         waitsFor 'dragged pane item to be destroyed', ->
@@ -1095,7 +1095,7 @@ describe "TabBarView", ->
           tabBar.moveItemBetweenPanes.callCount > 0
 
         runs ->
-          expect(atom.workspace.getActiveTextEditor().getText()).toBe 'I came from another window'
+          expect(atomium.workspace.getActiveTextEditor().getText()).toBe 'I came from another window'
 
       it "allows untitled editors to be moved between windows", ->
         editor1.getBuffer().setPath(null)
@@ -1103,7 +1103,7 @@ describe "TabBarView", ->
 
         [dragStartEvent, dropEvent] = buildDragEvents(tabBar.tabAtIndex(1).element, tabBar.tabAtIndex(0).element)
         tabBar.onDragStart(dragStartEvent)
-        atom.getCurrentWindow().webContents.send('tab:dropped', pane.id, 1)
+        atomium.getCurrentWindow().webContents.send('tab:dropped', pane.id, 1)
 
         # Can't spy on onDropOnOtherWindow since it's binded
         waitsFor 'dragged pane item to be destroyed', ->
@@ -1119,23 +1119,23 @@ describe "TabBarView", ->
           tabBar.moveItemBetweenPanes.callCount > 0
 
         runs ->
-          expect(atom.workspace.getActiveTextEditor().getText()).toBe 'I have no path'
-          expect(atom.workspace.getActiveTextEditor().getPath()).toBeUndefined()
+          expect(atomium.workspace.getActiveTextEditor().getText()).toBe 'I have no path'
+          expect(atomium.workspace.getActiveTextEditor().getPath()).toBeUndefined()
 
-    if atom.workspace.getLeftDock?
+    if atomium.workspace.getLeftDock?
       describe "when a tab is dragged to another pane container", ->
         [pane2, tabBar2, dockItem] = []
 
         beforeEach ->
-          jasmine.attachToDOM(atom.workspace.getElement())
-          pane = atom.workspace.getActivePane()
-          pane2 = atom.workspace.getLeftDock().getActivePane()
+          jasmine.attachToDOM(atomium.workspace.getElement())
+          pane = atomium.workspace.getActivePane()
+          pane2 = atomium.workspace.getLeftDock().getActivePane()
           dockItem = new TestView('Dock Item')
           pane2.addItem(dockItem)
           tabBar2 = new TabBarView(pane2, 'left')
 
         it "removes the tab and item from their original pane and moves them to the target pane", ->
-          expect(atom.workspace.getLeftDock().isVisible()).toBe(false)
+          expect(atomium.workspace.getLeftDock().isVisible()).toBe(false)
 
           expect(tabBar.getTabs().map (tab) -> tab.element.textContent).toEqual ["Item 1", "sample.js", "Item 2"]
           expect(pane.getItems()).toEqual [item1, editor1, item2]
@@ -1160,7 +1160,7 @@ describe "TabBarView", ->
           expect(tabBar2.getTabs().map (tab) -> tab.element.textContent).toEqual ["Dock Item", "Item 1"]
           expect(pane2.getItems()).toEqual [dockItem, item1]
           expect(pane2.activeItem).toBe item1
-          expect(atom.workspace.getLeftDock().isVisible()).toBe(true)
+          expect(atomium.workspace.getLeftDock().isVisible()).toBe(true)
 
         it "shows a placeholder and allows the tab be dropped only if the item supports the target pane container location", ->
           item1.getAllowedLocations = -> ['center', 'bottom']
@@ -1188,7 +1188,7 @@ describe "TabBarView", ->
   describe "when the tab bar is double clicked", ->
     it "opens a new empty editor", ->
       newFileHandler = jasmine.createSpy('newFileHandler')
-      atom.commands.add(tabBar.element, 'application:new-file', newFileHandler)
+      atomium.commands.add(tabBar.element, 'application:new-file', newFileHandler)
 
       triggerMouseEvent("dblclick", tabBar.getTabs()[0].element)
       expect(newFileHandler.callCount).toBe 0
@@ -1199,8 +1199,8 @@ describe "TabBarView", ->
   describe "when the mouse wheel is used on the tab bar", ->
     describe "when tabScrolling is true in package settings", ->
       beforeEach ->
-        atom.config.set("tabs.tabScrolling", true)
-        atom.config.set("tabs.tabScrollingThreshold", 120)
+        atomium.config.set("tabs.tabScrolling", true)
+        atomium.config.set("tabs.tabScrollingThreshold", 120)
 
       describe "when the mouse wheel scrolls up", ->
         it "changes the active tab to the previous tab", ->
@@ -1237,7 +1237,7 @@ describe "TabBarView", ->
 
       describe "when the tabScrolling is changed to false", ->
         it "does not change the active tab when scrolling", ->
-          atom.config.set("tabs.tabScrolling", false)
+          atomium.config.set("tabs.tabScrolling", false)
 
           expect(pane.getActiveItem()).toBe item2
           tabBar.element.dispatchEvent(buildWheelEvent(120))
@@ -1245,7 +1245,7 @@ describe "TabBarView", ->
 
     describe "when tabScrolling is false in package settings", ->
       beforeEach ->
-        atom.config.set("tabs.tabScrolling", false)
+        atomium.config.set("tabs.tabScrolling", false)
 
       describe "when the mouse wheel scrolls up one unit", ->
         it "does not change the active tab", ->
@@ -1261,7 +1261,7 @@ describe "TabBarView", ->
 
   describe "when alwaysShowTabBar is true in package settings", ->
     beforeEach ->
-      atom.config.set("tabs.alwaysShowTabBar", true)
+      atomium.config.set("tabs.alwaysShowTabBar", true)
 
     describe "when more than one tab is open", ->
       it "shows the tab bar", ->
@@ -1284,7 +1284,7 @@ describe "TabBarView", ->
 
   describe "when alwaysShowTabBar is false in package settings", ->
     beforeEach ->
-      atom.config.set("tabs.alwaysShowTabBar", false)
+      atomium.config.set("tabs.alwaysShowTabBar", false)
 
     describe "when more than one tab is open", ->
       it "shows the tab bar", ->
@@ -1324,12 +1324,12 @@ describe "TabBarView", ->
           expect(tabBar.element).not.toHaveClass 'hidden'
           expect(tabBar2.element).toHaveClass 'hidden'
 
-  if atom.workspace.buildTextEditor().isPending? or atom.workspace.getActivePane().getActiveItem?
+  if atomium.workspace.buildTextEditor().isPending? or atomium.workspace.getActivePane().getActiveItem?
     isPending = (item) ->
       if item.isPending?
         item.isPending()
       else
-        atom.workspace.getActivePane().getPendingItem() is item
+        atomium.workspace.getActivePane().getPendingItem() is item
 
     describe "when tab's pane item is pending", ->
       beforeEach ->
@@ -1339,7 +1339,7 @@ describe "TabBarView", ->
         it "adds tab with class 'temp'", ->
           editor1 = null
           waitsForPromise ->
-            atom.workspace.open('sample.txt', pending: true).then (o) -> editor1 = o
+            atomium.workspace.open('sample.txt', pending: true).then (o) -> editor1 = o
 
           runs ->
             pane.activateItem(editor1)
@@ -1350,12 +1350,12 @@ describe "TabBarView", ->
         it "terminates pending state on the tab's item", ->
           editor1 = null
           waitsForPromise ->
-            atom.workspace.open('sample.txt', pending: true).then (o) -> editor1 = o
+            atomium.workspace.open('sample.txt', pending: true).then (o) -> editor1 = o
 
           runs ->
             pane.activateItem(editor1)
             expect(isPending(editor1)).toBe true
-            atom.commands.dispatch(atom.workspace.getActivePane().getElement(), 'tabs:keep-pending-tab')
+            atomium.commands.dispatch(atomium.workspace.getActivePane().getElement(), 'tabs:keep-pending-tab')
             expect(isPending(editor1)).toBe false
 
       describe "when there is a temp tab already", ->
@@ -1364,9 +1364,9 @@ describe "TabBarView", ->
           editor2 = null
 
           waitsForPromise ->
-            atom.workspace.open('sample.txt', pending: true).then (o) ->
+            atomium.workspace.open('sample.txt', pending: true).then (o) ->
               editor1 = o
-              atom.workspace.open('sample2.txt', pending: true).then (o) ->
+              atomium.workspace.open('sample2.txt', pending: true).then (o) ->
                 editor2 = o
 
           runs ->
@@ -1378,7 +1378,7 @@ describe "TabBarView", ->
           editor2 = null
 
           waitsForPromise ->
-            atom.workspace.open('sample.txt', pending: true).then (o) -> editor2 = o
+            atomium.workspace.open('sample.txt', pending: true).then (o) -> editor2 = o
 
           runs ->
             pane.activateItem(editor2)
@@ -1390,7 +1390,7 @@ describe "TabBarView", ->
         it "makes the item and tab permanent", ->
           editor1 = null
           waitsForPromise ->
-            atom.workspace.open('sample.txt', pending: true).then (o) ->
+            atomium.workspace.open('sample.txt', pending: true).then (o) ->
               editor1 = o
               pane.activateItem(editor1)
               editor1.insertText('x')
@@ -1403,7 +1403,7 @@ describe "TabBarView", ->
         it "makes the tab permanent", ->
           editor1 = null
           waitsForPromise ->
-            atom.workspace.open(path.join(temp.mkdirSync('tabs-'), 'sample.txt'), pending: true).then (o) ->
+            atomium.workspace.open(path.join(temp.mkdirSync('tabs-'), 'sample.txt'), pending: true).then (o) ->
               editor1 = o
               pane.activateItem(editor1)
               editor1.save()
@@ -1415,7 +1415,7 @@ describe "TabBarView", ->
         editor1 = null
         beforeEach ->
           waitsForPromise ->
-            atom.workspace.open('sample.txt', pending: true).then (o) -> editor1 = o
+            atomium.workspace.open('sample.txt', pending: true).then (o) -> editor1 = o
 
         it "makes the tab permanent in the new pane", ->
           pane.activateItem(editor1)
@@ -1433,7 +1433,7 @@ describe "TabBarView", ->
         it "makes the tab permanent in the other pane", ->
           editor1 = null
           waitsForPromise ->
-            atom.workspace.open('sample.txt', pending: true).then (o) -> editor1 = o
+            atomium.workspace.open('sample.txt', pending: true).then (o) -> editor1 = o
 
           runs ->
             pane.activateItem(editor1)
@@ -1475,10 +1475,10 @@ describe "TabBarView", ->
       repository.emitDidChangeStatuses = (event) ->
         callback(event) for callback in @changeStatusesCallbacks ? []
 
-      # Mock atom.project to pretend we are working within a repository
-      spyOn(atom.project, 'repositoryForDirectory').andReturn Promise.resolve(repository)
+      # Mock atomium.project to pretend we are working within a repository
+      spyOn(atomium.project, 'repositoryForDirectory').andReturn Promise.resolve(repository)
 
-      atom.config.set "tabs.enableVcsColoring", true
+      atomium.config.set "tabs.enableVcsColoring", true
 
       waitsFor ->
         repository.changeStatusCallbacks?.length > 0
@@ -1538,14 +1538,14 @@ describe "TabBarView", ->
         repository.emitDidChangeStatus {path: tab.path, pathStatus: 'new'}
 
         expect(tabBar.element.querySelectorAll('.tab')[1].querySelector('.title')).toHaveClass "status-added"
-        atom.config.set "tabs.enableVcsColoring", false
+        atomium.config.set "tabs.enableVcsColoring", false
         expect(tabBar.element.querySelectorAll('.tab')[1].querySelector('.title')).not.toHaveClass "status-added"
 
       it "adds status to the tab if enableVcsColoring is set to true", ->
-        atom.config.set "tabs.enableVcsColoring", false
+        atomium.config.set "tabs.enableVcsColoring", false
         repository.getCachedPathStatus.andReturn 'modified'
         expect(tabBar.element.querySelectorAll('.tab')[1].querySelector('.title')).not.toHaveClass "status-modified"
-        atom.config.set "tabs.enableVcsColoring", true
+        atomium.config.set "tabs.enableVcsColoring", true
 
         waitsFor ->
           repository.changeStatusCallbacks?.length > 0
@@ -1553,12 +1553,12 @@ describe "TabBarView", ->
         runs ->
           expect(tabBar.element.querySelectorAll('.tab')[1].querySelector('.title')).toHaveClass "status-modified"
 
-    if atom.workspace.getLeftDock?
+    if atomium.workspace.getLeftDock?
       describe "a pane in the dock", ->
         beforeEach -> main.activate()
         afterEach -> main.deactivate()
         it "gets decorated with tabs", ->
-          dock = atom.workspace.getLeftDock()
+          dock = atomium.workspace.getLeftDock()
           dockElement = dock.getElement()
           item = new TestView('Dock Item 1')
           expect(dockElement.querySelectorAll('.tab').length).toBe(0)

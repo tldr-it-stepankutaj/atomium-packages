@@ -6,19 +6,19 @@ import {TOP, MIDDLE, BOTTOM} from '../../../lib/models/conflicts/position';
 import {OURS, BASE, THEIRS} from '../../../lib/models/conflicts/source';
 
 describe('Conflict', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   const editorOnFixture = function(name) {
     const fullPath = path.join(path.dirname(__filename), '..', '..', 'fixtures', 'conflict-marker-examples', name);
-    return atomEnv.workspace.open(fullPath);
+    return atomiumEnv.workspace.open(fullPath);
   };
 
   const assertConflictOnRows = function(conflict, description) {

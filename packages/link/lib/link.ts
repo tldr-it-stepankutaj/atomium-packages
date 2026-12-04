@@ -1,4 +1,3 @@
-// @ts-nocheck
 const url = require('url');
 const { shell } = require('electron');
 const _ = require('underscore-plus');
@@ -7,8 +6,8 @@ const LINK_SCOPE_REGEX = /markup\.underline\.link/;
 
 module.exports = {
   activate() {
-    this.commandDisposable = atom.commands.add(
-      'atom-text-editor',
+    this.commandDisposable = atomium.commands.add(
+      'atomium-text-editor',
       'link:open',
       () => this.openLink()
     );
@@ -19,7 +18,7 @@ module.exports = {
   },
 
   openLink() {
-    const editor = atom.workspace.getActiveTextEditor();
+    const editor = atomium.workspace.getActiveTextEditor();
     if (editor == null) return;
 
     let link = this.linkUnderCursor(editor);
@@ -30,7 +29,7 @@ module.exports = {
     }
 
     const { protocol } = url.parse(link);
-    if (protocol === 'http:' || protocol === 'https:' || protocol === 'atom:') {
+    if (protocol === 'http:' || protocol === 'https:' || protocol === 'atomium:') {
       shell.openExternal(link);
     }
   },

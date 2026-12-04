@@ -4,9 +4,13 @@
   "description": "HTML element and attribute autocompletions",
   "main": "./lib/main",
   "license": "MIT",
-  "repository": "https://github.com/atom/autocomplete-html",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/autocomplete-html"
+  },
   "engines": {
-    "atom": ">=0.174.0 <2.0.0"
+    "atomium": ">=0.174.0 <2.0.0"
   },
   "providedServices": {
     "autocomplete.provider": {

@@ -5,18 +5,18 @@ import {shallow} from 'enzyme';
 import Conflict from '../../lib/models/conflicts/conflict';
 import {OURS, THEIRS} from '../../lib/models/conflicts/source';
 import ConflictController from '../../lib/controllers/conflict-controller';
-import Decoration from '../../lib/atom/decoration';
+import Decoration from '../../lib/atomium/decoration';
 
 describe('ConflictController', function() {
-  let atomEnv, workspace, app, editor, conflict, decorations;
+  let atomiumEnv, workspace, app, editor, conflict, decorations;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
-    workspace = atomEnv.workspace;
+    atomiumEnv = global.buildAtomiumEnvironment();
+    workspace = atomiumEnv.workspace;
   });
 
   afterEach(async function() {
-    await atomEnv.destroy();
+    await atomiumEnv.destroy();
   });
 
   const useFixture = async function(fixtureName, conflictIndex, {resolution} = {}) {

@@ -1,23 +1,23 @@
 TextEditor = null
 buildTextEditor = (params) ->
-  if atom.workspace.buildTextEditor?
-    atom.workspace.buildTextEditor(params)
+  if atomium.workspace.buildTextEditor?
+    atomium.workspace.buildTextEditor(params)
   else
-    TextEditor ?= require('atom').TextEditor
+    TextEditor ?= require('atomium').TextEditor
     new TextEditor(params)
 
 describe "Language-C", ->
   grammar = null
 
   beforeEach ->
-    atom.config.set('core.useTreeSitterParsers', false)
+    atomium.config.set('core.useTreeSitterParsers', false)
 
     waitsForPromise ->
-      atom.packages.activatePackage('language-c')
+      atomium.packages.activatePackage('language-c')
 
   describe "C", ->
     beforeEach ->
-      grammar = atom.grammars.grammarForScopeName('source.c')
+      grammar = atomium.grammars.grammarForScopeName('source.c')
 
     it "parses the grammar", ->
       expect(grammar).toBeTruthy()
@@ -939,7 +939,7 @@ describe "Language-C", ->
 
   describe "C++", ->
     beforeEach ->
-      grammar = atom.grammars.grammarForScopeName('source.cpp')
+      grammar = atomium.grammars.grammarForScopeName('source.cpp')
 
     it "parses the grammar", ->
       expect(grammar).toBeTruthy()

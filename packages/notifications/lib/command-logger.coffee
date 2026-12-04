@@ -14,7 +14,7 @@ ignoredCommands =
 # Ten minutes in milliseconds.
 tenMinutes = 10 * 60 * 1000
 
-# Public: Handles logging all of the Atom commands for the automatic repro steps feature.
+# Public: Handles logging all of the Atomium commands for the automatic repro steps feature.
 #
 # It uses an array as a circular data structure to log only the most recent commands.
 module.exports =
@@ -33,7 +33,7 @@ class CommandLogger
     @initLog()
 
   start: ->
-    atom.commands.onWillDispatch (event) =>
+    atomium.commands.onWillDispatch (event) =>
       @logCommand(event)
 
   # Public: Formats the command log for the bug report.

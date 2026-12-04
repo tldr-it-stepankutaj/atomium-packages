@@ -6,22 +6,22 @@ import CloneDialog from '../../lib/views/clone-dialog';
 import {dialogRequests} from '../../lib/controllers/dialogs-controller';
 
 describe('CloneDialog', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(overrides = {}) {
     return (
       <CloneDialog
-        config={atomEnv.config}
-        workspace={atomEnv.workspace}
-        commands={atomEnv.commands}
+        config={atomiumEnv.config}
+        workspace={atomiumEnv.workspace}
+        commands={atomiumEnv.commands}
         request={dialogRequests.clone()}
         inProgress={false}
         {...overrides}
@@ -31,7 +31,7 @@ describe('CloneDialog', function() {
 
   describe('entering a remote URL', function() {
     it("updates the project path automatically if it hasn't been modified", function() {
-      sinon.stub(atomEnv.config, 'get').returns(path.join('/home/me/src'));
+      sinon.stub(atomiumEnv.config, 'get').returns(path.join('/home/me/src'));
       const wrapper = shallow(buildApp());
 
       wrapper.find('.github-Clone-sourceURL').prop('buffer').setText('git@github.com:atom/github.git');
@@ -51,7 +51,7 @@ describe('CloneDialog', function() {
     });
 
     it("doesn't update the project path if the source URL has no pathname", function() {
-      sinon.stub(atomEnv.config, 'get').returns(path.join('/home/me/src'));
+      sinon.stub(atomiumEnv.config, 'get').returns(path.join('/home/me/src'));
       const wrapper = shallow(buildApp());
 
       wrapper.find('.github-Clone-sourceURL').prop('buffer').setText('https://github.com');

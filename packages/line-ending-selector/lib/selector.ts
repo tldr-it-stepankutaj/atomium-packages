@@ -1,9 +1,7 @@
 // @ts-nocheck
-'use babel';
-
 import SelectListView from 'atom-select-list';
 
-import { TextEditor } from 'atom';
+import { TextEditor } from 'atomium';
 import { setLineEnding } from './main';
 
 export class Selector {
@@ -32,7 +30,7 @@ export class Selector {
 
       // called when the user clicks or presses Enter on an item. // use `=>` for `this`
       didConfirmSelection: lineEnding => {
-        const editor = atom.workspace.getActiveTextEditor();
+        const editor = atomium.workspace.getActiveTextEditor();
         if (editor instanceof TextEditor) {
           setLineEnding(editor, lineEnding.value);
         }
@@ -46,14 +44,14 @@ export class Selector {
     });
 
     // Adding SelectListView to panel
-    this.modalPanel = atom.workspace.addModalPanel({
+    this.modalPanel = atomium.workspace.addModalPanel({
       item: this.lineEndingListView
     });
   }
 
   // Show a selector object
   show() {
-    this.previousActivePane = atom.workspace.getActivePane();
+    this.previousActivePane = atomium.workspace.getActivePane();
 
     // Show selector
     this.lineEndingListView.reset();

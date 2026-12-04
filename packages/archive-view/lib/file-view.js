@@ -1,6 +1,6 @@
 /** @babel */
 
-import {CompositeDisposable, Disposable} from 'atom'
+import {CompositeDisposable, Disposable} from 'atomium'
 import path from 'path'
 import fs from 'fs-plus'
 import temp from 'temp'
@@ -32,7 +32,7 @@ export default class FileView {
     this.element.addEventListener('click', clickHandler)
     this.disposables.add(new Disposable(() => { this.element.removeEventListener('click', clickHandler) }))
 
-    this.disposables.add(atom.commands.add(this.element, {
+    this.disposables.add(atomium.commands.add(this.element, {
       'core:confirm': () => {
         if (this.isSelected()) {
           this.openFile()
@@ -71,7 +71,7 @@ export default class FileView {
       if (error != null) {
         this.logError(`Error reading: ${this.entry.getPath()} from ${this.archivePath}`, error)
       } else {
-        temp.mkdir('atom-', (error, tempDirPath) => {
+        temp.mkdir('atomium-', (error, tempDirPath) => {
           if (error != null) {
             this.logError(`Error creating temp directory: ${tempDirPath}`, error)
           } else {
@@ -80,7 +80,7 @@ export default class FileView {
               if (error != null) {
                 return this.logError(`Error writing to ${tempFilePath}`, error)
               } else {
-                return atom.workspace.open(tempFilePath)
+                return atomium.workspace.open(tempFilePath)
               }
             })
           }

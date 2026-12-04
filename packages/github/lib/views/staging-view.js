@@ -1,7 +1,7 @@
 import {Disposable, CompositeDisposable} from 'event-kit';
 import {remote} from 'electron';
 const {Menu, MenuItem} = remote;
-import {File} from 'atom';
+import {File} from 'atomium';
 import React, {Fragment} from 'react';
 import PropTypes from 'prop-types';
 import path from 'path';
@@ -15,7 +15,7 @@ import ResolutionProgress from '../models/conflicts/resolution-progress';
 import CommitView from './commit-view';
 import RefHolder from '../models/ref-holder';
 import ChangedFileItem from '../items/changed-file-item';
-import Commands, {Command} from '../atom/commands';
+import Commands, {Command} from '../atomium/commands';
 import {autobind} from '../helpers';
 import {addEvent} from '../reporter-proxy';
 
@@ -93,7 +93,7 @@ export default class StagingView extends React.Component {
     );
 
     this.subs = new CompositeDisposable(
-      atom.config.observe('github.keyboardNavigationDelay', value => {
+      atomium.config.observe('github.keyboardNavigationDelay', value => {
         if (value === 0) {
           this.debouncedDidChangeSelectedItem = this.didChangeSelectedItems;
         } else {
@@ -288,7 +288,7 @@ export default class StagingView extends React.Component {
           <Command command="github:discard-changes-in-selected-files" callback={this.discardChangesFromCommand} />
           <Command command="core:undo" callback={this.undoLastDiscardFromCoreUndo} />
         </Commands>
-        <Commands registry={this.props.commands} target="atom-workspace">
+        <Commands registry={this.props.commands} target="atomium-workspace">
           <Command command="github:stage-all-changes" callback={this.stageAll} />
           <Command command="github:unstage-all-changes" callback={this.unstageAll} />
           <Command command="github:discard-all-changes" callback={this.discardAllFromCommand} />

@@ -1,1 +1,1 @@
-See the [Atom contributing guide](https://atom.io/docs/latest/contributing)
+See the [Atomium contributing guide](https://atomium.app/docs/latest/contributing)

@@ -5,18 +5,18 @@ import CoAuthorForm from '../../lib/views/co-author-form';
 import Author from '../../lib/models/author';
 
 describe('CoAuthorForm', function() {
-  let atomEnv;
+  let atomiumEnv;
   let app, wrapper, didSubmit, didCancel;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
 
     didSubmit = sinon.stub();
     didCancel = sinon.stub();
 
     app = (
       <CoAuthorForm
-        commands={atomEnv.commands}
+        commands={atomiumEnv.commands}
         onSubmit={didSubmit}
         onCancel={didCancel}
       />
@@ -24,7 +24,7 @@ describe('CoAuthorForm', function() {
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   const setTextIn = function(selector, text) {
@@ -87,7 +87,7 @@ describe('CoAuthorForm', function() {
 
     it('calls cancel prop when `core:cancel` is triggered', function() {
       wrapper = mount(app);
-      atomEnv.commands.dispatch(wrapper.find('.github-CoAuthorForm').getDOMNode(), 'core:cancel');
+      atomiumEnv.commands.dispatch(wrapper.find('.github-CoAuthorForm').getDOMNode(), 'core:cancel');
       assert.isTrue(didCancel.called);
     });
   });

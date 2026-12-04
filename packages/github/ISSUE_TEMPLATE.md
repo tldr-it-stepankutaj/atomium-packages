@@ -1,8 +1,8 @@
 <!--
 
-Have you read Atom's Code of Conduct? By filing an Issue, you are expected to comply with it, including treating everyone with respect: https://github.com/atom/atom/blob/master/CODE_OF_CONDUCT.md
+Have you read Atomium's Code of Conduct? By filing an Issue, you are expected to comply with it, including treating everyone with respect: https://github.com/atom/atom/blob/master/CODE_OF_CONDUCT.md
 
-Do you want to ask a question? Are you looking for support? The Atom message board is the best place for getting support: https://discuss.atom.io
+Do you want to ask a question? Are you looking for support? The Atomium message board is the best place for getting support: https://discuss.atomium.app
 
 -->
 
@@ -13,9 +13,9 @@ Do you want to ask a question? Are you looking for support? The Atom message boa
 * Have you checked the FAQs on the [message board][message-board] for common solutions?
 * Have you checked that your issue [isn't already filed][already-filed]?
 
-[safe-mode]: http://flight-manual.atom.io/hacking-atom/sections/debugging/#using-safe-mode
-[debugging-guide]: http://flight-manual.atom.io/hacking-atom/sections/debugging/
-[message-board]: https://discuss.atom.io/c/faq
+[safe-mode]: http://flight-manual.atomium.app/hacking-atomium/sections/debugging/#using-safe-mode
+[debugging-guide]: http://flight-manual.atomium.app/hacking-atomium/sections/debugging/
+[message-board]: https://discuss.atomium.app/c/faq
 [already-filed]: https://github.com/atom/github/issues
 
 ### Description
@@ -44,7 +44,7 @@ Do you want to ask a question? Are you looking for support? The Atom message boa
 
 What OS and version of OS are you running?
 
-What version of Atom are you using? You can get this information from copy and pasting the output of `atom --version` and `apm --version` from the command line.
+What version of Atomium are you using? You can get this information from copy and pasting the output of `atomium --version` and `apm --version` from the command line.
 
 ### Additional Information
 

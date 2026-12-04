@@ -1,4 +1,4 @@
-const {Range} = require('atom')
+const {Range} = require('atomium')
 const Insertion = require('./insertion')
 
 // A tab stop:

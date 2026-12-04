@@ -61,7 +61,7 @@ class NotificationIssue
 
   getIssueTitle: ->
     title = @notification.getMessage()
-    title = title.replace(process.env.ATOM_HOME, '$ATOM_HOME')
+    title = title.replace(process.env.ATOMIUM_HOME, '$ATOMIUM_HOME')
     if process.platform is 'win32'
       title = title.replace(process.env.USERPROFILE, '~')
       title = title.replace(path.sep, path.posix.sep) # Standardize issue titles
@@ -85,7 +85,7 @@ class NotificationIssue
         options = @notification.getOptions()
         repoUrl = @getRepoUrl()
         packageName = @getPackageName()
-        packageVersion = atom.packages.getLoadedPackage(packageName)?.metadata?.version if packageName?
+        packageVersion = atomium.packages.getLoadedPackage(packageName)?.metadata?.version if packageName?
         copyText = ''
         systemUser = process.env.USER
         rootUserStatus = ''
@@ -98,23 +98,23 @@ class NotificationIssue
         else if packageName?
           packageMessage = "'#{packageName}' package v#{packageVersion}"
         else
-          packageMessage = 'Atom Core'
+          packageMessage = 'Atomium Core'
 
         @issueBody = """
           <!--
-          Have you read Atom's Code of Conduct? By filing an Issue, you are expected to comply with it, including treating everyone with respect: https://github.com/atom/.github/blob/master/CODE_OF_CONDUCT.md
+          Have you read Atomium's Code of Conduct? By filing an Issue, you are expected to comply with it, including treating everyone with respect: https://github.com/atom/.github/blob/master/CODE_OF_CONDUCT.md
 
-          Do you want to ask a question? Are you looking for support? The Atom message board is the best place for getting support: https://discuss.atom.io
+          Do you want to ask a question? Are you looking for support? The Atomium message board is the best place for getting support: https://discuss.atomium.app
           -->
 
           ### Prerequisites
 
           * [ ] Put an X between the brackets on this line if you have done all of the following:
-              * Reproduced the problem in Safe Mode: <https://flight-manual.atom.io/hacking-atom/sections/debugging/#using-safe-mode>
-              * Followed all applicable steps in the debugging guide: <https://flight-manual.atom.io/hacking-atom/sections/debugging/>
-              * Checked the FAQs on the message board for common solutions: <https://discuss.atom.io/c/faq>
+              * Reproduced the problem in Safe Mode: <https://flight-manual.atomium.app/hacking-atomium/sections/debugging/#using-safe-mode>
+              * Followed all applicable steps in the debugging guide: <https://flight-manual.atomium.app/hacking-atomium/sections/debugging/>
+              * Checked the FAQs on the message board for common solutions: <https://discuss.atomium.app/c/faq>
               * Checked that your issue isn't already filed: <https://github.com/issues?q=is%3Aissue+user%3Aatom>
-              * Checked that there is not already an Atom package that provides the described functionality: <https://atom.io/packages>
+              * Checked that there is not already an Atomium package that provides the described functionality: <https://atomium.app/packages>
 
           ### Description
 
@@ -136,7 +136,7 @@ class NotificationIssue
 
           ### Versions
 
-          **Atom**: #{atom.getVersion()} #{process.arch}
+          **Atomium**: #{atomium.getVersion()} #{process.arch}
           **Electron**: #{process.versions.electron}
           **OS**: #{systemName}
           **Thrown From**: #{packageMessage}
@@ -183,10 +183,10 @@ class NotificationIssue
   getRepoUrl: ->
     packageName = @getPackageName()
     return unless packageName?
-    repo = atom.packages.getLoadedPackage(packageName)?.metadata?.repository
+    repo = atomium.packages.getLoadedPackage(packageName)?.metadata?.repository
     repoUrl = repo?.url ? repo
     unless repoUrl
-      if packagePath = atom.packages.resolvePackagePath(packageName)
+      if packagePath = atomium.packages.resolvePackagePath(packageName)
         try
           repo = JSON.parse(fs.readFileSync(path.join(packagePath, 'package.json')))?.repository
           repoUrl = repo?.url ? repo
@@ -196,16 +196,16 @@ class NotificationIssue
   getPackageNameFromFilePath: (filePath) ->
     return unless filePath
 
-    packageName = /\/\.atom\/dev\/packages\/([^\/]+)\//.exec(filePath)?[1]
+    packageName = /\/\.atomium\/dev\/packages\/([^\/]+)\//.exec(filePath)?[1]
     return packageName if packageName
 
-    packageName = /\\\.atom\\dev\\packages\\([^\\]+)\\/.exec(filePath)?[1]
+    packageName = /\\\.atomium\\dev\\packages\\([^\\]+)\\/.exec(filePath)?[1]
     return packageName if packageName
 
-    packageName = /\/\.atom\/packages\/([^\/]+)\//.exec(filePath)?[1]
+    packageName = /\/\.atomium\/packages\/([^\/]+)\//.exec(filePath)?[1]
     return packageName if packageName
 
-    packageName = /\\\.atom\\packages\\([^\\]+)\\/.exec(filePath)?[1]
+    packageName = /\\\.atomium\\packages\\([^\\]+)\\/.exec(filePath)?[1]
     return packageName if packageName
 
   getPackageName: ->
@@ -216,7 +216,7 @@ class NotificationIssue
 
     packagePaths = @getPackagePathsByPackageName()
     for packageName, packagePath of packagePaths
-      if packagePath.indexOf(path.join('.atom', 'dev', 'packages')) > -1 or packagePath.indexOf(path.join('.atom', 'packages')) > -1
+      if packagePath.indexOf(path.join('.atomium', 'dev', 'packages')) > -1 or packagePath.indexOf(path.join('.atomium', 'packages')) > -1
         packagePaths[packageName] = fs.realpathSync(packagePath)
 
     getPackageName = (filePath) =>
@@ -252,6 +252,6 @@ class NotificationIssue
 
   getPackagePathsByPackageName: ->
     packagePathsByPackageName = {}
-    for pack in atom.packages.getLoadedPackages()
+    for pack in atomium.packages.getLoadedPackages()
       packagePathsByPackageName[pack.name] = pack.path
     packagePathsByPackageName

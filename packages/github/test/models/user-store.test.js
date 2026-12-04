@@ -8,11 +8,11 @@ import {expectRelayQuery} from '../../lib/relay-network-layer-manager';
 import {cloneRepository, buildRepository, FAKE_USER} from '../helpers';
 
 describe('UserStore', function() {
-  let login, atomEnv, config, store;
+  let login, atomiumEnv, config, store;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
-    config = atomEnv.config;
+    atomiumEnv = global.buildAtomiumEnvironment();
+    config = atomiumEnv.config;
 
     login = new GithubLoginModel(InMemoryStrategy);
     sinon.stub(login, 'getScopes').returns(Promise.resolve(GithubLoginModel.REQUIRED_SCOPES));
@@ -22,7 +22,7 @@ describe('UserStore', function() {
     if (store) {
       store.dispose();
     }
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function nextUpdatePromise(during = () => {}) {

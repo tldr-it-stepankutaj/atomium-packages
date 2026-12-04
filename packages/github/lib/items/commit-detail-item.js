@@ -13,10 +13,10 @@ export default class CommitDetailItem extends React.Component {
     sha: PropTypes.string.isRequired,
   }
 
-  static uriPattern = 'atom-github://commit-detail?workdir={workingDirectory}&sha={sha}'
+  static uriPattern = 'atomium-github://commit-detail?workdir={workingDirectory}&sha={sha}'
 
   static buildURI(workingDirectory, sha) {
-    return `atom-github://commit-detail?workdir=${encodeURIComponent(workingDirectory)}&sha=${encodeURIComponent(sha)}`;
+    return `atomium-github://commit-detail?workdir=${encodeURIComponent(workingDirectory)}&sha=${encodeURIComponent(sha)}`;
   }
 
   constructor(props) {

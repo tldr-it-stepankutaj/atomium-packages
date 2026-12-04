@@ -5,14 +5,14 @@ import CredentialDialog from '../../lib/views/credential-dialog';
 import {dialogRequests} from '../../lib/controllers/dialogs-controller';
 
 describe('CredentialDialog', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(overrides = {}) {
@@ -20,8 +20,8 @@ describe('CredentialDialog', function() {
       <CredentialDialog
         request={dialogRequests.credential()}
         inProgress={false}
-        workspace={atomEnv.workspace}
-        commands={atomEnv.commands}
+        workspace={atomiumEnv.workspace}
+        commands={atomiumEnv.commands}
         {...overrides}
       />
     );

@@ -1,16 +1,16 @@
-const {CompositeDisposable} = require('atom')
+const {CompositeDisposable} = require('atomium')
 
 let TimecopView = null
-const ViewURI = 'atom://timecop'
+const ViewURI = 'atomium://timecop'
 
 module.exports = {
   activate () {
     this.subscriptions = new CompositeDisposable()
-    this.subscriptions.add(atom.workspace.addOpener(filePath => {
+    this.subscriptions.add(atomium.workspace.addOpener(filePath => {
       if (filePath === ViewURI) return this.createTimecopView({uri: ViewURI})
     }))
 
-    this.subscriptions.add(atom.commands.add('atom-workspace', 'timecop:view', () => atom.workspace.open(ViewURI)))
+    this.subscriptions.add(atomium.commands.add('atomium-workspace', 'timecop:view', () => atomium.workspace.open(ViewURI)))
   },
 
   deactivate () {

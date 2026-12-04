@@ -1,4 +1,3 @@
-// @ts-nocheck
 /*
  * decaffeinate suggestions:
  * DS101: Remove unnecessary use of Array.from
@@ -17,7 +16,7 @@ const CharacterPattern = new RegExp(`\
 
 module.exports = {
   activate() {
-    return this.commandDisposable = atom.commands.add('atom-text-editor', {
+    return this.commandDisposable = atomium.commands.add('atomium-text-editor', {
       'autoflow:reflow-selection': event => {
         return this.reflowSelection(event.currentTarget.getModel());
       }
@@ -45,20 +44,20 @@ module.exports = {
     return editor.getBuffer().setTextInRange(range, reflowedText);
   },
 
-  reflow(text, {wrapColumn, tabLength}) {
+  reflow(text: string, {wrapColumn, tabLength}: {wrapColumn: number; tabLength?: number}) {
     let tabLengthInSpaces;
-    const paragraphs = [];
+    const paragraphs: string[] = [];
     // Convert all \r\n and \r to \n. The text buffer will normalize them later
     text = text.replace(/\r\n?/g, '\n');
 
-    let leadingVerticalSpace = text.match(/^\s*\n/);
+    let leadingVerticalSpace: RegExpMatchArray | string | null = text.match(/^\s*\n/);
     if (leadingVerticalSpace) {
       text = text.substr(leadingVerticalSpace.length);
     } else {
       leadingVerticalSpace = '';
     }
 
-    let trailingVerticalSpace = text.match(/\n\s*$/);
+    let trailingVerticalSpace: RegExpMatchArray | string | null = text.match(/\n\s*$/);
     if (trailingVerticalSpace) {
       text = text.substr(0, text.length - trailingVerticalSpace.length);
     } else {
@@ -77,8 +76,8 @@ module.exports = {
 
       // For LaTeX tags surrounding the text, we simply ignore them, and
       // reproduce them verbatim in the wrapped text.
-      var beginningLinesToIgnore = [];
-      var endingLinesToIgnore = [];
+      var beginningLinesToIgnore: string[] = [];
+      var endingLinesToIgnore: string[] = [];
       var latexTagRegex = /^\s*\\\w+(\[.*\])?\{\w+\}(\[.*\])?\s*$/g;    // e.g. \begin{verbatim}
       var latexTagStartRegex = /^\s*\\\w+\s*\{\s*$/g;                   // e.g. \item{
       var latexTagEndRegex = /^\s*\}\s*$/g;                             // e.g. }
@@ -106,7 +105,7 @@ module.exports = {
 
       // TODO: this could be more language specific. Use the actual comment char.
       // Remember that `-` has to be the last character in the character class.
-      var linePrefix = blockLines[0].match(/^\s*(\/\/|\/\*|;;|#'|\|\|\||--|[#%*>-])?\s*/g)[0];
+      var linePrefix = blockLines[0].match(/^\s*(\/\/|\/\*|;;|#'|\|\|\||--|[#%*>-])?\s*/g)![0];
       var linePrefixTabExpanded = linePrefix;
       if (tabLengthInSpaces) {
         linePrefixTabExpanded = linePrefix.replace(/\t/g, tabLengthInSpaces);
@@ -119,8 +118,8 @@ module.exports = {
 
       blockLines = blockLines.map(blockLine => blockLine.replace(/^\s+/, ''));
 
-      var lines = [];
-      var currentLine = [];
+      var lines: string[] = [];
+      var currentLine: string[] = [];
       var currentLineLength = linePrefixTabExpanded.length;
 
       var wrappedLinePrefix = linePrefix
@@ -128,7 +127,7 @@ module.exports = {
         .replace(/^(\s*)-(?!-)/, '$1 ');
 
       var firstLine = true;
-      for (var segment of Array.from(this.segmentText(blockLines.join(' ')))) {
+      for (var segment of this.segmentText(blockLines.join(' ')) as string[]) {
         if (this.wrapSegment(segment, currentLineLength, wrapColumn)) {
 
           // Independent of line prefix don't mess with it on the first line
@@ -157,11 +156,11 @@ module.exports = {
 
   getTabLength(editor) {
     let left;
-    return (left = atom.config.get('editor.tabLength', {scope: editor.getRootScopeDescriptor()})) != null ? left : 2;
+    return (left = atomium.config.get('editor.tabLength', {scope: editor.getRootScopeDescriptor()})) != null ? left : 2;
   },
 
   getPreferredLineLength(editor) {
-    return atom.config.get('editor.preferredLineLength', {scope: editor.getRootScopeDescriptor()});
+    return atomium.config.get('editor.preferredLineLength', {scope: editor.getRootScopeDescriptor()});
   },
 
   wrapSegment(segment, currentLineLength, wrapColumn) {
@@ -170,9 +169,9 @@ module.exports = {
       ((currentLineLength > 0) || (segment.length < wrapColumn));
   },
 
-  segmentText(text) {
+  segmentText(text: string): string[] {
     let match;
-    const segments = [];
+    const segments: string[] = [];
     const re = /[\s]+|[^\s]+/g;
     while ((match = re.exec(text))) { segments.push(match[0]); }
     return segments;

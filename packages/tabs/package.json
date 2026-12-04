@@ -4,9 +4,13 @@
   "main": "./lib/main",
   "description": "Display a selectable tab for each editor open.",
   "license": "MIT",
-  "repository": "https://github.com/atom/tabs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/tabs"
+  },
   "engines": {
-    "atom": ">=1.0.0"
+    "atomium": ">=1.0.0"
   },
   "dependencies": {
     "fs-plus": "^3.0.0",
@@ -14,7 +18,7 @@
     "underscore-plus": "1.x"
   },
   "consumedServices": {
-    "atom.file-icons": {
+    "atomium.file-icons": {
       "versions": {
         "1.0.0": "consumeFileIcons"
       }
@@ -79,21 +83,6 @@
     }
   },
   "devDependencies": {
-    "coffeelint": "^1.9.7",
-    "standard": "^10.0.3"
-  },
-  "standard": {
-    "env": {
-      "atomtest": true,
-      "browser": true,
-      "jasmine": true,
-      "node": true
-    },
-    "globals": [
-      "atom"
-    ],
-    "ignore": [
-      "**/fixtures/*.js"
-    ]
+    "coffeelint": "^1.9.7"
   }
 }

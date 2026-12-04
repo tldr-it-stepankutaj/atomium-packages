@@ -1,7 +1,5 @@
 // @ts-nocheck
-'use babel';
-
-import { CompositeDisposable } from 'atom';
+import { CompositeDisposable } from 'atomium';
 import GitDiffView from './git-diff-view';
 import DiffListView from './diff-list-view';
 
@@ -14,15 +12,15 @@ export default {
     subscriptions = new CompositeDisposable();
 
     subscriptions.add(
-      atom.workspace.observeTextEditors(editor => {
-        const editorElement = atom.views.getView(editor);
+      atomium.workspace.observeTextEditors(editor => {
+        const editorElement = atomium.views.getView(editor);
         const diffView = new GitDiffView(editor, editorElement);
 
         diffViews.add(diffView);
 
         const listViewCommand = 'git-diff:toggle-diff-list';
         const editorSubs = new CompositeDisposable(
-          atom.commands.add(editorElement, listViewCommand, () => {
+          atomium.commands.add(editorElement, listViewCommand, () => {
             if (diffListView == null) diffListView = new DiffListView();
 
             diffListView.toggle();

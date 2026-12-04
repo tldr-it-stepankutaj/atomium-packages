@@ -13,8 +13,8 @@ export default class BookmarksView {
       didConfirmSelection: ({editor, marker}) => {
         this.hide()
         editor.setSelectedBufferRange(marker.getBufferRange(), {autoscroll: true})
-        atom.workspace.paneForItem(editor).activate()
-        atom.workspace.paneForItem(editor).activateItem(editor)
+        atomium.workspace.paneForItem(editor).activate()
+        atomium.workspace.paneForItem(editor).activateItem(editor)
       },
       didCancelSelection: () => {
         this.hide()
@@ -93,7 +93,7 @@ export default class BookmarksView {
 
   getModalPanel () {
     if (!this.modalPanel) {
-      this.modalPanel = atom.workspace.addModalPanel({item: this.selectList})
+      this.modalPanel = atomium.workspace.addModalPanel({item: this.selectList})
     }
     return this.modalPanel
   }

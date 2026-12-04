@@ -18,7 +18,7 @@ describe('snapshot generation', function() {
     const workDir = temp.mkdirSync('github-snapshot-');
     const snapshotScriptPath = path.join(workDir, 'snapshot-source.js');
     const snapshotBlobPath = path.join(workDir, 'snapshot-blob.bin');
-    const coreModules = new Set(['electron', 'atom']);
+    const coreModules = new Set(['electron', 'atomium']);
 
     const sourceFiles = await globby(['lib/**/*.js'], {cwd: baseDirPath});
     await transpile(...sourceFiles);
