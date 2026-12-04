@@ -2,7 +2,7 @@ name: build-publish
 
 # push / pull request : check every package and pack it (dist/*.tgz)
 # push to main        : upload new tarballs and the registry index (registry.json) to the Release "packages";
-#                       the registry API (https://atomium.app/api, Kubernetes) reads the index from there
+#                       the registry API (https://api.atomium.app/api, Kubernetes) reads the index from there
 # push to main        : also publishes to GitHub Packages (npm)
 # tag v*              : also attach all tarballs to a GitHub Release
 # Release a package by bumping "version" in its package.json.
@@ -51,7 +51,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view packages --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
-            || gh release create packages --repo "$GITHUB_REPOSITORY" --title "Packages" --notes "Package tarballs and the registry index (registry.json) for apm; API: https://atomium.app/api" --latest=false
+            || gh release create packages --repo "$GITHUB_REPOSITORY" --title "Packages" --notes "Package tarballs and the registry index (registry.json) for apm; API: https://api.atomium.app/api" --latest=false
           gh release view packages --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sort > have.txt
           # Uploading dozens of assets in a row trips GitHub's secondary rate limit (HTTP 403):
           # pause between uploads and retry with a growing delay; re-running resumes (existing assets are skipped).

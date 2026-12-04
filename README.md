@@ -44,11 +44,11 @@ Use one from another project with an npm alias, so it keeps its plain name in `n
     # package.json
     "tree-view": "npm:@tldr-it-stepankutaj/tree-view@1.0.0"
 
-## Registry API: https://atomium.app/api
+## Registry API: https://api.atomium.app/api
 
-apm gets packages from `https://atomium.app/api` (`packages?q=`, `packages/search?q=`, `packages/<name>`, `packages/featured`,
+apm gets packages from `https://api.atomium.app/api` (`packages?q=`, `packages/search?q=`, `packages/<name>`, `packages/featured`,
 `themes/featured`). It is `script/registry-server.js` (repo `apm`, image `ghcr.io/<owner>/atomium-registry`) running in the
-Kubernetes cluster (definition: repo `code-sentinel-aws`, `gitops/charts/atomium-registry`). The root of `atomium.app` is reserved
+Kubernetes cluster (definition: repo `code-sentinel-aws`, `gitops/charts/atomium-registry`). The apex `atomium.app` is reserved
 for a future website.
 
 How a release flows (`build-publish.yml`, push to `main`):

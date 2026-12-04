@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the registry index for the Atomium package registry API (https://atomium.app/api, registry-server.js in
+// Builds the registry index for the Atomium package registry API (https://api.atomium.app/api, registry-server.js in
 // Kubernetes) from packages/*/package.json:
 //
 //   <out>/registry.json   JSON array of package documents (name, versions, releases.latest, metadata, readme, ...)
