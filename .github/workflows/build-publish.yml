@@ -1,7 +1,8 @@
 name: build-publish
 
 # push / pull request : check every package and pack it (dist/*.tgz)
-# push to main        : upload new tarballs to the Release "packages" and deploy the static apm registry to GitHub Pages
+# push to main        : upload new tarballs and the registry index (registry.json) to the Release "packages";
+#                       the registry API (https://atomium.app/api, Kubernetes) reads the index from there
 # push to main        : also publishes to GitHub Packages (npm)
 # tag v*              : also attach all tarballs to a GitHub Release
 # Release a package by bumping "version" in its package.json.
@@ -50,7 +51,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view packages --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
-            || gh release create packages --repo "$GITHUB_REPOSITORY" --title "Packages" --notes "Package tarballs for apm (see the registry on GitHub Pages)." --latest=false
+            || gh release create packages --repo "$GITHUB_REPOSITORY" --title "Packages" --notes "Package tarballs and the registry index (registry.json) for apm; API: https://atomium.app/api" --latest=false
           gh release view packages --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sort > have.txt
           # Uploading dozens of assets in a row trips GitHub's secondary rate limit (HTTP 403):
           # pause between uploads and retry with a growing delay; re-running resumes (existing assets are skipped).
@@ -68,8 +69,9 @@ jobs:
           exit $fail
 
   registry-index:
-    # Full index (all versions) as the release asset registry.json: source for the registry API in Kubernetes
-    # (REGISTRY_SOURCE_URL). Replaced on every deploy (--clobber), unlike the immutable tarballs.
+    # Full index (all versions) as the release asset registry.json: source of the registry API in Kubernetes
+    # (REGISTRY_SOURCE_URL) and of the version history of the next build. Replaced on every run (--clobber),
+    # unlike the immutable tarballs.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: release-assets
     runs-on: ubuntu-latest
@@ -84,28 +86,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload packages site/registry.json --clobber --repo "$GITHUB_REPOSITORY"
-
-  pages:
-    # Static apm registry (no server): https://<owner>.github.io/<repo>/api
-    # Needs Settings > Pages > Source: "GitHub Actions" (one-time).
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: release-assets
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: {node-version: 26}
-      - run: node script/build-registry.js --out site
-      - uses: actions/upload-pages-artifact@v3
-        with: {path: site}
-      - id: deploy
-        uses: actions/deploy-pages@v4
 
   github-packages:
     # Publishes scoped copies (@<owner>/<name>) to GitHub Packages (npm.pkg.github.com).
