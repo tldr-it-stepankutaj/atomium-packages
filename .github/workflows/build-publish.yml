@@ -1,0 +1,68 @@
+name: build-publish
+
+# push / pull request : check every package and pack it (dist/*.tgz)
+# push to main        : also upload new versions to the apm registry (needs secrets, see below)
+# tag v*              : also attach all tarballs to a GitHub Release
+# Release a package by bumping "version" in its package.json.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 26}
+      - run: node script/publish-registry.js --check
+      - run: npm run pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-tarballs
+          path: dist/*.tgz
+
+  registry:
+    # Needs the repository secrets REGISTRY_RSYNC (user@host:/srv/registry/) and REGISTRY_SSH_KEY.
+    # Without them the job is skipped, not failed.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: pack
+    runs-on: ubuntu-latest
+    env:
+      REGISTRY_RSYNC: ${{ secrets.REGISTRY_RSYNC }}
+      REGISTRY_SSH_KEY: ${{ secrets.REGISTRY_SSH_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 26}
+      - name: Upload new versions to the registry
+        if: env.REGISTRY_RSYNC != '' && env.REGISTRY_SSH_KEY != ''
+        run: |
+          install -m 600 /dev/null "$RUNNER_TEMP/key"
+          printf '%s\n' "$REGISTRY_SSH_KEY" > "$RUNNER_TEMP/key"
+          RSYNC_RSH="ssh -i $RUNNER_TEMP/key -o StrictHostKeyChecking=accept-new" node script/publish-registry.js
+      - name: Skipped
+        if: env.REGISTRY_RSYNC == '' || env.REGISTRY_SSH_KEY == ''
+        run: echo "REGISTRY_RSYNC / REGISTRY_SSH_KEY secrets are not set - registry upload skipped."
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: pack
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: package-tarballs
+          path: dist
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.tgz --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes

@@ -1,0 +1,13 @@
+{
+  "name": "atomium-packages",
+  "private": true,
+  "version": "1.0.0",
+  "description": "All Atom packages bundled with / published for Atomium (one folder per package)",
+  "scripts": {
+    "pack": "node script/pack.js",
+    "pack": "node script/pack.js",
+    "list": "node script/publish-registry.js --list",
+    "check": "node script/publish-registry.js --check",
+    "publish-registry": "node script/publish-registry.js"
+  }
+}
