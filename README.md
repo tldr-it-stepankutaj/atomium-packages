@@ -20,3 +20,14 @@ packs every package and uploads versions the registry does not have yet.
 Secrets needed in GitHub: `REGISTRY_RSYNC`, `REGISTRY_SSH_KEY`.
 
 A release of the tarballs themselves: `git tag v1.0.0 && git push --tags` attaches `dist/*.tgz` to a GitHub Release.
+
+## GitHub Packages (npm)
+Every push to `main` also publishes the packages to https://github.com/orgs/tldr-it-stepankutaj/packages as
+`@tldr-it-stepankutaj/<name>` (GitHub Packages requires scoped names; the Atom package itself stays `<name>`).
+Use one from another project with an npm alias, so it keeps its plain name in `node_modules`:
+
+    # .npmrc
+    @tldr-it-stepankutaj:registry=https://npm.pkg.github.com
+    //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}     # a token with read:packages
+    # package.json
+    "tree-view": "npm:@tldr-it-stepankutaj/tree-view@1.0.0"
