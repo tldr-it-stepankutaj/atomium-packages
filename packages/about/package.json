@@ -2,7 +2,7 @@
   "name": "about",
   "author": "Machisté N. Quintana <mnquintana@users.noreply.github.com>",
   "main": "./lib/main",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "View useful information about your Atomium installation.",
   "keywords": [],
   "repository": {
