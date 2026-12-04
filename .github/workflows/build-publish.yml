@@ -64,6 +64,24 @@ jobs:
           done
           exit $fail
 
+  registry-index:
+    # Full index (all versions) as the release asset registry.json: source for the registry API in Kubernetes
+    # (REGISTRY_SOURCE_URL). Replaced on every deploy (--clobber), unlike the immutable tarballs.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: release-assets
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 26}
+      - run: node script/build-registry.js --out site
+      - name: Upload registry.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload packages site/registry.json --clobber --repo "$GITHUB_REPOSITORY"
+
   pages:
     # Static apm registry (no server): https://<owner>.github.io/<repo>/api
     # Needs Settings > Pages > Source: "GitHub Actions" (one-time).

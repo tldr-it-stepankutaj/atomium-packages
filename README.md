@@ -36,21 +36,22 @@ Use one from another project with an npm alias, so it keeps its plain name in `n
 
 CI (`build-publish.yml`, push to main) uploads new `dist/*.tgz` to the rolling Release `packages`
 and deploys `script/build-registry.js` output to GitHub Pages:
-`https://api.atomium.app/api` (custom domain, see below; also `https://<owner>.github.io/atomium-packages/api`) (`packages/<name>`, `packages/search`, `packages/featured`, `themes/featured`).
+`https://atomium.app/api` (served from Kubernetes, see below; the GitHub Pages copy `https://<owner>.github.io/atomium-packages/api` remains as the data source / fallback) (`packages/<name>`, `packages/search`, `packages/featured`, `themes/featured`).
 apm uses it by default (`ATOM_API_URL` overrides). One-time setup: Settings > Pages > Source: **GitHub Actions**; repo must be public
 (or Pages available on the plan). Release a package by bumping `version` in its `package.json`; only the current
 version of each package is listed. Try locally: `node script/build-registry.js` (writes `site/`).
 
 ### Version history
 The registry lists every version that was ever deployed, not just the current one. On each deploy
-`build-registry.js` fetches the previous index (`REGISTRY_PREVIOUS_URLS`, default `https://api.atomium.app/api`, then the
+`build-registry.js` fetches the previous index (`REGISTRY_PREVIOUS_URLS`, default `https://atomium.app/api`, then `api.atomium.app`, then the
 github.io URL) and merges its versions with the current `package.json` versions; `releases.latest` is the highest semver.
 `packages/search`, `featured` and `themes/featured` list only the latest version of each package. Old tarballs stay in the
 Release `packages` (never delete assets), so `apm install <name>@<old version>` keeps working. If no previous deployment is
 reachable the index is built from current versions only, so do not break the registry URL between deploys.
 
-### Custom domain `api.atomium.app`
-The build writes `site/CNAME` (`PAGES_CNAME`, default `api.atomium.app`; set it empty to skip). One-time setup:
-Settings > Pages > Custom domain `api.atomium.app` + Enforce HTTPS (GitHub issues the certificate after a few minutes up to
-an hour), and in Cloudflare (zone `atomium.app`) a CNAME `api` -> `tldr-it-stepankutaj.github.io`, **DNS only** (not proxied).
-The registry is then `https://api.atomium.app/api`.
+### `atomium.app/api` (Kubernetes)
+The public registry is `https://atomium.app/api`, served by `registry-server.js` (repo `apm`, image `ghcr.io/<owner>/atomium-registry`)
+in the Kubernetes cluster. It loads `registry.json` (release asset of `packages`, uploaded by the `registry-index` job) and answers
+`?q=` filters on the server; tarballs are redirected to the GitHub Release. The root of `atomium.app` is reserved for a future website.
+GitHub Pages therefore must NOT use `atomium.app` / `api.atomium.app` as a custom domain (remove it in Settings > Pages) -
+the `github.io` URL keeps working. Set `PAGES_CNAME` only if you ever want a custom Pages domain again (writes `site/CNAME`).
