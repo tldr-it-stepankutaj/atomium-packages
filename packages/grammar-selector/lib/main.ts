@@ -8,8 +8,8 @@ let grammarStatusView = null;
 
 module.exports = {
   activate() {
-    commandDisposable = atom.commands.add(
-      'atom-text-editor',
+    commandDisposable = atomium.commands.add(
+      'atomium-text-editor',
       'grammar-selector:show',
       () => {
         if (!grammarListView) grammarListView = new GrammarListView();

@@ -70,7 +70,7 @@ export default class GitHubTabContainer extends React.Component {
       workingDirectory: repository.getWorkingDirectoryPath(),
       allRemotes: repository.getRemotes(),
       branches: repository.getBranches(),
-      selectedRemoteName: repository.getConfig('atomGithub.currentRemote'),
+      selectedRemoteName: repository.getConfig('atomiumGithub.currentRemote'),
       aheadCount: async query => {
         const branches = await query.branches;
         const currentBranch = branches.getHeadBranch();

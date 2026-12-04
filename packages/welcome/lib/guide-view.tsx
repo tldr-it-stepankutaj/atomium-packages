@@ -42,7 +42,7 @@ export default class GuideView {
                 <p>
                   <img
                     className="welcome-img"
-                    src="atom://welcome/assets/project.svg"
+                    src="atomium://welcome/assets/project.svg"
                   />
                 </p>
                 <p>
@@ -76,7 +76,7 @@ export default class GuideView {
                 <p>
                   <img
                     className="welcome-img"
-                    src="atom://welcome/assets/package.svg"
+                    src="atomium://welcome/assets/package.svg"
                   />
                 </p>
                 <p>
@@ -118,7 +118,7 @@ export default class GuideView {
                 <p>
                   <img
                     className="welcome-img"
-                    src="atom://welcome/assets/code.svg"
+                    src="atomium://welcome/assets/code.svg"
                   />
                 </p>
                 <p>
@@ -147,7 +147,7 @@ export default class GuideView {
                 <p>
                   <img
                     className="welcome-img"
-                    src="atom://welcome/assets/package.svg"
+                    src="atomium://welcome/assets/package.svg"
                   />
                 </p>
                 <p>
@@ -182,7 +182,7 @@ export default class GuideView {
                 <p>
                   <img
                     className="welcome-img"
-                    src="atom://welcome/assets/theme.svg"
+                    src="atomium://welcome/assets/theme.svg"
                   />
                 </p>
                 <p>Atomium comes with preinstalled themes. Let's try a few.</p>
@@ -218,7 +218,7 @@ export default class GuideView {
                 <p>
                   <img
                     className="welcome-img"
-                    src="atom://welcome/assets/code.svg"
+                    src="atomium://welcome/assets/code.svg"
                   />
                 </p>
                 <p>
@@ -252,13 +252,13 @@ export default class GuideView {
                 <p>
                   <img
                     className="welcome-img"
-                    src="atom://welcome/assets/code.svg"
+                    src="atomium://welcome/assets/code.svg"
                   />
                 </p>
                 <p>
                   The init script is a bit of JavaScript or CoffeeScript run at
                   startup. You can use it to quickly change the behaviour of
-                  Atom.
+                  Atomium.
                 </p>
                 <p>
                   <button
@@ -288,7 +288,7 @@ export default class GuideView {
                 <p>
                   <img
                     className="welcome-img"
-                    src="atom://welcome/assets/code.svg"
+                    src="atomium://welcome/assets/code.svg"
                   />
                 </p>
                 <p>
@@ -328,7 +328,7 @@ export default class GuideView {
                 <p>
                   <img
                     className="welcome-img"
-                    src="atom://welcome/assets/shortcut.svg"
+                    src="atomium://welcome/assets/shortcut.svg"
                   />
                 </p>
                 <p>
@@ -416,56 +416,56 @@ export default class GuideView {
 
   didClickProjectButton() {
     this.props.reporterProxy.sendEvent('clicked-project-cta');
-    atom.commands.dispatch(
-      atom.views.getView(atom.workspace),
+    atomium.commands.dispatch(
+      atomium.views.getView(atomium.workspace),
       'application:open'
     );
   }
 
   didClickGitButton() {
     this.props.reporterProxy.sendEvent('clicked-git-cta');
-    atom.commands.dispatch(
-      atom.views.getView(atom.workspace),
+    atomium.commands.dispatch(
+      atomium.views.getView(atomium.workspace),
       'github:toggle-git-tab'
     );
   }
 
   didClickGitHubButton() {
     this.props.reporterProxy.sendEvent('clicked-github-cta');
-    atom.commands.dispatch(
-      atom.views.getView(atom.workspace),
+    atomium.commands.dispatch(
+      atomium.views.getView(atomium.workspace),
       'github:toggle-github-tab'
     );
   }
 
   didClickPackagesButton() {
     this.props.reporterProxy.sendEvent('clicked-packages-cta');
-    atom.workspace.open('atom://config/install', { split: 'left' });
+    atomium.workspace.open('atomium://config/install', { split: 'left' });
   }
 
   didClickThemesButton() {
     this.props.reporterProxy.sendEvent('clicked-themes-cta');
-    atom.workspace.open('atom://config/themes', { split: 'left' });
+    atomium.workspace.open('atomium://config/themes', { split: 'left' });
   }
 
   didClickStylingButton() {
     this.props.reporterProxy.sendEvent('clicked-styling-cta');
-    atom.workspace.open('atom://.atom/stylesheet', { split: 'left' });
+    atomium.workspace.open('atomium://.atomium/stylesheet', { split: 'left' });
   }
 
   didClickInitScriptButton() {
     this.props.reporterProxy.sendEvent('clicked-init-script-cta');
-    atom.workspace.open('atom://.atom/init-script', { split: 'left' });
+    atomium.workspace.open('atomium://.atomium/init-script', { split: 'left' });
   }
 
   didClickSnippetsButton() {
     this.props.reporterProxy.sendEvent('clicked-snippets-cta');
-    atom.workspace.open('atom://.atom/snippets', { split: 'left' });
+    atomium.workspace.open('atomium://.atomium/snippets', { split: 'left' });
   }
 
   didClickTeletypeButton() {
     this.props.reporterProxy.sendEvent('clicked-teletype-cta');
-    atom.workspace.open('atom://config/packages/teletype', { split: 'left' });
+    atomium.workspace.open('atomium://config/packages/teletype', { split: 'left' });
   }
 
   didExpandOrCollapseSection(event) {

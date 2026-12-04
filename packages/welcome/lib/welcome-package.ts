@@ -1,15 +1,15 @@
 // @ts-nocheck
 /** @babel */
 
-import { CompositeDisposable } from 'atom';
+import { CompositeDisposable } from 'atomium';
 import ReporterProxy from './reporter-proxy';
 
 let WelcomeView, GuideView, ConsentView, SunsettingView;
 
-const SUNSETTING_URI = 'atom://welcome/sunsetting';
-const WELCOME_URI = 'atom://welcome/welcome';
-const GUIDE_URI = 'atom://welcome/guide';
-const CONSENT_URI = 'atom://welcome/consent';
+const SUNSETTING_URI = 'atomium://welcome/sunsetting';
+const WELCOME_URI = 'atomium://welcome/welcome';
+const GUIDE_URI = 'atomium://welcome/guide';
+const CONSENT_URI = 'atomium://welcome/consent';
 
 export default class WelcomePackage {
   constructor() {
@@ -20,7 +20,7 @@ export default class WelcomePackage {
     this.subscriptions = new CompositeDisposable();
 
     this.subscriptions.add(
-      atom.workspace.addOpener(filePath => {
+      atomium.workspace.addOpener(filePath => {
         if (filePath === SUNSETTING_URI) {
           return this.createSunsettingView({ uri: SUNSETTING_URI });
         }
@@ -28,7 +28,7 @@ export default class WelcomePackage {
     );
 
     this.subscriptions.add(
-      atom.workspace.addOpener(filePath => {
+      atomium.workspace.addOpener(filePath => {
         if (filePath === WELCOME_URI) {
           return this.createWelcomeView({ uri: WELCOME_URI });
         }
@@ -36,7 +36,7 @@ export default class WelcomePackage {
     );
 
     this.subscriptions.add(
-      atom.workspace.addOpener(filePath => {
+      atomium.workspace.addOpener(filePath => {
         if (filePath === GUIDE_URI) {
           return this.createGuideView({ uri: GUIDE_URI });
         }
@@ -44,7 +44,7 @@ export default class WelcomePackage {
     );
 
     this.subscriptions.add(
-      atom.workspace.addOpener(filePath => {
+      atomium.workspace.addOpener(filePath => {
         if (filePath === CONSENT_URI) {
           return this.createConsentView({ uri: CONSENT_URI });
         }
@@ -52,21 +52,21 @@ export default class WelcomePackage {
     );
 
     this.subscriptions.add(
-      atom.commands.add('atom-workspace', 'welcome:show', () =>
+      atomium.commands.add('atomium-workspace', 'welcome:show', () =>
         this.showWelcome()
       )
     );
 
-    if (atom.config.get('core.telemetryConsent') === 'undecided') {
-      await atom.workspace.open(CONSENT_URI);
+    if (atomium.config.get('core.telemetryConsent') === 'undecided') {
+      await atomium.workspace.open(CONSENT_URI);
     }
 
-    if (atom.config.get('welcome.showOnStartup')) {
+    if (atomium.config.get('welcome.showOnStartup')) {
       await this.showWelcome();
       this.reporterProxy.sendEvent('show-on-initial-load');
     }
 
-    if (atom.config.get('welcome.showSunsettingOnStartup')) {
+    if (atomium.config.get('welcome.showSunsettingOnStartup')) {
       await this.showSunsetting();
       this.reporterProxy.sendEvent('show-sunsetting-on-initial-load');
     }
@@ -74,13 +74,13 @@ export default class WelcomePackage {
 
   showWelcome() {
     return Promise.all([
-      atom.workspace.open(WELCOME_URI, { split: 'left' }),
-      atom.workspace.open(GUIDE_URI, { split: 'right' })
+      atomium.workspace.open(WELCOME_URI, { split: 'left' }),
+      atomium.workspace.open(GUIDE_URI, { split: 'right' })
     ]);
   }
 
   showSunsetting() {
-    return atom.workspace.open(SUNSETTING_URI, { split: 'left' });
+    return atomium.workspace.open(SUNSETTING_URI, { split: 'left' });
   }
 
   consumeReporter(reporter) {

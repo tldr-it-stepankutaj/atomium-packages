@@ -3,40 +3,19 @@
   "version": "1.0.0",
   "main": "./lib/main",
   "description": "Strips trailing whitespace and adds a trailing newline when an editor is saved.",
-  "repository": "https://github.com/atom/whitespace",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/whitespace"
+  },
   "license": "MIT",
   "engines": {
-    "atom": "*"
-  },
-  "scripts": {
-    "lint": "standard"
+    "atomium": "*"
   },
   "devDependencies": {
     "coffeelint": "^1.9.7",
     "fs-plus": "2.x",
-    "standard": "^8.4.0",
     "temp": "~0.8.1"
-  },
-  "standard": {
-    "ignore": [],
-    "globals": [
-      "atom",
-      "afterEach",
-      "beforeEach",
-      "describe",
-      "fdescribe",
-      "xdescribe",
-      "expect",
-      "it",
-      "fit",
-      "xit",
-      "jasmine",
-      "runs",
-      "spyOn",
-      "waits",
-      "waitsFor",
-      "waitsForPromise"
-    ]
   },
   "configSchema": {
     "removeTrailingWhitespace": {

@@ -8,12 +8,12 @@ describe("ResultsModel", () => {
   let editor, resultsModel, reporterSpy;
 
   beforeEach(async () => {
-    atom.config.set("core.excludeVcsIgnoredPaths", false);
-    atom.config.set("find-and-replace.searchContextLineCountBefore", 2);
-    atom.config.set("find-and-replace.searchContextLineCountAfter", 3);
-    atom.project.setPaths([path.join(__dirname, "fixtures/project")]);
+    atomium.config.set("core.excludeVcsIgnoredPaths", false);
+    atomium.config.set("find-and-replace.searchContextLineCountBefore", 2);
+    atomium.config.set("find-and-replace.searchContextLineCountAfter", 3);
+    atomium.project.setPaths([path.join(__dirname, "fixtures/project")]);
 
-    editor = await atom.workspace.open("sample.js");
+    editor = await atomium.workspace.open("sample.js");
     reporterSpy = {
       sendSearchEvent: jasmine.createSpy()
     }
@@ -83,10 +83,10 @@ describe("ResultsModel", () => {
     });
 
     it("ignores changes in untitled buffers", async () => {
-      await atom.workspace.open();
+      await atomium.workspace.open();
       await resultsModel.search("items", "*.js", "");
 
-      editor = atom.workspace.getCenter().getActiveTextEditor();
+      editor = atomium.workspace.getCenter().getActiveTextEditor();
       editor.setText("items\nitems");
       spyOn(editor, "scan").andCallThrough();
       advanceClock(editor.buffer.stoppedChangingDelay);

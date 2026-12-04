@@ -63,7 +63,7 @@ export default class GithubLoginView extends React.Component {
         <div className="github-GitHub-LargeIcon icon icon-mark-github" />
         <h1>Enter Token</h1>
         <ol>
-          <li>Visit <a href="https://github.atom.io/login">github.atom.io/login</a> to generate
+          <li>Visit <a href="https://github.atomium.app/login">github.atomium.app/login</a> to generate
           an authentication token.</li>
           <li>Enter the token below:</li>
         </ol>

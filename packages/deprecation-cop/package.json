@@ -3,10 +3,14 @@
   "main": "./lib/main",
   "version": "1.0.0",
   "description": "Shows a list of deprecated calls",
-  "repository": "https://github.com/atom/atom",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/deprecation-cop"
+  },
   "license": "MIT",
   "engines": {
-    "atom": ">0.50.0"
+    "atomium": ">0.50.0"
   },
   "dependencies": {
     "etch": "0.14.1",

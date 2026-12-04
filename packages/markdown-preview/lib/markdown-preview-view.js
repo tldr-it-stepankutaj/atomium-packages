@@ -1,6 +1,6 @@
 const path = require('path')
 
-const { Emitter, Disposable, CompositeDisposable, File } = require('atom')
+const { Emitter, Disposable, CompositeDisposable, File } = require('atomium')
 const _ = require('underscore-plus')
 const fs = require('fs-plus')
 
@@ -23,11 +23,11 @@ module.exports = class MarkdownPreviewView {
     this.registerScrollCommands()
     if (this.editorId != null) {
       this.resolveEditor(this.editorId)
-    } else if (atom.packages.hasActivatedInitialPackages()) {
+    } else if (atomium.packages.hasActivatedInitialPackages()) {
       this.subscribeToFilePath(this.filePath)
     } else {
       this.disposables.add(
-        atom.packages.onDidActivateInitialPackages(() => {
+        atomium.packages.onDidActivateInitialPackages(() => {
           this.subscribeToFilePath(this.filePath)
         })
       )
@@ -56,7 +56,7 @@ module.exports = class MarkdownPreviewView {
 
   registerScrollCommands () {
     this.disposables.add(
-      atom.commands.add(this.element, {
+      atomium.commands.add(this.element, {
         'core:move-up': () => {
           this.element.scrollTop -= document.body.offsetHeight / 20
         },
@@ -120,15 +120,15 @@ module.exports = class MarkdownPreviewView {
       }
     }
 
-    if (atom.packages.hasActivatedInitialPackages()) {
+    if (atomium.packages.hasActivatedInitialPackages()) {
       resolve()
     } else {
-      this.disposables.add(atom.packages.onDidActivateInitialPackages(resolve))
+      this.disposables.add(atomium.packages.onDidActivateInitialPackages(resolve))
     }
   }
 
   editorForId (editorId) {
-    for (const editor of atom.workspace.getTextEditors()) {
+    for (const editor of atomium.workspace.getTextEditors()) {
       if (editor.id != null && editor.id.toString() === editorId.toString()) {
         return editor
       }
@@ -139,20 +139,20 @@ module.exports = class MarkdownPreviewView {
   handleEvents () {
     const lazyRenderMarkdown = _.debounce(() => this.renderMarkdown(), 250)
     this.disposables.add(
-      atom.grammars.onDidAddGrammar(() => lazyRenderMarkdown())
+      atomium.grammars.onDidAddGrammar(() => lazyRenderMarkdown())
     )
-    if (typeof atom.grammars.onDidRemoveGrammar === 'function') {
+    if (typeof atomium.grammars.onDidRemoveGrammar === 'function') {
       this.disposables.add(
-        atom.grammars.onDidRemoveGrammar(() => lazyRenderMarkdown())
+        atomium.grammars.onDidRemoveGrammar(() => lazyRenderMarkdown())
       )
     } else {
       // TODO: Remove onDidUpdateGrammar hook once onDidRemoveGrammar is released
       this.disposables.add(
-        atom.grammars.onDidUpdateGrammar(() => lazyRenderMarkdown())
+        atomium.grammars.onDidUpdateGrammar(() => lazyRenderMarkdown())
       )
     }
 
-    atom.commands.add(this.element, {
+    atomium.commands.add(this.element, {
       'core:copy': event => {
         event.stopPropagation()
         return this.copyToClipboard()
@@ -173,19 +173,19 @@ module.exports = class MarkdownPreviewView {
       },
       'markdown-preview:toggle-break-on-single-newline' () {
         const keyPath = 'markdown-preview.breakOnSingleNewline'
-        atom.config.set(keyPath, !atom.config.get(keyPath))
+        atomium.config.set(keyPath, !atomium.config.get(keyPath))
       },
       'markdown-preview:toggle-github-style' () {
         const keyPath = 'markdown-preview.useGitHubStyle'
-        atom.config.set(keyPath, !atom.config.get(keyPath))
+        atomium.config.set(keyPath, !atomium.config.get(keyPath))
       }
     })
 
     const changeHandler = () => {
       this.renderMarkdown()
 
-      const pane = atom.workspace.paneForItem(this)
-      if (pane != null && pane !== atom.workspace.getActivePane()) {
+      const pane = atomium.workspace.paneForItem(this)
+      if (pane != null && pane !== atomium.workspace.getActivePane()) {
         pane.activateItem(this)
       }
     }
@@ -195,7 +195,7 @@ module.exports = class MarkdownPreviewView {
     } else if (this.editor) {
       this.disposables.add(
         this.editor.getBuffer().onDidStopChanging(function () {
-          if (atom.config.get('markdown-preview.liveUpdate')) {
+          if (atomium.config.get('markdown-preview.liveUpdate')) {
             changeHandler()
           }
         })
@@ -205,14 +205,14 @@ module.exports = class MarkdownPreviewView {
       )
       this.disposables.add(
         this.editor.getBuffer().onDidSave(function () {
-          if (!atom.config.get('markdown-preview.liveUpdate')) {
+          if (!atomium.config.get('markdown-preview.liveUpdate')) {
             changeHandler()
           }
         })
       )
       this.disposables.add(
         this.editor.getBuffer().onDidReload(function () {
-          if (!atom.config.get('markdown-preview.liveUpdate')) {
+          if (!atomium.config.get('markdown-preview.liveUpdate')) {
             changeHandler()
           }
         })
@@ -220,14 +220,14 @@ module.exports = class MarkdownPreviewView {
     }
 
     this.disposables.add(
-      atom.config.onDidChange(
+      atomium.config.onDidChange(
         'markdown-preview.breakOnSingleNewline',
         changeHandler
       )
     )
 
     this.disposables.add(
-      atom.config.observe('markdown-preview.useGitHubStyle', useGitHubStyle => {
+      atomium.config.observe('markdown-preview.useGitHubStyle', useGitHubStyle => {
         if (useGitHubStyle) {
           this.element.setAttribute('data-use-github-style', '')
         } else {
@@ -358,9 +358,9 @@ module.exports = class MarkdownPreviewView {
   }
 
   getTextEditorStyles () {
-    const textEditorStyles = document.createElement('atom-styles')
-    textEditorStyles.initialize(atom.styles)
-    textEditorStyles.setAttribute('context', 'atom-text-editor')
+    const textEditorStyles = document.createElement('atomium-styles')
+    textEditorStyles.initialize(atomium.styles)
+    textEditorStyles.setAttribute('context', 'atomium-text-editor')
     document.body.appendChild(textEditorStyles)
 
     // Extract style elements content
@@ -372,7 +372,7 @@ module.exports = class MarkdownPreviewView {
   getMarkdownPreviewCSS () {
     const markdownPreviewRules = []
     const ruleRegExp = /\.markdown-preview/
-    const cssUrlRegExp = /url\(atom:\/\/markdown-preview\/assets\/(.*)\)/
+    const cssUrlRegExp = /url\(atomium:\/\/markdown-preview\/assets\/(.*)\)/
 
     for (const stylesheet of this.getDocumentStyleSheets()) {
       if (stylesheet.rules != null) {
@@ -388,7 +388,7 @@ module.exports = class MarkdownPreviewView {
     return markdownPreviewRules
       .concat(this.getTextEditorStyles())
       .join('\n')
-      .replace(/atom-text-editor/g, 'pre.editor-colors')
+      .replace(/atomium-text-editor/g, 'pre.editor-colors')
       .replace(/:host/g, '.host') // Remove shadow-dom :host selector causing problem on FF
       .replace(cssUrlRegExp, function (match, assetsName, offset, string) {
         // base64 encode assets
@@ -449,14 +449,14 @@ module.exports = class MarkdownPreviewView {
       selectedNode != null &&
       (this.element === selectedNode || this.element.contains(selectedNode))
     ) {
-      atom.clipboard.write(selectedText)
+      atomium.clipboard.write(selectedText)
     } else {
       try {
         const html = await this.getHTML()
 
-        atom.clipboard.write(html)
+        atomium.clipboard.write(html)
       } catch (error) {
-        atom.notifications.addError('Copying Markdown as HTML failed', {
+        atomium.notifications.addError('Copying Markdown as HTML failed', {
           dismissable: true,
           detail: error.message
         })
@@ -471,7 +471,7 @@ module.exports = class MarkdownPreviewView {
     } else {
       let projectPath
       defaultPath = 'untitled.md.html'
-      if ((projectPath = atom.project.getPaths()[0])) {
+      if ((projectPath = atomium.project.getPaths()[0])) {
         defaultPath = path.join(projectPath, defaultPath)
       }
     }
@@ -481,7 +481,7 @@ module.exports = class MarkdownPreviewView {
 
   async saveAs (htmlFilePath) {
     if (this.loading) {
-      atom.notifications.addWarning(
+      atomium.notifications.addWarning(
         'Please wait until the Markdown Preview has finished loading before saving'
       )
       return
@@ -508,6 +508,6 @@ module.exports = class MarkdownPreviewView {
 </html>` + '\n' // Ensure trailing newline
 
     fs.writeFileSync(htmlFilePath, html)
-    return atom.workspace.open(htmlFilePath)
+    return atomium.workspace.open(htmlFilePath)
   }
 }

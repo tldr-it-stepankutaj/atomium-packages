@@ -1,22 +1,23 @@
 {
   "name": "language-shellscript",
   "version": "1.0.0",
-  "description": "ShellScript language support in Atom",
+  "description": "ShellScript language support in Atomium",
   "keywords": [
     "tree-sitter"
   ],
   "engines": {
-    "atom": "*",
+    "atomium": "*",
     "node": "*"
   },
-  "homepage": "http://atom.github.io/language-shellscript",
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/language-shellscript#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/atom/language-shellscript.git"
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/language-shellscript"
   },
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/atom/language-shellscript/issues"
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
   },
   "dependencies": {
     "tree-sitter-bash": "^0.16.1"

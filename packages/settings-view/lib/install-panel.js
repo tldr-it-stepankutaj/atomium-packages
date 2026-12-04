@@ -6,7 +6,7 @@ import electron from 'electron'
 import etch from 'etch'
 import hostedGitInfo from 'hosted-git-info'
 
-import {CompositeDisposable, TextEditor} from 'atom'
+import {CompositeDisposable, TextEditor} from 'atomium'
 
 import PackageCard from './package-card'
 import ErrorView from './error-view'
@@ -19,7 +19,7 @@ export default class InstallPanel {
     this.packageManager = packageManager
     this.disposables = new CompositeDisposable()
     this.client = this.packageManager.getClient()
-    this.atomIoURL = 'https://atom.io/packages'
+    this.atomiumIoURL = 'https://atomium.app/packages'
 
     etch.initialize(this)
 
@@ -49,7 +49,7 @@ export default class InstallPanel {
         this.performSearch()
       })
     )
-    this.disposables.add(atom.commands.add(this.element, {
+    this.disposables.add(atomium.commands.add(this.element, {
       'core:move-up': () => { this.scrollUp() },
       'core:move-down': () => { this.scrollDown() },
       'core:page-up': () => { this.pageUp() },
@@ -86,8 +86,8 @@ export default class InstallPanel {
             <div className='text native-key-bindings' tabIndex='-1'>
               <span className='icon icon-question' />
               <span ref='publishedToText'>Packages are published to </span>
-              <a className='link' onclick={this.didClickOpenAtomIo.bind(this)}>atom.io</a>
-              <span> and are installed to {path.join(process.env.ATOM_HOME, 'packages')}</span>
+              <a className='link' onclick={this.didClickOpenAtomiumIo.bind(this)}>atomium.app</a>
+              <span> and are installed to {path.join(process.env.ATOMIUM_HOME, 'packages')}</span>
             </div>
 
             <div className='search-container clearfix'>
@@ -125,7 +125,7 @@ export default class InstallPanel {
       this.refs.searchPackagesButton.classList.remove('selected')
       this.refs.searchEditor.setPlaceholderText('Search themes')
       this.refs.publishedToText.textContent = 'Themes are published to '
-      this.atomIoURL = 'https://atom.io/themes'
+      this.atomiumIoURL = 'https://atomium.app/themes'
       this.loadFeaturedPackages(true)
     } else if (searchType === 'package') {
       this.searchType = 'packages'
@@ -133,7 +133,7 @@ export default class InstallPanel {
       this.refs.searchThemesButton.classList.remove('selected')
       this.refs.searchEditor.setPlaceholderText('Search packages')
       this.refs.publishedToText.textContent = 'Packages are published to '
-      this.atomIoURL = 'https://atom.io/packages'
+      this.atomiumIoURL = 'https://atomium.app/packages'
       this.loadFeaturedPackages()
     }
   }
@@ -295,9 +295,9 @@ export default class InstallPanel {
     }
   }
 
-  didClickOpenAtomIo (event) {
+  didClickOpenAtomiumIo (event) {
     event.preventDefault()
-    electron.shell.openExternal(this.atomIoURL)
+    electron.shell.openExternal(this.atomiumIoURL)
   }
 
   didClickSearchPackagesButton () {

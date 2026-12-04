@@ -9,17 +9,17 @@ import {DEFERRED, EXPANDED} from '../../lib/models/patch/patch';
 import {cloneRepository, buildRepository} from '../helpers';
 
 describe('CommitPreviewContainer', function() {
-  let atomEnv, repository;
+  let atomiumEnv, repository;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
 
     const workdir = await cloneRepository();
     repository = await buildRepository(workdir);
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {
@@ -28,11 +28,11 @@ describe('CommitPreviewContainer', function() {
       repository,
       itemType: CommitPreviewItem,
 
-      workspace: atomEnv.workspace,
-      commands: atomEnv.commands,
-      keymaps: atomEnv.keymaps,
-      tooltips: atomEnv.tooltips,
-      config: atomEnv.config,
+      workspace: atomiumEnv.workspace,
+      commands: atomiumEnv.commands,
+      keymaps: atomiumEnv.keymaps,
+      tooltips: atomiumEnv.tooltips,
+      config: atomiumEnv.config,
 
       destroy: () => {},
       discardLines: () => {},

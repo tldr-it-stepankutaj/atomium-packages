@@ -1,6 +1,6 @@
 const path = require('path')
 const fs = require('fs-plus')
-const {Emitter, File, CompositeDisposable} = require('atom')
+const {Emitter, File, CompositeDisposable} = require('atomium')
 const ImageEditorView = require('./image-editor-view')
 
 // Editor model for an image file
@@ -18,7 +18,7 @@ class ImageEditor {
     this.file = new File(filePath)
     this.subscriptions = new CompositeDisposable()
     this.subscriptions.add(this.file.onDidDelete(() => {
-      const pane = atom.workspace.paneForURI(filePath)
+      const pane = atomium.workspace.paneForURI(filePath)
       try {
         pane.destroyItem(pane.itemForURI(filePath))
       } catch (e) {
@@ -54,7 +54,7 @@ class ImageEditor {
   }
 
   terminatePendingState () {
-    if (this.isEqual(atom.workspace.getCenter().getActivePane().getPendingItem())) {
+    if (this.isEqual(atomium.workspace.getCenter().getActivePane().getPendingItem())) {
       this.emitter.emit('did-terminate-pending-state')
     }
   }

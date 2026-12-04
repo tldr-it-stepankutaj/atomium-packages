@@ -10,33 +10,33 @@ describe('MRU List', () => {
   const displayMruTabListConfigKey = 'tabs.displayMruTabList'
 
   beforeEach(async () => {
-    workspaceElement = atom.workspace.getElement()
+    workspaceElement = atomium.workspace.getElement()
 
-    await atom.workspace.open('sample.js')
+    await atomium.workspace.open('sample.js')
 
-    await atom.packages.activatePackage('tabs')
+    await atomium.packages.activatePackage('tabs')
   })
 
   describe('.activate()', () => {
-    const initialPaneCount = atom.workspace.getPanes().length
+    const initialPaneCount = atomium.workspace.getPanes().length
 
     it('has exactly one modal panel per pane', async () => {
       expect(workspaceElement.querySelectorAll('.tabs-mru-switcher').length).toBe(initialPaneCount)
 
-      let pane = atom.workspace.getActivePane()
+      let pane = atomium.workspace.getActivePane()
       pane.splitRight()
       expect(workspaceElement.querySelectorAll('.tabs-mru-switcher').length).toBe(initialPaneCount + 1)
 
-      pane = atom.workspace.getActivePane()
+      pane = atomium.workspace.getActivePane()
       pane.splitDown()
       expect(workspaceElement.querySelectorAll('.tabs-mru-switcher').length).toBe(initialPaneCount + 2)
 
-      pane = atom.workspace.getActivePane()
+      pane = atomium.workspace.getActivePane()
       await Promise.resolve(pane.close())
 
       expect(workspaceElement.querySelectorAll('.tabs-mru-switcher').length).toBe(initialPaneCount + 1)
 
-      pane = atom.workspace.getActivePane()
+      pane = atomium.workspace.getActivePane()
       await Promise.resolve(pane.close())
 
       expect(workspaceElement.querySelectorAll('.tabs-mru-switcher').length).toBe(initialPaneCount)
@@ -48,8 +48,8 @@ describe('MRU List', () => {
     })
 
     it("Doesn't activate when a single pane item is open", () => {
-      const pane = atom.workspace.getActivePane()
-      atom.commands.dispatch(pane, 'pane:show-next-recently-used-item')
+      const pane = atomium.workspace.getActivePane()
+      atomium.commands.dispatch(pane, 'pane:show-next-recently-used-item')
       expect(workspaceElement.querySelectorAll('.tabs-mru-switcher li').length).toBe(0)
     })
   })
@@ -63,8 +63,8 @@ describe('MRU List', () => {
       // Here we mock window.setTimeout rather than introducing a corresponding delay in tests
       // because faster tests are better.
       jasmine.getGlobal().setTimeout = (callback) => callback()
-      await atom.workspace.open('sample.png')
-      pane = atom.workspace.getActivePane()
+      await atomium.workspace.open('sample.png')
+      pane = atomium.workspace.getActivePane()
     })
 
     afterEach(() => {
@@ -74,74 +74,74 @@ describe('MRU List', () => {
     it('has one item per tab', () => {
       if (pane.onChooseNextMRUItem != null) {
         expect(pane.getItems().length).toBe(2)
-        atom.commands.dispatch(workspaceElement, 'pane:show-next-recently-used-item')
+        atomium.commands.dispatch(workspaceElement, 'pane:show-next-recently-used-item')
         expect(workspaceElement.querySelectorAll('.tabs-mru-switcher li').length).toBe(2)
       }
     })
 
     it('switches between two items', () => {
       const firstActiveItem = pane.getActiveItem()
-      atom.commands.dispatch(workspaceElement, 'pane:show-next-recently-used-item')
+      atomium.commands.dispatch(workspaceElement, 'pane:show-next-recently-used-item')
       const secondActiveItem = pane.getActiveItem()
       expect(secondActiveItem).toNotBe(firstActiveItem)
-      atom.commands.dispatch(workspaceElement, 'pane:move-active-item-to-top-of-stack')
+      atomium.commands.dispatch(workspaceElement, 'pane:move-active-item-to-top-of-stack')
       const thirdActiveItem = pane.getActiveItem()
       expect(thirdActiveItem).toBe(secondActiveItem)
-      atom.commands.dispatch(workspaceElement, 'pane:show-next-recently-used-item')
-      atom.commands.dispatch(workspaceElement, 'pane:move-active-item-to-top-of-stack')
+      atomium.commands.dispatch(workspaceElement, 'pane:show-next-recently-used-item')
+      atomium.commands.dispatch(workspaceElement, 'pane:move-active-item-to-top-of-stack')
       const fourthActiveItem = pane.getActiveItem()
       expect(fourthActiveItem).toBe(firstActiveItem)
     })
 
     it('disables display when configured to', () => {
-      atom.config.set(displayMruTabListConfigKey, false)
-      expect(atom.config.get(displayMruTabListConfigKey)).toBe(false)
+      atomium.config.set(displayMruTabListConfigKey, false)
+      expect(atomium.config.get(displayMruTabListConfigKey)).toBe(false)
       if (pane.onChooseNextMRUItem != null) {
         expect(pane.getItems().length).toBe(2)
-        atom.commands.dispatch(workspaceElement, 'pane:show-next-recently-used-item')
+        atomium.commands.dispatch(workspaceElement, 'pane:show-next-recently-used-item')
         expect(workspaceElement.querySelectorAll('.tabs-mru-switcher li').length).toBe(0)
       }
     })
   })
 
   describe('config', () => {
-    let dotAtomPath = null
+    let dotAtomiumPath = null
 
     beforeEach(() => {
-      dotAtomPath = temp.path('tabs-spec-mru-config')
-      atom.config.configDirPath = dotAtomPath
-      atom.config.configFilePath = path.join(atom.config.configDirPath, 'atom.config.cson')
-      atom.keymaps.configDirPath = dotAtomPath
+      dotAtomiumPath = temp.path('tabs-spec-mru-config')
+      atomium.config.configDirPath = dotAtomiumPath
+      atomium.config.configFilePath = path.join(atomium.config.configDirPath, 'atomium.config.cson')
+      atomium.keymaps.configDirPath = dotAtomiumPath
     })
 
-    afterEach(() => fs.removeSync(dotAtomPath))
+    afterEach(() => fs.removeSync(dotAtomiumPath))
 
     it('defaults on', () => {
-      expect(atom.config.get(enableMruConfigKey)).toBe(true)
-      expect(atom.config.get(displayMruTabListConfigKey)).toBe(true)
+      expect(atomium.config.get(enableMruConfigKey)).toBe(true)
+      expect(atomium.config.get(displayMruTabListConfigKey)).toBe(true)
 
-      let bindings = atom.keymaps.findKeyBindings({
+      let bindings = atomium.keymaps.findKeyBindings({
         target: document.body,
         keystrokes: 'ctrl-tab'
       })
       expect(bindings.length).toBe(1)
       expect(bindings[0].command).toBe('pane:show-next-recently-used-item')
 
-      bindings = atom.keymaps.findKeyBindings({
+      bindings = atomium.keymaps.findKeyBindings({
         target: document.body,
         keystrokes: 'ctrl-tab ^ctrl'
       })
       expect(bindings.length).toBe(1)
       expect(bindings[0].command).toBe('pane:move-active-item-to-top-of-stack')
 
-      bindings = atom.keymaps.findKeyBindings({
+      bindings = atomium.keymaps.findKeyBindings({
         target: document.body,
         keystrokes: 'ctrl-shift-tab'
       })
       expect(bindings.length).toBe(1)
       expect(bindings[0].command).toBe('pane:show-previous-recently-used-item')
 
-      bindings = atom.keymaps.findKeyBindings({
+      bindings = atomium.keymaps.findKeyBindings({
         target: document.body,
         keystrokes: 'ctrl-shift-tab ^ctrl'
       })
@@ -150,29 +150,29 @@ describe('MRU List', () => {
     })
 
     it('alters keybindings when disabled', () => {
-      atom.config.set(enableMruConfigKey, false)
-      let bindings = atom.keymaps.findKeyBindings({
+      atomium.config.set(enableMruConfigKey, false)
+      let bindings = atomium.keymaps.findKeyBindings({
         target: document.body,
         keystrokes: 'ctrl-tab'
       })
       expect(bindings.length).toBe(2)
       expect(bindings[0].command).toBe('pane:show-next-item')
 
-      bindings = atom.keymaps.findKeyBindings({
+      bindings = atomium.keymaps.findKeyBindings({
         target: document.body,
         keystrokes: 'ctrl-tab ^ctrl'
       })
       expect(bindings.length).toBe(2)
       expect(bindings[0].command).toBe('unset!')
 
-      bindings = atom.keymaps.findKeyBindings({
+      bindings = atomium.keymaps.findKeyBindings({
         target: document.body,
         keystrokes: 'ctrl-shift-tab'
       })
       expect(bindings.length).toBe(2)
       expect(bindings[0].command).toBe('pane:show-previous-item')
 
-      bindings = atom.keymaps.findKeyBindings({
+      bindings = atomium.keymaps.findKeyBindings({
         target: document.body,
         keystrokes: 'ctrl-shift-tab ^ctrl'
       })

@@ -5,21 +5,21 @@ import DialogView from '../../lib/views/dialog-view';
 import TabGroup from '../../lib/tab-group';
 
 describe('DialogView', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(overrides = {}) {
     return (
       <DialogView
-        workspace={atomEnv.workspace}
-        commands={atomEnv.commands}
+        workspace={atomiumEnv.workspace}
+        commands={atomiumEnv.commands}
         tabGroup={new TabGroup()}
         inProgress={false}
         acceptEnabled={true}

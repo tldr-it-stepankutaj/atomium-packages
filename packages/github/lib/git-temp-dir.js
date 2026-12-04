@@ -4,10 +4,10 @@ import fs from 'fs-extra';
 import {getPackageRoot, getTempDir} from './helpers';
 
 export const BIN_SCRIPTS = {
-  getCredentialHelperJs: 'git-credential-atom.js',
-  getCredentialHelperSh: 'git-credential-atom.sh',
-  getAskPassJs: 'git-askpass-atom.js',
-  getAskPassSh: 'git-askpass-atom.sh',
+  getCredentialHelperJs: 'git-credential-atomium.js',
+  getCredentialHelperSh: 'git-credential-atomium.sh',
+  getAskPassJs: 'git-askpass-atomium.js',
+  getAskPassSh: 'git-askpass-atomium.sh',
   getSshWrapperSh: 'linux-ssh-wrapper.sh',
   getGpgWrapperSh: 'gpg-wrapper.sh',
 };

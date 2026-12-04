@@ -12,7 +12,7 @@ import {
   buildStatusFromCheckResult,
   combineBuildStatuses,
 } from '../models/build-status';
-import Octicon from '../atom/octicon';
+import Octicon from '../atomium/octicon';
 import StatusDonutChart from './status-donut-chart';
 import PeriodicRefresher from '../periodic-refresher';
 import {RelayConnectionPropType} from '../prop-types';

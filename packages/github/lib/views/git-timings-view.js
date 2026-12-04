@@ -1,4 +1,4 @@
-import {TextBuffer} from 'atom';
+import {TextBuffer} from 'atomium';
 import {Emitter, CompositeDisposable} from 'event-kit';
 import {remote} from 'electron';
 const {dialog} = remote;
@@ -8,7 +8,7 @@ import PropTypes from 'prop-types';
 import memoize from 'lodash.memoize';
 import fs from 'fs-extra';
 
-import Octicon from '../atom/octicon';
+import Octicon from '../atomium/octicon';
 import {autobind} from '../helpers';
 
 const genArray = memoize(function genArray(interval, count) {
@@ -137,7 +137,7 @@ class MarkerSpan extends React.Component {
   handleMouseOver(e) {
     const elem = document.createElement('div');
     ReactDom.render(<MarkerTooltip marker={this.props.marker} />, elem);
-    this.tooltipDisposable = atom.tooltips.add(this.element, {
+    this.tooltipDisposable = atomium.tooltips.add(this.element, {
       item: elem,
       placement: 'auto bottom',
       trigger: 'manual',
@@ -345,7 +345,7 @@ let updateTimer = null;
 
 export default class GitTimingsView extends React.Component {
 
-  static uriPattern = 'atom-github://debug/timings';
+  static uriPattern = 'atomium-github://debug/timings';
 
   static buildURI() {
     return this.uriPattern;
@@ -435,7 +435,7 @@ export default class GitTimingsView extends React.Component {
       const restoredMarkers = data.map(item => Marker.deserialize(item));
       GitTimingsView.restoreGroup(restoredMarkers);
     } catch (_err) {
-      atom.notifications.addError(`Could not import timings from ${filename}`);
+      atomium.notifications.addError(`Could not import timings from ${filename}`);
     }
   }
 

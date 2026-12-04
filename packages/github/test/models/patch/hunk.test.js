@@ -1,4 +1,4 @@
-import {TextBuffer} from 'atom';
+import {TextBuffer} from 'atomium';
 
 import Hunk from '../../../lib/models/patch/hunk';
 import {Unchanged, Addition, Deletion, NoNewline} from '../../../lib/models/patch/region';

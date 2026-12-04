@@ -3,27 +3,27 @@ import {mount} from 'enzyme';
 
 import ReviewsItem from '../../lib/items/reviews-item';
 import {cloneRepository} from '../helpers';
-import PaneItem from '../../lib/atom/pane-item';
+import PaneItem from '../../lib/atomium/pane-item';
 import {InMemoryStrategy} from '../../lib/shared/keytar-strategy';
 import GithubLoginModel from '../../lib/models/github-login-model';
 import WorkdirContextPool from '../../lib/models/workdir-context-pool';
 
 describe('ReviewsItem', function() {
-  let atomEnv, repository, pool;
+  let atomiumEnv, repository, pool;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
     const workdir = await cloneRepository();
 
     pool = new WorkdirContextPool({
-      workspace: atomEnv.workspace,
+      workspace: atomiumEnv.workspace,
     });
 
     repository = pool.add(workdir).getRepository();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
     pool.clear();
   });
 
@@ -32,17 +32,17 @@ describe('ReviewsItem', function() {
       workdirContextPool: pool,
       loginModel: new GithubLoginModel(InMemoryStrategy),
 
-      workspace: atomEnv.workspace,
-      config: atomEnv.config,
-      commands: atomEnv.commands,
-      tooltips: atomEnv.tooltips,
+      workspace: atomiumEnv.workspace,
+      config: atomiumEnv.config,
+      commands: atomiumEnv.commands,
+      tooltips: atomiumEnv.tooltips,
       reportRelayError: () => {},
 
       ...override,
     };
 
     return (
-      <PaneItem workspace={atomEnv.workspace} uriPattern={ReviewsItem.uriPattern}>
+      <PaneItem workspace={atomiumEnv.workspace} uriPattern={ReviewsItem.uriPattern}>
         {({itemHolder, params}) => (
           <ReviewsItem
             ref={itemHolder.setter}
@@ -58,7 +58,7 @@ describe('ReviewsItem', function() {
   async function open(wrapper, options = {}) {
     const opts = {
       host: 'github.com',
-      owner: 'atom',
+      owner: 'atomium',
       repo: 'github',
       number: 1848,
       workdir: repository.getWorkingDirectoryPath(),
@@ -66,7 +66,7 @@ describe('ReviewsItem', function() {
     };
 
     const uri = ReviewsItem.buildURI(opts);
-    const item = await atomEnv.workspace.open(uri);
+    const item = await atomiumEnv.workspace.open(uri);
     wrapper.update();
     return item;
   }
@@ -115,10 +115,10 @@ describe('ReviewsItem', function() {
 
   it('serializes itself as a ReviewsItemStub', async function() {
     const wrapper = mount(buildPaneApp());
-    const item = await open(wrapper, {host: 'github.horse', owner: 'atom', repo: 'atom', number: 12, workdir: '/here'});
+    const item = await open(wrapper, {host: 'github.horse', owner: 'atomium', repo: 'atomium', number: 12, workdir: '/here'});
     assert.deepEqual(item.serialize(), {
       deserializer: 'ReviewsStub',
-      uri: 'atom-github://reviews/github.horse/atom/atom/12?workdir=%2Fhere',
+      uri: 'atomium-github://reviews/github.horse/atomium/atomium/12?workdir=%2Fhere',
     });
   });
 

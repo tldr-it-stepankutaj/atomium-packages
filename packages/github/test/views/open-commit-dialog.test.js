@@ -9,14 +9,14 @@ import {TabbableTextEditor} from '../../lib/views/tabbable';
 import * as reporterProxy from '../../lib/reporter-proxy';
 
 describe('OpenCommitDialog', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function isValidRef(ref) {
@@ -31,8 +31,8 @@ describe('OpenCommitDialog', function() {
         request={request}
         inProgress={false}
         isValidRef={isValidRef}
-        workspace={atomEnv.workspace}
-        commands={atomEnv.commands}
+        workspace={atomiumEnv.workspace}
+        commands={atomiumEnv.commands}
         {...overrides}
       />
     );
@@ -95,7 +95,7 @@ describe('OpenCommitDialog', function() {
     let repository;
 
     beforeEach(function() {
-      sinon.stub(atomEnv.workspace, 'open').resolves('item');
+      sinon.stub(atomiumEnv.workspace, 'open').resolves('item');
       sinon.stub(reporterProxy, 'addEvent');
 
       repository = {
@@ -119,8 +119,8 @@ describe('OpenCommitDialog', function() {
     });
 
     it('opens a CommitDetailItem with the chosen valid ref and records an event', async function() {
-      assert.strictEqual(await openCommitDetailItem('abcd1234', {workspace: atomEnv.workspace, repository}), 'item');
-      assert.isTrue(atomEnv.workspace.open.calledWith(
+      assert.strictEqual(await openCommitDetailItem('abcd1234', {workspace: atomiumEnv.workspace, repository}), 'item');
+      assert.isTrue(atomiumEnv.workspace.open.calledWith(
         CommitDetailItem.buildURI(__dirname, 'abcd1234'),
         {searchAllPanes: true},
       ));
@@ -131,7 +131,7 @@ describe('OpenCommitDialog', function() {
     });
 
     it('raises a friendly error if the ref is invalid', async function() {
-      const e = await openCommitDetailItem('bad', {workspace: atomEnv.workspace, repository}).then(
+      const e = await openCommitDetailItem('bad', {workspace: atomiumEnv.workspace, repository}).then(
         () => { throw new Error('unexpected success'); },
         error => error,
       );
@@ -139,7 +139,7 @@ describe('OpenCommitDialog', function() {
     });
 
     it('passes other errors through directly', async function() {
-      const e = await openCommitDetailItem('nope', {workspace: atomEnv.workspace, repository}).then(
+      const e = await openCommitDetailItem('nope', {workspace: atomiumEnv.workspace, repository}).then(
         () => { throw new Error('unexpected success'); },
         error => error,
       );

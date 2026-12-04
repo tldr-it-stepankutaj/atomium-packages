@@ -7,10 +7,10 @@ import {multiFilePatchBuilder} from '../builder/patch';
 import {assertMarkerRanges} from '../helpers';
 
 describe('PatchPreviewView', function() {
-  let atomEnv, multiFilePatch;
+  let atomiumEnv, multiFilePatch;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
     multiFilePatch = multiFilePatchBuilder()
       .addFilePatch(fp => {
         fp.setOldFile(f => f.path('file.txt'));
@@ -22,7 +22,7 @@ describe('PatchPreviewView', function() {
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {
@@ -31,7 +31,7 @@ describe('PatchPreviewView', function() {
       fileName: 'file.txt',
       diffRow: 3,
       maxRowCount: 4,
-      config: atomEnv.config,
+      config: atomiumEnv.config,
       ...override,
     };
 
@@ -39,7 +39,7 @@ describe('PatchPreviewView', function() {
   }
 
   function getEditor(wrapper) {
-    return wrapper.find('AtomTextEditor').instance().getRefModel().getOr(null);
+    return wrapper.find('AtomiumTextEditor').instance().getRefModel().getOr(null);
   }
 
   it('builds and renders sub-PatchBuffer content within a TextEditor', function() {
@@ -108,7 +108,7 @@ describe('PatchPreviewView', function() {
   });
 
   it('includes a diff icon gutter when enabled', function() {
-    atomEnv.config.set('github.showDiffIconGutter', true);
+    atomiumEnv.config.set('github.showDiffIconGutter', true);
 
     const wrapper = mount(buildApp());
 
@@ -120,7 +120,7 @@ describe('PatchPreviewView', function() {
   });
 
   it('omits the diff icon gutter when disabled', function() {
-    atomEnv.config.set('github.showDiffIconGutter', false);
+    atomiumEnv.config.set('github.showDiffIconGutter', false);
 
     const wrapper = mount(buildApp());
     assert.isFalse(wrapper.exists('BareGutter'));

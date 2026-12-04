@@ -19,14 +19,14 @@ module.exports =
       Minimatch
     } = require('minimatch')); }
 
-    let ignoredNames = (left = atom.config.get('core.ignoredNames')) != null ? left : [];
+    let ignoredNames = (left = atomium.config.get('core.ignoredNames')) != null ? left : [];
     if (typeof ignoredNames === 'string') { ignoredNames = [ignoredNames]; }
     for (var ignoredName of Array.from(ignoredNames)) {
       if (ignoredName) {
         try {
           this.ignoredPatterns.push(new Minimatch(ignoredName, {matchBase: true, dot: true}));
         } catch (error) {
-          atom.notifications.addWarning(`Error parsing ignore pattern (${ignoredName})`, {detail: error.message});
+          atomium.notifications.addWarning(`Error parsing ignore pattern (${ignoredName})`, {detail: error.message});
         }
       }
     }

@@ -1,4 +1,4 @@
-const { TextEditor } = require('atom')
+const { TextEditor } = require('atomium')
 const path = require('path')
 const createDOMPurify = require('dompurify')
 const emoji = require('emoji-images')
@@ -9,7 +9,7 @@ let cheerio = null
 let yamlFrontMatter = null
 
 const { scopeForFenceName } = require('./extension-helper')
-const { resourcePath } = atom.getLoadSettings()
+const { resourcePath } = atomium.getLoadSettings()
 const packagePath = path.dirname(__dirname)
 
 const emojiFolder = path.join(
@@ -24,7 +24,7 @@ exports.toDOMFragment = async function (text, filePath, grammar, callback) {
 
   const domFragment = render(text, filePath)
 
-  await highlightCodeBlocks(domFragment, grammar, makeAtomEditorNonInteractive)
+  await highlightCodeBlocks(domFragment, grammar, makeAtomiumEditorNonInteractive)
 
   return domFragment
 }
@@ -40,7 +40,7 @@ exports.toHTML = async function (text, filePath, grammar) {
   div.appendChild(domFragment)
   document.body.appendChild(div)
 
-  await highlightCodeBlocks(div, grammar, convertAtomEditorToStandardElement)
+  await highlightCodeBlocks(div, grammar, convertAtomiumEditorToStandardElement)
 
   const result = div.innerHTML
   div.remove()
@@ -64,7 +64,7 @@ var render = function (text, filePath) {
 
   marked.setOptions({
     sanitize: false,
-    breaks: atom.config.get('markdown-preview.breakOnSingleNewline'),
+    breaks: atomium.config.get('markdown-preview.breakOnSingleNewline'),
     renderer
   })
 
@@ -84,7 +84,7 @@ var render = function (text, filePath) {
   html = $.html()
 
   html = createDOMPurify().sanitize(html, {
-    ALLOW_UNKNOWN_PROTOCOLS: atom.config.get(
+    ALLOW_UNKNOWN_PROTOCOLS: atomium.config.get(
       'markdown-preview.allowUnsafeProtocols'
     )
   })
@@ -117,7 +117,7 @@ function renderYamlTable (variables) {
 }
 
 var resolveImagePaths = function (element, filePath) {
-  const [rootDirectory] = atom.project.relativizePath(filePath)
+  const [rootDirectory] = atomium.project.relativizePath(filePath)
 
   const result = []
   for (const img of element.querySelectorAll('img')) {
@@ -126,7 +126,7 @@ var resolveImagePaths = function (element, filePath) {
     let src
 
     if ((src = img.getAttribute('src'))) {
-      if (src.match(/^(https?|atom):\/\//)) {
+      if (src.match(/^(https?|atomium):\/\//)) {
         continue
       }
       if (src.startsWith(process.resourcesPath)) {
@@ -170,7 +170,7 @@ var highlightCodeBlocks = function (domFragment, grammar, editorCallback) {
     defaultLanguage = 'text'
   }
 
-  if ((fontFamily = atom.config.get('editor.fontFamily'))) {
+  if ((fontFamily = atomium.config.get('editor.fontFamily'))) {
     for (const codeElement of domFragment.querySelectorAll('code')) {
       codeElement.style.fontFamily = fontFamily
     }
@@ -197,7 +197,7 @@ var highlightCodeBlocks = function (domFragment, grammar, editorCallback) {
     preElement.innerHTML = ''
     preElement.parentNode.insertBefore(editorElement, preElement)
     editor.setText(codeBlock.textContent.replace(/\r?\n$/, ''))
-    atom.grammars.assignLanguageMode(editor, scopeForFenceName(fenceName))
+    atomium.grammars.assignLanguageMode(editor, scopeForFenceName(fenceName))
     editor.setVisible(true)
 
     promises.push(editorCallback(editorElement, preElement))
@@ -205,7 +205,7 @@ var highlightCodeBlocks = function (domFragment, grammar, editorCallback) {
   return Promise.all(promises)
 }
 
-var makeAtomEditorNonInteractive = function (editorElement, preElement) {
+var makeAtomiumEditorNonInteractive = function (editorElement, preElement) {
   preElement.remove()
   editorElement.setAttributeNode(document.createAttribute('gutter-hidden')) // Hide gutter
   editorElement.removeAttribute('tabindex') // Make read-only
@@ -217,7 +217,7 @@ var makeAtomEditorNonInteractive = function (editorElement, preElement) {
   }
 }
 
-var convertAtomEditorToStandardElement = (editorElement, preElement) => {
+var convertAtomiumEditorToStandardElement = (editorElement, preElement) => {
   return new Promise(function (resolve) {
     const editor = editorElement.getModel()
     const done = () =>

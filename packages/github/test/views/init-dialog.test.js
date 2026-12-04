@@ -7,21 +7,21 @@ import {dialogRequests} from '../../lib/controllers/dialogs-controller';
 import {TabbableTextEditor} from '../../lib/views/tabbable';
 
 describe('InitDialog', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(overrides = {}) {
     return (
       <InitDialog
-        workspace={atomEnv.workspace}
-        commands={atomEnv.commands}
+        workspace={atomiumEnv.workspace}
+        commands={atomiumEnv.commands}
         request={dialogRequests.init({dirPath: __dirname})}
         inProgress={false}
         {...overrides}

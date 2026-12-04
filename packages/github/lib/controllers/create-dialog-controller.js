@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {createFragmentContainer, graphql} from 'react-relay';
-import {TextBuffer} from 'atom';
+import {TextBuffer} from 'atomium';
 import {CompositeDisposable} from 'event-kit';
 import path from 'path';
 
@@ -23,7 +23,7 @@ export class BareCreateDialogController extends React.Component {
     isLoading: PropTypes.bool.isRequired,
     inProgress: PropTypes.bool.isRequired,
 
-    // Atom environment
+    // Atomium environment
     currentWindow: PropTypes.object.isRequired,
     workspace: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,

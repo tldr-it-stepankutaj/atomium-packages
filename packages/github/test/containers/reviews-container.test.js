@@ -14,10 +14,10 @@ import {multiFilePatchBuilder} from '../builder/patch';
 import {cloneRepository} from '../helpers';
 
 describe('ReviewsContainer', function() {
-  let atomEnv, workdirContextPool, repository, loginModel, repoData, queryData;
+  let atomiumEnv, workdirContextPool, repository, loginModel, repoData, queryData;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
 
     workdirContextPool = new WorkdirContextPool();
 
@@ -47,14 +47,14 @@ describe('ReviewsContainer', function() {
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {
     const props = {
       endpoint: getEndpoint('github.com'),
 
-      owner: 'atom',
+      owner: 'atomium',
       repo: 'github',
       number: 1234,
       workdir: repository.getWorkingDirectoryPath(),
@@ -63,10 +63,10 @@ describe('ReviewsContainer', function() {
       loginModel,
       workdirContextPool,
 
-      workspace: atomEnv.workspace,
-      config: atomEnv.config,
-      commands: atomEnv.commands,
-      tooltips: atomEnv.tooltips,
+      workspace: atomiumEnv.workspace,
+      config: atomiumEnv.config,
+      commands: atomiumEnv.commands,
+      tooltips: atomiumEnv.tooltips,
       confirm: () => {},
 
       reportRelayError: () => {},

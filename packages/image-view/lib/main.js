@@ -1,6 +1,6 @@
 const path = require('path')
 const ImageEditor = require('./image-editor')
-const {CompositeDisposable} = require('atom')
+const {CompositeDisposable} = require('atomium')
 
 // Files with these extensions will be opened as images
 const imageExtensions = ['.bmp', '.gif', '.ico', '.jpeg', '.jpg', '.png', '.webp']
@@ -17,13 +17,13 @@ module.exports = {
   activate () {
     this.imageEditorStatusView = null
     this.disposables = new CompositeDisposable()
-    this.disposables.add(atom.workspace.addOpener(uri => {
+    this.disposables.add(atomium.workspace.addOpener(uri => {
       const uriExtension = path.extname(uri).toLowerCase()
       if (imageExtensions.includes(uriExtension)) {
         return new ImageEditor(uri)
       }
     }))
-    this.disposables.add(atom.workspace.getCenter().onDidChangeActivePaneItem(() => this.attachImageEditorStatusView()))
+    this.disposables.add(atomium.workspace.getCenter().onDidChangeActivePaneItem(() => this.attachImageEditorStatusView()))
   },
 
   deactivate () {
@@ -43,7 +43,7 @@ module.exports = {
       return
     }
 
-    if (!(atom.workspace.getCenter().getActivePaneItem() instanceof ImageEditor)) {
+    if (!(atomium.workspace.getCenter().getActivePaneItem() instanceof ImageEditor)) {
       return
     }
 

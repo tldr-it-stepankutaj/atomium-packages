@@ -81,7 +81,7 @@ export default class EventLogger {
   }
 
   isEnabled() {
-    return process.env.ATOM_GITHUB_FS_EVENT_LOG || atom.config.get('github.filesystemEventDiagnostics');
+    return process.env.ATOMIUM_GITHUB_FS_EVENT_LOG || atomium.config.get('github.filesystemEventDiagnostics');
   }
 
   getShortName() {

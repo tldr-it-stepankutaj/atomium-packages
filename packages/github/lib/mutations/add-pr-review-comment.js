@@ -81,7 +81,7 @@ export default (environment, {body, inReplyTo, reviewID, threadID, viewerID, pat
     } else {
       author = store.create(`add-pr-review-comment:author:${placeholderID++}`, 'User');
       author.setValue('...', 'login');
-      author.setValue('atom://github/img/avatar.svg', 'avatarUrl');
+      author.setValue('atomium://github/img/avatar.svg', 'avatarUrl');
     }
     comment.setLinkedRecord(author, 'author');
 

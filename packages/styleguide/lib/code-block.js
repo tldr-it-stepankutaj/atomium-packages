@@ -1,4 +1,4 @@
-const {TextEditor} = require('atom')
+const {TextEditor} = require('atomium')
 
 module.exports =
 class CodeBlock {
@@ -6,7 +6,7 @@ class CodeBlock {
     this.editor = new TextEditor({readonly: true, keyboardInputEnabled: false})
     this.element = document.createElement('div')
     this.element.appendChild(this.editor.getElement())
-    atom.grammars.assignLanguageMode(this.editor, props.grammarScopeName)
+    atomium.grammars.assignLanguageMode(this.editor, props.grammarScopeName)
     this.update(props)
   }
 

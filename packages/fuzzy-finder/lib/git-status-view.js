@@ -8,9 +8,9 @@ class GitStatusView extends FuzzyFinderView {
   async toggle () {
     if (this.panel && this.panel.isVisible()) {
       this.cancel()
-    } else if (atom.project.getRepositories().some((repo) => repo)) {
+    } else if (atomium.project.getRepositories().some((repo) => repo)) {
       const paths = []
-      for (const repo of atom.project.getRepositories()) {
+      for (const repo of atomium.project.getRepositories()) {
         if (repo) {
           const workingDirectory = repo.getWorkingDirectory()
           for (let filePath in repo.statuses) {

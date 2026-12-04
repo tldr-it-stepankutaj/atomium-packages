@@ -4,7 +4,7 @@ import {GitError} from '../lib/git-shell-out-strategy';
 
 describe('getRepoPipelineManager()', function() {
 
-  let atomEnv, workspace, notificationManager, repo, pipelineManager, confirm;
+  let atomiumEnv, workspace, notificationManager, repo, pipelineManager, confirm;
 
   const getPipeline = (pm, actionName) => {
     const actionKey = pm.actionKeys[actionName];
@@ -31,10 +31,10 @@ describe('getRepoPipelineManager()', function() {
   };
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
-    workspace = atomEnv.workspace;
-    notificationManager = atomEnv.notifications;
-    confirm = sinon.stub(atomEnv, 'confirm');
+    atomiumEnv = global.buildAtomiumEnvironment();
+    workspace = atomiumEnv.workspace;
+    notificationManager = atomiumEnv.notifications;
+    confirm = sinon.stub(atomiumEnv, 'confirm');
 
     const workdir = await cloneRepository('multiple-commits');
     repo = await buildRepo(workdir);
@@ -42,7 +42,7 @@ describe('getRepoPipelineManager()', function() {
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   it('has all the action pipelines', function() {
@@ -70,7 +70,7 @@ describe('getRepoPipelineManager()', function() {
 
       it('after confirming', async function() {
         const nWorkdir = await cloneRepository('multiple-commits');
-        const confirmStub = sinon.stub(atomEnv, 'confirm').return(0);
+        const confirmStub = sinon.stub(atomiumEnv, 'confirm').return(0);
         const nRepo = buildRepo(nWorkdir, {confirm: confirmStub});
         const pushPipeline = getPipeline(nRepo.pipelineManager, 'PUSH');
         const pushStub = sinon.stub();

@@ -1,5 +1,5 @@
 path = require 'path'
-{Disposable, CompositeDisposable} = require 'atom'
+{Disposable, CompositeDisposable} = require 'atomium'
 getIconServices = require './get-icon-services'
 
 layout = require './layout'
@@ -123,16 +123,16 @@ class TabView
         @terminatePendingState()
         if event.path isnt @path
           @path = event.path
-          @setupVcsStatus() if atom.config.get 'tabs.enableVcsColoring'
+          @setupVcsStatus() if atomium.config.get 'tabs.enableVcsColoring'
 
       if Disposable.isDisposable(onDidSaveDisposable)
         @subscriptions.add(onDidSaveDisposable)
       else
         console.warn "::onDidSave does not return a valid Disposable!", @item
-    @subscriptions.add atom.config.observe 'tabs.showIcons', =>
+    @subscriptions.add atomium.config.observe 'tabs.showIcons', =>
       @updateIconVisibility()
 
-    @subscriptions.add atom.config.observe 'tabs.enableVcsColoring', (isEnabled) =>
+    @subscriptions.add atomium.config.observe 'tabs.enableVcsColoring', (isEnabled) =>
       if isEnabled and @path? then @setupVcsStatus() else @unsetVcsStatus()
 
   setupTooltip: ->
@@ -157,7 +157,7 @@ class TabView
     @destroyTooltip()
 
     if @path
-      @tooltip = atom.tooltips.add @element,
+      @tooltip = atomium.tooltips.add @element,
         title: @path
         html: false
         delay:
@@ -230,7 +230,7 @@ class TabView
     @element.classList.remove('pending-tab')
 
   updateIconVisibility: ->
-    if atom.config.get 'tabs.showIcons'
+    if atomium.config.get 'tabs.showIcons'
       @itemTitle.classList.remove('hide-icon')
     else
       @itemTitle.classList.add('hide-icon')
@@ -263,8 +263,8 @@ class TabView
       @updateVcsStatus(repo)
 
   repoForPath: ->
-    for dir in atom.project.getDirectories()
-      return atom.project.repositoryForDirectory(dir) if dir.contains @path
+    for dir in atomium.project.getDirectories()
+      return atomium.project.repositoryForDirectory(dir) if dir.contains @path
     Promise.resolve(null)
 
   # Update the VCS status property of this tab using the repo.
@@ -287,7 +287,7 @@ class TabView
 
   updateVcsColoring: ->
     @itemTitle.classList.remove('status-ignored', 'status-modified',  'status-added')
-    if @status and atom.config.get 'tabs.enableVcsColoring'
+    if @status and atomium.config.get 'tabs.enableVcsColoring'
       @itemTitle.classList.add("status-#{@status}")
 
   unsetVcsStatus: ->

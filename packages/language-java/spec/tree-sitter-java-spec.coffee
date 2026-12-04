@@ -1,4 +1,4 @@
-{TextEditor} = require 'atom'
+{TextEditor} = require 'atomium'
 
 describe 'Tree-sitter based Java grammar', ->
   grammar = null
@@ -6,14 +6,14 @@ describe 'Tree-sitter based Java grammar', ->
   buffer = null
 
   beforeEach ->
-    atom.config.set('core.useTreeSitterParsers', true)
+    atomium.config.set('core.useTreeSitterParsers', true)
 
     waitsForPromise ->
-      atom.packages.activatePackage('language-java')
+      atomium.packages.activatePackage('language-java')
 
     runs ->
       editor = new TextEditor()
-      grammar = atom.grammars.grammarForScopeName('source.java')
+      grammar = atomium.grammars.grammarForScopeName('source.java')
       editor.setGrammar(grammar)
       buffer = editor.getBuffer()
 

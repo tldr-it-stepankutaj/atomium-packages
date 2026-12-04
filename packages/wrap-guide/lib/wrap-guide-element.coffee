@@ -1,4 +1,4 @@
-{CompositeDisposable} = require 'atom'
+{CompositeDisposable} = require 'atomium'
 
 module.exports =
 class WrapGuideElement
@@ -24,7 +24,7 @@ class WrapGuideElement
 
     @handleConfigEvents()
 
-    @subscriptions.add atom.config.onDidChange 'editor.fontSize', =>
+    @subscriptions.add atomium.config.onDidChange 'editor.fontSize', =>
       # Wait for editor to finish updating before updating wrap guide
       # TODO: Use async/await once this file is converted to JS
       @editorElement.getComponent().getNextUpdatePromise().then -> updateGuideCallback()
@@ -49,21 +49,21 @@ class WrapGuideElement
 
     updatePreferredLineLengthCallback = (args) =>
       # ensure that the right-most wrap guide is the preferredLineLength
-      columns = atom.config.get('wrap-guide.columns', scope: @editor.getRootScopeDescriptor())
+      columns = atomium.config.get('wrap-guide.columns', scope: @editor.getRootScopeDescriptor())
       if columns.length > 0
         columns[columns.length - 1] = args.newValue
         columns = uniqueAscending(i for i in columns when i <= args.newValue)
-        atom.config.set 'wrap-guide.columns', columns,
+        atomium.config.set 'wrap-guide.columns', columns,
           scopeSelector: ".#{@editor.getGrammar().scopeName}"
       @updateGuide()
-    @configSubscriptions.add atom.config.onDidChange(
+    @configSubscriptions.add atomium.config.onDidChange(
       'editor.preferredLineLength',
       scope: @editor.getRootScopeDescriptor(),
       updatePreferredLineLengthCallback
     )
 
     updateGuideCallback = => @updateGuide()
-    @configSubscriptions.add atom.config.onDidChange(
+    @configSubscriptions.add atomium.config.onDidChange(
       'wrap-guide.enabled',
       scope: @editor.getRootScopeDescriptor(),
       updateGuideCallback
@@ -73,26 +73,26 @@ class WrapGuideElement
       # ensure that multiple guides stay sorted in ascending order
       columns = uniqueAscending(args.newValue)
       if columns?.length
-        atom.config.set('wrap-guide.columns', columns)
-        atom.config.set 'editor.preferredLineLength', columns[columns.length - 1],
+        atomium.config.set('wrap-guide.columns', columns)
+        atomium.config.set 'editor.preferredLineLength', columns[columns.length - 1],
           scopeSelector: ".#{@editor.getGrammar().scopeName}"
         @updateGuide()
-    @configSubscriptions.add atom.config.onDidChange(
+    @configSubscriptions.add atomium.config.onDidChange(
       'wrap-guide.columns',
       scope: @editor.getRootScopeDescriptor(),
       updateGuidesCallback
     )
 
   getDefaultColumn: ->
-    atom.config.get('editor.preferredLineLength', scope: @editor.getRootScopeDescriptor())
+    atomium.config.get('editor.preferredLineLength', scope: @editor.getRootScopeDescriptor())
 
   getGuidesColumns: (path, scopeName) ->
-    columns = atom.config.get('wrap-guide.columns', scope: @editor.getRootScopeDescriptor()) ? []
+    columns = atomium.config.get('wrap-guide.columns', scope: @editor.getRootScopeDescriptor()) ? []
     return columns if columns.length > 0
     return [@getDefaultColumn()]
 
   isEnabled: ->
-    atom.config.get('wrap-guide.enabled', scope: @editor.getRootScopeDescriptor()) ? true
+    atomium.config.get('wrap-guide.enabled', scope: @editor.getRootScopeDescriptor()) ? true
 
   hide: ->
     @element.style.display = 'none'

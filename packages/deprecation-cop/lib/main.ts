@@ -1,29 +1,29 @@
 // @ts-nocheck
-const { Disposable, CompositeDisposable } = require('atom');
+const { Disposable, CompositeDisposable } = require('atomium');
 const DeprecationCopView = require('./deprecation-cop-view');
 const DeprecationCopStatusBarView = require('./deprecation-cop-status-bar-view');
-const ViewURI = 'atom://deprecation-cop';
+const ViewURI = 'atomium://deprecation-cop';
 
 class DeprecationCopPackage {
   activate() {
     this.disposables = new CompositeDisposable();
     this.disposables.add(
-      atom.workspace.addOpener(uri => {
+      atomium.workspace.addOpener(uri => {
         if (uri === ViewURI) {
           return this.deserializeDeprecationCopView({ uri });
         }
       })
     );
     this.disposables.add(
-      atom.commands.add('atom-workspace', 'deprecation-cop:view', () => {
-        atom.workspace.open(ViewURI);
+      atomium.commands.add('atomium-workspace', 'deprecation-cop:view', () => {
+        atomium.workspace.open(ViewURI);
       })
     );
   }
 
   deactivate() {
     this.disposables.dispose();
-    const pane = atom.workspace.paneForURI(ViewURI);
+    const pane = atomium.workspace.paneForURI(ViewURI);
     if (pane) {
       pane.destroyItem(pane.itemForURI(ViewURI));
     }

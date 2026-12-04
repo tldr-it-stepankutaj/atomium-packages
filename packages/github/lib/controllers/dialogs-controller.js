@@ -29,7 +29,7 @@ export default class DialogsController extends React.Component {
       isProgressing: PropTypes.bool.isRequired,
     }).isRequired,
 
-    // Atom environment
+    // Atomium environment
     currentWindow: PropTypes.object.isRequired,
     workspace: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,

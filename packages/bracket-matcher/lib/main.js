@@ -6,10 +6,10 @@ module.exports = {
   activate () {
     const watchedEditors = new WeakSet()
 
-    atom.workspace.observeTextEditors(editor => {
+    atomium.workspace.observeTextEditors(editor => {
       if (watchedEditors.has(editor)) return
 
-      const editorElement = atom.views.getView(editor)
+      const editorElement = atomium.views.getView(editor)
       const matchManager = new MatchManager(editor, editorElement)
       new BracketMatcherView(editor, editorElement, matchManager)
       new BracketMatcher(editor, editorElement, matchManager)

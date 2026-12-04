@@ -1,5 +1,5 @@
 // @ts-nocheck
-const { CompositeDisposable } = require('atom');
+const { CompositeDisposable } = require('atomium');
 
 const BaseThemeWatcher = require('./base-theme-watcher');
 const PackageWatcher = require('./package-watcher');
@@ -16,10 +16,10 @@ module.exports = class UIWatcher {
   watchPackages() {
     this.watchedThemes = new Map();
     this.watchedPackages = new Map();
-    for (const theme of atom.themes.getActiveThemes()) {
+    for (const theme of atomium.themes.getActiveThemes()) {
       this.watchTheme(theme);
     }
-    for (const pack of atom.packages.getActivePackages()) {
+    for (const pack of atomium.packages.getActivePackages()) {
       this.watchPackage(pack);
     }
     this.watchForPackageChanges();
@@ -27,7 +27,7 @@ module.exports = class UIWatcher {
 
   watchForPackageChanges() {
     this.subscriptions.add(
-      atom.themes.onDidChangeActiveThemes(() => {
+      atomium.themes.onDidChangeActiveThemes(() => {
         // We need to destroy all theme watchers as all theme packages are destroyed
         // when a theme changes.
         for (const theme of this.watchedThemes.values()) {
@@ -37,18 +37,18 @@ module.exports = class UIWatcher {
         this.watchedThemes.clear();
 
         // Rewatch everything!
-        for (const theme of atom.themes.getActiveThemes()) {
+        for (const theme of atomium.themes.getActiveThemes()) {
           this.watchTheme(theme);
         }
       })
     );
 
     this.subscriptions.add(
-      atom.packages.onDidActivatePackage(pack => this.watchPackage(pack))
+      atomium.packages.onDidActivatePackage(pack => this.watchPackage(pack))
     );
 
     this.subscriptions.add(
-      atom.packages.onDidDeactivatePackage(pack => {
+      atomium.packages.onDidDeactivatePackage(pack => {
         // This only handles packages - onDidChangeActiveThemes handles themes
         const watcher = this.watchedPackages.get(pack.name);
         if (watcher) watcher.destroy();
@@ -67,7 +67,7 @@ module.exports = class UIWatcher {
   }
 
   watchPackage(pack) {
-    if (PackageWatcher.supportsPackage(pack, 'atom')) {
+    if (PackageWatcher.supportsPackage(pack, 'atomium')) {
       this.watchedPackages.set(
         pack.name,
         this.createWatcher(new PackageWatcher(pack))
@@ -89,13 +89,13 @@ module.exports = class UIWatcher {
 
   reloadAll() {
     this.baseTheme.loadAllStylesheets();
-    for (const pack of atom.packages.getActivePackages()) {
-      if (PackageWatcher.supportsPackage(pack, 'atom')) {
+    for (const pack of atomium.packages.getActivePackages()) {
+      if (PackageWatcher.supportsPackage(pack, 'atomium')) {
         pack.reloadStylesheets();
       }
     }
 
-    for (const theme of atom.themes.getActiveThemes()) {
+    for (const theme of atomium.themes.getActiveThemes()) {
       if (PackageWatcher.supportsPackage(theme, 'theme')) {
         theme.reloadStylesheets();
       }

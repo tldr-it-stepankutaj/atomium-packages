@@ -7,13 +7,13 @@ import PropTypes from 'prop-types';
 import {CompositeDisposable} from 'event-kit';
 import yubikiri from 'yubikiri';
 
-import StatusBar from '../atom/status-bar';
-import PaneItem from '../atom/pane-item';
+import StatusBar from '../atomium/status-bar';
+import PaneItem from '../atomium/pane-item';
 import {openIssueishItem} from '../views/open-issueish-dialog';
 import {openCommitDetailItem} from '../views/open-commit-dialog';
 import {createRepository, publishRepository} from '../views/create-dialog';
 import ObserveModel from '../views/observe-model';
-import Commands, {Command} from '../atom/commands';
+import Commands, {Command} from '../atomium/commands';
 import ChangedFileItem from '../items/changed-file-item';
 import IssueishDetailItem from '../items/issueish-detail-item';
 import CommitDetailItem from '../items/commit-detail-item';
@@ -38,7 +38,7 @@ import {incrementCounter, addEvent} from '../reporter-proxy';
 
 export default class RootController extends React.Component {
   static propTypes = {
-    // Atom enviornment
+    // Atomium enviornment
     workspace: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,
     deserializers: PropTypes.object.isRequired,
@@ -139,11 +139,11 @@ export default class RootController extends React.Component {
   }
 
   renderCommands() {
-    const devMode = global.atom && global.atom.inDevMode();
+    const devMode = global.atomium && global.atomium.inDevMode();
 
     return (
       <Fragment>
-        <Commands registry={this.props.commands} target="atom-workspace">
+        <Commands registry={this.props.commands} target="atomium-workspace">
           {devMode && <Command command="github:install-react-dev-tools" callback={this.installReactDevTools} />}
           <Command command="github:toggle-commit-preview" callback={this.toggleCommitPreviewItem} />
           <Command command="github:logout" callback={this.clearGithubToken} />
@@ -182,7 +182,7 @@ export default class RootController extends React.Component {
             }
 
             return (
-              <Commands registry={this.props.commands} target="atom-workspace">
+              <Commands registry={this.props.commands} target="atomium-workspace">
                 <Command
                   command="github:publish-repository"
                   callback={() => this.openPublishDialog(this.props.repository)}
@@ -477,7 +477,7 @@ export default class RootController extends React.Component {
 
   async installReactDevTools() {
     // Prevent electron-link from attempting to descend into electron-devtools-installer, which is not available
-    // when we're bundled in Atom.
+    // when we're bundled in Atomium.
     const devToolsName = 'electron-devtools-installer';
     const devTools = require(devToolsName);
 

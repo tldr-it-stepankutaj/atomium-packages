@@ -37,7 +37,7 @@ export default class IssueishDetailContainer extends React.Component {
     repository: PropTypes.object.isRequired,
     loginModel: GithubLoginModelPropType.isRequired,
 
-    // Atom environment
+    // Atomium environment
     workspace: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,
     keymaps: PropTypes.object.isRequired,

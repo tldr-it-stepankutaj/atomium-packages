@@ -2,11 +2,11 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import cx from 'classnames';
 import {remote, shell} from 'electron';
-import {TextBuffer} from 'atom';
-import AtomTextEditor from '../atom/atom-text-editor';
+import {TextBuffer} from 'atomium';
+import AtomiumTextEditor from '../atomium/atomium-text-editor';
 import RefHolder from '../models/ref-holder';
 import {addEvent} from '../reporter-proxy';
-import Commands, {Command} from '../atom/commands';
+import Commands, {Command} from '../atomium/commands';
 const {Menu, MenuItem} = remote;
 
 export default class ActionableReviewView extends React.Component {
@@ -15,7 +15,7 @@ export default class ActionableReviewView extends React.Component {
     originalContent: PropTypes.object.isRequired,
     isPosting: PropTypes.bool,
 
-    // Atom environment
+    // Atomium environment
     commands: PropTypes.object.isRequired,
     confirm: PropTypes.func.isRequired,
 
@@ -58,7 +58,7 @@ export default class ActionableReviewView extends React.Component {
     return (
       <div className={className} ref={this.refRoot.setter}>
         {this.renderCommands()}
-        <AtomTextEditor
+        <AtomiumTextEditor
           buffer={this.buffer}
           lineNumberGutterVisible={false}
           softWrapped={true}

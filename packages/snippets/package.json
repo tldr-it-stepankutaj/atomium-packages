@@ -3,10 +3,14 @@
   "version": "1.0.0",
   "main": "./lib/snippets",
   "description": "Expand snippets matching the current prefix with `tab`.",
-  "repository": "https://github.com/atom/snippets",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/snippets"
+  },
   "license": "MIT",
   "engines": {
-    "atom": "*"
+    "atomium": "*"
   },
   "dependencies": {
     "async": "~0.2.6",

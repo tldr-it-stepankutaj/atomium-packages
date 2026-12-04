@@ -27,7 +27,7 @@ function shouldShowBadge () {
 }
 
 function showNotification (message, {description, confirmBtn, cancelBtn, confirmFn, cancelFn}) {
-  const notification = atom.notifications.addInfo(
+  const notification = atomium.notifications.addInfo(
     message,
     {
       description,
@@ -65,9 +65,9 @@ function enableExperimentalFuzzyFinder (metricsReporter) {
       confirmFn: () => {
         metricsReporter.incrementCounter('confirm-enable-prompt')
 
-        atom.config.set('fuzzy-finder.useRipGrep', true)
-        atom.config.set('fuzzy-finder.scoringSystem', SCORING_SYSTEMS.FAST)
-        atom.notifications.addSuccess('Fasten your seatbelt! Here comes a faster fuzzy finder.', {icon: 'rocket'})
+        atomium.config.set('fuzzy-finder.useRipGrep', true)
+        atomium.config.set('fuzzy-finder.scoringSystem', SCORING_SYSTEMS.FAST)
+        atomium.notifications.addSuccess('Fasten your seatbelt! Here comes a faster fuzzy finder.', {icon: 'rocket'})
       },
       cancelBtn: 'Not right now',
       cancelFn: () => {
@@ -88,9 +88,9 @@ function disableExperimentalFuzzyFinder (metricsReporter) {
       confirmFn: () => {
         metricsReporter.incrementCounter('confirm-disable-prompt')
 
-        atom.config.set('fuzzy-finder.useRipGrep', false)
-        atom.config.set('fuzzy-finder.scoringSystem', SCORING_SYSTEMS.ALTERNATE)
-        atom.notifications.addSuccess('OK. Experimental fast mode is disabled.')
+        atomium.config.set('fuzzy-finder.useRipGrep', false)
+        atomium.config.set('fuzzy-finder.scoringSystem', SCORING_SYSTEMS.ALTERNATE)
+        atomium.notifications.addSuccess('OK. Experimental fast mode is disabled.')
       },
       cancelBtn: 'No, thanks',
       cancelFn: () => {
@@ -102,8 +102,8 @@ function disableExperimentalFuzzyFinder (metricsReporter) {
 
 function isFastModeEnabled () {
   return (
-    atom.config.get('fuzzy-finder.scoringSystem') === SCORING_SYSTEMS.FAST &&
-    atom.config.get('fuzzy-finder.useRipGrep') === true
+    atomium.config.get('fuzzy-finder.scoringSystem') === SCORING_SYSTEMS.FAST &&
+    atomium.config.get('fuzzy-finder.useRipGrep') === true
   )
 }
 

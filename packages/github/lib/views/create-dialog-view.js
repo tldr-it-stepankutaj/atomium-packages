@@ -7,7 +7,7 @@ import DirectorySelect from './directory-select';
 import RemoteConfigurationView from './remote-configuration-view';
 import TabGroup from '../tab-group';
 import {TabbableInput} from './tabbable';
-import Octicon from '../atom/octicon';
+import Octicon from '../atomium/octicon';
 
 const DIALOG_TEXT = {
   create: {
@@ -52,7 +52,7 @@ export default class CreateDialogView extends React.Component {
     didChangeProtocol: PropTypes.func.isRequired,
     accept: PropTypes.func.isRequired,
 
-    // Atom environment
+    // Atomium environment
     currentWindow: PropTypes.object.isRequired,
     workspace: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,

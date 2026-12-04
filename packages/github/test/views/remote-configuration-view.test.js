@@ -1,20 +1,20 @@
 import React from 'react';
 import {shallow} from 'enzyme';
-import {TextBuffer} from 'atom';
+import {TextBuffer} from 'atomium';
 
 import RemoteConfigurationView from '../../lib/views/remote-configuration-view';
 import TabGroup from '../../lib/tab-group';
 import {TabbableTextEditor} from '../../lib/views/tabbable';
 
 describe('RemoteConfigurationView', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {
@@ -25,7 +25,7 @@ describe('RemoteConfigurationView', function() {
         didChangeProtocol={() => {}}
         sourceRemoteBuffer={sourceRemoteBuffer}
         tabGroup={new TabGroup()}
-        commands={atomEnv.commands}
+        commands={atomiumEnv.commands}
         {...override}
       />
     );

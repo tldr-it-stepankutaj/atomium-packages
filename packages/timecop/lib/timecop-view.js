@@ -13,16 +13,16 @@ export default class TimecopView {
     this.uri = uri
     etch.initialize(this)
     this.refs.cacheLoadingPanel.populate()
-    if (atom.packages.hasLoadedInitialPackages()) {
+    if (atomium.packages.hasLoadedInitialPackages()) {
       this.populateLoadingViews()
     } else {
-      atom.packages.onDidLoadInitialPackages(() => this.populateLoadingViews())
+      atomium.packages.onDidLoadInitialPackages(() => this.populateLoadingViews())
     }
 
-    if (atom.packages.hasActivatedInitialPackages()) {
+    if (atomium.packages.hasActivatedInitialPackages()) {
       this.populateActivationViews()
     } else {
-      atom.packages.onDidActivateInitialPackages(() => this.populateActivationViews())
+      atomium.packages.onDidActivateInitialPackages(() => this.populateActivationViews())
     }
   }
 
@@ -64,7 +64,7 @@ export default class TimecopView {
 
   showLoadedPackages () {
     const {time, count, packages} = this.getSlowPackages(
-      atom.packages.getLoadedPackages().filter(pack => pack.getType() !== 'theme'),
+      atomium.packages.getLoadedPackages().filter(pack => pack.getType() !== 'theme'),
       'loadTime'
     )
     this.refs.packageLoadingPanel.addPackages(packages, 'loadTime')
@@ -76,7 +76,7 @@ export default class TimecopView {
 
   showActivePackages () {
     const {time, count, packages} = this.getSlowPackages(
-      atom.packages.getActivePackages().filter(pack => pack.getType() !== 'theme'),
+      atomium.packages.getActivePackages().filter(pack => pack.getType() !== 'theme'),
       'activateTime'
     )
     this.refs.packageActivationPanel.addPackages(packages, 'activateTime')
@@ -87,7 +87,7 @@ export default class TimecopView {
   }
 
   showLoadedThemes () {
-    const {time, count, packages} = this.getSlowPackages(atom.themes.getLoadedThemes(), 'loadTime')
+    const {time, count, packages} = this.getSlowPackages(atomium.themes.getLoadedThemes(), 'loadTime')
     this.refs.themeLoadingPanel.addPackages(packages, 'loadTime')
     this.refs.themeLoadingPanel.refs.summary.textContent = dedent`
       Loaded ${count} themes in ${time}ms.
@@ -96,7 +96,7 @@ export default class TimecopView {
   }
 
   showActiveThemes () {
-    const {time, count, packages} = this.getSlowPackages(atom.themes.getActiveThemes(), 'activateTime')
+    const {time, count, packages} = this.getSlowPackages(atomium.themes.getActiveThemes(), 'activateTime')
     this.refs.themeActivationPanel.addPackages(packages, 'activateTime')
     this.refs.themeActivationPanel.refs.summary.textContent = dedent`
       Activated ${count} themes in ${time}ms.

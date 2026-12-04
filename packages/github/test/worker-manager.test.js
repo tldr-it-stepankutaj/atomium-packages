@@ -7,7 +7,7 @@ import {isProcessAlive} from './helpers';
 describe('WorkerManager', function() {
   let workerManager;
   beforeEach(function() {
-    if (process.env.ATOM_GITHUB_INLINE_GIT_EXEC) {
+    if (process.env.ATOMIUM_GITHUB_INLINE_GIT_EXEC) {
       this.skip();
       return;
     }
@@ -151,7 +151,7 @@ describe('WorkerManager', function() {
     it('destroys all the renderer processes that were created', async function() {
       this.retries(5); // FLAKE
 
-      const browserWindow = new BrowserWindow({show: !!process.env.ATOM_GITHUB_SHOW_RENDERER_WINDOW, webPreferences: {nodeIntegration: true, enableRemoteModule: true}});
+      const browserWindow = new BrowserWindow({show: !!process.env.ATOMIUM_GITHUB_SHOW_RENDERER_WINDOW, webPreferences: {nodeIntegration: true, enableRemoteModule: true}});
       browserWindow.loadURL('about:blank');
       sinon.stub(Worker.prototype, 'getWebContentsId').returns(browserWindow.webContents.id);
 

@@ -14,14 +14,14 @@ import Refresher from '../../lib/models/refresher';
 import remoteQuery from '../../lib/containers/__generated__/remoteContainerQuery.graphql';
 
 describe('RemoteContainer', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(overrideProps = {}) {
@@ -38,7 +38,7 @@ describe('RemoteContainer', function() {
         refresher={new Refresher()}
         pushInProgress={false}
         workingDirectory={__dirname}
-        workspace={atomEnv.workspace}
+        workspace={atomiumEnv.workspace}
         remote={origin}
         remotes={remotes}
         branches={branches}

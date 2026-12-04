@@ -11,7 +11,7 @@ export default class RemoteConfigurationView extends React.Component {
     sourceRemoteBuffer: PropTypes.object.isRequired,
     didChangeProtocol: PropTypes.func.isRequired,
 
-    // Atom environment
+    // Atomium environment
     commands: PropTypes.object.isRequired,
   }
 

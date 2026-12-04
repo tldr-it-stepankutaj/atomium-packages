@@ -30,9 +30,13 @@
     "semver": "^5.3.0",
     "underscore-plus": "^1.0.6"
   },
-  "repository": "https://github.com/atom/settings-view",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/settings-view"
+  },
   "engines": {
-    "atom": "*"
+    "atomium": "*"
   },
   "consumedServices": {
     "status-bar": {
@@ -50,21 +54,6 @@
     "SettingsView": "createSettingsView"
   },
   "devDependencies": {
-    "coffeelint": "^1.9.7",
-    "standard": "^10.0.3"
-  },
-  "scripts": {
-    "lint": "standard"
-  },
-  "standard": {
-    "env": [
-      "browser",
-      "node",
-      "atomtest",
-      "jasmine"
-    ],
-    "globals": [
-      "atom"
-    ]
+    "coffeelint": "^1.9.7"
   }
 }

@@ -11,10 +11,10 @@ import {cloneRepository, buildRepository} from '../helpers';
 import CommitPreviewItem from '../../lib/items/commit-preview-item';
 
 describe('MultiFilePatchController', function() {
-  let atomEnv, repository, multiFilePatch, filePatch;
+  let atomiumEnv, repository, multiFilePatch, filePatch;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
 
     const workdirPath = await cloneRepository();
     repository = await buildRepository(workdirPath);
@@ -28,7 +28,7 @@ describe('MultiFilePatchController', function() {
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(overrideProps = {}) {
@@ -37,11 +37,11 @@ describe('MultiFilePatchController', function() {
       stagingStatus: 'unstaged',
       multiFilePatch,
       hasUndoHistory: false,
-      workspace: atomEnv.workspace,
-      commands: atomEnv.commands,
-      keymaps: atomEnv.keymaps,
-      tooltips: atomEnv.tooltips,
-      config: atomEnv.config,
+      workspace: atomiumEnv.workspace,
+      commands: atomiumEnv.commands,
+      keymaps: atomiumEnv.keymaps,
+      tooltips: atomiumEnv.tooltips,
+      config: atomiumEnv.config,
       destroy: () => {},
       discardLines: () => {},
       undoLastDiscard: () => {},
@@ -72,29 +72,29 @@ describe('MultiFilePatchController', function() {
   describe('diveIntoMirrorPatch()', function() {
     it('destroys the current pane and opens the staged changes', async function() {
       const destroy = sinon.spy();
-      sinon.stub(atomEnv.workspace, 'open').resolves();
+      sinon.stub(atomiumEnv.workspace, 'open').resolves();
       const wrapper = shallow(buildApp({stagingStatus: 'unstaged', destroy}));
 
       await wrapper.find('MultiFilePatchView').prop('diveIntoMirrorPatch')(filePatch);
 
       assert.isTrue(destroy.called);
-      assert.isTrue(atomEnv.workspace.open.calledWith(
-        `atom-github://file-patch/${filePatch.getPath()}` +
+      assert.isTrue(atomiumEnv.workspace.open.calledWith(
+        `atomium-github://file-patch/${filePatch.getPath()}` +
         `?workdir=${encodeURIComponent(repository.getWorkingDirectoryPath())}&stagingStatus=staged`,
       ));
     });
 
     it('destroys the current pane and opens the unstaged changes', async function() {
       const destroy = sinon.spy();
-      sinon.stub(atomEnv.workspace, 'open').resolves();
+      sinon.stub(atomiumEnv.workspace, 'open').resolves();
       const wrapper = shallow(buildApp({stagingStatus: 'staged', destroy}));
 
 
       await wrapper.find('MultiFilePatchView').prop('diveIntoMirrorPatch')(filePatch);
 
       assert.isTrue(destroy.called);
-      assert.isTrue(atomEnv.workspace.open.calledWith(
-        `atom-github://file-patch/${filePatch.getPath()}` +
+      assert.isTrue(atomiumEnv.workspace.open.calledWith(
+        `atomium-github://file-patch/${filePatch.getPath()}` +
         `?workdir=${encodeURIComponent(repository.getWorkingDirectoryPath())}&stagingStatus=unstaged`,
       ));
     });
@@ -357,7 +357,7 @@ describe('MultiFilePatchController', function() {
 
     describe('toggleSymlinkChange', function() {
       it('handles an addition and typechange with a special repository method', async function() {
-        if (process.env.ATOM_GITHUB_SKIP_SYMLINKS) {
+        if (process.env.ATOMIUM_GITHUB_SKIP_SYMLINKS) {
           this.skip();
           return;
         }
@@ -386,7 +386,7 @@ describe('MultiFilePatchController', function() {
       });
 
       it('stages non-addition typechanges normally', async function() {
-        if (process.env.ATOM_GITHUB_SKIP_SYMLINKS) {
+        if (process.env.ATOMIUM_GITHUB_SKIP_SYMLINKS) {
           this.skip();
           return;
         }

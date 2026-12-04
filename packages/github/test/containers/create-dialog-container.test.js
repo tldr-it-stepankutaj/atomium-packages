@@ -15,14 +15,14 @@ import query from '../../lib/containers/__generated__/createDialogContainerQuery
 const DOTCOM = getEndpoint('github.com');
 
 describe('CreateDialogContainer', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {
@@ -31,10 +31,10 @@ describe('CreateDialogContainer', function() {
         loginModel={new GithubLoginModel(InMemoryStrategy)}
         request={dialogRequests.create()}
         inProgress={false}
-        currentWindow={atomEnv.getCurrentWindow()}
-        workspace={atomEnv.workspace}
-        commands={atomEnv.commands}
-        config={atomEnv.config}
+        currentWindow={atomiumEnv.getCurrentWindow()}
+        workspace={atomiumEnv.workspace}
+        commands={atomiumEnv.commands}
+        config={atomiumEnv.config}
         {...override}
       />
     );

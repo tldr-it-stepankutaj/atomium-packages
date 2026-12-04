@@ -13,28 +13,28 @@ import {cloneRepository, buildRepository, buildRepositoryWithPipeline, registerG
 import * as reporterProxy from '../../lib/reporter-proxy';
 
 describe('CommitController', function() {
-  let atomEnvironment, workspace, commands, notificationManager, lastCommit, config, confirm, tooltips;
+  let atomiumEnvironment, workspace, commands, notificationManager, lastCommit, config, confirm, tooltips;
   let app;
 
   beforeEach(function() {
-    atomEnvironment = global.buildAtomEnvironment();
-    workspace = atomEnvironment.workspace;
-    commands = atomEnvironment.commands;
-    notificationManager = atomEnvironment.notifications;
-    config = atomEnvironment.config;
-    tooltips = atomEnvironment.tooltips;
-    confirm = sinon.stub(atomEnvironment, 'confirm');
+    atomiumEnvironment = global.buildAtomiumEnvironment();
+    workspace = atomiumEnvironment.workspace;
+    commands = atomiumEnvironment.commands;
+    notificationManager = atomiumEnvironment.notifications;
+    config = atomiumEnvironment.config;
+    tooltips = atomiumEnvironment.tooltips;
+    confirm = sinon.stub(atomiumEnvironment, 'confirm');
 
     lastCommit = new Commit({sha: 'a1e23fd45', message: 'last commit message'});
     const noop = () => { };
     const store = new UserStore({config});
 
-    registerGitHubOpener(atomEnvironment);
+    registerGitHubOpener(atomiumEnvironment);
 
     app = (
       <CommitController
         workspace={workspace}
-        grammars={atomEnvironment.grammars}
+        grammars={atomiumEnvironment.grammars}
         commands={commands}
         tooltips={tooltips}
         config={config}
@@ -54,7 +54,7 @@ describe('CommitController', function() {
   });
 
   afterEach(function() {
-    atomEnvironment.destroy();
+    atomiumEnvironment.destroy();
   });
 
   it('correctly updates state when switching repos', async function() {
@@ -304,8 +304,8 @@ describe('CommitController', function() {
 
         editor.setText('make some new changes');
 
-        // atom internals calls `confirm` on the ApplicationDelegate instead of the atom environment
-        sinon.stub(atomEnvironment.applicationDelegate, 'confirm').callsFake((options, callback) => {
+        // atomium internals calls `confirm` on the ApplicationDelegate instead of the atomium environment
+        sinon.stub(atomiumEnvironment.applicationDelegate, 'confirm').callsFake((options, callback) => {
           if (typeof callback === 'function') {
             callback(0); // Save
           }
@@ -313,7 +313,7 @@ describe('CommitController', function() {
         });
         wrapper.find('CommitView').prop('toggleExpandedCommitMessageEditor')();
         await assert.async.lengthOf(wrapper.instance().getCommitMessageEditors(), 0);
-        assert.isTrue(atomEnvironment.applicationDelegate.confirm.called);
+        assert.isTrue(atomiumEnvironment.applicationDelegate.confirm.called);
         await assert.async.strictEqual(wrapper.update().find('CommitView').prop('messageBuffer').getText(), 'make some new changes');
       });
 
@@ -339,12 +339,12 @@ describe('CommitController', function() {
     describe('committing from commit editor', function() {
       it('uses git commit grammar in the editor', async function() {
         const wrapper = shallow(app, {disableLifecycleMethods: true});
-        await atomEnvironment.packages.activatePackage('language-git');
+        await atomiumEnvironment.packages.activatePackage('language-git');
         wrapper.find('CommitView').prop('toggleExpandedCommitMessageEditor')('sup');
         await assert.async.strictEqual(workspace.getActiveTextEditor().getGrammar().scopeName, COMMIT_GRAMMAR_SCOPE);
       });
 
-      it('takes the commit message from the editor and deletes the `ATOM_COMMIT_EDITMSG` file', async function() {
+      it('takes the commit message from the editor and deletes the `ATOMIUM_COMMIT_EDITMSG` file', async function() {
         fs.writeFileSync(path.join(workdirPath, 'a.txt'), 'some changes');
         await repository.stageFiles(['a.txt']);
 
@@ -403,7 +403,7 @@ describe('CommitController', function() {
       sinon.spy(view, 'advanceFocusFrom');
       sinon.spy(view, 'retreatFocusFrom');
 
-      const element = wrapper.find('AtomTextEditor').getDOMNode().querySelector('atom-text-editor');
+      const element = wrapper.find('AtomiumTextEditor').getDOMNode().querySelector('atomium-text-editor');
       wrapper.instance().getFocus(element);
       assert.isTrue(view.getFocus.called);
 

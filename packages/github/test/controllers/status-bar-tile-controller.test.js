@@ -14,22 +14,22 @@ import ChangedFilesCountView from '../../lib/views/changed-files-count-view';
 import GithubTileView from '../../lib/views/github-tile-view';
 
 describe('StatusBarTileController', function() {
-  let atomEnvironment;
+  let atomiumEnvironment;
   let workspace, workspaceElement, commands, notificationManager, tooltips, confirm;
 
   beforeEach(function() {
-    atomEnvironment = global.buildAtomEnvironment();
-    workspace = atomEnvironment.workspace;
-    commands = atomEnvironment.commands;
-    notificationManager = atomEnvironment.notifications;
-    tooltips = atomEnvironment.tooltips;
-    confirm = sinon.stub(atomEnvironment, 'confirm');
+    atomiumEnvironment = global.buildAtomiumEnvironment();
+    workspace = atomiumEnvironment.workspace;
+    commands = atomiumEnvironment.commands;
+    notificationManager = atomiumEnvironment.notifications;
+    tooltips = atomiumEnvironment.tooltips;
+    confirm = sinon.stub(atomiumEnvironment, 'confirm');
 
-    workspaceElement = atomEnvironment.views.getView(workspace);
+    workspaceElement = atomiumEnvironment.views.getView(workspace);
   });
 
   afterEach(function() {
-    atomEnvironment.destroy();
+    atomiumEnvironment.destroy();
   });
 
   function buildApp(props) {
@@ -185,7 +185,7 @@ describe('StatusBarTileController', function() {
 
           const tip = getTooltipNode(wrapper, BranchView);
           const selectList = tip.querySelector('select');
-          const editor = tip.querySelector('atom-text-editor');
+          const editor = tip.querySelector('atomium-text-editor');
 
           const branches = Array.from(tip.querySelectorAll('option'), option => option.value);
           assert.deepEqual(branches, ['master']);
@@ -199,7 +199,7 @@ describe('StatusBarTileController', function() {
           assert.isTrue(selectList.className.includes('hidden'));
           assert.isFalse(tip.querySelector('.github-BranchMenuView-editor').className.includes('hidden'));
 
-          tip.querySelector('atom-text-editor').getModel().setText('new-branch');
+          tip.querySelector('atomium-text-editor').getModel().setText('new-branch');
           tip.querySelector('button').click();
           assert.isTrue(editor.hasAttribute('readonly'));
 
@@ -233,7 +233,7 @@ describe('StatusBarTileController', function() {
           assert.equal(tip.querySelector('select').value, 'branch');
 
           createNewButton.click();
-          tip.querySelector('atom-text-editor').getModel().setText('master');
+          tip.querySelector('atomium-text-editor').getModel().setText('master');
           createNewButton.click();
           assert.isTrue(createNewButton.hasAttribute('disabled'));
 
@@ -247,7 +247,7 @@ describe('StatusBarTileController', function() {
           assert.isFalse(branch1.isDetached());
 
           assert.lengthOf(tip.querySelectorAll('.github-BranchMenuView-editor'), 1);
-          assert.equal(tip.querySelector('atom-text-editor').getModel().getText(), 'master');
+          assert.equal(tip.querySelector('atomium-text-editor').getModel().getText(), 'master');
           assert.isFalse(createNewButton.hasAttribute('disabled'));
         });
 
@@ -259,7 +259,7 @@ describe('StatusBarTileController', function() {
 
           // Open the branch creator, type a branch name, and confirm branch creation.
           await wrapper.find('.github-BranchMenuView-button').simulate('click');
-          wrapper.find('.github-BranchMenuView-editor atom-text-editor').getDOMNode().getModel()
+          wrapper.find('.github-BranchMenuView-editor atomium-text-editor').getDOMNode().getModel()
             .setText('new-branch-name');
           await wrapper.find('.github-BranchMenuView-button').simulate('click');
 
@@ -269,12 +269,12 @@ describe('StatusBarTileController', function() {
           });
           repository.refresh();
           await assert.async.isUndefined(
-            wrapper.update().find('.github-BranchMenuView-editor atom-text-editor').prop('readonly'),
+            wrapper.update().find('.github-BranchMenuView-editor atomium-text-editor').prop('readonly'),
           );
 
           await wrapper.find('.github-BranchMenuView-button').simulate('click');
           assert.strictEqual(
-            wrapper.find('.github-BranchMenuView-editor atom-text-editor').getDOMNode().getModel().getText(),
+            wrapper.find('.github-BranchMenuView-editor atomium-text-editor').getDOMNode().getModel().getText(),
             '',
           );
         });

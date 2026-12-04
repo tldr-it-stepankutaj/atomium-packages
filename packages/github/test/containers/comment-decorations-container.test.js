@@ -21,17 +21,17 @@ import CommentDecorationsController from '../../lib/controllers/comment-decorati
 import rootQuery from '../../lib/containers/__generated__/commentDecorationsContainerQuery.graphql.js';
 
 describe('CommentDecorationsContainer', function() {
-  let atomEnv, workspace, localRepository, loginModel;
+  let atomiumEnv, workspace, localRepository, loginModel;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
-    workspace = atomEnv.workspace;
+    atomiumEnv = global.buildAtomiumEnvironment();
+    workspace = atomiumEnv.workspace;
     localRepository = await buildRepository(await cloneRepository());
     loginModel = new GithubLoginModel(InMemoryStrategy);
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(overrideProps = {}) {
@@ -41,7 +41,7 @@ describe('CommentDecorationsContainer', function() {
         localRepository={localRepository}
         loginModel={loginModel}
         reportRelayError={() => {}}
-        commands={atomEnv.commands}
+        commands={atomiumEnv.commands}
         children={() => <div />}
         {...overrideProps}
       />

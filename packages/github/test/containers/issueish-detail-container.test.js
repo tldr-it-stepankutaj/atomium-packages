@@ -18,23 +18,23 @@ import AggregatedReviewsContainer from '../../lib/containers/aggregated-reviews-
 import rootQuery from '../../lib/containers/__generated__/issueishDetailContainerQuery.graphql';
 
 describe('IssueishDetailContainer', function() {
-  let atomEnv, loginModel, repository;
+  let atomiumEnv, loginModel, repository;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
     loginModel = new GithubLoginModel(InMemoryStrategy);
     repository = await buildRepository(await cloneRepository());
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {
     const props = {
       endpoint: getEndpoint('github.com'),
 
-      owner: 'atom',
+      owner: 'atomium',
       repo: 'github',
       issueishNumber: 123,
 
@@ -45,11 +45,11 @@ describe('IssueishDetailContainer', function() {
       repository,
       loginModel,
 
-      workspace: atomEnv.workspace,
-      commands: atomEnv.commands,
-      keymaps: atomEnv.keymaps,
-      tooltips: atomEnv.tooltips,
-      config: atomEnv.config,
+      workspace: atomiumEnv.workspace,
+      commands: atomiumEnv.commands,
+      keymaps: atomiumEnv.keymaps,
+      tooltips: atomiumEnv.tooltips,
+      config: atomiumEnv.config,
 
       switchToIssueish: () => {},
       onTitleChange: () => {},

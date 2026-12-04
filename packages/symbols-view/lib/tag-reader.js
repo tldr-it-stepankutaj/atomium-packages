@@ -1,6 +1,6 @@
 /** @babel */
 
-import { Task } from 'atom';
+import { Task } from 'atomium';
 import ctags from 'ctags';
 import async from 'async';
 import getTagsFile from './get-tags-file';
@@ -36,7 +36,7 @@ export default {
       const rubyScopes = scope.getScopesArray().filter(s => /^source\.ruby($|\.)/.test(s));
 
       const wordRegExp = rubyScopes.length ?
-        (nonWordCharacters = atom.config.get('editor.nonWordCharacters', {scope}),
+        (nonWordCharacters = atomium.config.get('editor.nonWordCharacters', {scope}),
         // Allow special handling for fully-qualified ruby constants
         nonWordCharacters = nonWordCharacters.replace(/:/g, ''),
         new RegExp(`[^\\s${_.escapeRegExp(nonWordCharacters)}]+([!?]|\\s*=>?)?|[<=>]+`, 'g'))
@@ -78,7 +78,7 @@ export default {
       });
     }
 
-    async.map(atom.project.getPaths(), (projectPath, done) => {
+    async.map(atomium.project.getPaths(), (projectPath, done) => {
       const tagsFile = getTagsFile(projectPath);
       let foundTags = [];
       let foundErr = null;
@@ -115,7 +115,7 @@ export default {
 
   getAllTags(callback) {
     const projectTags = [];
-    const task = Task.once(handlerPath, atom.project.getPaths(), () => callback(projectTags));
+    const task = Task.once(handlerPath, atomium.project.getPaths(), () => callback(projectTags));
     task.on('tags', (tags) => {
       projectTags.push(...tags);
     });

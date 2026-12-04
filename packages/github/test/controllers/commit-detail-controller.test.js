@@ -9,16 +9,16 @@ import CommitDetailController from '../../lib/controllers/commit-detail-controll
 const VALID_SHA = '18920c900bfa6e4844853e7e246607a31c3e2e8c';
 
 describe('CommitDetailController', function() {
-  let atomEnv, repository, commit;
+  let atomiumEnv, repository, commit;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
     repository = await buildRepository(await cloneRepository('multiple-commits'));
     commit = await repository.getCommit(VALID_SHA);
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {
@@ -27,11 +27,11 @@ describe('CommitDetailController', function() {
       commit,
       itemType: CommitDetailItem,
 
-      workspace: atomEnv.workspace,
-      commands: atomEnv.commands,
-      keymaps: atomEnv.keymaps,
-      tooltips: atomEnv.tooltips,
-      config: atomEnv.config,
+      workspace: atomiumEnv.workspace,
+      commands: atomiumEnv.commands,
+      keymaps: atomiumEnv.keymaps,
+      tooltips: atomiumEnv.tooltips,
+      config: atomiumEnv.config,
       destroy: () => {},
 
       ...override,

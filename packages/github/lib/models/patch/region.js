@@ -1,4 +1,4 @@
-import {Range} from 'atom';
+import {Range} from 'atomium';
 
 class Region {
   constructor(marker) {

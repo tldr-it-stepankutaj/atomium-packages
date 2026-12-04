@@ -143,8 +143,8 @@ describe('Repository', function() {
     });
 
     it('works anyway', async function() {
-      await repository.setConfig('atomGithub.test', 'yes', {global: true});
-      assert.strictEqual(await repository.getConfig('atomGithub.test'), 'yes');
+      await repository.setConfig('atomiumGithub.test', 'yes', {global: true});
+      assert.strictEqual(await repository.getConfig('atomiumGithub.test'), 'yes');
     });
   });
 
@@ -400,7 +400,7 @@ describe('Repository', function() {
     });
 
     it('can stage and unstage symlink changes without staging file contents', async function() {
-      if (process.env.ATOM_GITHUB_SKIP_SYMLINKS) {
+      if (process.env.ATOMIUM_GITHUB_SKIP_SYMLINKS) {
         this.skip();
         return;
       }
@@ -1158,7 +1158,7 @@ describe('Repository', function() {
       const repository = new Repository(workdir);
       await repository.getLoadPromise();
 
-      await repository.setConfig('remote.origin.url', 'git@github.com:smashwilson/atom.git');
+      await repository.setConfig('remote.origin.url', 'git@github.com:smashwilson/atomium.git');
       await repository.setConfig('remote.origin.fetch', '+refs/heads/*:refs/remotes/origin/*');
 
       await repository.setConfig('remote.upstream.url', 'git@github.com:atom/atom.git');
@@ -1169,7 +1169,7 @@ describe('Repository', function() {
 
       const origin = remotes.withName('origin');
       assert.strictEqual(origin.getName(), 'origin');
-      assert.strictEqual(origin.getUrl(), 'git@github.com:smashwilson/atom.git');
+      assert.strictEqual(origin.getUrl(), 'git@github.com:smashwilson/atomium.git');
     });
   });
 
@@ -1354,9 +1354,9 @@ describe('Repository', function() {
     });
 
     it('creates a blob and saves it in the git config', async function() {
-      assert.isNull(await repository.getConfig('atomGithub.historySha'));
+      assert.isNull(await repository.getConfig('atomiumGithub.historySha'));
       await repository.saveDiscardHistory();
-      assert.match(await repository.getConfig('atomGithub.historySha'), /^[a-z0-9]{40}$/);
+      assert.match(await repository.getConfig('atomiumGithub.historySha'), /^[a-z0-9]{40}$/);
     });
   });
 
@@ -1680,7 +1680,7 @@ describe('Repository', function() {
       const workingDirPath = await cloneRepository('three-files');
       const repo1 = new Repository(workingDirPath);
       await repo1.getLoadPromise();
-      await repo1.setConfig('atomGithub.historySha', '1111111111111111111111111111111111111111');
+      await repo1.setConfig('atomiumGithub.historySha', '1111111111111111111111111111111111111111');
 
       // Should not throw
       await repo1.updateDiscardHistory();
@@ -1694,7 +1694,7 @@ describe('Repository', function() {
       const workingDirPath = await cloneRepository('three-files');
       const repo = new Repository(workingDirPath);
       await repo.getLoadPromise();
-      await repo.setConfig('atomGithub.historySha', '1111111111111111111111111111111111111111');
+      await repo.setConfig('atomiumGithub.historySha', '1111111111111111111111111111111111111111');
 
       repo.refresh();
       sinon.stub(repo.git, 'getBlobContents').rejects(new Error('oh no'));
@@ -1706,7 +1706,7 @@ describe('Repository', function() {
       const workingDirPath = await cloneRepository('three-files');
       const repo = new Repository(workingDirPath);
       await repo.getLoadPromise();
-      await repo.setConfig('atomGithub.historySha', '1111111111111111111111111111111111111111');
+      await repo.setConfig('atomiumGithub.historySha', '1111111111111111111111111111111111111111');
 
       repo.refresh();
       sinon.stub(repo.git, 'getBlobContents').resolves('lol not JSON');
@@ -2138,7 +2138,7 @@ describe('Repository', function() {
 
         const optionNames = ['core.editor', 'color.ui'];
         await assertCorrectInvalidation({repository, optionNames}, async () => {
-          await repository.setConfig('core.editor', 'atom --wait #obvs');
+          await repository.setConfig('core.editor', 'atomium --wait #obvs');
         });
       });
 

@@ -1,5 +1,5 @@
 const _ = require('underscore-plus');
-const {TextBuffer, TextEditor, CompositeDisposable} = require('atom');
+const {TextBuffer, TextEditor, CompositeDisposable} = require('atomium');
 const Util = require('./project/util');
 const etch = require('etch');
 const $ = etch.dom;
@@ -178,30 +178,30 @@ class FindView {
   }
 
   didShow() {
-    atom.views.getView(atom.workspace).classList.add('find-visible');
+    atomium.views.getView(atomium.workspace).classList.add('find-visible');
     if (this.tooltipSubscriptions) return;
 
     this.tooltipSubscriptions = new CompositeDisposable(
-      atom.tooltips.add(this.refs.closeButton, {
+      atomium.tooltips.add(this.refs.closeButton, {
         title: 'Close Panel <span class="keystroke">Esc</span>',
         html: true
       }),
-      atom.tooltips.add(this.refs.regexOptionButton, {
+      atomium.tooltips.add(this.refs.regexOptionButton, {
         title: "Use Regex",
         keyBindingCommand: 'find-and-replace:toggle-regex-option',
         keyBindingTarget: this.findEditor.element
       }),
-      atom.tooltips.add(this.refs.caseOptionButton, {
+      atomium.tooltips.add(this.refs.caseOptionButton, {
         title: "Match Case",
         keyBindingCommand: 'find-and-replace:toggle-case-option',
         keyBindingTarget: this.findEditor.element
       }),
-      atom.tooltips.add(this.refs.selectionOptionButton, {
+      atomium.tooltips.add(this.refs.selectionOptionButton, {
         title: "Only In Selection",
         keyBindingCommand: 'find-and-replace:toggle-selection-option',
         keyBindingTarget: this.findEditor.element
       }),
-      atom.tooltips.add(this.refs.wholeWordOptionButton, {
+      atomium.tooltips.add(this.refs.wholeWordOptionButton, {
         title: "Whole Word",
         keyBindingCommand: 'find-and-replace:toggle-whole-word-option',
         keyBindingTarget: this.findEditor.element
@@ -211,7 +211,7 @@ class FindView {
 
   didHide() {
     this.hideAllTooltips();
-    let workspaceElement = atom.views.getView(atom.workspace);
+    let workspaceElement = atomium.views.getView(atomium.workspace);
     workspaceElement.focus();
     workspaceElement.classList.remove('find-visible');
   }
@@ -225,7 +225,7 @@ class FindView {
     this.findEditor.onDidStopChanging(() => this.liveSearch());
     this.refs.nextButton.addEventListener('click', e => e.shiftKey ? this.findPrevious({focusEditorAfter: true}) : this.findNext({focusEditorAfter: true}));
     this.refs.findAllButton.addEventListener('click', this.findAll.bind(this));
-    this.subscriptions.add(atom.commands.add('atom-workspace', {
+    this.subscriptions.add(atomium.commands.add('atomium-workspace', {
       'find-and-replace:find-next': () => this.findNext({focusEditorAfter: true}),
       'find-and-replace:find-previous': () => this.findPrevious({focusEditorAfter: true}),
       'find-and-replace:find-all': () => this.findAll({focusEditorAfter: true}),
@@ -237,23 +237,23 @@ class FindView {
 
     this.refs.replaceNextButton.addEventListener('click', this.replaceNext.bind(this));
     this.refs.replaceAllButton.addEventListener('click', this.replaceAll.bind(this));
-    this.subscriptions.add(atom.commands.add('atom-workspace', {
+    this.subscriptions.add(atomium.commands.add('atomium-workspace', {
       'find-and-replace:replace-previous': this.replacePrevious.bind(this),
       'find-and-replace:replace-next': this.replaceNext.bind(this),
       'find-and-replace:replace-all': this.replaceAll.bind(this),
     }));
 
-    this.subscriptions.add(atom.commands.add(this.findEditor.element, {
+    this.subscriptions.add(atomium.commands.add(this.findEditor.element, {
       'core:confirm': () => this.confirm(),
       'find-and-replace:confirm': () => this.confirm(),
       'find-and-replace:show-previous': () => this.showPrevious()
     }));
 
-    this.subscriptions.add(atom.commands.add(this.replaceEditor.element, {
+    this.subscriptions.add(atomium.commands.add(this.replaceEditor.element, {
       'core:confirm': () => this.replaceNext()
     }));
 
-    this.subscriptions.add(atom.commands.add(this.element, {
+    this.subscriptions.add(atomium.commands.add(this.element, {
       'core:close': () => this.panel && this.panel.hide(),
       'core:cancel': () => this.panel && this.panel.hide(),
       'find-and-replace:focus-next': this.toggleFocus.bind(this),
@@ -279,14 +279,14 @@ class FindView {
     this.element.addEventListener('focus', () => this.findEditor.element.focus());
     this.element.addEventListener('click', (e) => {
       if (e.target.tagName === 'button') {
-        let workspaceElement = atom.views.getView(atom.workspace);
+        let workspaceElement = atomium.views.getView(atomium.workspace);
         workspaceElement.focus();
       }
     });
   }
 
   focusFindEditor() {
-    const activeEditor = atom.workspace.getCenter().getActiveTextEditor()
+    const activeEditor = atomium.workspace.getCenter().getActiveTextEditor()
     let selectedText = activeEditor && activeEditor.getSelectedText()
     if (selectedText && selectedText.indexOf('\n') < 0) {
       if (this.model.getFindOptions().useRegex) {
@@ -299,7 +299,7 @@ class FindView {
   }
 
   focusReplaceEditor() {
-    const activeEditor = atom.workspace.getCenter().getActiveTextEditor()
+    const activeEditor = atomium.workspace.getCenter().getActiveTextEditor()
     const selectedText = activeEditor && activeEditor.getSelectedText()
     if (selectedText && selectedText.indexOf('\n') < 0) {
       this.replaceEditor.setText(selectedText);
@@ -317,16 +317,16 @@ class FindView {
   }
 
   confirm() {
-    this.findNext({focusEditorAfter: atom.config.get('find-and-replace.focusEditorAfterSearch')});
+    this.findNext({focusEditorAfter: atomium.config.get('find-and-replace.focusEditorAfterSearch')});
   }
 
   showPrevious() {
-    this.findPrevious({focusEditorAfter: atom.config.get('find-and-replace.focusEditorAfterSearch')});
+    this.findPrevious({focusEditorAfter: atomium.config.get('find-and-replace.focusEditorAfterSearch')});
   }
 
   liveSearch() {
     let findPattern = this.findEditor.getText();
-    if (findPattern.length === 0 || (findPattern.length >= atom.config.get('find-and-replace.liveSearchMinimumCharacters') && !this.model.patternMatchesEmptyString(findPattern))) {
+    if (findPattern.length === 0 || (findPattern.length >= atomium.config.get('find-and-replace.liveSearchMinimumCharacters') && !this.model.patternMatchesEmptyString(findPattern))) {
       return this.model.search(findPattern);
     }
   }
@@ -361,13 +361,13 @@ class FindView {
       if (fieldToFocus) {
         fieldToFocus.getElement().focus();
       } else if (focusEditorAfter) {
-        let workspaceElement = atom.views.getView(atom.workspace);
+        let workspaceElement = atomium.views.getView(atomium.workspace);
         workspaceElement.focus();
       } else {
         this.findEditor.getElement().focus();
       }
     } else {
-      atom.beep();
+      atomium.beep();
     }
   }
 
@@ -396,7 +396,7 @@ class FindView {
       this.model.replace([currentMarker], this.replaceEditor.getText());
       this[nextOrPreviousFn]({fieldToFocus: this.replaceEditor});
     } else {
-      atom.beep();
+      atomium.beep();
     }
   }
 
@@ -407,7 +407,7 @@ class FindView {
       this.replaceHistoryCycler.store();
       this.model.replace(this.markers, this.replaceEditor.getText());
     } else {
-      atom.beep();
+      atomium.beep();
     }
   }
 
@@ -424,7 +424,7 @@ class FindView {
       this.element.classList.remove('has-results', 'has-no-results');
       this.element.classList.add(results ? 'has-results' : 'has-no-results');
       this.setInfoMessage(`${resultsStr} found for '${this.model.getFindOptions().findPattern}'`);
-      if (this.findEditor.getElement().hasFocus() && results > 0 && atom.config.get('find-and-replace.scrollToResultOnLiveSearch')) {
+      if (this.findEditor.getElement().hasFocus() && results > 0 && atomium.config.get('find-and-replace.scrollToResultOnLiveSearch')) {
         this.findAndSelectResult(this.selectFirstMarkerStartingFromCursor, {focusEditorAfter: false});
       }
     } else {
@@ -630,11 +630,11 @@ class FindView {
 
   updateSyntaxHighlighting() {
     if (this.model.getFindOptions().useRegex) {
-      this.findEditor.setGrammar(atom.grammars.grammarForScopeName('source.js.regexp'));
-      this.replaceEditor.setGrammar(atom.grammars.grammarForScopeName('source.js.regexp.replacement'));
+      this.findEditor.setGrammar(atomium.grammars.grammarForScopeName('source.js.regexp'));
+      this.replaceEditor.setGrammar(atomium.grammars.grammarForScopeName('source.js.regexp.replacement'));
     } else {
-      this.findEditor.setGrammar(atom.grammars.nullGrammar);
-      this.replaceEditor.setGrammar(atom.grammars.nullGrammar);
+      this.findEditor.setGrammar(atomium.grammars.nullGrammar);
+      this.replaceEditor.setGrammar(atomium.grammars.nullGrammar);
     }
   }
 
@@ -728,12 +728,12 @@ class FindView {
       this.refs.findAllButton.classList.remove('disabled');
       this.refs.nextButton.classList.remove('disabled');
 
-      this.findTooltipSubscriptions.add(atom.tooltips.add(this.refs.nextButton, {
+      this.findTooltipSubscriptions.add(atomium.tooltips.add(this.refs.nextButton, {
         title: "Find Next",
         keyBindingCommand: 'find-and-replace:find-next',
         keyBindingTarget: this.findEditor.element
       }));
-      this.findTooltipSubscriptions.add(atom.tooltips.add(this.refs.findAllButton, {
+      this.findTooltipSubscriptions.add(atomium.tooltips.add(this.refs.findAllButton, {
         title: "Find All",
         keyBindingCommand: 'find-and-replace:find-all',
         keyBindingTarget: this.findEditor.element
@@ -742,10 +742,10 @@ class FindView {
       this.refs.findAllButton.classList.add('disabled');
       this.refs.nextButton.classList.add('disabled');
 
-      this.findTooltipSubscriptions.add(atom.tooltips.add(this.refs.nextButton, {
+      this.findTooltipSubscriptions.add(atomium.tooltips.add(this.refs.nextButton, {
         title: "Find Next [when in a text document]"
       }));
-      this.findTooltipSubscriptions.add(atom.tooltips.add(this.refs.findAllButton, {
+      this.findTooltipSubscriptions.add(atomium.tooltips.add(this.refs.findAllButton, {
         title: "Find All [when in a text document]"
       }));
     }
@@ -762,12 +762,12 @@ class FindView {
       this.refs.replaceAllButton.classList.remove('disabled');
       this.refs.replaceNextButton.classList.remove('disabled');
 
-      this.replaceTooltipSubscriptions.add(atom.tooltips.add(this.refs.replaceNextButton, {
+      this.replaceTooltipSubscriptions.add(atomium.tooltips.add(this.refs.replaceNextButton, {
         title: "Replace Next",
         keyBindingCommand: 'find-and-replace:replace-next',
         keyBindingTarget: this.replaceEditor.element
       }));
-      this.replaceTooltipSubscriptions.add(atom.tooltips.add(this.refs.replaceAllButton, {
+      this.replaceTooltipSubscriptions.add(atomium.tooltips.add(this.refs.replaceAllButton, {
         title: "Replace All",
         keyBindingCommand: 'find-and-replace:replace-all',
         keyBindingTarget: this.replaceEditor.element
@@ -776,10 +776,10 @@ class FindView {
       this.refs.replaceAllButton.classList.add('disabled');
       this.refs.replaceNextButton.classList.add('disabled');
 
-      this.replaceTooltipSubscriptions.add(atom.tooltips.add(this.refs.replaceNextButton, {
+      this.replaceTooltipSubscriptions.add(atomium.tooltips.add(this.refs.replaceNextButton, {
         title: "Replace Next [when there are results]"
       }));
-      this.replaceTooltipSubscriptions.add(atom.tooltips.add(this.refs.replaceAllButton, {
+      this.replaceTooltipSubscriptions.add(atomium.tooltips.add(this.refs.replaceAllButton, {
         title: "Replace All [when there are results]"
       }));
     }
@@ -790,11 +790,11 @@ class FindView {
   }
 
   showWrapIcon(icon) {
-    if (!atom.config.get('find-and-replace.showSearchWrapIcon')) return;
+    if (!atomium.config.get('find-and-replace.showSearchWrapIcon')) return;
     let editor = this.model.getEditor();
     if (!editor) return;
 
-    let editorView = atom.views.getView(editor);
+    let editorView = atomium.views.getView(editor);
     if (!editorView.parentNode) return;
     editorView.parentNode.appendChild(this.wrapIcon);
 

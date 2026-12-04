@@ -2,27 +2,17 @@
   "name": "dev-live-reload",
   "main": "./lib/main",
   "version": "1.0.0",
-  "description": "Live reload atom themes and packages.",
-  "repository": "https://github.com/atom/atom",
+  "description": "Live reload atomium themes and packages.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/dev-live-reload"
+  },
   "license": "MIT",
   "dependencies": {
     "fs-plus": "^3.1.1"
   },
   "engines": {
-    "atom": "*"
-  },
-  "devDependencies": {
-    "standard": "^17.1.2"
-  },
-  "standard": {
-    "env": {
-      "atomtest": true,
-      "browser": true,
-      "jasmine": true,
-      "node": true
-    },
-    "globals": [
-      "atom"
-    ]
+    "atomium": "*"
   }
 }

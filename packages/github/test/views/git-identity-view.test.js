@@ -1,6 +1,6 @@
 import React from 'react';
 import {mount} from 'enzyme';
-import {TextBuffer} from 'atom';
+import {TextBuffer} from 'atomium';
 
 import GitIdentityView from '../../lib/views/git-identity-view';
 
@@ -26,7 +26,7 @@ describe('GitIdentityView', function() {
     const wrapper = mount(buildApp({usernameBuffer, emailBuffer}));
 
     function getEditor(placeholderText) {
-      return wrapper.find(`AtomTextEditor[placeholderText="${placeholderText}"]`);
+      return wrapper.find(`AtomiumTextEditor[placeholderText="${placeholderText}"]`);
     }
 
     assert.strictEqual(getEditor('name').prop('buffer'), usernameBuffer);

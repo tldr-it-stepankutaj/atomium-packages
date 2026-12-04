@@ -1,5 +1,5 @@
 import path from 'path';
-import {TextBuffer} from 'atom';
+import {TextBuffer} from 'atomium';
 
 import React from 'react';
 import PropTypes from 'prop-types';
@@ -161,7 +161,7 @@ export default class CommitController extends React.Component {
   }
 
   getCommitMessagePath() {
-    return path.join(this.props.repository.getGitDirectoryPath(), 'ATOM_COMMIT_EDITMSG');
+    return path.join(this.props.repository.getGitDirectoryPath(), 'ATOMIUM_COMMIT_EDITMSG');
   }
 
   handleMessageChange() {

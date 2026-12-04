@@ -1,20 +1,20 @@
 import React from 'react';
 import {shallow} from 'enzyme';
-import {TextBuffer} from 'atom';
+import {TextBuffer} from 'atomium';
 
 import DirectorySelect from '../../lib/views/directory-select';
 import TabGroup from '../../lib/tab-group';
 import {TabbableTextEditor} from '../../lib/views/tabbable';
 
 describe('DirectorySelect', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {
@@ -22,7 +22,7 @@ describe('DirectorySelect', function() {
 
     return (
       <DirectorySelect
-        currentWindow={atomEnv.getCurrentWindow()}
+        currentWindow={atomiumEnv.getCurrentWindow()}
         buffer={buffer}
         showOpenDialog={() => Promise.resolve()}
         tabGroup={new TabGroup()}

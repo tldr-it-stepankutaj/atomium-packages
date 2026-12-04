@@ -1,7 +1,7 @@
 import React, {Fragment} from 'react';
 import PropTypes from 'prop-types';
 import cx from 'classnames';
-import {CompositeDisposable} from 'atom';
+import {CompositeDisposable} from 'atomium';
 
 import StagingView from './staging-view';
 import GitIdentityView from './git-identity-view';
@@ -219,7 +219,7 @@ export default class GitTabView extends React.Component {
         <h1>Too many changes</h1>
         <div className="initialize-repo-description">
           The repository at <strong>{this.props.workingDirectoryPath}</strong> has too many changed files
-          to display in Atom. Ensure that you have set up an appropriate <code>.gitignore</code> file.
+          to display in Atomium. Ensure that you have set up an appropriate <code>.gitignore</code> file.
         </div>
       </div>
     );
@@ -231,7 +231,7 @@ export default class GitTabView extends React.Component {
         <div className="github-Git-LargeIcon icon icon-alert" />
         <h1>Unsupported directory</h1>
         <div className="initialize-repo-description">
-          Atom does not support managing Git repositories in your home or root directories.
+          Atomium does not support managing Git repositories in your home or root directories.
         </div>
       </div>
     );

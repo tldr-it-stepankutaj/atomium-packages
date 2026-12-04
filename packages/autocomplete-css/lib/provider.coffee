@@ -49,7 +49,7 @@ module.exports =
     setTimeout(@triggerAutocomplete.bind(this, editor), 1) if suggestion.type is 'property'
 
   triggerAutocomplete: (editor) ->
-    atom.commands.dispatch(atom.views.getView(editor), 'autocomplete-plus:activate', {activatedManually: false})
+    atomium.commands.dispatch(atomium.views.getView(editor), 'autocomplete-plus:activate', {activatedManually: false})
 
   isCompletingValue: ({scopeDescriptor, bufferPosition, prefix, editor}) ->
     scopes = scopeDescriptor.getScopesArray()

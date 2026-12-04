@@ -5,8 +5,8 @@ import cx from 'classnames';
 import {autobind} from '../helpers';
 import {RefHolderPropType, ItemTypePropType} from '../prop-types';
 import RefHolder from '../models/ref-holder';
-import Tooltip from '../atom/tooltip';
-import Keystroke from '../atom/keystroke';
+import Tooltip from '../atomium/tooltip';
+import Keystroke from '../atomium/keystroke';
 import CommitDetailItem from '../items/commit-detail-item';
 import IssueishDetailItem from '../items/issueish-detail-item';
 

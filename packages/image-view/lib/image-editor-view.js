@@ -1,5 +1,5 @@
 const fs = require('fs-plus')
-const {Emitter, CompositeDisposable, Disposable} = require('atom')
+const {Emitter, CompositeDisposable, Disposable} = require('atomium')
 const etch = require('etch')
 const $ = etch.dom
 
@@ -21,7 +21,7 @@ class ImageEditorView {
     this.updateImageURI()
 
     this.disposables.add(this.editor.onDidChange(() => this.updateImageURI()))
-    this.disposables.add(atom.commands.add(this.element, {
+    this.disposables.add(atomium.commands.add(this.element, {
       'image-view:reload': () => this.updateImageURI(),
       'image-view:zoom-in': () => this.zoomIn(),
       'image-view:zoom-out': () => this.zoomOut(),
@@ -41,14 +41,14 @@ class ImageEditorView {
       this.originalWidth = this.refs.image.naturalWidth
       this.loaded = true
       this.refs.image.style.display = ''
-      this.defaultBackgroundColor = atom.config.get('image-view.defaultBackgroundColor')
+      this.defaultBackgroundColor = atomium.config.get('image-view.defaultBackgroundColor')
       this.refs.imageContainer.setAttribute('background', this.defaultBackgroundColor)
       this.emitter.emit('did-load')
     }
 
-    this.disposables.add(atom.tooltips.add(this.refs.whiteTransparentBackgroundButton, {title: 'Use white transparent background'}))
-    this.disposables.add(atom.tooltips.add(this.refs.blackTransparentBackgroundButton, {title: 'Use black transparent background'}))
-    this.disposables.add(atom.tooltips.add(this.refs.transparentTransparentBackgroundButton, {title: 'Use transparent background'}))
+    this.disposables.add(atomium.tooltips.add(this.refs.whiteTransparentBackgroundButton, {title: 'Use white transparent background'}))
+    this.disposables.add(atomium.tooltips.add(this.refs.blackTransparentBackgroundButton, {title: 'Use black transparent background'}))
+    this.disposables.add(atomium.tooltips.add(this.refs.transparentTransparentBackgroundButton, {title: 'Use transparent background'}))
 
     const clickHandler = (event) => {
       event.preventDefault()

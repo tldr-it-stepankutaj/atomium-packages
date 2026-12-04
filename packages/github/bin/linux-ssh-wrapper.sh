@@ -1,8 +1,8 @@
 #!/bin/sh
 #
 # On Linux: Attempt to detach this process from the controlling terminal that
-# owns Atom. Otherwise, ssh will insist on prompting for key passphrases on
-# the tty that you originally used to launch Atom.
+# owns Atomium. Otherwise, ssh will insist on prompting for key passphrases on
+# the tty that you originally used to launch Atomium.
 #
 # Fail gracefully if `setsid` is not present. Respect `core.sshCommand` and
 # `GIT_SSH_COMMAND` if either are set.
@@ -16,7 +16,7 @@ log() {
 
 log "Linux ssh wrapper invoked with arguments: [${@:-}]"
 
-SSH_CMD=${ATOM_GITHUB_ORIGINAL_GIT_SSH_COMMAND:-}
+SSH_CMD=${ATOMIUM_GITHUB_ORIGINAL_GIT_SSH_COMMAND:-}
 [ -z "${SSH_CMD}" ] && SSH_CMD=$(git config core.sshCommand || printf '')
 [ -z "${SSH_CMD}" ] && SSH_CMD='ssh'
 

@@ -4,7 +4,7 @@ import React, {Fragment} from 'react';
 import PropTypes from 'prop-types';
 import cx from 'classnames';
 
-import Octicon from '../atom/octicon';
+import Octicon from '../atomium/octicon';
 import RefHolder from '../models/ref-holder';
 import IssueishDetailItem from '../items/issueish-detail-item';
 import ChangedFileItem from '../items/changed-file-item';

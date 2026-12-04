@@ -20,7 +20,7 @@ export default class WelcomeView {
   }
 
   didChangeShowOnStartup() {
-    atom.config.set('welcome.showOnStartup', this.checked);
+    atomium.config.set('welcome.showOnStartup', this.checked);
   }
 
   update() {}
@@ -101,7 +101,7 @@ export default class WelcomeView {
                 The{' '}
                 <a
                   href="https://www.atomium.app/docs"
-                  dataset={{ event: 'atom-docs' }}
+                  dataset={{ event: 'atomium-docs' }}
                 >
                   Atomium docs
                 </a>{' '}
@@ -120,7 +120,7 @@ export default class WelcomeView {
                 The{' '}
                 <a
                   href="https://github.com/atom"
-                  dataset={{ event: 'atom-org' }}
+                  dataset={{ event: 'atomium-org' }}
                 >
                   Atomium org
                 </a>
@@ -134,7 +134,7 @@ export default class WelcomeView {
               <input
                 className="input-checkbox"
                 type="checkbox"
-                checked={atom.config.get('welcome.showOnStartup')}
+                checked={atomium.config.get('welcome.showOnStartup')}
                 onchange={this.didChangeShowOnStartup}
               />
               Show Welcome Guide when opening Atomium
@@ -142,7 +142,7 @@ export default class WelcomeView {
           </section>
 
           <footer className="welcome-footer">
-            <a href="https://atomium.app/" dataset={{ event: 'footer-atom-io' }}>
+            <a href="https://atomium.app/" dataset={{ event: 'footer-atomium-io' }}>
               atomium.app
             </a>{' '}
             <span className="text-subtle">×</span>{' '}

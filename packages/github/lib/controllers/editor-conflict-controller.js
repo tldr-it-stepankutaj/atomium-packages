@@ -3,7 +3,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import compareSets from 'compare-sets';
 
-import Commands, {Command} from '../atom/commands';
+import Commands, {Command} from '../atomium/commands';
 import Conflict from '../models/conflicts/conflict';
 import ConflictController from './conflict-controller';
 import {OURS, THEIRS, BASE} from '../models/conflicts/source';
@@ -58,7 +58,7 @@ export default class EditorConflictController extends React.Component {
     return (
       <div>
         {this.state.conflicts.size > 0 && (
-          <Commands registry={this.props.commands} target="atom-text-editor">
+          <Commands registry={this.props.commands} target="atomium-text-editor">
             <Command command="github:resolve-as-ours" callback={this.getResolverUsing([OURS])} />
             <Command command="github:resolve-as-theirs" callback={this.getResolverUsing([THEIRS])} />
             <Command command="github:resolve-as-base" callback={this.getResolverUsing([BASE])} />

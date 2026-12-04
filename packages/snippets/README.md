@@ -1,13 +1,13 @@
 # Snippets package
-[![macOS Build Status](https://travis-ci.org/atom/snippets.svg?branch=master)](https://travis-ci.org/atom/snippets) [![Windows Build Status](https://ci.appveyor.com/api/projects/status/8hlc0onofkgbxw53/branch/master?svg=true)](https://ci.appveyor.com/project/Atom/snippets/branch/master) [![Dependency Status](https://david-dm.org/atom/snippets.svg)](https://david-dm.org/atom/snippets)
+[![macOS Build Status](https://travis-ci.org/atomium/snippets.svg?branch=master)](https://travis-ci.org/atomium/snippets) [![Windows Build Status](https://ci.appveyor.com/api/projects/status/8hlc0onofkgbxw53/branch/master?svg=true)](https://ci.appveyor.com/project/Atomium/snippets/branch/master) [![Dependency Status](https://david-dm.org/atomium/snippets.svg)](https://david-dm.org/atomium/snippets)
 
-Expand snippets matching the current prefix with <kbd>tab</kbd> in Atom.
+Expand snippets matching the current prefix with <kbd>tab</kbd> in Atomium.
 
-To add your own snippets, select the _Atom > Snippets..._ menu option if you're using macOS, or the _File > Snippets..._ menu option if you're using Windows, or the _Edit > Snippets..._ menu option if you are using Linux.
+To add your own snippets, select the _Atomium > Snippets..._ menu option if you're using macOS, or the _File > Snippets..._ menu option if you're using Windows, or the _Edit > Snippets..._ menu option if you are using Linux.
 
 ## Snippet Format
 
-Snippets files are stored in a package's `snippets/` folder and also loaded from `~/.atom/snippets.cson`. They can be either `.json` or `.cson` file types.
+Snippets files are stored in a package's `snippets/` folder and also loaded from `~/.atomium/snippets.cson`. They can be either `.json` or `.cson` file types.
 
 ```coffee
 '.source.js':
@@ -110,4 +110,4 @@ Including a literal closing brace inside the text provided by a snippet's tab st
 
 ### Multiple snippets for the same scope
 
-Snippets for the same scope must be placed within the same key. See [this section of the Atom Flight Manual](http://flight-manual.atom.io/using-atom/sections/basic-customization/#configuring-with-cson) for more information.
+Snippets for the same scope must be placed within the same key. See [this section of the Atomium Flight Manual](http://flight-manual.atomium.app/using-atomium/sections/basic-customization/#configuring-with-cson) for more information.

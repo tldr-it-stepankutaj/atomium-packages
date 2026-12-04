@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Octicon from '../atom/octicon';
+import Octicon from '../atomium/octicon';
 import {addEvent} from '../reporter-proxy';
 import {autobind} from '../helpers';
 

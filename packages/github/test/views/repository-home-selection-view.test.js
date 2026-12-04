@@ -1,6 +1,6 @@
 import React from 'react';
 import {shallow} from 'enzyme';
-import {TextBuffer} from 'atom';
+import {TextBuffer} from 'atomium';
 
 import {BareRepositoryHomeSelectionView} from '../../lib/views/repository-home-selection-view';
 import AutoFocus from '../../lib/autofocus';
@@ -10,15 +10,15 @@ import {userBuilder} from '../builder/graphql/user';
 import {TabbableSelect, TabbableTextEditor} from '../../lib/views/tabbable';
 
 describe('RepositoryHomeSelectionView', function() {
-  let atomEnv, clock;
+  let atomiumEnv, clock;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
     clock = sinon.useFakeTimers();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
     clock.restore();
   });
 
@@ -95,7 +95,7 @@ describe('RepositoryHomeSelectionView', function() {
       .organizations(conn => {
         conn.addEdge(edge => edge.node(o => {
           o.id('org0');
-          o.login('atom');
+          o.login('atomium');
           o.avatarUrl('https://avatars2.githubusercontent.com/u/1089146?s=24&v=4');
           o.viewerCanCreateRepositories(false);
         }));
@@ -123,7 +123,7 @@ describe('RepositoryHomeSelectionView', function() {
     });
 
     assert.strictEqual(valueWrapper.find('img').prop('src'), 'https://avatars2.githubusercontent.com/u/1089146?s=24&v=4');
-    assert.strictEqual(valueWrapper.find('.github-RepositoryHome-ownerName').text(), 'atom');
+    assert.strictEqual(valueWrapper.find('.github-RepositoryHome-ownerName').text(), 'atomium');
     assert.strictEqual(valueWrapper.find('.github-RepositoryHome-ownerUnwritable').text(), '(insufficient permissions)');
   });
 

@@ -27,8 +27,8 @@ class BufferView extends FuzzyFinderView {
     const itemsByURI = new Map()
 
     const remoteEditorsByURI = await this.getRemoteEditorsByURI()
-    const projectHasMultipleDirectories = atom.project.getDirectories().length > 1
-    const localEditors = atom.workspace.getTextEditors()
+    const projectHasMultipleDirectories = atomium.project.getDirectories().length > 1
+    const localEditors = atomium.workspace.getTextEditors()
     for (let i = 0; i < localEditors.length; i++) {
       const localEditor = localEditors[i]
       const localEditorURI = localEditor.getURI()
@@ -44,7 +44,7 @@ class BufferView extends FuzzyFinderView {
         item.label = `@${remoteEditor.hostGitHubUsername}: ${remoteEditor.path}`
         item.ownerGitHubUsername = remoteEditor.hostGitHubUsername
       } else {
-        const [projectRootPath, projectRelativePath] = atom.project.relativizePath(localEditorPath)
+        const [projectRootPath, projectRelativePath] = atomium.project.relativizePath(localEditorPath)
         item.filePath = localEditorPath
         item.label =
           projectRootPath && projectHasMultipleDirectories
@@ -63,7 +63,7 @@ class BufferView extends FuzzyFinderView {
   }
 
   sortItems (items) {
-    const activeEditor = atom.workspace.getActiveTextEditor()
+    const activeEditor = atomium.workspace.getActiveTextEditor()
     const activeEditorURI = activeEditor ? activeEditor.getURI() : null
     items.sort((a, b) => {
       if (a.uri === activeEditorURI) {

@@ -20,7 +20,7 @@ export default class ReviewsItem extends React.Component {
     workdirContextPool: WorkdirContextPoolPropType.isRequired,
     loginModel: GithubLoginModelPropType.isRequired,
 
-    // Atom environment
+    // Atomium environment
     workspace: PropTypes.object.isRequired,
     config: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,
@@ -31,10 +31,10 @@ export default class ReviewsItem extends React.Component {
     reportRelayError: PropTypes.func.isRequired,
   }
 
-  static uriPattern = 'atom-github://reviews/{host}/{owner}/{repo}/{number}?workdir={workdir}'
+  static uriPattern = 'atomium-github://reviews/{host}/{owner}/{repo}/{number}?workdir={workdir}'
 
   static buildURI({host, owner, repo, number, workdir}) {
-    return 'atom-github://reviews/' +
+    return 'atomium-github://reviews/' +
       encodeURIComponent(host) + '/' +
       encodeURIComponent(owner) + '/' +
       encodeURIComponent(repo) + '/' +

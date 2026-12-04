@@ -7,11 +7,11 @@ class SelectionCountView
     @element.classList.add('selection-count', 'inline-block')
 
     @tooltipElement = document.createElement('div')
-    @tooltipDisposable = atom.tooltips.add @element, item: @tooltipElement
+    @tooltipDisposable = atomium.tooltips.add @element, item: @tooltipElement
 
-    @formatString = atom.config.get('status-bar.selectionCountFormat') ? '(%L, %C)'
+    @formatString = atomium.config.get('status-bar.selectionCountFormat') ? '(%L, %C)'
 
-    @activeItemSubscription = atom.workspace.onDidChangeActiveTextEditor => @subscribeToActiveTextEditor()
+    @activeItemSubscription = atomium.workspace.onDidChangeActiveTextEditor => @subscribeToActiveTextEditor()
 
     @subscribeToConfig()
     @subscribeToActiveTextEditor()
@@ -24,7 +24,7 @@ class SelectionCountView
 
   subscribeToConfig: ->
     @configSubscription?.dispose()
-    @configSubscription = atom.config.observe 'status-bar.selectionCountFormat', (value) =>
+    @configSubscription = atomium.config.observe 'status-bar.selectionCountFormat', (value) =>
       @formatString = value ? '(%L, %C)'
       @scheduleUpdateCount()
 
@@ -36,12 +36,12 @@ class SelectionCountView
     @scheduleUpdateCount()
 
   getActiveTextEditor: ->
-    atom.workspace.getActiveTextEditor()
+    atomium.workspace.getActiveTextEditor()
 
   scheduleUpdateCount: ->
     unless @scheduledUpdate
       @scheduledUpdate = true
-      atom.views.updateDocument =>
+      atomium.views.updateDocument =>
         @updateCount()
         @scheduledUpdate = false
 

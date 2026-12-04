@@ -27,13 +27,13 @@ describe('GitTempDir', function() {
     const tempDir = new GitTempDir();
     await tempDir.ensure();
 
-    const scriptPath = tempDir.getScriptPath('git-credential-atom.js');
+    const scriptPath = tempDir.getScriptPath('git-credential-atomium.js');
     assert.isTrue(scriptPath.startsWith(tempDir.getRootPath()));
-    assert.isTrue(scriptPath.endsWith('git-credential-atom.js'));
+    assert.isTrue(scriptPath.endsWith('git-credential-atomium.js'));
 
-    assert.strictEqual(tempDir.getCredentialHelperJs(), tempDir.getScriptPath('git-credential-atom.js'));
-    assert.strictEqual(tempDir.getCredentialHelperSh(), tempDir.getScriptPath('git-credential-atom.sh'));
-    assert.strictEqual(tempDir.getAskPassJs(), tempDir.getScriptPath('git-askpass-atom.js'));
+    assert.strictEqual(tempDir.getCredentialHelperJs(), tempDir.getScriptPath('git-credential-atomium.js'));
+    assert.strictEqual(tempDir.getCredentialHelperSh(), tempDir.getScriptPath('git-credential-atomium.sh'));
+    assert.strictEqual(tempDir.getAskPassJs(), tempDir.getScriptPath('git-askpass-atomium.js'));
   });
 
   it('fails when the temp dir is not yet created', function() {

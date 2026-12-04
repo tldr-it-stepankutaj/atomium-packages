@@ -1,10 +1,10 @@
-// An active workspace item that embeds an AtomTextEditor we wish to expose to Find and Replace that does not become
+// An active workspace item that embeds an AtomiumTextEditor we wish to expose to Find and Replace that does not become
 // available until some time after the item is activated.
 
 const etch = require('etch');
 const $ = etch.dom;
 
-const { TextEditor, Emitter } = require('atom');
+const { TextEditor, Emitter } = require('atomium');
 
 class DeferredEditorItem {
   static opener(u) {
@@ -66,6 +66,6 @@ class DeferredEditorItem {
   }
 }
 
-DeferredEditorItem.uri = 'atom://find-and-replace/spec/deferred-editor'
+DeferredEditorItem.uri = 'atomium://find-and-replace/spec/deferred-editor'
 
 module.exports = DeferredEditorItem

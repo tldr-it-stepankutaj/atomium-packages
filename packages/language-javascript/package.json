@@ -1,20 +1,21 @@
 {
   "name": "language-javascript",
   "version": "1.0.0",
-  "description": "JavaScript language support in Atom",
+  "description": "JavaScript language support in Atomium",
   "engines": {
-    "atom": "*",
+    "atomium": "*",
     "node": "*"
   },
   "main": "lib/main",
-  "homepage": "http://atom.github.io/language-javascript",
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/language-javascript#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/atom/language-javascript.git"
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/language-javascript"
   },
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/atom/language-javascript/issues"
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
   },
   "keywords": [
     "tree-sitter"

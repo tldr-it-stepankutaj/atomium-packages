@@ -17,15 +17,15 @@ import * as reporterProxy from '../../lib/reporter-proxy';
 import {buildRepository, cloneRepository} from '../helpers';
 
 describe('GitHubTabController', function() {
-  let atomEnv, repository;
+  let atomiumEnv, repository;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
     repository = await buildRepository(await cloneRepository());
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(props = {}) {
@@ -33,7 +33,7 @@ describe('GitHubTabController', function() {
 
     return (
       <GitHubTabController
-        workspace={atomEnv.workspace}
+        workspace={atomiumEnv.workspace}
         refresher={new Refresher()}
         loginModel={new GithubLoginModel(InMemoryStrategy)}
         token="1234"
@@ -103,7 +103,7 @@ describe('GitHubTabController', function() {
       assert.isTrue(await wrapper.find('GitHubTabView').prop('handleRemoteSelect')(event, remote));
 
       assert.isTrue(event.preventDefault.called);
-      assert.isTrue(absent.setConfig.calledWith('atomGithub.currentRemote', 'aaa'));
+      assert.isTrue(absent.setConfig.calledWith('atomiumGithub.currentRemote', 'aaa'));
     });
 
     it('opens the publish dialog on the active repository', async function() {

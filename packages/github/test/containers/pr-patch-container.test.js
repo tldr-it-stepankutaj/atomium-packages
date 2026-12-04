@@ -9,7 +9,7 @@ import {getEndpoint} from '../../lib/models/endpoint';
 describe('PullRequestPatchContainer', function() {
   function buildApp(override = {}) {
     const props = {
-      owner: 'atom',
+      owner: 'atomium',
       repo: 'github',
       number: 1995,
       endpoint: getEndpoint('github.com'),

@@ -24,7 +24,7 @@ module.exports =
 
     super({
       prompt,
-      initialPath: atom.project.relativize(initialPath),
+      initialPath: atomium.project.relativize(initialPath),
       select: true,
       iconClass: 'icon-arrow-right'
     });
@@ -37,7 +37,7 @@ module.exports =
   onConfirm(newPath) {
     newPath = newPath.replace(/\s+$/, ''); // Remove trailing whitespace
     if (!path.isAbsolute(newPath)) {
-      const [rootPath] = Array.from(atom.project.relativizePath(this.initialPath));
+      const [rootPath] = Array.from(atomium.project.relativizePath(this.initialPath));
       newPath = path.join(rootPath, newPath);
       if (!newPath) { return; }
     }

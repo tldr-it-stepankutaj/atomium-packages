@@ -177,7 +177,7 @@ module.exports = {
       Object.assign(encodings, posixOnlyEncodings)
     }
 
-    commandSubscription = atom.commands.add('atom-text-editor', 'encoding-selector:show', () => {
+    commandSubscription = atomium.commands.add('atomium-text-editor', 'encoding-selector:show', () => {
       if (!encodingListView) encodingListView = new EncodingListView(encodings)
       encodingListView.toggle()
     })

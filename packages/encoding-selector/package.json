@@ -4,9 +4,13 @@
   "main": "./lib/main",
   "description": "Select the encoding to use for the current editor with `ctrl-shift-U`.",
   "license": "MIT",
-  "repository": "https://github.com/atom/encoding-selector",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/encoding-selector"
+  },
   "engines": {
-    "atom": ">=0.141.0"
+    "atomium": ">=0.141.0"
   },
   "dependencies": {
     "atom-select-list": "^0.7.0",
@@ -19,19 +23,5 @@
         "^1.0.0": "consumeStatusBar"
       }
     }
-  },
-  "devDependencies": {
-    "standard": "^10.0.3"
-  },
-  "standard": {
-    "globals": [
-      "atom",
-      "beforeEach",
-      "describe",
-      "expect",
-      "it",
-      "jasmine",
-      "spyOn"
-    ]
   }
 }

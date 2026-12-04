@@ -36,7 +36,7 @@ export function handleClickEvent(event, url) {
 
 // eslint-disable-next-line no-shadow
 export function openIssueishLinkInNewTab(url, options = {}) {
-  const uri = getAtomUriForGithubUrl(url);
+  const uri = getAtomiumUriForGithubUrl(url);
   if (uri) {
     return openInNewTab(uri, options);
   } else {
@@ -49,7 +49,7 @@ export async function openLinkInBrowser(uri) {
   addEvent('open-issueish-in-browser', {package: 'github', from: 'issueish-link'});
 }
 
-function getAtomUriForGithubUrl(githubUrl) {
+function getAtomiumUriForGithubUrl(githubUrl) {
   return getUriForData(getDataFromGithubUrl(githubUrl));
 }
 
@@ -73,7 +73,7 @@ function getUriForData({hostname, repoOwner, repoName, type, issueishNumber}) {
 }
 
 function openInNewTab(uri, {activate} = {activate: true}) {
-  return atom.workspace.open(uri, {activateItem: activate}).then(() => {
+  return atomium.workspace.open(uri, {activateItem: activate}).then(() => {
     addEvent('open-issueish-in-pane', {package: 'github', from: 'issueish-link', target: 'new-tab'});
   });
 }

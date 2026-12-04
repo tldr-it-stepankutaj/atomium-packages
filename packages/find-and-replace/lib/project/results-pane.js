@@ -1,5 +1,5 @@
 const _ = require('underscore-plus');
-const {CompositeDisposable} = require('atom');
+const {CompositeDisposable} = require('atomium');
 const ResultsView = require('./results-view');
 const ResultsModel = require('./results-model');
 const {showIf, getSearchResultsMessage, escapeHtml} = require('./util');
@@ -63,8 +63,8 @@ class ResultsPaneView {
       this.model.onDidClearReplacementState(this.onReplacementStateCleared.bind(this)),
       this.model.onDidSearchPaths(this.onPathsSearched.bind(this)),
       this.model.onDidErrorForPath(error => this.appendError(error.message)),
-      atom.config.observe('find-and-replace.searchContextLineCountBefore', this.searchContextLineCountChanged.bind(this)),
-      atom.config.observe('find-and-replace.searchContextLineCountAfter', this.searchContextLineCountChanged.bind(this))
+      atomium.config.observe('find-and-replace.searchContextLineCountBefore', this.searchContextLineCountChanged.bind(this)),
+      atomium.config.observe('find-and-replace.searchContextLineCountAfter', this.searchContextLineCountChanged.bind(this))
     );
   }
 
@@ -327,8 +327,8 @@ class ResultsPaneView {
   }
 
   searchContextLineCountChanged() {
-    this.searchContextLineCountBefore = atom.config.get('find-and-replace.searchContextLineCountBefore');
-    this.searchContextLineCountAfter = atom.config.get('find-and-replace.searchContextLineCountAfter');
+    this.searchContextLineCountBefore = atomium.config.get('find-and-replace.searchContextLineCountBefore');
+    this.searchContextLineCountAfter = atomium.config.get('find-and-replace.searchContextLineCountAfter');
     // update the visible line count in the find options to not exceed the maximum available lines
     let findOptionsChanged = false;
     if (this.searchContextLineCountBefore < this.model.getFindOptions().leadingContextLineCount) {
@@ -359,4 +359,4 @@ class ResultsPaneView {
   }
 }
 
-module.exports.URI = "atom://find-and-replace/project-results";
+module.exports.URI = "atomium://find-and-replace/project-results";

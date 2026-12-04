@@ -9,24 +9,24 @@ import GithubPackage from '../lib/github-package';
 
 describe('GithubPackage', function() {
 
-  async function buildAtomEnvironmentAndGithubPackage(buildAtomEnvironment, options = {}) {
-    const atomEnv = global.buildAtomEnvironment();
-    await disableFilesystemWatchers(atomEnv);
+  async function buildAtomiumEnvironmentAndGithubPackage(buildAtomiumEnvironment, options = {}) {
+    const atomiumEnv = global.buildAtomiumEnvironment();
+    await disableFilesystemWatchers(atomiumEnv);
 
     const packageOptions = {
-      workspace: atomEnv.workspace,
-      project: atomEnv.project,
-      commands: atomEnv.commands,
-      deserializers: atomEnv.deserializers,
-      notificationManager: atomEnv.notifications,
-      tooltips: atomEnv.tooltips,
-      config: atomEnv.config,
-      keymaps: atomEnv.keymaps,
-      confirm: atomEnv.confirm.bind(atomEnv),
-      styles: atomEnv.styles,
-      grammars: atomEnv.grammars,
-      getLoadSettings: atomEnv.getLoadSettings.bind(atomEnv),
-      currentWindow: atomEnv.getCurrentWindow(),
+      workspace: atomiumEnv.workspace,
+      project: atomiumEnv.project,
+      commands: atomiumEnv.commands,
+      deserializers: atomiumEnv.deserializers,
+      notificationManager: atomiumEnv.notifications,
+      tooltips: atomiumEnv.tooltips,
+      config: atomiumEnv.config,
+      keymaps: atomiumEnv.keymaps,
+      confirm: atomiumEnv.confirm.bind(atomiumEnv),
+      styles: atomiumEnv.styles,
+      grammars: atomiumEnv.grammars,
+      getLoadSettings: atomiumEnv.getLoadSettings.bind(atomiumEnv),
+      currentWindow: atomiumEnv.getCurrentWindow(),
       configDirPath: path.join(__dirname, 'fixtures', 'atomenv-config'),
       renderFn: sinon.stub().callsFake((component, element, callback) => {
         if (callback) {
@@ -41,7 +41,7 @@ describe('GithubPackage', function() {
     const contextPool = githubPackage.getContextPool();
 
     return {
-      atomEnv,
+      atomiumEnv,
       ...packageOptions,
       githubPackage,
       contextPool,
@@ -55,14 +55,14 @@ describe('GithubPackage', function() {
   }
 
   describe('construction', function() {
-    let atomEnv;
+    let atomiumEnv;
     beforeEach(async function() {
-      atomEnv = global.buildAtomEnvironment();
-      await disableFilesystemWatchers(atomEnv);
+      atomiumEnv = global.buildAtomiumEnvironment();
+      await disableFilesystemWatchers(atomiumEnv);
     });
 
     afterEach(function() {
-      atomEnv.destroy();
+      atomiumEnv.destroy();
     });
 
     async function constructWith(projectPaths, initialPaths) {
@@ -73,10 +73,10 @@ describe('GithubPackage', function() {
       const {
         workspace, project, commands, notificationManager, tooltips,
         deserializers, config, keymaps, styles, grammars,
-      } = atomEnv;
+      } = atomiumEnv;
 
-      const confirm = atomEnv.confirm.bind(atomEnv);
-      const currentWindow = atomEnv.getCurrentWindow();
+      const confirm = atomiumEnv.confirm.bind(atomiumEnv);
+      const currentWindow = atomiumEnv.getCurrentWindow();
       const configDirPath = path.join(__dirname, 'fixtures/atomenv-config');
       const getLoadSettings = () => ({initialPaths});
 
@@ -140,20 +140,20 @@ describe('GithubPackage', function() {
   });
 
   describe('activate()', function() {
-    let atomEnv, githubPackage;
+    let atomiumEnv, githubPackage;
     let project, config, configDirPath, contextPool;
 
     beforeEach(async function() {
       ({
-        atomEnv, githubPackage,
+        atomiumEnv, githubPackage,
         project, config, configDirPath, contextPool,
-      } = await buildAtomEnvironmentAndGithubPackage(global.buildAtomEnvironmentAndGithubPackage));
+      } = await buildAtomiumEnvironmentAndGithubPackage(global.buildAtomiumEnvironmentAndGithubPackage));
     });
 
     afterEach(async function() {
       await githubPackage.deactivate();
 
-      atomEnv.destroy();
+      atomiumEnv.destroy();
     });
 
     describe('with no projects or state', function() {
@@ -350,20 +350,20 @@ describe('GithubPackage', function() {
   });
 
   describe('scheduleActiveContextUpdate()', function() {
-    let atomEnv, githubPackage;
+    let atomiumEnv, githubPackage;
     let project, contextPool;
 
     beforeEach(async function() {
       ({
-        atomEnv, githubPackage,
+        atomiumEnv, githubPackage,
         project, contextPool,
-      } = await buildAtomEnvironmentAndGithubPackage(global.buildAtomEnvironmentAndGithubPackage));
+      } = await buildAtomiumEnvironmentAndGithubPackage(global.buildAtomiumEnvironmentAndGithubPackage));
     });
 
     afterEach(async function() {
       await githubPackage.deactivate();
 
-      atomEnv.destroy();
+      atomiumEnv.destroy();
     });
 
     describe('with no projects', function() {
@@ -451,7 +451,7 @@ describe('GithubPackage', function() {
           const itemPath2 = path.join(workdirPath2, 'b.txt');
 
           assert.strictEqual(githubPackage.getActiveWorkdir(), workdirPath1);
-          await contextUpdateAfter(githubPackage, () => atomEnv.workspace.open(itemPath2));
+          await contextUpdateAfter(githubPackage, () => atomiumEnv.workspace.open(itemPath2));
           assert.strictEqual(githubPackage.getActiveWorkdir(), workdirPath2);
         });
 
@@ -464,7 +464,7 @@ describe('GithubPackage', function() {
           await contextUpdateAfter(githubPackage, () => project.setPaths([workdirPath1, workdirPath4]));
 
           assert.strictEqual(githubPackage.getActiveWorkdir(), workdirPath1);
-          await contextUpdateAfter(githubPackage, () => atomEnv.workspace.open(itemPath4));
+          await contextUpdateAfter(githubPackage, () => atomiumEnv.workspace.open(itemPath4));
           assert.strictEqual(githubPackage.getActiveWorkdir(), workdirPath4);
         });
 
@@ -474,7 +474,7 @@ describe('GithubPackage', function() {
           await fs.writeFile(itemPath4, 'content\n');
 
           assert.strictEqual(githubPackage.getActiveWorkdir(), workdirPath1);
-          await contextUpdateAfter(githubPackage, () => atomEnv.workspace.open(itemPath4));
+          await contextUpdateAfter(githubPackage, () => atomiumEnv.workspace.open(itemPath4));
           assert.strictEqual(githubPackage.getActiveWorkdir(), workdirPath4);
         });
 
@@ -487,7 +487,7 @@ describe('GithubPackage', function() {
           });
 
           assert.strictEqual(githubPackage.getActiveWorkdir(), workdirPath1);
-          await contextUpdateAfter(githubPackage, () => atomEnv.workspace.open(itemPath2));
+          await contextUpdateAfter(githubPackage, () => atomiumEnv.workspace.open(itemPath2));
           assert.strictEqual(githubPackage.getActiveWorkdir(), workdirPath1);
         });
       });
@@ -516,7 +516,7 @@ describe('GithubPackage', function() {
             lock: true,
           });
 
-          await contextUpdateAfter(githubPackage, () => atomEnv.workspace.open(itemPath1a));
+          await contextUpdateAfter(githubPackage, () => atomiumEnv.workspace.open(itemPath1a));
           assert.strictEqual(githubPackage.getActiveWorkdir(), workdirPath2);
 
           await githubPackage.scheduleActiveContextUpdate({
@@ -524,7 +524,7 @@ describe('GithubPackage', function() {
             lock: false,
           });
 
-          await contextUpdateAfter(githubPackage, () => atomEnv.workspace.open(itemPath1b));
+          await contextUpdateAfter(githubPackage, () => atomiumEnv.workspace.open(itemPath1b));
           assert.strictEqual(githubPackage.getActiveWorkdir(), workdirPath1);
         });
 
@@ -553,7 +553,7 @@ describe('GithubPackage', function() {
 
       it('does nothing when the workspace is destroyed', async function() {
         sinon.stub(githubPackage, 'rerender');
-        atomEnv.destroy();
+        atomiumEnv.destroy();
 
         await githubPackage.scheduleActiveContextUpdate({
           usePath: workdirPath2,
@@ -785,20 +785,20 @@ describe('GithubPackage', function() {
   });
 
   describe('initialize()', function() {
-    let atomEnv, githubPackage;
+    let atomiumEnv, githubPackage;
     let project, contextPool;
 
     beforeEach(async function() {
       ({
-        atomEnv, githubPackage,
+        atomiumEnv, githubPackage,
         project, contextPool,
-      } = await buildAtomEnvironmentAndGithubPackage(global.buildAtomEnvironmentAndGithubPackage));
+      } = await buildAtomiumEnvironmentAndGithubPackage(global.buildAtomiumEnvironmentAndGithubPackage));
     });
 
     afterEach(async function() {
       await githubPackage.deactivate();
 
-      atomEnv.destroy();
+      atomiumEnv.destroy();
     });
 
     describe('with a non-repository project', function() {
@@ -827,20 +827,20 @@ describe('GithubPackage', function() {
   });
 
   describe('clone()', function() {
-    let atomEnv, githubPackage;
+    let atomiumEnv, githubPackage;
     let project;
 
     beforeEach(async function() {
       ({
-        atomEnv, githubPackage,
+        atomiumEnv, githubPackage,
         project,
-      } = await buildAtomEnvironmentAndGithubPackage(global.buildAtomEnvironmentAndGithubPackage));
+      } = await buildAtomiumEnvironmentAndGithubPackage(global.buildAtomiumEnvironmentAndGithubPackage));
     });
 
     afterEach(async function() {
       await githubPackage.deactivate();
 
-      atomEnv.destroy();
+      atomiumEnv.destroy();
     });
 
     describe('with an existing project', function() {
@@ -897,12 +897,12 @@ describe('GithubPackage', function() {
   });
 
   describe('createCommitPreviewStub()', function() {
-    let atomEnv, githubPackage;
+    let atomiumEnv, githubPackage;
 
     beforeEach(async function() {
       ({
-        atomEnv, githubPackage,
-      } = await buildAtomEnvironmentAndGithubPackage(global.buildAtomEnvironmentAndGithubPackage));
+        atomiumEnv, githubPackage,
+      } = await buildAtomiumEnvironmentAndGithubPackage(global.buildAtomiumEnvironmentAndGithubPackage));
 
       sinon.spy(githubPackage, 'rerender');
     });
@@ -910,13 +910,13 @@ describe('GithubPackage', function() {
     afterEach(async function() {
       await githubPackage.deactivate();
 
-      atomEnv.destroy();
+      atomiumEnv.destroy();
     });
 
     describe('when called before the initial render', function() {
       let item;
       beforeEach(function() {
-        item = githubPackage.createCommitPreviewStub({uri: 'atom-github://commit-preview'});
+        item = githubPackage.createCommitPreviewStub({uri: 'atomium-github://commit-preview'});
       });
 
       it('does not call rerender', function() {
@@ -925,7 +925,7 @@ describe('GithubPackage', function() {
 
       it('creates a stub item for a commit preview item', function() {
         assert.strictEqual(item.getTitle(), 'Commit preview');
-        assert.strictEqual(item.getURI(), 'atom-github://commit-preview');
+        assert.strictEqual(item.getURI(), 'atomium-github://commit-preview');
       });
     });
 
@@ -933,7 +933,7 @@ describe('GithubPackage', function() {
       let item;
       beforeEach(function() {
         githubPackage.controller = Symbol('controller');
-        item = githubPackage.createCommitPreviewStub({uri: 'atom-github://commit-preview'});
+        item = githubPackage.createCommitPreviewStub({uri: 'atomium-github://commit-preview'});
       });
 
       it('calls rerender', function() {
@@ -942,18 +942,18 @@ describe('GithubPackage', function() {
 
       it('creates a stub item for a commit preview item', function() {
         assert.strictEqual(item.getTitle(), 'Commit preview');
-        assert.strictEqual(item.getURI(), 'atom-github://commit-preview');
+        assert.strictEqual(item.getURI(), 'atomium-github://commit-preview');
       });
     });
   });
 
   describe('createCommitDetailStub()', function() {
-    let atomEnv, githubPackage;
+    let atomiumEnv, githubPackage;
 
     beforeEach(async function() {
       ({
-        atomEnv, githubPackage,
-      } = await buildAtomEnvironmentAndGithubPackage(global.buildAtomEnvironmentAndGithubPackage));
+        atomiumEnv, githubPackage,
+      } = await buildAtomiumEnvironmentAndGithubPackage(global.buildAtomiumEnvironmentAndGithubPackage));
 
       sinon.spy(githubPackage, 'rerender');
     });
@@ -961,13 +961,13 @@ describe('GithubPackage', function() {
     afterEach(async function() {
       await githubPackage.deactivate();
 
-      atomEnv.destroy();
+      atomiumEnv.destroy();
     });
 
     describe('when called before the initial render', function() {
       let item;
       beforeEach(function() {
-        item = githubPackage.createCommitDetailStub({uri: 'atom-github://commit-detail?workdir=/home&sha=1234'});
+        item = githubPackage.createCommitDetailStub({uri: 'atomium-github://commit-detail?workdir=/home&sha=1234'});
       });
 
       it('does not call rerender', function() {
@@ -976,7 +976,7 @@ describe('GithubPackage', function() {
 
       it('creates a stub item for a commit detail item', function() {
         assert.strictEqual(item.getTitle(), 'Commit');
-        assert.strictEqual(item.getURI(), 'atom-github://commit-detail?workdir=/home&sha=1234');
+        assert.strictEqual(item.getURI(), 'atomium-github://commit-detail?workdir=/home&sha=1234');
       });
     });
 
@@ -984,7 +984,7 @@ describe('GithubPackage', function() {
       let item;
       beforeEach(function() {
         githubPackage.controller = Symbol('controller');
-        item = githubPackage.createCommitDetailStub({uri: 'atom-github://commit-detail?workdir=/home&sha=1234'});
+        item = githubPackage.createCommitDetailStub({uri: 'atomium-github://commit-detail?workdir=/home&sha=1234'});
       });
 
       it('calls rerender', function() {
@@ -993,25 +993,25 @@ describe('GithubPackage', function() {
 
       it('creates a stub item for a commit detail item', function() {
         assert.strictEqual(item.getTitle(), 'Commit');
-        assert.strictEqual(item.getURI(), 'atom-github://commit-detail?workdir=/home&sha=1234');
+        assert.strictEqual(item.getURI(), 'atomium-github://commit-detail?workdir=/home&sha=1234');
       });
     });
   });
 
   describe('with repository projects', function() {
-    let atomEnv, githubPackage;
+    let atomiumEnv, githubPackage;
     let project, contextPool;
 
-    // Build Atom Environment and create the GitHub Package
+    // Build Atomium Environment and create the GitHub Package
     beforeEach(async function() {
       ({
-        atomEnv, githubPackage,
+        atomiumEnv, githubPackage,
         project, contextPool,
-      } = await buildAtomEnvironmentAndGithubPackage(global.buildAtomEnvironmentAndGithubPackage));
+      } = await buildAtomiumEnvironmentAndGithubPackage(global.buildAtomiumEnvironmentAndGithubPackage));
     });
 
-    let workdirPath1, atomGitRepository1, repository1;
-    let workdirPath2, atomGitRepository2, repository2;
+    let workdirPath1, atomiumGitRepository1, repository1;
+    let workdirPath2, atomiumGitRepository2, repository2;
 
     // Setup file system.
     beforeEach(async function() {
@@ -1044,9 +1044,9 @@ describe('GithubPackage', function() {
 
     // Stub the repositories functions and spy on rerender
     beforeEach(function() {
-      [atomGitRepository1, atomGitRepository2] = githubPackage.project.getRepositories();
-      sinon.stub(atomGitRepository1, 'refreshStatus');
-      sinon.stub(atomGitRepository2, 'refreshStatus');
+      [atomiumGitRepository1, atomiumGitRepository2] = githubPackage.project.getRepositories();
+      sinon.stub(atomiumGitRepository1, 'refreshStatus');
+      sinon.stub(atomiumGitRepository2, 'refreshStatus');
 
       repository1 = contextPool.getContext(workdirPath1).getRepository();
       repository2 = contextPool.getContext(workdirPath2).getRepository();
@@ -1054,14 +1054,14 @@ describe('GithubPackage', function() {
       sinon.stub(repository2, 'observeFilesystemChange');
     });
 
-    // Destroy Atom Environment and the GitHub Package
+    // Destroy Atomium Environment and the GitHub Package
     afterEach(async function() {
       await githubPackage.deactivate();
 
-      atomEnv.destroy();
+      atomiumEnv.destroy();
     });
 
-    describe('when a file change is made outside Atom in workspace 1', function() {
+    describe('when a file change is made outside Atomium in workspace 1', function() {
       beforeEach(function() {
         if (process.platform === 'linux') {
           this.skip();
@@ -1074,12 +1074,12 @@ describe('GithubPackage', function() {
         await assert.async.isTrue(repository1.observeFilesystemChange.called);
       });
 
-      it('refreshes the corresponding Atom GitRepository', async function() {
-        await assert.async.isTrue(atomGitRepository1.refreshStatus.called);
+      it('refreshes the corresponding Atomium GitRepository', async function() {
+        await assert.async.isTrue(atomiumGitRepository1.refreshStatus.called);
       });
     });
 
-    describe('when a file change is made outside Atom in workspace 2', function() {
+    describe('when a file change is made outside Atomium in workspace 2', function() {
       beforeEach(function() {
         if (process.platform === 'linux') {
           this.skip();
@@ -1092,12 +1092,12 @@ describe('GithubPackage', function() {
         await assert.async.isTrue(repository2.observeFilesystemChange.called);
       });
 
-      it('refreshes the corresponding Atom GitRepository', async function() {
-        await assert.async.isTrue(atomGitRepository2.refreshStatus.called);
+      it('refreshes the corresponding Atomium GitRepository', async function() {
+        await assert.async.isTrue(atomiumGitRepository2.refreshStatus.called);
       });
     });
 
-    describe('when a commit is made outside Atom in workspace 1', function() {
+    describe('when a commit is made outside Atomium in workspace 1', function() {
       beforeEach(async function() {
         await repository1.git.exec(['commit', '-am', 'commit in repository1']);
       });
@@ -1106,12 +1106,12 @@ describe('GithubPackage', function() {
         await assert.async.isTrue(repository1.observeFilesystemChange.called);
       });
 
-      it('refreshes the corresponding Atom GitRepository', async function() {
-        await assert.async.isTrue(atomGitRepository1.refreshStatus.called);
+      it('refreshes the corresponding Atomium GitRepository', async function() {
+        await assert.async.isTrue(atomiumGitRepository1.refreshStatus.called);
       });
     });
 
-    describe('when a commit is made outside Atom in workspace 2', function() {
+    describe('when a commit is made outside Atomium in workspace 2', function() {
       beforeEach(async function() {
         await repository2.git.exec(['commit', '-am', 'commit in repository2']);
       });
@@ -1120,8 +1120,8 @@ describe('GithubPackage', function() {
         await assert.async.isTrue(repository2.observeFilesystemChange.called);
       });
 
-      it('refreshes the corresponding Atom GitRepository', async function() {
-        await assert.async.isTrue(atomGitRepository2.refreshStatus.called);
+      it('refreshes the corresponding Atomium GitRepository', async function() {
+        await assert.async.isTrue(atomiumGitRepository2.refreshStatus.called);
       });
     });
   });

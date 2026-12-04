@@ -22,7 +22,7 @@ const provider = {
   },
 
   triggerAutocomplete (editor) {
-    atom.commands.dispatch(
+    atomium.commands.dispatch(
       editor.getElement(),
       'autocomplete-plus:activate',
       {activatedManually: false}

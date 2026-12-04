@@ -47,13 +47,13 @@ export default class ExampleSelectListView {
     return (
       <div className='example'>
         <div className='example-rendered'>
-          <atom-panel className='modal'>
+          <atomium-panel className='modal'>
             <SelectListView
               items={['one', 'two', 'three']}
               elementForItem={this.elementForItem.bind(this)}
               onDidConfirmSelection={this.didConfirmSelection.bind(this)}
               onDidCancelSelection={this.didCancelSelection.bind(this)} />
-          </atom-panel>
+          </atomium-panel>
         </div>
         <div className='example-code show-example-space-pen'>
           <CodeBlock cssClass='example-space-pen' grammarScopeName='source.js' code={this.jsExampleCode} />

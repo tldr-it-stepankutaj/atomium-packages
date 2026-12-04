@@ -2,7 +2,7 @@ import React from 'react';
 import {createFragmentContainer, graphql} from 'react-relay';
 import PropTypes from 'prop-types';
 
-import Octicon from '../atom/octicon';
+import Octicon from '../atomium/octicon';
 import {buildStatusFromStatusContext} from '../models/build-status';
 
 export class BarePrStatusContextView extends React.Component {

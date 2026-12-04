@@ -2,13 +2,13 @@ describe "TextMate HTML (Ruby - ERB) grammar", ->
   grammar = null
 
   beforeEach ->
-    atom.config.set('core.useTreeSitterParsers', false)
+    atomium.config.set('core.useTreeSitterParsers', false)
 
     waitsForPromise ->
-      atom.packages.activatePackage("language-ruby")
+      atomium.packages.activatePackage("language-ruby")
 
     runs ->
-      grammar = atom.grammars.grammarForScopeName("text.html.erb")
+      grammar = atomium.grammars.grammarForScopeName("text.html.erb")
 
   it "parses the grammar", ->
     expect(grammar).toBeTruthy()

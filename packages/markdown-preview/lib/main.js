@@ -1,5 +1,5 @@
 const fs = require('fs-plus')
-const { CompositeDisposable } = require('atom')
+const { CompositeDisposable } = require('atomium')
 
 let MarkdownPreviewView = null
 let renderer = null
@@ -17,7 +17,7 @@ module.exports = {
     this.commandSubscriptions = new CompositeDisposable()
 
     this.disposables.add(
-      atom.config.observe('markdown-preview.grammars', grammars => {
+      atomium.config.observe('markdown-preview.grammars', grammars => {
         this.commandSubscriptions.dispose()
         this.commandSubscriptions = new CompositeDisposable()
 
@@ -29,7 +29,7 @@ module.exports = {
           grammar.replace(/\./g, ' ')
         )) {
           this.commandSubscriptions.add(
-            atom.commands.add(`atom-text-editor[data-grammar='${grammar}']`, {
+            atomium.commands.add(`atomium-text-editor[data-grammar='${grammar}']`, {
               'markdown-preview:toggle': () => this.toggle(),
               'markdown-preview:copy-html': {
                 displayName: 'Markdown Preview: Copy HTML',
@@ -41,11 +41,11 @@ module.exports = {
               },
               'markdown-preview:toggle-break-on-single-newline': () => {
                 const keyPath = 'markdown-preview.breakOnSingleNewline'
-                atom.config.set(keyPath, !atom.config.get(keyPath))
+                atomium.config.set(keyPath, !atomium.config.get(keyPath))
               },
               'markdown-preview:toggle-github-style': () => {
                 const keyPath = 'markdown-preview.useGitHubStyle'
-                atom.config.set(keyPath, !atom.config.get(keyPath))
+                atomium.config.set(keyPath, !atomium.config.get(keyPath))
               }
             })
           )
@@ -64,7 +64,7 @@ module.exports = {
       'txt'
     ]) {
       this.disposables.add(
-        atom.commands.add(
+        atomium.commands.add(
           `.tree-view .file .name[data-name$=\\.${extension}]`,
           'markdown-preview:preview-file',
           previewFile
@@ -73,7 +73,7 @@ module.exports = {
     }
 
     this.disposables.add(
-      atom.workspace.addOpener(uriToOpen => {
+      atomium.workspace.addOpener(uriToOpen => {
         let [protocol, path] = uriToOpen.split('://')
         if (protocol !== 'markdown-preview') {
           return
@@ -109,17 +109,17 @@ module.exports = {
   },
 
   toggle () {
-    if (isMarkdownPreviewView(atom.workspace.getActivePaneItem())) {
-      atom.workspace.destroyActivePaneItem()
+    if (isMarkdownPreviewView(atomium.workspace.getActivePaneItem())) {
+      atomium.workspace.destroyActivePaneItem()
       return
     }
 
-    const editor = atom.workspace.getActiveTextEditor()
+    const editor = atomium.workspace.getActiveTextEditor()
     if (editor == null) {
       return
     }
 
-    const grammars = atom.config.get('markdown-preview.grammars') || []
+    const grammars = atomium.config.get('markdown-preview.grammars') || []
     if (!grammars.includes(editor.getGrammar().scopeName)) {
       return
     }
@@ -135,7 +135,7 @@ module.exports = {
 
   removePreviewForEditor (editor) {
     const uri = this.uriForEditor(editor)
-    const previewPane = atom.workspace.paneForURI(uri)
+    const previewPane = atomium.workspace.paneForURI(uri)
     if (previewPane != null) {
       previewPane.destroyItem(previewPane.itemForURI(uri))
       return true
@@ -146,13 +146,13 @@ module.exports = {
 
   addPreviewForEditor (editor) {
     const uri = this.uriForEditor(editor)
-    const previousActivePane = atom.workspace.getActivePane()
+    const previousActivePane = atomium.workspace.getActivePane()
     const options = { searchAllPanes: true }
-    if (atom.config.get('markdown-preview.openPreviewInSplitPane')) {
+    if (atomium.config.get('markdown-preview.openPreviewInSplitPane')) {
       options.split = 'right'
     }
 
-    return atom.workspace
+    return atomium.workspace
       .open(uri, options)
       .then(function (markdownPreviewView) {
         if (isMarkdownPreviewView(markdownPreviewView)) {
@@ -167,19 +167,19 @@ module.exports = {
       return
     }
 
-    for (const editor of atom.workspace.getTextEditors()) {
+    for (const editor of atomium.workspace.getTextEditors()) {
       if (editor.getPath() === filePath) {
         return this.addPreviewForEditor(editor)
       }
     }
 
-    atom.workspace.open(`markdown-preview://${encodeURI(filePath)}`, {
+    atomium.workspace.open(`markdown-preview://${encodeURI(filePath)}`, {
       searchAllPanes: true
     })
   },
 
   async copyHTML () {
-    const editor = atom.workspace.getActiveTextEditor()
+    const editor = atomium.workspace.getActiveTextEditor()
     if (editor == null) {
       return
     }
@@ -194,28 +194,28 @@ module.exports = {
       editor.getGrammar()
     )
 
-    atom.clipboard.write(html)
+    atomium.clipboard.write(html)
   },
 
   saveAsHTML () {
-    const activePaneItem = atom.workspace.getActivePaneItem()
+    const activePaneItem = atomium.workspace.getActivePaneItem()
     if (isMarkdownPreviewView(activePaneItem)) {
-      atom.workspace.getActivePane().saveItemAs(activePaneItem)
+      atomium.workspace.getActivePane().saveItemAs(activePaneItem)
       return
     }
 
-    const editor = atom.workspace.getActiveTextEditor()
+    const editor = atomium.workspace.getActiveTextEditor()
     if (editor == null) {
       return
     }
 
-    const grammars = atom.config.get('markdown-preview.grammars') || []
+    const grammars = atomium.config.get('markdown-preview.grammars') || []
     if (!grammars.includes(editor.getGrammar().scopeName)) {
       return
     }
 
     const uri = this.uriForEditor(editor)
-    const markdownPreviewPane = atom.workspace.paneForURI(uri)
+    const markdownPreviewPane = atomium.workspace.paneForURI(uri)
     const markdownPreviewPaneItem =
       markdownPreviewPane != null
         ? markdownPreviewPane.itemForURI(uri)

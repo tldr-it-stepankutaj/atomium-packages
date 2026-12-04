@@ -1,6 +1,6 @@
 /** @babel */
 
-import { CompositeDisposable } from 'atom';
+import { CompositeDisposable } from 'atomium';
 import SymbolsView from './symbols-view';
 import TagGenerator from './tag-generator';
 import { match } from 'fuzzaldrin';
@@ -11,7 +11,7 @@ export default class FileView extends SymbolsView {
     this.cachedTags = {};
     this.watchedEditors = new WeakSet();
 
-    this.editorsSubscription = atom.workspace.observeTextEditors(editor => {
+    this.editorsSubscription = atomium.workspace.observeTextEditors(editor => {
       if (this.watchedEditors.has(editor)) return;
 
       const removeFromCache = () => {
@@ -58,7 +58,7 @@ export default class FileView extends SymbolsView {
   }
 
   didChangeSelection(item) {
-    if (atom.config.get('symbols-view.quickJumpToFileSymbol') && item) {
+    if (atomium.config.get('symbols-view.quickJumpToFileSymbol') && item) {
       this.openTag(item);
     }
   }
@@ -79,7 +79,7 @@ export default class FileView extends SymbolsView {
     const filePath = this.getPath();
     if (filePath) {
       const editor = this.getEditor();
-      if (atom.config.get('symbols-view.quickJumpToFileSymbol') && editor) {
+      if (atomium.config.get('symbols-view.quickJumpToFileSymbol') && editor) {
         this.initialState = this.serializeEditorState(editor);
       }
       this.populate(filePath);
@@ -88,7 +88,7 @@ export default class FileView extends SymbolsView {
   }
 
   serializeEditorState(editor) {
-    const editorElement = atom.views.getView(editor);
+    const editorElement = atomium.views.getView(editor);
     const scrollTop = editorElement.getScrollTop();
 
     return {
@@ -98,14 +98,14 @@ export default class FileView extends SymbolsView {
   }
 
   deserializeEditorState(editor, {bufferRanges, scrollTop}) {
-    const editorElement = atom.views.getView(editor);
+    const editorElement = atomium.views.getView(editor);
 
     editor.setSelectedBufferRanges(bufferRanges);
     editorElement.setScrollTop(scrollTop);
   }
 
   getEditor() {
-    return atom.workspace.getActiveTextEditor();
+    return atomium.workspace.getActiveTextEditor();
   }
 
   getPath() {

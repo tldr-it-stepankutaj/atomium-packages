@@ -3,7 +3,7 @@ import temp from 'temp';
 import path from 'path';
 import React from 'react';
 import {mount} from 'enzyme';
-import {Point} from 'atom';
+import {Point} from 'atomium';
 
 import ResolutionProgress from '../../lib/models/conflicts/resolution-progress';
 import {OURS, BASE, THEIRS} from '../../lib/models/conflicts/source';
@@ -32,21 +32,21 @@ More of your changes
 Stuff at the very end.`;
 
 describe('EditorConflictController', function() {
-  let atomEnv, workspace, commands, app, wrapper, editor, editorView;
+  let atomiumEnv, workspace, commands, app, wrapper, editor, editorView;
   let resolutionProgress, refreshResolutionProgress;
   let fixtureFile;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
-    workspace = atomEnv.workspace;
-    commands = atomEnv.commands;
+    atomiumEnv = global.buildAtomiumEnvironment();
+    workspace = atomiumEnv.workspace;
+    commands = atomiumEnv.commands;
 
     refreshResolutionProgress = sinon.spy();
     resolutionProgress = new ResolutionProgress();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   const useFixture = async function(fixtureName, {isRebase, withEditor} = {isRebase: false}) {
@@ -60,7 +60,7 @@ describe('EditorConflictController', function() {
     if (withEditor) {
       withEditor(editor);
     }
-    editorView = atomEnv.views.getView(editor);
+    editorView = atomiumEnv.views.getView(editor);
 
     app = (
       <EditorConflictController

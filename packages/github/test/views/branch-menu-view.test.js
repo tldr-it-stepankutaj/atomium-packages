@@ -7,16 +7,16 @@ import BranchSet from '../../lib/models/branch-set';
 import {cloneRepository, buildRepository} from '../helpers';
 
 describe('BranchMenuView', function() {
-  let atomEnv, repository;
+  let atomiumEnv, repository;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
 
     repository = await buildRepository(await cloneRepository());
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(overrides = {}) {
@@ -25,9 +25,9 @@ describe('BranchMenuView', function() {
 
     return (
       <BranchMenuView
-        workspace={atomEnv.workspace}
-        commandRegistry={atomEnv.commands}
-        notificationManager={atomEnv.notifications}
+        workspace={atomiumEnv.workspace}
+        commandRegistry={atomiumEnv.commands}
+        notificationManager={atomiumEnv.notifications}
         repository={repository}
         branches={branches}
         currentBranch={currentBranch}

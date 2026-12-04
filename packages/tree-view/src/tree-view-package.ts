@@ -1,5 +1,5 @@
 // @ts-nocheck
-const {Disposable, CompositeDisposable} = require('atom')
+const {Disposable, CompositeDisposable} = require('atomium')
 
 const getIconServices = require('./get-icon-services')
 const TreeView = require('./tree-view')
@@ -8,7 +8,7 @@ module.exports =
 class TreeViewPackage {
   activate () {
     this.disposables = new CompositeDisposable()
-    this.disposables.add(atom.commands.add('atom-workspace', {
+    this.disposables.add(atomium.commands.add('atomium-workspace', {
       'tree-view:show': () => this.getTreeViewInstance().show(),
       'tree-view:toggle': () => this.getTreeViewInstance().toggle(),
       'tree-view:toggle-focus': () => this.getTreeViewInstance().toggleFocus(),
@@ -22,14 +22,14 @@ class TreeViewPackage {
     }))
 
     const treeView = this.getTreeViewInstance()
-    const showOnAttach = !atom.workspace.getActivePaneItem()
-    this.treeViewOpenPromise = atom.workspace.open(treeView, {
+    const showOnAttach = !atomium.workspace.getActivePaneItem()
+    this.treeViewOpenPromise = atomium.workspace.open(treeView, {
       activatePane: showOnAttach,
       activateItem: showOnAttach
     })
 
     this.treeViewOpenPromise.then(() => {
-      if (atom.config.get("tree-view.hiddenOnStartup")) {
+      if (atomium.config.get("tree-view.hiddenOnStartup")) {
         this.treeView.hide();
       } else {
         this.treeView.show();

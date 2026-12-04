@@ -1,7 +1,7 @@
 BrowserWindow = null # Defer require until actually used
 {ipcRenderer} = require 'electron'
 
-{CompositeDisposable} = require 'atom'
+{CompositeDisposable} = require 'atomium'
 TabView = require './tab-view'
 
 module.exports =
@@ -11,7 +11,7 @@ class TabBarView
     @element.classList.add("list-inline")
     @element.classList.add("tab-bar")
     @element.classList.add("inset-panel")
-    @element.setAttribute('is', 'atom-tabs')
+    @element.setAttribute('is', 'atomium-tabs')
     @element.setAttribute("tabindex", -1)
     @element.setAttribute("location", @location)
 
@@ -21,7 +21,7 @@ class TabBarView
 
     @paneElement = @pane.getElement()
 
-    @subscriptions.add atom.commands.add @paneElement,
+    @subscriptions.add atomium.commands.add @paneElement,
       'tabs:keep-pending-tab': => @terminatePendingStates()
       'tabs:close-tab': => @closeTab(@getActiveTab())
       'tabs:close-other-tabs': => @closeOtherTabs(@getActiveTab())
@@ -40,7 +40,7 @@ class TabBarView
           event.stopPropagation()
           commands[name]()
 
-      @subscriptions.add(atom.commands.add(@element, commandsWithPropagationStopped))
+      @subscriptions.add(atomium.commands.add(@element, commandsWithPropagationStopped))
 
     addElementCommands
       'tabs:close-tab': => @closeTab()
@@ -85,9 +85,9 @@ class TabBarView
     @subscriptions.add @pane.onDidChangeActiveItem (item) =>
       @updateActiveTab()
 
-    @subscriptions.add atom.config.observe 'tabs.tabScrolling', (value) => @updateTabScrolling(value)
-    @subscriptions.add atom.config.observe 'tabs.tabScrollingThreshold', (value) => @updateTabScrollingThreshold(value)
-    @subscriptions.add atom.config.observe 'tabs.alwaysShowTabBar', => @updateTabBarVisibility()
+    @subscriptions.add atomium.config.observe 'tabs.tabScrolling', (value) => @updateTabScrolling(value)
+    @subscriptions.add atomium.config.observe 'tabs.tabScrollingThreshold', (value) => @updateTabScrollingThreshold(value)
+    @subscriptions.add atomium.config.observe 'tabs.alwaysShowTabBar', => @updateTabBarVisibility()
 
     @updateActiveTab()
 
@@ -121,7 +121,7 @@ class TabBarView
     tabView.terminatePendingState() if @isItemMovingBetweenPanes
     @tabsByElement.set(tabView.element, tabView)
     @insertTabAtIndex(tabView, index)
-    if atom.config.get('tabs.addNewTabsAtEnd')
+    if atomium.config.get('tabs.addNewTabsAtEnd')
       @pane.moveItem(item, @pane.getItems().length - 1) unless @isItemMovingBetweenPanes
 
   moveItemTabToIndex: (item, index) ->
@@ -156,7 +156,7 @@ class TabBarView
 
   updateTabBarVisibility: ->
     # Show tab bar if the setting is true or there is more than one tab
-    if atom.config.get('tabs.alwaysShowTabBar') or @pane.getItems().length > 1
+    if atomium.config.get('tabs.alwaysShowTabBar') or @pane.getItems().length > 1
       @element.classList.remove('hidden')
     else
       @element.classList.add('hidden')
@@ -200,8 +200,8 @@ class TabBarView
     return unless itemURI?
     @closeTab(tab)
     tab.element.style.maxWidth = '' for tab in @getTabs()
-    pathsToOpen = [atom.project.getPaths(), itemURI].reduce ((a, b) -> a.concat(b)), []
-    atom.open({pathsToOpen: pathsToOpen, newWindow: true, devMode: atom.devMode, safeMode: atom.safeMode})
+    pathsToOpen = [atomium.project.getPaths(), itemURI].reduce ((a, b) -> a.concat(b)), []
+    atomium.open({pathsToOpen: pathsToOpen, newWindow: true, devMode: atomium.devMode, safeMode: atomium.safeMode})
 
   splitTab: (fn) ->
     if item = @rightClickedTab?.item
@@ -236,14 +236,14 @@ class TabBarView
     @closeTab(tab) for tab in @getTabs()
 
   getWindowId: ->
-    @windowId ?= atom.getCurrentWindow().id
+    @windowId ?= atomium.getCurrentWindow().id
 
   onDragStart: (event) ->
     @draggedTab = @tabForElement(event.target)
     return unless @draggedTab
     @lastDropTargetIndex = null
 
-    event.dataTransfer.setData 'atom-tab-event', 'true'
+    event.dataTransfer.setData 'atomium-tab-event', 'true'
 
     @draggedTab.element.classList.add('is-dragging')
     @draggedTab.destroyTooltip()
@@ -302,7 +302,7 @@ class TabBarView
     @clearDropTarget()
 
   onDragOver: (event) ->
-    return unless @isAtomTabEvent(event)
+    return unless @isAtomiumTabEvent(event)
     return unless @itemIsAllowed(event, @location)
 
     event.preventDefault()
@@ -346,7 +346,7 @@ class TabBarView
     @removePlaceholder()
 
   onDrop: (event) ->
-    return unless @isAtomTabEvent(event)
+    return unless @isAtomiumTabEvent(event)
 
     event.preventDefault()
 
@@ -370,17 +370,17 @@ class TabBarView
       if fromPane?.id isnt fromPaneId
         # If dragging from a different pane container, we have to be more
         # exhaustive in our search.
-        fromPane = Array.from document.querySelectorAll('atom-pane')
+        fromPane = Array.from document.querySelectorAll('atomium-pane')
           .map (paneEl) -> paneEl.model
           .find (pane) -> pane.id is fromPaneId
       item = fromPane.getItems()[fromIndex]
       @moveItemBetweenPanes(fromPane, fromIndex, toPane, toIndex, item) if item?
     else
       droppedURI = event.dataTransfer.getData('text/plain')
-      atom.workspace.open(droppedURI).then (item) =>
+      atomium.workspace.open(droppedURI).then (item) =>
         # Move the item from the pane it was opened on to the target pane
         # where it was dropped onto
-        activePane = atom.workspace.getActivePane()
+        activePane = atomium.workspace.getActivePane()
         activeItemIndex = activePane.getItems().indexOf(item)
         @moveItemBetweenPanes(activePane, activeItemIndex, toPane, toIndex, item)
         item.setText?(modifiedText) if hasUnsavedChanges
@@ -390,21 +390,21 @@ class TabBarView
           browserWindow = @browserWindowForId(fromWindowId)
           browserWindow?.webContents.send('tab:dropped', fromPaneId, fromIndex)
 
-      atom.focus()
+      atomium.focus()
 
   # Show the tab bar when a tab is being dragged in this pane when alwaysShowTabBar = false
   onPaneDragEnter: (event) ->
-    return unless @isAtomTabEvent(event)
+    return unless @isAtomiumTabEvent(event)
     return unless @itemIsAllowed(event, @location)
-    return if @pane.getItems().length > 1 or atom.config.get('tabs.alwaysShowTabBar')
+    return if @pane.getItems().length > 1 or atomium.config.get('tabs.alwaysShowTabBar')
     if @paneElement.contains(event.relatedTarget)
       @element.classList.remove('hidden')
 
   # Hide the tab bar when the dragged tab leaves this pane when alwaysShowTabBar = false
   onPaneDragLeave: (event) ->
-    return unless @isAtomTabEvent(event)
+    return unless @isAtomiumTabEvent(event)
     return unless @itemIsAllowed(event, @location)
-    return if @pane.getItems().length > 1 or atom.config.get('tabs.alwaysShowTabBar')
+    return if @pane.getItems().length > 1 or atomium.config.get('tabs.alwaysShowTabBar')
     unless @paneElement.contains(event.relatedTarget)
       @element.classList.add('hidden')
 
@@ -453,7 +453,7 @@ class TabBarView
     if tab = @tabForElement(event.target)
       tab.item.terminatePendingState?()
     else if event.target is @element
-      atom.commands.dispatch(@element, 'application:new-file')
+      atomium.commands.dispatch(@element, 'application:new-file')
       event.preventDefault()
 
   updateTabScrollingThreshold: (value) ->
@@ -484,7 +484,7 @@ class TabBarView
       @isItemMovingBetweenPanes = false
 
   removeDropTargetClasses: ->
-    workspaceElement = atom.workspace.getElement()
+    workspaceElement = atomium.workspace.getElement()
     for dropTarget in workspaceElement.querySelectorAll('.tab-bar .is-drop-target')
       dropTarget.classList.remove('is-drop-target')
 
@@ -543,9 +543,9 @@ class TabBarView
       else
         currentElement = currentElement.parentElement
 
-  isAtomTabEvent: (event) ->
+  isAtomiumTabEvent: (event) ->
     for item in event.dataTransfer.items
-      if item.type is 'atom-tab-event'
+      if item.type is 'atomium-tab-event'
         return true
 
     return false

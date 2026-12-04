@@ -6,15 +6,15 @@ import MultiFilePatch from '../../lib/models/patch/multi-file-patch';
 import {cloneRepository, buildRepository} from '../helpers';
 
 describe('CommitPreviewController', function() {
-  let atomEnv, repository;
+  let atomiumEnv, repository;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
     repository = await buildRepository(await cloneRepository('three-files'));
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {
@@ -23,11 +23,11 @@ describe('CommitPreviewController', function() {
       stagingStatus: 'unstaged',
       multiFilePatch: MultiFilePatch.createNull(),
 
-      workspace: atomEnv.workspace,
-      commands: atomEnv.commands,
-      keymaps: atomEnv.keymaps,
-      tooltips: atomEnv.tooltips,
-      config: atomEnv.config,
+      workspace: atomiumEnv.workspace,
+      commands: atomiumEnv.commands,
+      keymaps: atomiumEnv.keymaps,
+      tooltips: atomiumEnv.tooltips,
+      config: atomiumEnv.config,
 
       destroy: () => {},
       discardLines: () => {},

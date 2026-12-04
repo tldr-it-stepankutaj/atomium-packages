@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import {graphql, createFragmentContainer} from 'react-relay';
 
-import Octicon from '../atom/octicon';
+import Octicon from '../atomium/octicon';
 import GithubDotcomMarkdown from './github-dotcom-markdown';
 import {buildStatusFromCheckResult} from '../models/build-status';
 

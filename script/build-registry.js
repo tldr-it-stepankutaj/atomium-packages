@@ -85,7 +85,7 @@ write('api/packages/search', listed);
 write('api/packages/featured', listed.filter(d => !isTheme(d)));
 write('api/themes/featured', listed.filter(isTheme));
 const apiUrl = process.env.REGISTRY_PUBLIC_URL || previousUrls[0];
-fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html><title>Atomium packages</title><h1>Atomium packages</h1><p>${docs.length} packages. Registry for apm: <code>ATOM_API_URL=${apiUrl}</code></p>`);
+fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html><title>Atomium packages</title><h1>Atomium packages</h1><p>${docs.length} packages. Registry for apm: <code>ATOMIUM_API_URL=${apiUrl}</code></p>`);
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 // optional custom domain for GitHub Pages (PAGES_CNAME); by default none: atomium.app/api is served from Kubernetes
 if (process.env.PAGES_CNAME) fs.writeFileSync(path.join(out, 'CNAME'), `${process.env.PAGES_CNAME}\n`);

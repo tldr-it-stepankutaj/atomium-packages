@@ -2,8 +2,8 @@ import React, {Fragment} from 'react';
 import PropTypes from 'prop-types';
 import Select from 'react-select';
 
-import Commands, {Command} from '../atom/commands';
-import AtomTextEditor from '../atom/atom-text-editor';
+import Commands, {Command} from '../atomium/commands';
+import AtomiumTextEditor from '../atomium/atomium-text-editor';
 import RefHolder from '../models/ref-holder';
 import {RefHolderPropType} from '../prop-types';
 import {unusedProps} from '../helpers';
@@ -91,7 +91,7 @@ export const TabbableButton = makeTabbable('button');
 
 export const TabbableSummary = makeTabbable('summary');
 
-export const TabbableTextEditor = makeTabbable(AtomTextEditor, {rootRefProp: 'refElement'});
+export const TabbableTextEditor = makeTabbable(AtomiumTextEditor, {rootRefProp: 'refElement'});
 
 // CustomEvent is a DOM primitive, which v8 can't access
 // so we're essentially lazy loading to keep snapshotting from breaking.

@@ -66,7 +66,7 @@ export function unusedProps(props, propTypes) {
 }
 
 export function getPackageRoot() {
-  const {resourcePath} = atom.getLoadSettings();
+  const {resourcePath} = atomium.getLoadSettings();
   const currentFileWasRequiredFromSnapshot = !path.isAbsolute(__dirname);
   if (currentFileWasRequiredFromSnapshot) {
     return path.join(resourcePath, 'node_modules', 'github');
@@ -81,17 +81,17 @@ export function getPackageRoot() {
   }
 }
 
-function getAtomAppName() {
-  const match = atom.getVersion().match(/-([A-Za-z]+)(\d+|-)/);
+function getAtomiumAppName() {
+  const match = atomium.getVersion().match(/-([A-Za-z]+)(\d+|-)/);
   if (match) {
     const channel = match[1];
-    return `Atom ${channel.charAt(0).toUpperCase() + channel.slice(1)} Helper`;
+    return `Atomium ${channel.charAt(0).toUpperCase() + channel.slice(1)} Helper`;
   }
 
-  return 'Atom Helper';
+  return 'Atomium Helper';
 }
 
-export function getAtomHelperPath() {
+export function getAtomiumHelperPath() {
   if (process.platform === 'darwin') {
     const frameworksPath = path.resolve(process.resourcesPath, '..', 'Frameworks');
     // The helper app is named after the application ("Atomium Dev Helper"), which
@@ -106,7 +106,7 @@ export function getAtomHelperPath() {
     } catch (err) {
       // fall through to the channel based name
     }
-    const appName = helperName || getAtomAppName();
+    const appName = helperName || getAtomiumAppName();
     return path.resolve(frameworksPath, `${appName}.app`, 'Contents', 'MacOS', appName);
   } else {
     return process.execPath;
@@ -119,7 +119,7 @@ export function getDugitePath() {
     DUGITE_PATH = require.resolve('dugite');
     if (!path.isAbsolute(DUGITE_PATH)) {
       // Assume we're snapshotted
-      const {resourcePath} = atom.getLoadSettings();
+      const {resourcePath} = atomium.getLoadSettings();
       if (path.extname(resourcePath) === '.asar') {
         DUGITE_PATH = path.join(`${resourcePath}.unpacked`, 'node_modules', 'dugite');
       } else {
@@ -138,7 +138,7 @@ export function getSharedModulePath(relPath) {
     modulePath = require.resolve(path.join(__dirname, 'shared', relPath));
     if (!path.isAbsolute(modulePath)) {
       // Assume we're snapshotted
-      const {resourcePath} = atom.getLoadSettings();
+      const {resourcePath} = atomium.getLoadSettings();
       modulePath = path.join(resourcePath, modulePath);
     }
 
@@ -315,7 +315,7 @@ export function normalizeGitHelperPath(inPath) {
 
 /*
  * On Windows, git commands report paths with / delimiters. Convert them to \-delimited paths
- * so that Atom unifromly treats paths with native path separators.
+ * so that Atomium unifromly treats paths with native path separators.
  */
 export function toNativePathSep(rawPath) {
   if (process.platform !== 'win32') {
@@ -381,7 +381,7 @@ export function pushAtKey(map, key, value) {
 // Repository and workspace helpers
 
 export function getCommitMessagePath(repository) {
-  return path.join(repository.getGitDirectoryPath(), 'ATOM_COMMIT_EDITMSG');
+  return path.join(repository.getGitDirectoryPath(), 'ATOMIUM_COMMIT_EDITMSG');
 }
 
 export function getCommitMessageEditors(repository, workspace) {
@@ -437,7 +437,7 @@ export function extractCoAuthorsAndRawCommitMessage(commitMessage) {
   return {message: messageLines.join('\n'), coAuthors};
 }
 
-// Atom API pane item manipulation
+// Atomium API pane item manipulation
 
 export function createItem(node, componentHolder = null, uri = null, extra = {}) {
   const holder = componentHolder || new RefHolder();

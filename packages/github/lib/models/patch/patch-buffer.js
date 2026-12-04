@@ -1,4 +1,4 @@
-import {TextBuffer, Range, Point} from 'atom';
+import {TextBuffer, Range, Point} from 'atomium';
 import {inspect} from 'util';
 
 const LAYER_NAMES = ['unchanged', 'addition', 'deletion', 'nonewline', 'hunk', 'patch'];

@@ -27,7 +27,7 @@ module.exports =
 
     let relativeDirectoryPath = directoryPath;
     let rootProjectPath;
-    [rootProjectPath, relativeDirectoryPath] = Array.from(atom.project.relativizePath(directoryPath));
+    [rootProjectPath, relativeDirectoryPath] = Array.from(atomium.project.relativizePath(directoryPath));
     if (relativeDirectoryPath.length > 0) { relativeDirectoryPath += path.sep; }
 
     super({

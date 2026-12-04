@@ -2,13 +2,13 @@ describe 'Go grammar', ->
   grammar = null
 
   beforeEach ->
-    atom.config.set('core.useTreeSitterParsers', false)
+    atomium.config.set('core.useTreeSitterParsers', false)
 
     waitsForPromise ->
-      atom.packages.activatePackage('language-go')
+      atomium.packages.activatePackage('language-go')
 
     runs ->
-      grammar = atom.grammars.grammarForScopeName('source.go')
+      grammar = atomium.grammars.grammarForScopeName('source.go')
 
   it 'parses the grammar', ->
     expect(grammar).toBeTruthy()

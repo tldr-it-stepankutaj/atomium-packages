@@ -1,4 +1,4 @@
-{Emitter, CompositeDisposable, Disposable} = require 'atom'
+{Emitter, CompositeDisposable, Disposable} = require 'atomium'
 moment = require 'moment'
 
 module.exports = class NotificationsLogItem
@@ -11,13 +11,13 @@ module.exports = class NotificationsLogItem
     @render()
 
   render: ->
-    notificationView = atom.views.getView(@notification)
+    notificationView = atomium.views.getView(@notification)
     notificationElement = @renderNotification(notificationView)
 
     @timestamp = document.createElement('div')
     @timestamp.classList.add('timestamp')
     @notification.moment = moment(@notification.getTimestamp())
-    @subscriptions.add atom.tooltips.add(@timestamp, title: @notification.moment.format("ll LTS"))
+    @subscriptions.add atomium.tooltips.add(@timestamp, title: @notification.moment.format("ll LTS"))
     @updateTimestamp()
     @timestampInterval = setInterval(@updateTimestamp.bind(this), 60 * 1000)
     @subscriptions.add new Disposable => clearInterval @timestampInterval
@@ -52,8 +52,8 @@ module.exports = class NotificationsLogItem
         logButton.addEventListener 'click', (e) ->
           newEvent = new MouseEvent('click', e)
           e.target.originalButton.dispatchEvent(newEvent)
-        for tooltip in atom.tooltips.findTooltips button
-          @subscriptions.add atom.tooltips.add(logButton, tooltip.options)
+        for tooltip in atomium.tooltips.findTooltips button
+          @subscriptions.add atomium.tooltips.add(logButton, tooltip.options)
         buttons.appendChild(logButton)
 
     nElement = document.createElement('div')

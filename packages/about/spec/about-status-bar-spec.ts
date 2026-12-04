@@ -3,7 +3,7 @@ const { conditionPromise } = require('./helpers/async-spec-helpers');
 const MockUpdater = require('./mocks/updater');
 
 describe('the status bar', () => {
-  let atomVersion;
+  let atomiumVersion;
   let workspaceElement;
 
   beforeEach(async () => {
@@ -15,27 +15,27 @@ describe('the status bar', () => {
     spyOn(window.localStorage, 'getItem').andCallFake(key => {
       return storage[key];
     });
-    spyOn(atom, 'getVersion').andCallFake(() => {
-      return atomVersion;
+    spyOn(atomium, 'getVersion').andCallFake(() => {
+      return atomiumVersion;
     });
 
-    workspaceElement = atom.views.getView(atom.workspace);
+    workspaceElement = atomium.views.getView(atomium.workspace);
 
-    await atom.packages.activatePackage('status-bar');
-    await atom.workspace.open('sample.js');
+    await atomium.packages.activatePackage('status-bar');
+    await atomium.workspace.open('sample.js');
     jasmine.attachToDOM(workspaceElement);
   });
 
   afterEach(async () => {
-    await atom.packages.deactivatePackage('about');
-    await atom.packages.deactivatePackage('status-bar');
+    await atomium.packages.deactivatePackage('about');
+    await atomium.packages.deactivatePackage('status-bar');
   });
 
   describe('on a stable version', function() {
     beforeEach(async () => {
-      atomVersion = '1.2.3';
+      atomiumVersion = '1.2.3';
 
-      await atom.packages.activatePackage('about');
+      await atomium.packages.activatePackage('about');
     });
 
     describe('with no update', () => {
@@ -61,34 +61,34 @@ describe('the status bar', () => {
         });
       });
 
-      it('continues to show the squirrel until Atom is updated to the new version', async () => {
+      it('continues to show the squirrel until Atomium is updated to the new version', async () => {
         MockUpdater.finishDownloadingUpdate('42.0.0');
         expect(workspaceElement).toContain('.about-release-notes');
 
-        await atom.packages.deactivatePackage('about');
+        await atomium.packages.deactivatePackage('about');
         expect(workspaceElement).not.toContain('.about-release-notes');
 
-        await atom.packages.activatePackage('about');
+        await atomium.packages.activatePackage('about');
         await Promise.resolve(); // Service consumption hooks are deferred until the next tick
         expect(workspaceElement).toContain('.about-release-notes');
 
-        await atom.packages.deactivatePackage('about');
+        await atomium.packages.deactivatePackage('about');
         expect(workspaceElement).not.toContain('.about-release-notes');
 
-        atomVersion = '42.0.0';
-        await atom.packages.activatePackage('about');
+        atomiumVersion = '42.0.0';
+        await atomium.packages.activatePackage('about');
 
         await Promise.resolve(); // Service consumption hooks are deferred until the next tick
         expect(workspaceElement).not.toContain('.about-release-notes');
       });
 
-      it('does not show the view if Atom is updated to a newer version than notified', async () => {
+      it('does not show the view if Atomium is updated to a newer version than notified', async () => {
         MockUpdater.finishDownloadingUpdate('42.0.0');
 
-        await atom.packages.deactivatePackage('about');
+        await atomium.packages.deactivatePackage('about');
 
-        atomVersion = '43.0.0';
-        await atom.packages.activatePackage('about');
+        atomiumVersion = '43.0.0';
+        await atomium.packages.activatePackage('about');
 
         await Promise.resolve(); // Service consumption hooks are deferred until the next tick
         expect(workspaceElement).not.toContain('.about-release-notes');
@@ -98,9 +98,9 @@ describe('the status bar', () => {
 
   describe('on a beta version', function() {
     beforeEach(async () => {
-      atomVersion = '1.2.3-beta4';
+      atomiumVersion = '1.2.3-beta4';
 
-      await atom.packages.activatePackage('about');
+      await atomium.packages.activatePackage('about');
     });
 
     describe('with no update', () => {
@@ -126,34 +126,34 @@ describe('the status bar', () => {
         });
       });
 
-      it('continues to show the squirrel until Atom is updated to the new version', async () => {
+      it('continues to show the squirrel until Atomium is updated to the new version', async () => {
         MockUpdater.finishDownloadingUpdate('42.0.0');
         expect(workspaceElement).toContain('.about-release-notes');
 
-        await atom.packages.deactivatePackage('about');
+        await atomium.packages.deactivatePackage('about');
         expect(workspaceElement).not.toContain('.about-release-notes');
 
-        await atom.packages.activatePackage('about');
+        await atomium.packages.activatePackage('about');
         await Promise.resolve(); // Service consumption hooks are deferred until the next tick
         expect(workspaceElement).toContain('.about-release-notes');
 
-        await atom.packages.deactivatePackage('about');
+        await atomium.packages.deactivatePackage('about');
         expect(workspaceElement).not.toContain('.about-release-notes');
 
-        atomVersion = '42.0.0';
-        await atom.packages.activatePackage('about');
+        atomiumVersion = '42.0.0';
+        await atomium.packages.activatePackage('about');
 
         await Promise.resolve(); // Service consumption hooks are deferred until the next tick
         expect(workspaceElement).not.toContain('.about-release-notes');
       });
 
-      it('does not show the view if Atom is updated to a newer version than notified', async () => {
+      it('does not show the view if Atomium is updated to a newer version than notified', async () => {
         MockUpdater.finishDownloadingUpdate('42.0.0');
 
-        await atom.packages.deactivatePackage('about');
+        await atomium.packages.deactivatePackage('about');
 
-        atomVersion = '43.0.0';
-        await atom.packages.activatePackage('about');
+        atomiumVersion = '43.0.0';
+        await atomium.packages.activatePackage('about');
 
         await Promise.resolve(); // Service consumption hooks are deferred until the next tick
         expect(workspaceElement).not.toContain('.about-release-notes');
@@ -163,9 +163,9 @@ describe('the status bar', () => {
 
   describe('on a development version', function() {
     beforeEach(async () => {
-      atomVersion = '1.2.3-dev-0123abcd';
+      atomiumVersion = '1.2.3-dev-0123abcd';
 
-      await atom.packages.activatePackage('about');
+      await atomium.packages.activatePackage('about');
     });
 
     describe('with no update', () => {

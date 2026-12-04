@@ -33,7 +33,7 @@ export default class MRUItemView {
     this.firstLineDiv = this.element.appendChild(document.createElement('div'))
     this.firstLineDiv.classList.add('primary-line', 'file')
     if (typeof item.getIconName === 'function') {
-      if (atom.config.get('tabs.showIcons')) this.firstLineDiv.classList.add('icon', 'icon-' + item.getIconName())
+      if (atomium.config.get('tabs.showIcons')) this.firstLineDiv.classList.add('icon', 'icon-' + item.getIconName())
     } else {
       getIconServices().updateMRUIcon(this)
     }
@@ -58,10 +58,10 @@ export default class MRUItemView {
 
   static repositoryForPath (filePath) {
     if (filePath) {
-      const projectPaths = atom.project.getPaths()
+      const projectPaths = atomium.project.getPaths()
       for (let i = 0; i < projectPaths.length; i++) {
         if (filePath === projectPaths[i] || filePath.startsWith(projectPaths[i] + path.sep)) {
-          return atom.project.getRepositories()[i]
+          return atomium.project.getRepositories()[i]
         }
       }
     }

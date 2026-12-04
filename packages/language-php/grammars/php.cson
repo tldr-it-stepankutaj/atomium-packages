@@ -3,7 +3,7 @@
 # NOTE: While the PHP manual documents the range of valid identifiers as [a-z_\x{7f}-\x{ff}][a-z0-9_\x{7f}-\x{ff}]*,
 # due to a quirk with how PHP parses identifiers it looks at each _byte_ rather than _characters_.
 # Therefore while سن is technically not in that range, its hex representation is `d8 b3 d9 86`,
-# and PHP recognizes it as a valid identifier. To handle this behavior in Atom, we use the modified regex
+# and PHP recognizes it as a valid identifier. To handle this behavior in Atomium, we use the modified regex
 # [a-z_\x{7f}-\x{10ffff}][a-z0-9_\x{7f}-\x{10ffff}]*.
 # See https://github.com/atom/language-php/issues/301.
 'scopeName': 'source.php'
@@ -1252,7 +1252,7 @@
           |CASE_(UPPER|LOWER)|CHAR_MAX|CONNECTION_(ABORTED|NORMAL|TIMEOUT)|CODESET|COUNT_(NORMAL|RECURSIVE)
           |CREDITS_(ALL|DOCS|FULLPAGE|GENERAL|GROUP|MODULES|QA|SAPI)
           |CRYPT_(BLOWFISH|EXT_DES|MD5|SHA(256|512)|SALT_LENGTH|STD_DES)|CURRENCY_SYMBOL
-          |D_(T_)?FMT|DATE_(ATOM|COOKIE|ISO8601|RFC(822|850|1036|1123|2822|3339)|RSS|W3C)
+          |D_(T_)?FMT|DATE_(ATOMIUM|COOKIE|ISO8601|RFC(822|850|1036|1123|2822|3339)|RSS|W3C)
           |DAY_[1-7]|DECIMAL_POINT|DIRECTORY_SEPARATOR
           |ENT_(COMPAT|IGNORE|(NO)?QUOTES)|EXTR_(IF_EXISTS|OVERWRITE|PREFIX_(ALL|IF_EXISTS|INVALID|SAME)|REFS|SKIP)
           |ERA(_(D_(T_)?FMT)|T_FMT|YEAR)?|FRAC_DIGITS|GROUPING|HASH_HMAC|HTML_(ENTITIES|SPECIALCHARS)

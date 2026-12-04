@@ -61,7 +61,7 @@ export default class PullRequestPatchContainer extends React.Component {
   }
 
   // Generate a v3 GitHub API REST URL for the pull request resource.
-  // Example: https://api.github.com/repos/atom/github/pulls/1829
+  // Example: https://api.github.com/repos/atomium/github/pulls/1829
   getDiffURL() {
     return this.props.endpoint.getRestURI('repos', this.props.owner, this.props.repo, 'pulls', this.props.number);
   }

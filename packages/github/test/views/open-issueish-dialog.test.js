@@ -7,15 +7,15 @@ import {dialogRequests} from '../../lib/controllers/dialogs-controller';
 import * as reporterProxy from '../../lib/reporter-proxy';
 
 describe('OpenIssueishDialog', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
     sinon.stub(reporterProxy, 'addEvent').returns();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(overrides = {}) {
@@ -25,8 +25,8 @@ describe('OpenIssueishDialog', function() {
       <OpenIssueishDialog
         request={request}
         inProgress={false}
-        workspace={atomEnv.workspace}
-        commands={atomEnv.commands}
+        workspace={atomiumEnv.workspace}
+        commands={atomiumEnv.commands}
         {...overrides}
       />
     );
@@ -71,29 +71,29 @@ describe('OpenIssueishDialog', function() {
 
   describe('openIssueishItem', function() {
     it('opens an item for a valid issue URL', async function() {
-      sinon.stub(atomEnv.workspace, 'open').resolves('item');
+      sinon.stub(atomiumEnv.workspace, 'open').resolves('item');
       assert.strictEqual(
         await openIssueishItem('https://github.com/atom/github/issues/2203', {
-          workspace: atomEnv.workspace, workdir: __dirname,
+          workspace: atomiumEnv.workspace, workdir: __dirname,
         }),
         'item',
       );
-      assert.isTrue(atomEnv.workspace.open.calledWith(
+      assert.isTrue(atomiumEnv.workspace.open.calledWith(
         IssueishDetailItem.buildURI({
-          host: 'github.com', owner: 'atom', repo: 'github', number: 2203, workdir: __dirname,
+          host: 'github.com', owner: 'atomium', repo: 'github', number: 2203, workdir: __dirname,
         }),
       ));
     });
 
     it('opens an item for a valid PR URL', async function() {
-      sinon.stub(atomEnv.workspace, 'open').resolves('item');
+      sinon.stub(atomiumEnv.workspace, 'open').resolves('item');
       assert.strictEqual(
         await openIssueishItem('https://github.com/smashwilson/az-coordinator/pull/10', {
-          workspace: atomEnv.workspace, workdir: __dirname,
+          workspace: atomiumEnv.workspace, workdir: __dirname,
         }),
         'item',
       );
-      assert.isTrue(atomEnv.workspace.open.calledWith(
+      assert.isTrue(atomiumEnv.workspace.open.calledWith(
         IssueishDetailItem.buildURI({
           host: 'github.com', owner: 'smashwilson', repo: 'az-coordinator', number: 10, workdir: __dirname,
         }),
@@ -102,7 +102,7 @@ describe('OpenIssueishDialog', function() {
 
     it('rejects with an error for an invalid URL', async function() {
       await assert.isRejected(
-        openIssueishItem('https://azurefire.net/not-an-issue', {workspace: atomEnv.workspace, workdir: __dirname}),
+        openIssueishItem('https://azurefire.net/not-an-issue', {workspace: atomiumEnv.workspace, workdir: __dirname}),
         'Not a valid issue or pull request URL',
       );
     });

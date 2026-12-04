@@ -5,8 +5,8 @@ describe "KeybindingsPanel", ->
   [keyBindings, panel] = []
 
   beforeEach ->
-    expect(atom.keymaps).toBeDefined()
-    keySource = "#{atom.getLoadSettings().resourcePath}#{path.sep}keymaps"
+    expect(atomium.keymaps).toBeDefined()
+    keySource = "#{atomium.getLoadSettings().resourcePath}#{path.sep}keymaps"
     keyBindings = [
       {
         source: keySource
@@ -36,10 +36,10 @@ describe "KeybindingsPanel", ->
         source: keySource
         keystrokes: 'ctrl-z\''
         command: 'core:toggle'
-        selector: 'atom-text-editor[data-grammar~=\'css\']'
+        selector: 'atomium-text-editor[data-grammar~=\'css\']'
       }
     ]
-    spyOn(atom.keymaps, 'getKeyBindings').andReturn(keyBindings)
+    spyOn(atomium.keymaps, 'getKeyBindings').andReturn(keyBindings)
     panel = new KeybindingsPanel
 
   it "loads and displays core key bindings", ->
@@ -54,18 +54,18 @@ describe "KeybindingsPanel", ->
   describe "when a keybinding is copied", ->
     describe "when the keybinding file ends in .cson", ->
       it "writes a CSON snippet to the clipboard", ->
-        spyOn(atom.keymaps, 'getUserKeymapPath').andReturn 'keymap.cson'
+        spyOn(atomium.keymaps, 'getUserKeymapPath').andReturn 'keymap.cson'
         panel.element.querySelector('.copy-icon').click()
-        expect(atom.clipboard.read()).toBe """
+        expect(atomium.clipboard.read()).toBe """
           '.editor, .platform-test':
             'ctrl-a': 'core:select-all'
         """
 
     describe "when the keybinding file ends in .json", ->
       it "writes a JSON snippet to the clipboard", ->
-        spyOn(atom.keymaps, 'getUserKeymapPath').andReturn 'keymap.json'
+        spyOn(atomium.keymaps, 'getUserKeymapPath').andReturn 'keymap.json'
         panel.element.querySelector('.copy-icon').click()
-        expect(atom.clipboard.read()).toBe """
+        expect(atomium.clipboard.read()).toBe """
           ".editor, .platform-test": {
             "ctrl-a": "core:select-all"
           }
@@ -73,26 +73,26 @@ describe "KeybindingsPanel", ->
 
     describe "when the keybinding contains special characters", ->
       it "escapes the backslashes before copying", ->
-        spyOn(atom.keymaps, 'getUserKeymapPath').andReturn 'keymap.cson'
+        spyOn(atomium.keymaps, 'getUserKeymapPath').andReturn 'keymap.cson'
         panel.element.querySelectorAll('.copy-icon')[2].click()
-        expect(atom.clipboard.read()).toBe """
+        expect(atomium.clipboard.read()).toBe """
           '.editor':
             'shift-\\\\ \\\\': 'core:undo'
         """
 
       it "escapes the single quotes before copying", ->
-        spyOn(atom.keymaps, 'getUserKeymapPath').andReturn 'keymap.cson'
+        spyOn(atomium.keymaps, 'getUserKeymapPath').andReturn 'keymap.cson'
         panel.element.querySelectorAll('.copy-icon')[1].click()
-        expect(atom.clipboard.read()).toBe """
-          'atom-text-editor[data-grammar~=\\'css\\']':
+        expect(atomium.clipboard.read()).toBe """
+          'atomium-text-editor[data-grammar~=\\'css\\']':
             'ctrl-z\\'': 'core:toggle'
         """
 
   describe "when the key bindings change", ->
     it "reloads the key bindings", ->
       keyBindings.push
-        source: atom.keymaps.getUserKeymapPath(), keystrokes: 'ctrl-b', command: 'core:undo', selector: '.editor'
-      atom.keymaps.emitter.emit 'did-reload-keymap'
+        source: atomium.keymaps.getUserKeymapPath(), keystrokes: 'ctrl-b', command: 'core:undo', selector: '.editor'
+      atomium.keymaps.emitter.emit 'did-reload-keymap'
 
       waitsFor "the new keybinding to show up in the keybinding panel", ->
         panel.refs.keybindingRows.children.length is 4
@@ -107,8 +107,8 @@ describe "KeybindingsPanel", ->
   describe "when searching key bindings", ->
     it "find case-insensitive results", ->
       keyBindings.push
-        source: "#{atom.getLoadSettings().resourcePath}#{path.sep}keymaps", keystrokes: 'F11', command: 'window:toggle-full-screen', selector: 'body'
-      atom.keymaps.emitter.emit 'did-reload-keymap'
+        source: "#{atomium.getLoadSettings().resourcePath}#{path.sep}keymaps", keystrokes: 'F11', command: 'window:toggle-full-screen', selector: 'body'
+      atomium.keymaps.emitter.emit 'did-reload-keymap'
 
       panel.filterKeyBindings keyBindings, 'f11'
 

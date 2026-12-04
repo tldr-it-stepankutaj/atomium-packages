@@ -4,18 +4,18 @@ import fs from 'fs-extra';
 
 import GitPromptServer from '../lib/git-prompt-server';
 import GitTempDir from '../lib/git-temp-dir';
-import {fileExists, getAtomHelperPath} from '../lib/helpers';
+import {fileExists, getAtomiumHelperPath} from '../lib/helpers';
 
 describe('GitPromptServer', function() {
   const electronEnv = {
     ELECTRON_RUN_AS_NODE: '1',
     ELECTRON_NO_ATTACH_CONSOLE: '1',
-    ATOM_GITHUB_KEYTAR_FILE: null,
-    ATOM_GITHUB_DUGITE_PATH: require.resolve('dugite'),
-    ATOM_GITHUB_KEYTAR_STRATEGY_PATH: require.resolve('../lib/shared/keytar-strategy'),
-    ATOM_GITHUB_ORIGINAL_PATH: process.env.PATH,
-    ATOM_GITHUB_WORKDIR_PATH: path.join(__dirname, '..'),
-    ATOM_GITHUB_SPEC_MODE: 'true',
+    ATOMIUM_GITHUB_KEYTAR_FILE: null,
+    ATOMIUM_GITHUB_DUGITE_PATH: require.resolve('dugite'),
+    ATOMIUM_GITHUB_KEYTAR_STRATEGY_PATH: require.resolve('../lib/shared/keytar-strategy'),
+    ATOMIUM_GITHUB_ORIGINAL_PATH: process.env.PATH,
+    ATOMIUM_GITHUB_WORKDIR_PATH: path.join(__dirname, '..'),
+    ATOMIUM_GITHUB_SPEC_MODE: 'true',
     GIT_TRACE: 'true',
     GIT_TERMINAL_PROMPT: '0',
   };
@@ -26,7 +26,7 @@ describe('GitPromptServer', function() {
     tempDir = new GitTempDir();
     await tempDir.ensure();
 
-    electronEnv.ATOM_GITHUB_KEYTAR_FILE = tempDir.getScriptPath('fake-keytar');
+    electronEnv.ATOMIUM_GITHUB_KEYTAR_FILE = tempDir.getScriptPath('fake-keytar');
   });
 
   describe('credential helper', function() {
@@ -43,7 +43,7 @@ describe('GitPromptServer', function() {
 
       return new Promise(resolve => {
         const child = execFile(
-          getAtomHelperPath(), [tempDir.getCredentialHelperJs(), server.getAddress(), command],
+          getAtomiumHelperPath(), [tempDir.getCredentialHelperJs(), server.getAddress(), command],
           {env: electronEnv},
           (err, stdout, stderr) => {
             resolve({err, stdout, stderr});
@@ -204,11 +204,11 @@ describe('GitPromptServer', function() {
 
       await fs.writeFile(tempDir.getScriptPath('fake-keytar'), `
       {
-        "atom-github-git @ https://what-is-your-favorite-color.com": {
+        "atomium-github-git @ https://what-is-your-favorite-color.com": {
           "old-man-from-scene-24": "swordfish",
           "github.com": "nope"
         },
-        "atom-github-git @ https://github.com": {
+        "atomium-github-git @ https://github.com": {
           "old-man-from-scene-24": "nope"
         }
       }
@@ -240,17 +240,17 @@ describe('GitPromptServer', function() {
 
       await fs.writeFile(tempDir.getScriptPath('fake-keytar'), `
       {
-        "atom-github-git-meta @ https://what-is-your-favorite-color.com": {
+        "atomium-github-git-meta @ https://what-is-your-favorite-color.com": {
           "username": "old-man-from-scene-24"
         },
-        "atom-github-git @ https://what-is-your-favorite-color.com": {
+        "atomium-github-git @ https://what-is-your-favorite-color.com": {
           "old-man-from-scene-24": "swordfish",
           "github.com": "nope"
         },
-        "atom-github-git-meta @ https://github.com": {
+        "atomium-github-git-meta @ https://github.com": {
           "username": "nah"
         },
-        "atom-github-git @ https://github.com": {
+        "atomium-github-git @ https://github.com": {
           "old-man-from-scene-24": "nope"
         }
       }
@@ -283,7 +283,7 @@ describe('GitPromptServer', function() {
 
       await fs.writeFile(tempDir.getScriptPath('fake-keytar'), `
       {
-        "atom-github": {
+        "atomium-github": {
           "https://what-is-your-favorite-color.com": "swordfish"
         }
       }
@@ -322,10 +322,10 @@ describe('GitPromptServer', function() {
 
       const stored = await fs.readFile(tempDir.getScriptPath('fake-keytar'), {encoding: 'utf8'});
       assert.deepEqual(JSON.parse(stored), {
-        'atom-github-git-meta @ https://what-is-your-favorite-color.com': {
+        'atomium-github-git-meta @ https://what-is-your-favorite-color.com': {
           username: 'old-man-from-scene-24',
         },
-        'atom-github-git @ https://what-is-your-favorite-color.com': {
+        'atomium-github-git @ https://what-is-your-favorite-color.com': {
           'old-man-from-scene-24': 'shhhh',
         },
       });
@@ -347,11 +347,11 @@ describe('GitPromptServer', function() {
       }
 
       await fs.writeFile(tempDir.getScriptPath('fake-keytar'), JSON.stringify({
-        'atom-github-git @ https://what-is-your-favorite-color.com': {
+        'atomium-github-git @ https://what-is-your-favorite-color.com': {
           'old-man-from-scene-24': 'shhhh',
           'someone-else': 'untouched',
         },
-        'atom-github-git @ https://github.com': {
+        'atomium-github-git @ https://github.com': {
           'old-man-from-scene-24': 'untouched',
         },
       }), {encoding: 'utf8'});
@@ -361,10 +361,10 @@ describe('GitPromptServer', function() {
 
       const stored = await fs.readFile(tempDir.getScriptPath('fake-keytar'), {encoding: 'utf8'});
       assert.deepEqual(JSON.parse(stored), {
-        'atom-github-git @ https://what-is-your-favorite-color.com': {
+        'atomium-github-git @ https://what-is-your-favorite-color.com': {
           'someone-else': 'untouched',
         },
-        'atom-github-git @ https://github.com': {
+        'atomium-github-git @ https://github.com': {
           'old-man-from-scene-24': 'untouched',
         },
       });
@@ -392,7 +392,7 @@ describe('GitPromptServer', function() {
       let err, stdout;
       await new Promise(resolve => {
         const child = execFile(
-          getAtomHelperPath(), [tempDir.getAskPassJs(), server.getAddress(), 'Please enter your password for "updog"'],
+          getAtomiumHelperPath(), [tempDir.getAskPassJs(), server.getAddress(), 'Please enter your password for "updog"'],
           {env: electronEnv},
           (_err, _stdout, _stderr) => {
             err = _err;

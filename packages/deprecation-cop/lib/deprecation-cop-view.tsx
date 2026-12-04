@@ -3,7 +3,7 @@
 /** @jsx etch.dom */
 
 import _ from 'underscore-plus';
-import { CompositeDisposable } from 'atom';
+import { CompositeDisposable } from 'atomium';
 import etch from 'etch';
 import fs from 'fs-plus';
 import Grim from 'grim';
@@ -21,16 +21,16 @@ export default class DeprecationCopView {
       })
     );
     // TODO: Remove conditional when the new StyleManager deprecation APIs reach stable.
-    if (atom.styles.onDidUpdateDeprecations) {
+    if (atomium.styles.onDidUpdateDeprecations) {
       this.subscriptions.add(
-        atom.styles.onDidUpdateDeprecations(() => {
+        atomium.styles.onDidUpdateDeprecations(() => {
           etch.update(this);
         })
       );
     }
     etch.initialize(this);
     this.subscriptions.add(
-      atom.commands.add(this.element, {
+      atomium.commands.add(this.element, {
         'core:move-up': () => {
           this.scrollUp();
         },
@@ -123,7 +123,7 @@ export default class DeprecationCopView {
               event.target.parentElement.classList.toggle('collapsed')
             }
           >
-            <span className="text-highlight">{packageName || 'atom core'}</span>
+            <span className="text-highlight">{packageName || 'atomium core'}</span>
             <span>{` (${_.pluralize(
               deprecationsByPackageName[packageName].length,
               'deprecation'
@@ -238,7 +238,7 @@ export default class DeprecationCopView {
   }
 
   renderPackageActionsIfNeeded(packageName) {
-    if (packageName && atom.packages.getLoadedPackage(packageName)) {
+    if (packageName && atomium.packages.getLoadedPackage(packageName)) {
       return (
         <div className="padded">
           <div className="btn-group">
@@ -407,7 +407,7 @@ export default class DeprecationCopView {
   }
 
   getRepoURL(packageName) {
-    const loadedPackage = atom.packages.getLoadedPackage(packageName);
+    const loadedPackage = atomium.packages.getLoadedPackage(packageName);
     if (
       loadedPackage &&
       loadedPackage.metadata &&
@@ -447,8 +447,8 @@ export default class DeprecationCopView {
 
   getDeprecatedSelectorsByPackageName() {
     const deprecatedSelectorsByPackageName = {};
-    if (atom.styles.getDeprecations) {
-      const deprecatedSelectorsBySourcePath = atom.styles.getDeprecations();
+    if (atomium.styles.getDeprecations) {
+      const deprecatedSelectorsBySourcePath = atomium.styles.getDeprecations();
       for (const sourcePath of Object.keys(deprecatedSelectorsBySourcePath)) {
         const deprecation = deprecatedSelectorsBySourcePath[sourcePath];
         const components = sourcePath.split(path.sep);
@@ -482,8 +482,8 @@ export default class DeprecationCopView {
     const packagePaths = this.getPackagePathsByPackageName();
     for (const [packageName, packagePath] of packagePaths) {
       if (
-        packagePath.includes('.atom/dev/packages') ||
-        packagePath.includes('.atom/packages')
+        packagePath.includes('.atomium/dev/packages') ||
+        packagePath.includes('.atomium/packages')
       ) {
         packagePaths.set(packageName, fs.absolute(packagePath));
       }
@@ -509,7 +509,7 @@ export default class DeprecationCopView {
         }
       }
 
-      if (atom.getUserInitScriptPath() === fileName) {
+      if (atomium.getUserInitScriptPath() === fileName) {
         return `Your local ${path.basename(fileName)} file`;
       }
     }
@@ -522,7 +522,7 @@ export default class DeprecationCopView {
       return this.packagePathsByPackageName;
     } else {
       this.packagePathsByPackageName = new Map();
-      for (const pack of atom.packages.getLoadedPackages()) {
+      for (const pack of atomium.packages.getLoadedPackages()) {
         this.packagePathsByPackageName.set(pack.name, pack.path);
       }
       return this.packagePathsByPackageName;
@@ -530,12 +530,12 @@ export default class DeprecationCopView {
   }
 
   checkForUpdates() {
-    atom.workspace.open('atom://config/updates');
+    atomium.workspace.open('atomium://config/updates');
   }
 
   disablePackage(packageName) {
     if (packageName) {
-      atom.packages.disablePackage(packageName);
+      atomium.packages.disablePackage(packageName);
     }
   }
 
@@ -544,7 +544,7 @@ export default class DeprecationCopView {
     if (process.platform === 'win32') {
       pathToOpen = pathToOpen.replace(/^\//, '');
     }
-    atom.open({ pathsToOpen: [pathToOpen] });
+    atomium.open({ pathsToOpen: [pathToOpen] });
   }
 
   getURI() {

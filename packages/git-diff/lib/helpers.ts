@@ -1,10 +1,9 @@
 // @ts-nocheck
-'use babel';
-import { Directory } from 'atom';
+import { Directory } from 'atomium';
 
 export default async function(goalPath) {
   if (goalPath) {
-    return atom.project.repositoryForDirectory(new Directory(goalPath));
+    return atomium.project.repositoryForDirectory(new Directory(goalPath));
   }
   return null;
 }

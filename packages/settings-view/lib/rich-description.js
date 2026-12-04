@@ -18,7 +18,7 @@ const markdown = text => marked(text, {renderer, breaks: true}).replace(/<p>(.*)
 
 module.exports = {
   getSettingDescription (keyPath) {
-    const schema = atom.config.getSchema(keyPath)
+    const schema = atomium.config.getSchema(keyPath)
     let description = ''
     if (schema && schema.description) {
       description = schema.description

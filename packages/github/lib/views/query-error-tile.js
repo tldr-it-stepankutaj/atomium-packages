@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import Octicon from '../atom/octicon';
+import Octicon from '../atomium/octicon';
 
 export default class QueryErrorTile extends React.Component {
   static propTypes = {

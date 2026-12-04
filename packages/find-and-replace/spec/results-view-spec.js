@@ -8,7 +8,7 @@ const etch = require('etch');
 const ResultsPaneView = require('../lib/project/results-pane');
 const getIconServices = require('../lib/get-icon-services');
 const DefaultFileIcons = require('../lib/default-file-icons');
-const {Disposable} = require('atom')
+const {Disposable} = require('atomium')
 
 global.beforeEach(function() {
   this.addMatchers({
@@ -23,7 +23,7 @@ describe('ResultsView', () => {
   let projectFindView, resultsView, searchPromise, workspaceElement;
 
   function getResultsPane() {
-    let pane = atom.workspace.paneForURI(ResultsPaneView.URI);
+    let pane = atomium.workspace.paneForURI(ResultsPaneView.URI);
     if (pane) return pane.itemForURI(ResultsPaneView.URI);
   }
 
@@ -70,14 +70,14 @@ describe('ResultsView', () => {
   }
 
   beforeEach(async () => {
-    workspaceElement = atom.views.getView(atom.workspace);
+    workspaceElement = atomium.views.getView(atomium.workspace);
     workspaceElement.style.height = '1000px';
     jasmine.attachToDOM(workspaceElement);
 
-    atom.config.set('core.excludeVcsIgnoredPaths', false);
-    atom.project.setPaths([path.join(__dirname, 'fixtures/project')]);
+    atomium.config.set('core.excludeVcsIgnoredPaths', false);
+    atomium.project.setPaths([path.join(__dirname, 'fixtures/project')]);
 
-    let activationPromise = atom.packages.activatePackage("find-and-replace").then(function({mainModule}) {
+    let activationPromise = atomium.packages.activatePackage("find-and-replace").then(function({mainModule}) {
       mainModule.createViews();
       ({projectFindView} = mainModule);
       const spy = spyOn(projectFindView, 'confirm').andCallFake(() => {
@@ -85,7 +85,7 @@ describe('ResultsView', () => {
       });
     });
 
-    atom.commands.dispatch(workspaceElement, 'project-find:show');
+    atomium.commands.dispatch(workspaceElement, 'project-find:show');
 
     await activationPromise;
   });
@@ -93,7 +93,7 @@ describe('ResultsView', () => {
   describe("when the result is for a long line", () => {
     it("renders the context around the match", async () => {
       projectFindView.findEditor.setText('ghijkl');
-      atom.commands.dispatch(projectFindView.element, 'core:confirm');
+      atomium.commands.dispatch(projectFindView.element, 'core:confirm');
       await searchPromise;
 
       resultsView = getResultsView();
@@ -106,12 +106,12 @@ describe('ResultsView', () => {
 
   describe("when there are multiple project paths", () => {
     beforeEach(() => {
-      atom.project.addPath(temp.mkdirSync("another-project-path"))
+      atomium.project.addPath(temp.mkdirSync("another-project-path"))
     });
 
     it("includes the basename of the project path that contains the match", async () => {
       projectFindView.findEditor.setText('ghijkl');
-      atom.commands.dispatch(projectFindView.element, 'core:confirm');
+      atomium.commands.dispatch(projectFindView.element, 'core:confirm');
       await searchPromise;
 
       resultsView = getResultsView();
@@ -129,7 +129,7 @@ describe('ResultsView', () => {
 
     it("renders the replacement when doing a search and there is a replacement pattern", async () => {
       projectFindView.replaceEditor.setText('cats');
-      atom.commands.dispatch(projectFindView.element, 'core:confirm');
+      atomium.commands.dispatch(projectFindView.element, 'core:confirm');
       await searchPromise;
 
       resultsView = getResultsView();
@@ -140,7 +140,7 @@ describe('ResultsView', () => {
     });
 
     it("renders the replacement when changing the text in the replacement field", async () => {
-      atom.commands.dispatch(projectFindView.element, 'core:confirm');
+      atomium.commands.dispatch(projectFindView.element, 'core:confirm');
       await searchPromise;
 
       resultsView = getResultsView();
@@ -171,7 +171,7 @@ describe('ResultsView', () => {
       projectFindView.refs.regexOptionButton.click();
       projectFindView.findEditor.setText('function ?(\\([^)]*\\))');
       projectFindView.replaceEditor.setText('$1 =>')
-      atom.commands.dispatch(projectFindView.element, 'core:confirm');
+      atomium.commands.dispatch(projectFindView.element, 'core:confirm');
       await searchPromise;
 
       resultsView = getResultsView();
@@ -322,7 +322,7 @@ describe('ResultsView', () => {
 
     it("selects the path when when core:move-to-top is triggered and first item is collapsed", async () => {
       await resultsView.moveToTop();
-      atom.commands.dispatch(resultsView.element, 'core:move-left');
+      atomium.commands.dispatch(resultsView.element, 'core:move-left');
       await resultsView.moveToTop();
 
       expect(resultsView.refs.listView.element.querySelector('.path-row').parentElement).toHaveClass('selected');
@@ -332,7 +332,7 @@ describe('ResultsView', () => {
   describe("expanding and collapsing results", () => {
     it('preserves the selected file when collapsing all results', async () => {
       projectFindView.findEditor.setText('items');
-      atom.commands.dispatch(projectFindView.element, 'core:confirm');
+      atomium.commands.dispatch(projectFindView.element, 'core:confirm');
       await searchPromise;
 
       resultsView = getResultsView();
@@ -370,7 +370,7 @@ describe('ResultsView', () => {
 
     it('re-expands all results when running a new search', async () => {
       projectFindView.findEditor.setText('items');
-      atom.commands.dispatch(projectFindView.element, 'core:confirm');
+      atomium.commands.dispatch(projectFindView.element, 'core:confirm');
       await searchPromise;
 
       resultsView = getResultsView();
@@ -379,7 +379,7 @@ describe('ResultsView', () => {
       expect(resultsView.element.querySelector('.collapsed')).not.toBe(null);
 
       projectFindView.findEditor.setText('sort');
-      atom.commands.dispatch(projectFindView.element, 'core:confirm');
+      atomium.commands.dispatch(projectFindView.element, 'core:confirm');
       await searchPromise;
 
       expect(resultsView.element.querySelector('.collapsed')).toBe(null);
@@ -387,7 +387,7 @@ describe('ResultsView', () => {
 
     it('preserves the collapsed state of the right files when results are removed', async () => {
       projectFindView.findEditor.setText('push');
-      atom.commands.dispatch(projectFindView.element, 'core:confirm');
+      atomium.commands.dispatch(projectFindView.element, 'core:confirm');
       await searchPromise;
       resultsView = getResultsView();
 
@@ -407,7 +407,7 @@ describe('ResultsView', () => {
 
     it('preserves the collapsed state of the right files when results are added', async () => {
       projectFindView.findEditor.setText('push');
-      atom.commands.dispatch(projectFindView.element, 'core:confirm');
+      atomium.commands.dispatch(projectFindView.element, 'core:confirm');
       await searchPromise;
       resultsView = getResultsView();
 
@@ -433,7 +433,7 @@ describe('ResultsView', () => {
 
     it("does not contract result when right clicked", async () => {
       projectFindView.findEditor.setText('items');
-      atom.commands.dispatch(projectFindView.element, 'core:confirm');
+      atomium.commands.dispatch(projectFindView.element, 'core:confirm');
       await searchPromise;
 
       resultsView = getResultsView();
@@ -445,7 +445,7 @@ describe('ResultsView', () => {
 
     it("does not expand result when right clicked", async () => {
       projectFindView.findEditor.setText('items');
-      atom.commands.dispatch(projectFindView.element, 'core:confirm');
+      atomium.commands.dispatch(projectFindView.element, 'core:confirm');
       await searchPromise;
 
       resultsView = getResultsView();
@@ -459,10 +459,10 @@ describe('ResultsView', () => {
 
   describe("opening results", () => {
     beforeEach(async () => {
-      await atom.workspace.open('sample.js');
+      await atomium.workspace.open('sample.js');
 
       projectFindView.findEditor.setText('items');
-      atom.commands.dispatch(projectFindView.element, 'core:confirm');
+      atomium.commands.dispatch(projectFindView.element, 'core:confirm');
       await searchPromise;
 
       resultsView = getResultsView();
@@ -471,7 +471,7 @@ describe('ResultsView', () => {
 
     function paneItemOpening(pending = null) {
       return new Promise(resolve => {
-        const subscription = atom.workspace.onDidOpen(({pane, item}) => {
+        const subscription = atomium.workspace.onDidOpen(({pane, item}) => {
           if (pending === null || (pane.getPendingItem() === item) === pending) {
             resolve()
             subscription.dispose()
@@ -483,17 +483,17 @@ describe('ResultsView', () => {
     it("opens the file containing the result when 'core:confirm' is called", async () => {
       // open something in sample.coffee
       resultsView.element.focus();
-      _.times(3, () => atom.commands.dispatch(resultsView.element, 'core:move-down'));
-      atom.commands.dispatch(resultsView.element, 'core:confirm');
+      _.times(3, () => atomium.commands.dispatch(resultsView.element, 'core:move-down'));
+      atomium.commands.dispatch(resultsView.element, 'core:confirm');
       await paneItemOpening()
-      expect(atom.workspace.getCenter().getActivePaneItem().getPath()).toContain('sample.');
+      expect(atomium.workspace.getCenter().getActivePaneItem().getPath()).toContain('sample.');
 
       // open something in sample.js
       resultsView.element.focus();
-      _.times(6, () => atom.commands.dispatch(resultsView.element, 'core:move-down'));
-      atom.commands.dispatch(resultsView.element, 'core:confirm');
+      _.times(6, () => atomium.commands.dispatch(resultsView.element, 'core:move-down'));
+      atomium.commands.dispatch(resultsView.element, 'core:confirm');
       await paneItemOpening()
-      expect(atom.workspace.getCenter().getActivePaneItem().getPath()).toContain('sample.');
+      expect(atomium.workspace.getCenter().getActivePaneItem().getPath()).toContain('sample.');
     });
 
     it("opens the file containing the result in a non-pending state when the search result is double-clicked", async () => {
@@ -507,31 +507,31 @@ describe('ResultsView', () => {
       expect(click2.defaultPrevented).toBe(true);
 
       await paneItemOpening(false)
-      const editor = atom.workspace.getCenter().getActiveTextEditor();
-      expect(atom.workspace.getCenter().getActivePane().getPendingItem()).toBe(null);
-      expect(atom.views.getView(editor)).toHaveFocus();
+      const editor = atomium.workspace.getCenter().getActiveTextEditor();
+      expect(atomium.workspace.getCenter().getActivePane().getPendingItem()).toBe(null);
+      expect(atomium.views.getView(editor)).toHaveFocus();
     });
 
     it("opens the file containing the result in a pending state when the search result is single-clicked", async () => {
       const pathNode = resultsView.refs.listView.element.querySelectorAll(".match-row")[0];
       pathNode.dispatchEvent(buildMouseEvent('mousedown', {target: pathNode, which: 1}));
       await paneItemOpening()
-      const editor = atom.workspace.getCenter().getActiveTextEditor();
-      expect(atom.workspace.getCenter().getActivePane().getPendingItem()).toBe(editor);
-      expect(atom.views.getView(editor)).toHaveFocus();
+      const editor = atomium.workspace.getCenter().getActiveTextEditor();
+      expect(atomium.workspace.getCenter().getActivePane().getPendingItem()).toBe(editor);
+      expect(atomium.views.getView(editor)).toHaveFocus();
     });
 
     it("opens the file in a new non-active tab on 'find-and-replace:open-in-new-tab'", async () => {
-      const resultsPane = atom.workspace.paneForURI(ResultsPaneView.URI);
-      const preEditors = atom.workspace.getTextEditors(); // keep track of editor list before command execution
-      atom.commands.dispatch(resultsView.element, 'find-and-replace:open-in-new-tab');
+      const resultsPane = atomium.workspace.paneForURI(ResultsPaneView.URI);
+      const preEditors = atomium.workspace.getTextEditors(); // keep track of editor list before command execution
+      atomium.commands.dispatch(resultsView.element, 'find-and-replace:open-in-new-tab');
       await paneItemOpening();
-      const postEditors = atom.workspace.getTextEditors(); // editors after command execution
+      const postEditors = atomium.workspace.getTextEditors(); // editors after command execution
       const found = _.find(postEditors, (editor) => {
         return editor.getPath().includes('sample.');
       });
       // the results pane should still be active
-      expect(atom.workspace.getCenter().getActivePane()).toBe(resultsPane);
+      expect(atomium.workspace.getCenter().getActivePane()).toBe(resultsPane);
       // the file should still be opened in an editor
       expect(found).toBeDefined();
       // number of editors should be increased by one
@@ -539,18 +539,18 @@ describe('ResultsView', () => {
     });
 
     it("brings an already opened tab into focus on 'find-and-replace:open-in-new-tab'", async () => {
-      atom.commands.dispatch(resultsView.element, 'find-and-replace:open-in-new-tab');
+      atomium.commands.dispatch(resultsView.element, 'find-and-replace:open-in-new-tab');
       await paneItemOpening();
-      atom.commands.dispatch(resultsView.element, 'find-and-replace:open-in-new-tab');
+      atomium.commands.dispatch(resultsView.element, 'find-and-replace:open-in-new-tab');
       await paneItemOpening();
-      expect(atom.workspace.getCenter().getActivePaneItem().getPath()).toContain('sample.');
+      expect(atomium.workspace.getCenter().getActivePaneItem().getPath()).toContain('sample.');
     })
 
     it("Result view should maintain scroll position", async () => {
       spyOn(resultsView,'setScrollTop').andCallThrough();
 
       projectFindView.findEditor.setText('1');
-      atom.commands.dispatch(projectFindView.element, 'core:confirm');
+      atomium.commands.dispatch(projectFindView.element, 'core:confirm');
       await searchPromise;
 
       resultsView.moveToBottom();
@@ -564,41 +564,41 @@ describe('ResultsView', () => {
 
     describe("the `projectSearchResultsPaneSplitDirection` option", () => {
       beforeEach(() => {
-        spyOn(atom.workspace, 'open').andCallThrough()
+        spyOn(atomium.workspace, 'open').andCallThrough()
       });
 
       it("does not create a split when the option is 'none'", async () => {
-        atom.config.set('find-and-replace.projectSearchResultsPaneSplitDirection', 'none');
-        atom.commands.dispatch(resultsView.element, 'core:move-down');
-        atom.commands.dispatch(resultsView.element, 'core:confirm');
+        atomium.config.set('find-and-replace.projectSearchResultsPaneSplitDirection', 'none');
+        atomium.commands.dispatch(resultsView.element, 'core:move-down');
+        atomium.commands.dispatch(resultsView.element, 'core:confirm');
         await paneItemOpening()
-        expect(atom.workspace.open.mostRecentCall.args[1].split).toBeUndefined();
+        expect(atomium.workspace.open.mostRecentCall.args[1].split).toBeUndefined();
       });
 
       it("always opens the file in the left pane when the option is 'right'", async () => {
-        atom.config.set('find-and-replace.projectSearchResultsPaneSplitDirection', 'right');
-        atom.commands.dispatch(resultsView.element, 'core:move-down');
-        atom.commands.dispatch(resultsView.element, 'core:confirm');
+        atomium.config.set('find-and-replace.projectSearchResultsPaneSplitDirection', 'right');
+        atomium.commands.dispatch(resultsView.element, 'core:move-down');
+        atomium.commands.dispatch(resultsView.element, 'core:confirm');
         await paneItemOpening()
-        expect(atom.workspace.open.mostRecentCall.args[1].split).toBe('left');
+        expect(atomium.workspace.open.mostRecentCall.args[1].split).toBe('left');
       });
 
       it("always opens the file in the pane above when the options is 'down'", async () => {
-        atom.config.set('find-and-replace.projectSearchResultsPaneSplitDirection', 'down')
-        atom.commands.dispatch(resultsView.element, 'core:move-down');
-        atom.commands.dispatch(resultsView.element, 'core:confirm');
+        atomium.config.set('find-and-replace.projectSearchResultsPaneSplitDirection', 'down')
+        atomium.commands.dispatch(resultsView.element, 'core:move-down');
+        atomium.commands.dispatch(resultsView.element, 'core:confirm');
         await paneItemOpening()
-        expect(atom.workspace.open.mostRecentCall.args[1].split).toBe('up');
+        expect(atomium.workspace.open.mostRecentCall.args[1].split).toBe('up');
       });
     });
   });
 
   describe("arrowing through the list", () => {
     it("arrows through the entire list without selecting paths and overshooting the boundaries", async () => {
-      await atom.workspace.open('sample.js');
+      await atomium.workspace.open('sample.js');
 
       projectFindView.findEditor.setText('items');
-      atom.commands.dispatch(projectFindView.element, 'core:confirm');
+      atomium.commands.dispatch(projectFindView.element, 'core:confirm');
       await searchPromise;
 
       resultsView = getResultsView();
@@ -646,7 +646,7 @@ describe('ResultsView', () => {
     describe("when there are a list of items", () => {
       beforeEach(async () => {
         projectFindView.findEditor.setText('items');
-        atom.commands.dispatch(projectFindView.element, 'core:confirm');
+        atomium.commands.dispatch(projectFindView.element, 'core:confirm');
         await searchPromise;
         resultsView = getResultsView();
       });
@@ -715,13 +715,13 @@ describe('ResultsView', () => {
   describe("when the results view is empty", () => {
     it("ignores core:confirm and other commands for selecting results", async () => {
       const resultsView = buildResultsView({ empty: true });
-      atom.commands.dispatch(resultsView.element, 'core:confirm');
-      atom.commands.dispatch(resultsView.element, 'core:move-down');
-      atom.commands.dispatch(resultsView.element, 'core:move-up');
-      atom.commands.dispatch(resultsView.element, 'core:move-to-top');
-      atom.commands.dispatch(resultsView.element, 'core:move-to-bottom');
-      atom.commands.dispatch(resultsView.element, 'core:page-down');
-      atom.commands.dispatch(resultsView.element, 'core:page-up');
+      atomium.commands.dispatch(resultsView.element, 'core:confirm');
+      atomium.commands.dispatch(resultsView.element, 'core:move-down');
+      atomium.commands.dispatch(resultsView.element, 'core:move-up');
+      atomium.commands.dispatch(resultsView.element, 'core:move-to-top');
+      atomium.commands.dispatch(resultsView.element, 'core:move-to-bottom');
+      atomium.commands.dispatch(resultsView.element, 'core:page-down');
+      atomium.commands.dispatch(resultsView.element, 'core:page-up');
     });
 
     it("won't show the preview-controls", async () => {
@@ -735,9 +735,9 @@ describe('ResultsView', () => {
       const resultsView = buildResultsView();
 
       resultsView.selectFirstResult();
-      _.times(3, () => atom.commands.dispatch(resultsView.element, 'core:move-down'));
-      atom.commands.dispatch(resultsView.element, 'core:copy');
-      expect(atom.clipboard.read()).toBe('goodnight moon');
+      _.times(3, () => atomium.commands.dispatch(resultsView.element, 'core:move-down'));
+      atomium.commands.dispatch(resultsView.element, 'core:copy');
+      expect(atomium.clipboard.read()).toBe('goodnight moon');
     });
   });
 
@@ -747,36 +747,36 @@ describe('ResultsView', () => {
 
       resultsView.selectFirstResult();
       // await resultsView.collapseResult();
-      atom.commands.dispatch(resultsView.element, 'find-and-replace:copy-path');
-      expect(atom.clipboard.read()).toBe('/a/b.txt');
+      atomium.commands.dispatch(resultsView.element, 'find-and-replace:copy-path');
+      expect(atomium.clipboard.read()).toBe('/a/b.txt');
 
-      atom.commands.dispatch(resultsView.element, 'core:move-down');
-      atom.commands.dispatch(resultsView.element, 'core:move-down');
-      atom.commands.dispatch(resultsView.element, 'find-and-replace:copy-path');
-      expect(atom.clipboard.read()).toBe('/c/d.txt');
+      atomium.commands.dispatch(resultsView.element, 'core:move-down');
+      atomium.commands.dispatch(resultsView.element, 'core:move-down');
+      atomium.commands.dispatch(resultsView.element, 'find-and-replace:copy-path');
+      expect(atomium.clipboard.read()).toBe('/c/d.txt');
 
-      atom.commands.dispatch(resultsView.element, 'core:move-up');
-      atom.commands.dispatch(resultsView.element, 'find-and-replace:copy-path');
-      expect(atom.clipboard.read()).toBe('/a/b.txt');
+      atomium.commands.dispatch(resultsView.element, 'core:move-up');
+      atomium.commands.dispatch(resultsView.element, 'find-and-replace:copy-path');
+      expect(atomium.clipboard.read()).toBe('/a/b.txt');
     });
   });
 
   describe("fonts", () => {
     it('respect the editor.fontFamily setting', async () => {
-      atom.config.set('editor.fontFamily', 'Courier');
+      atomium.config.set('editor.fontFamily', 'Courier');
       const resultsView = buildResultsView();
 
       await etch.update(resultsView);
       expect(resultsView.element.style.fontFamily).toBe('Courier');
 
-      atom.config.set('editor.fontFamily', 'Helvetica');
+      atomium.config.set('editor.fontFamily', 'Helvetica');
       await etch.update(resultsView);
       expect(resultsView.element.style.fontFamily).toBe('Helvetica');
     })
   });
 
   describe('icon services', () => {
-    describe('atom.file-icons', () => {
+    describe('atomium.file-icons', () => {
       it('has a default handler', () => {
         expect(getIconServices().fileIcons).toBe(DefaultFileIcons)
       })
@@ -799,11 +799,11 @@ describe('ResultsView', () => {
               : ['third-icon-class', 'fourth-icon-class']
           }
         }
-        const disposable = atom.packages.serviceHub.provide('atom.file-icons', '1.0.0', provider);
+        const disposable = atomium.packages.serviceHub.provide('atomium.file-icons', '1.0.0', provider);
         expect(getIconServices().fileIcons).toBe(provider)
 
         projectFindView.findEditor.setText('i');
-        atom.commands.dispatch(projectFindView.element, 'core:confirm');
+        atomium.commands.dispatch(projectFindView.element, 'core:confirm');
         await searchPromise;
 
         resultsView = getResultsView();
@@ -814,7 +814,7 @@ describe('ResultsView', () => {
 
         disposable.dispose();
         projectFindView.findEditor.setText('e');
-        atom.commands.dispatch(projectFindView.element, 'core:confirm');
+        atomium.commands.dispatch(projectFindView.element, 'core:confirm');
 
         await searchPromise;
         resultsView = getResultsView();
@@ -849,10 +849,10 @@ describe('ResultsView', () => {
         let disposable
 
         waitsForPromise(() => {
-          disposable = atom.packages.serviceHub.provide('file-icons.element-icons', '1.0.0', provider)
+          disposable = atomium.packages.serviceHub.provide('file-icons.element-icons', '1.0.0', provider)
           expect(getIconServices().elementIcons).toBe(provider)
           projectFindView.findEditor.setText('i');
-          atom.commands.dispatch(projectFindView.element, 'core:confirm');
+          atomium.commands.dispatch(projectFindView.element, 'core:confirm');
           return searchPromise
         })
 
@@ -867,7 +867,7 @@ describe('ResultsView', () => {
 
           disposable.dispose()
           projectFindView.findEditor.setText('e')
-          atom.commands.dispatch(projectFindView.element, 'core:confirm')
+          atomium.commands.dispatch(projectFindView.element, 'core:confirm')
         })
 
         waitsForPromise(() => searchPromise)
@@ -888,7 +888,7 @@ describe('ResultsView', () => {
   describe('updating the search while viewing results', () => {
     it('resets the results message', async () => {
       projectFindView.findEditor.setText('a');
-      atom.commands.dispatch(projectFindView.element, 'core:confirm');
+      atomium.commands.dispatch(projectFindView.element, 'core:confirm');
       await searchPromise;
 
       resultsPane = getResultsPane();
@@ -896,7 +896,7 @@ describe('ResultsView', () => {
       expect(resultsPane.refs.previewCount.textContent).toContain('3 files');
 
       projectFindView.findEditor.setText('');
-      atom.commands.dispatch(projectFindView.element, 'core:confirm');
+      atomium.commands.dispatch(projectFindView.element, 'core:confirm');
       await etch.update(resultsPane);
       expect(resultsPane.refs.previewCount.textContent).toContain('Project search results');
     })
@@ -904,13 +904,13 @@ describe('ResultsView', () => {
 
   describe('search result context lines', () => {
     beforeEach(async () => {
-      atom.config.set('find-and-replace.searchContextLineCountBefore', 4);
-      atom.config.set('find-and-replace.searchContextLineCountAfter', 3);
-      atom.config.set('find-and-replace.leadingContextLineCount', 0);
-      atom.config.set('find-and-replace.trailingContextLineCount', 0);
+      atomium.config.set('find-and-replace.searchContextLineCountBefore', 4);
+      atomium.config.set('find-and-replace.searchContextLineCountAfter', 3);
+      atomium.config.set('find-and-replace.leadingContextLineCount', 0);
+      atomium.config.set('find-and-replace.trailingContextLineCount', 0);
 
       projectFindView.findEditor.setText('items.');
-      atom.commands.dispatch(projectFindView.element, 'core:confirm');
+      atomium.commands.dispatch(projectFindView.element, 'core:confirm');
       await searchPromise;
 
       resultsView = getResultsView();
@@ -945,7 +945,7 @@ describe('ResultsView', () => {
       expect(lineNodes.length).toBe(3);
       expect(lineNodes[0]).toHaveClass('context-row');
       /*
-      FIXME: I suspect this test fails because of a bug in atom's scan
+      FIXME: I suspect this test fails because of a bug in atomium's scan
       See issue #16948
       expect(lineNodes[0].querySelector('.preview').textContent).toBe('  sort: (items) ->');
       */
@@ -982,7 +982,7 @@ describe('ResultsView', () => {
   describe('selected result and match index', () => {
     beforeEach(async () => {
       projectFindView.findEditor.setText('push');
-      atom.commands.dispatch(projectFindView.element, 'core:confirm');
+      atomium.commands.dispatch(projectFindView.element, 'core:confirm');
       await searchPromise;
 
       resultsView = getResultsView();

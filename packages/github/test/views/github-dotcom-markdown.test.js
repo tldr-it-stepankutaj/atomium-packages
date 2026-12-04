@@ -108,13 +108,13 @@ describe('GithubDotcomMarkdown', function() {
     const link = wrapper.getDOMNode().querySelector('a');
     const href = 'https://github.com/aaa/bbb/issue/123';
 
-    atom.commands.dispatch(link, 'github:open-link-in-new-tab');
+    atomium.commands.dispatch(link, 'github:open-link-in-new-tab');
     assert.isTrue(openIssueishLinkInNewTabStub.calledWith(href));
 
-    atom.commands.dispatch(link, 'github:open-link-in-this-tab');
+    atomium.commands.dispatch(link, 'github:open-link-in-this-tab');
     assert.isTrue(switchToIssueishStub.calledWith('aaa', 'bbb', 123));
 
-    atom.commands.dispatch(link, 'github:open-link-in-browser');
+    atomium.commands.dispatch(link, 'github:open-link-in-browser');
     assert.isTrue(openLinkInBrowserStub.calledWith(href));
   });
 
@@ -140,8 +140,8 @@ describe('GithubDotcomMarkdown', function() {
     });
 
     it('opens item in pane and activates accordingly', async function() {
-      atom.workspace = {open: () => {}};
-      sinon.stub(atom.workspace, 'open').returns(Promise.resolve());
+      atomium.workspace = {open: () => {}};
+      sinon.stub(atomium.workspace, 'open').returns(Promise.resolve());
       const issueishLink = wrapper.getDOMNode().querySelector('a.issue-link');
 
       // regular click opens item and activates it
@@ -150,8 +150,8 @@ describe('GithubDotcomMarkdown', function() {
         cancelable: true,
       }));
 
-      await assert.async.isTrue(atom.workspace.open.called);
-      assert.deepEqual(atom.workspace.open.lastCall.args[1], {activateItem: true});
+      await assert.async.isTrue(atomium.workspace.open.called);
+      assert.deepEqual(atomium.workspace.open.lastCall.args[1], {activateItem: true});
 
       // holding down meta key simply opens item
       issueishLink.dispatchEvent(new MouseEvent('click', {
@@ -160,12 +160,12 @@ describe('GithubDotcomMarkdown', function() {
         metaKey: true,
       }));
 
-      await assert.async.isTrue(atom.workspace.open.calledTwice);
-      assert.deepEqual(atom.workspace.open.lastCall.args[1], {activateItem: false});
+      await assert.async.isTrue(atomium.workspace.open.calledTwice);
+      assert.deepEqual(atomium.workspace.open.lastCall.args[1], {activateItem: false});
     });
 
     it('records event for opening issueish in pane item', async function() {
-      sinon.stub(atom.workspace, 'open').returns(Promise.resolve());
+      sinon.stub(atomium.workspace, 'open').returns(Promise.resolve());
       sinon.stub(reporterProxy, 'addEvent');
       const issueishLink = wrapper.getDOMNode().querySelector('a.issue-link');
       issueishLink.dispatchEvent(new MouseEvent('click', {
@@ -177,7 +177,7 @@ describe('GithubDotcomMarkdown', function() {
     });
 
     it('does not record event if opening issueish in pane item fails', function() {
-      sinon.stub(atom.workspace, 'open').returns(Promise.reject());
+      sinon.stub(atomium.workspace, 'open').returns(Promise.reject());
       sinon.stub(reporterProxy, 'addEvent');
 
       // calling `handleClick` directly rather than dispatching event so that we can catch the error thrown and prevent errors in the console
@@ -195,7 +195,7 @@ describe('GithubDotcomMarkdown', function() {
         }),
       );
 
-      assert.isTrue(atom.workspace.open.called);
+      assert.isTrue(atomium.workspace.open.called);
       assert.isFalse(reporterProxy.addEvent.called);
     });
 

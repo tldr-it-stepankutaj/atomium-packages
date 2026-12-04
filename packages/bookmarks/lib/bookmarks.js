@@ -1,6 +1,6 @@
 /** @babel */
 
-import {CompositeDisposable} from 'atom'
+import {CompositeDisposable} from 'atomium'
 
 export default class Bookmarks {
   static deserialize (editor, state) {
@@ -12,7 +12,7 @@ export default class Bookmarks {
     this.markerLayer = markerLayer || this.editor.addMarkerLayer({persistent: true})
     this.decorationLayer = this.editor.decorateMarkerLayer(this.markerLayer, {type: "line-number", class: "bookmarked"})
     this.disposables = new CompositeDisposable()
-    this.disposables.add(atom.commands.add(atom.views.getView(this.editor), {
+    this.disposables.add(atomium.commands.add(atomium.views.getView(this.editor), {
       "bookmarks:toggle-bookmark": this.toggleBookmark.bind(this),
       "bookmarks:jump-to-next-bookmark": this.jumpToNextBookmark.bind(this),
       "bookmarks:jump-to-previous-bookmark": this.jumpToPreviousBookmark.bind(this),
@@ -69,7 +69,7 @@ export default class Bookmarks {
       this.editor.setSelectedBufferRange(bookmarkMarker.getBufferRange(), {autoscroll: false})
       this.editor.scrollToCursorPosition()
     } else {
-      atom.beep()
+      atomium.beep()
     }
   }
 
@@ -81,7 +81,7 @@ export default class Bookmarks {
       this.editor.setSelectedBufferRange(bookmarkMarker.getBufferRange(), {autoscroll: false})
       this.editor.scrollToCursorPosition()
     } else {
-      atom.beep()
+      atomium.beep()
     }
   }
 
@@ -91,12 +91,12 @@ export default class Bookmarks {
       const markers = this.markerLayer.getMarkers().sort((a, b) => a.compare(b))
       const bookmarkMarker = markers.find((marker) => marker.getBufferRange().start.row > bufferRow) || markers[0]
       if (!bookmarkMarker) {
-        atom.beep()
+        atomium.beep()
       } else {
         this.editor.setSelectedBufferRange([bookmarkMarker.getHeadBufferPosition(), this.editor.getCursorBufferPosition()], {autoscroll: false})
       }
     } else {
-      atom.beep()
+      atomium.beep()
     }
   }
 
@@ -106,12 +106,12 @@ export default class Bookmarks {
       const markers = this.markerLayer.getMarkers().sort((a, b) => b.compare(a))
       const bookmarkMarker = markers.find((marker) => marker.getBufferRange().start.row < bufferRow) || markers[0]
       if (!bookmarkMarker) {
-        atom.beep()
+        atomium.beep()
       } else {
         this.editor.setSelectedBufferRange([this.editor.getCursorBufferPosition(), bookmarkMarker.getHeadBufferPosition()], {autoscroll: false})
       }
     } else {
-      atom.beep()
+      atomium.beep()
     }
   }
 }

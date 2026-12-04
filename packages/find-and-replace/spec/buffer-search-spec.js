@@ -1,5 +1,5 @@
 const dedent = require('dedent')
-const {TextEditor, Range} = require('atom');
+const {TextEditor, Range} = require('atomium');
 const FindOptions = require('../lib/find-options');
 const BufferSearch = require('../lib/buffer-search');
 
@@ -674,7 +674,7 @@ describe("BufferSearch", () => {
 
   describe("when replacing text with preserve case on", () => {
     beforeEach(() => {
-      atom.config.set('find-and-replace.preserveCaseOnReplace', true)
+      atomium.config.set('find-and-replace.preserveCaseOnReplace', true)
     });
 
     it("preserves case.", () => {

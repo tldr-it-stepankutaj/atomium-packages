@@ -22,18 +22,18 @@ describe('GitDiff package', () => {
       path.join(projectPath, 'git.git'),
       path.join(projectPath, '.git')
     );
-    atom.project.setPaths([otherPath, projectPath]);
+    atomium.project.setPaths([otherPath, projectPath]);
 
-    jasmine.attachToDOM(atom.workspace.getElement());
+    jasmine.attachToDOM(atomium.workspace.getElement());
 
     waitsForPromise(async () => {
-      await atom.workspace.open(path.join(projectPath, 'sample.js'));
-      await atom.packages.activatePackage('git-diff');
+      await atomium.workspace.open(path.join(projectPath, 'sample.js'));
+      await atomium.packages.activatePackage('git-diff');
     });
 
     runs(() => {
-      editor = atom.workspace.getActiveTextEditor();
-      editorElement = atom.views.getView(editor);
+      editor = atomium.workspace.getActiveTextEditor();
+      editorElement = atomium.views.getView(editor);
     });
   });
 
@@ -162,11 +162,11 @@ describe('GitDiff package', () => {
       );
 
       waitsForPromise(() =>
-        atom.workspace.open(path.join(projectPath, 'sample.txt'))
+        atomium.workspace.open(path.join(projectPath, 'sample.txt'))
       );
 
       runs(() => {
-        editor = atom.workspace.getActiveTextEditor();
+        editor = atomium.workspace.getActiveTextEditor();
         editorElement = editor.getElement();
       });
 
@@ -187,7 +187,7 @@ describe('GitDiff package', () => {
   describe('when the project paths change', () => {
     it("doesn't try to use the destroyed git repository", () => {
       editor.deleteLine();
-      atom.project.setPaths([temp.mkdirSync('no-repository')]);
+      atomium.project.setPaths([temp.mkdirSync('no-repository')]);
       advanceClock(editor.getBuffer().stoppedChangingDelay);
       waitsFor(() => editor.getMarkers().length === 0);
       runs(() => {
@@ -206,10 +206,10 @@ describe('GitDiff package', () => {
         advanceClock(editor.getBuffer().stoppedChangingDelay);
 
         editor.setCursorBufferPosition([0]);
-        atom.commands.dispatch(editorElement, 'git-diff:move-to-next-diff');
+        atomium.commands.dispatch(editorElement, 'git-diff:move-to-next-diff');
         expect(editor.getCursorBufferPosition()).toEqual([4, 4]);
 
-        atom.commands.dispatch(editorElement, 'git-diff:move-to-previous-diff');
+        atomium.commands.dispatch(editorElement, 'git-diff:move-to-previous-diff');
         expect(editor.getCursorBufferPosition()).toEqual([0, 0]);
       });
     });
@@ -223,20 +223,20 @@ describe('GitDiff package', () => {
         advanceClock(editor.getBuffer().stoppedChangingDelay);
 
         editor.setCursorBufferPosition([0]);
-        atom.commands.dispatch(editorElement, 'git-diff:move-to-next-diff');
+        atomium.commands.dispatch(editorElement, 'git-diff:move-to-next-diff');
         expect(editor.getCursorBufferPosition().toArray()).toEqual([4, 4]);
 
-        atom.commands.dispatch(editorElement, 'git-diff:move-to-next-diff');
+        atomium.commands.dispatch(editorElement, 'git-diff:move-to-next-diff');
         expect(editor.getCursorBufferPosition().toArray()).toEqual([0, 0]);
 
-        atom.commands.dispatch(editorElement, 'git-diff:move-to-previous-diff');
+        atomium.commands.dispatch(editorElement, 'git-diff:move-to-previous-diff');
         expect(editor.getCursorBufferPosition().toArray()).toEqual([4, 4]);
       });
     });
 
     describe('when the wrapAroundOnMoveToDiff config option is false', () => {
       beforeEach(() =>
-        atom.config.set('git-diff.wrapAroundOnMoveToDiff', false)
+        atomium.config.set('git-diff.wrapAroundOnMoveToDiff', false)
       );
 
       it('does not wraps around to the first/last diff in the file', () => {
@@ -248,19 +248,19 @@ describe('GitDiff package', () => {
 
         runs(() => {
           editor.setCursorBufferPosition([0]);
-          atom.commands.dispatch(editorElement, 'git-diff:move-to-next-diff');
+          atomium.commands.dispatch(editorElement, 'git-diff:move-to-next-diff');
           expect(editor.getCursorBufferPosition()).toEqual([4, 4]);
 
-          atom.commands.dispatch(editorElement, 'git-diff:move-to-next-diff');
+          atomium.commands.dispatch(editorElement, 'git-diff:move-to-next-diff');
           expect(editor.getCursorBufferPosition()).toEqual([4, 4]);
 
-          atom.commands.dispatch(
+          atomium.commands.dispatch(
             editorElement,
             'git-diff:move-to-previous-diff'
           );
           expect(editor.getCursorBufferPosition()).toEqual([0, 0]);
 
-          atom.commands.dispatch(
+          atomium.commands.dispatch(
             editorElement,
             'git-diff:move-to-previous-diff'
           );
@@ -272,7 +272,7 @@ describe('GitDiff package', () => {
 
   describe('when the showIconsInEditorGutter config option is true', () => {
     beforeEach(() => {
-      atom.config.set('git-diff.showIconsInEditorGutter', true);
+      atomium.config.set('git-diff.showIconsInEditorGutter', true);
     });
 
     it('the gutter has a git-diff-icon class', () => {
@@ -288,12 +288,12 @@ describe('GitDiff package', () => {
       waitsFor(() => screenUpdates > 0);
 
       runs(() => {
-        atom.config.set('editor.showLineNumbers', false);
+        atomium.config.set('editor.showLineNumbers', false);
         expect(editorElement.querySelector('.gutter')).not.toHaveClass(
           'git-diff-icon'
         );
 
-        atom.config.set('editor.showLineNumbers', true);
+        atomium.config.set('editor.showLineNumbers', true);
         expect(editorElement.querySelector('.gutter')).toHaveClass(
           'git-diff-icon'
         );
@@ -304,7 +304,7 @@ describe('GitDiff package', () => {
       waitsFor(() => screenUpdates > 0);
 
       runs(() => {
-        atom.config.set('git-diff.showIconsInEditorGutter', false);
+        atomium.config.set('git-diff.showIconsInEditorGutter', false);
         expect(editorElement.querySelector('.gutter')).not.toHaveClass(
           'git-diff-icon'
         );

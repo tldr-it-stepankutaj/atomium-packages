@@ -11,13 +11,13 @@ temp.track()
 
 const telemetry = require('telemetry-github')
 
-const store = new telemetry.StatsStore('atom', '1.2.3', true)
+const store = new telemetry.StatsStore('atomium', '1.2.3', true)
 
 describe('Metrics', () => {
   let workspaceElement = []
 
   const assertCommandNotReported = (commandName, additionalArgs) => {
-    atom.commands.dispatch(workspaceElement, commandName, additionalArgs)
+    atomium.commands.dispatch(workspaceElement, commandName, additionalArgs)
     expect(Reporter.addCustomEvent).not.toHaveBeenCalled()
   }
 
@@ -35,7 +35,7 @@ describe('Metrics', () => {
   }
 
   beforeEach(() => {
-    workspaceElement = atom.views.getView(atom.workspace)
+    workspaceElement = atomium.views.getView(atomium.workspace)
 
     spyOn(Reporter, 'addCustomEvent').andCallThrough()
     spyOn(Reporter, 'getStore').andCallFake(() => store)
@@ -49,24 +49,24 @@ describe('Metrics', () => {
   })
 
   afterEach(async () => {
-    atom.packages.deactivatePackage('metrics')
+    atomium.packages.deactivatePackage('metrics')
   })
 
   it('reports consent opt-out changes', async () => {
-    await atom.packages.activatePackage('metrics')
+    await atomium.packages.activatePackage('metrics')
     spyOn(store, 'setOptOut')
     spyOn(Reporter, 'sendEvent')
-    await atom.config.set('core.telemetryConsent', 'no')
+    await atomium.config.set('core.telemetryConsent', 'no')
 
     expect(Reporter.sendEvent.mostRecentCall.args).toEqual(['setting', 'core.telemetryConsent', 'no'])
     expect(store.setOptOut.mostRecentCall.args[0]).toEqual(true)
   })
 
   it('reports consent opt-in changes', async () => {
-    await atom.packages.activatePackage('metrics')
+    await atomium.packages.activatePackage('metrics')
     spyOn(store, 'setOptOut')
     spyOn(Reporter, 'sendEvent')
-    await atom.config.set('core.telemetryConsent', 'limited')
+    await atomium.config.set('core.telemetryConsent', 'limited')
 
     expect(Reporter.sendEvent.mostRecentCall.args).toEqual(['setting', 'core.telemetryConsent', 'limited'])
     expect(store.setOptOut.mostRecentCall.args[0]).toEqual(false)
@@ -77,7 +77,7 @@ describe('Metrics', () => {
       spyOn(store, 'addTiming')
     })
     const assertMetadataSent = async (expectedName, expectedValue) => {
-      await atom.packages.activatePackage('metrics')
+      await atomium.packages.activatePackage('metrics')
 
       await conditionPromise(() => Reporter.addCustomEvent.callCount > 0)
       let metadata = Reporter.addCustomEvent.mostRecentCall.args[1]
@@ -116,52 +116,52 @@ describe('Metrics', () => {
     beforeEach(() => global.localStorage.setItem('metrics.userId', 'a'))
 
     it('reports the dev release channel', async () => {
-      spyOn(atom, 'getVersion').andReturn('1.0.2-dev-dedbeef')
+      spyOn(atomium, 'getVersion').andReturn('1.0.2-dev-dedbeef')
 
-      await atom.packages.activatePackage('metrics')
+      await atomium.packages.activatePackage('metrics')
       let event = Reporter.addCustomEvent.mostRecentCall.args[1]
       expect(event.aiid).toEqual('dev')
     })
 
     it('reports the beta release channel', async () => {
-      spyOn(atom, 'getVersion').andReturn('1.0.2-beta1')
+      spyOn(atomium, 'getVersion').andReturn('1.0.2-beta1')
 
-      await atom.packages.activatePackage('metrics')
+      await atomium.packages.activatePackage('metrics')
       let event = Reporter.addCustomEvent.mostRecentCall.args[1]
       expect(event.aiid).toEqual('beta')
     })
 
     it('reports the stable release channel', async () => {
-      spyOn(atom, 'getVersion').andReturn('1.0.2')
+      spyOn(atomium, 'getVersion').andReturn('1.0.2')
 
-      await atom.packages.activatePackage('metrics')
+      await atomium.packages.activatePackage('metrics')
 
       let event = Reporter.addCustomEvent.mostRecentCall.args[1]
       expect(event.aiid).toEqual('stable')
     })
 
     it('reports the nightly release channel', async () => {
-      spyOn(atom, 'getVersion').andReturn('1.0.2-nightly55')
+      spyOn(atomium, 'getVersion').andReturn('1.0.2-nightly55')
 
-      await atom.packages.activatePackage('metrics')
+      await atomium.packages.activatePackage('metrics')
 
       let event = Reporter.addCustomEvent.mostRecentCall.args[1]
       expect(event.aiid).toEqual('nightly')
     })
 
     it('reports an arbitrary release channel', async () => {
-      spyOn(atom, 'getVersion').andReturn('1.0.2-sushi1')
+      spyOn(atomium, 'getVersion').andReturn('1.0.2-sushi1')
 
-      await atom.packages.activatePackage('metrics')
+      await atomium.packages.activatePackage('metrics')
 
       let event = Reporter.addCustomEvent.mostRecentCall.args[1]
       expect(event.aiid).toEqual('sushi')
     })
 
     it('reports an unrecognized release channel', async () => {
-      spyOn(atom, 'getVersion').andReturn('wat.0.2')
+      spyOn(atomium, 'getVersion').andReturn('wat.0.2')
 
-      await atom.packages.activatePackage('metrics')
+      await atomium.packages.activatePackage('metrics')
 
       let event = Reporter.addCustomEvent.mostRecentCall.args[1]
       expect(event.aiid).toEqual('unrecognized')
@@ -172,18 +172,18 @@ describe('Metrics', () => {
     describe('when shouldIncludePanesAndCommands is false', async () => {
       beforeEach(async () => {
         global.localStorage.setItem('metrics.userId', 'a')
-        await atom.packages.activatePackage('metrics')
+        await atomium.packages.activatePackage('metrics')
 
         await conditionPromise(() => Reporter.addCustomEvent.callCount > 0)
 
-        const {mainModule} = atom.packages.getLoadedPackage('metrics')
+        const {mainModule} = atomium.packages.getLoadedPackage('metrics')
         mainModule.shouldIncludePanesAndCommands = false
       })
 
       it('does not watch for commands', async () => {
         let command = 'some-package:a-command'
 
-        atom.commands.dispatch(workspaceElement, command, null)
+        atomium.commands.dispatch(workspaceElement, command, null)
         expect(Reporter.commandCount).toBeUndefined()
       })
     })
@@ -191,17 +191,17 @@ describe('Metrics', () => {
     describe('when shouldIncludePanesAndCommands is true', async () => {
       beforeEach(async () => {
         global.localStorage.setItem('metrics.userId', 'd')
-        await atom.packages.activatePackage('metrics')
+        await atomium.packages.activatePackage('metrics')
 
-        const {mainModule} = atom.packages.getLoadedPackage('metrics')
+        const {mainModule} = atomium.packages.getLoadedPackage('metrics')
         mainModule.shouldIncludePanesAndCommands = true
         Reporter.addCustomEvent.reset()
       })
 
-      it('reports commands dispatched via atom.commands', () => {
+      it('reports commands dispatched via atomium.commands', () => {
         let command = 'some-package:a-command'
 
-        atom.commands.dispatch(workspaceElement, command, null)
+        atomium.commands.dispatch(workspaceElement, command, null)
         expect(Reporter.commandCount[command]).toBe(1)
 
         const args = Reporter.addCustomEvent.mostRecentCall.args
@@ -212,7 +212,7 @@ describe('Metrics', () => {
         expect(event.ea).toEqual('some-package')
         expect(event.el).toEqual('some-package:a-command')
 
-        atom.commands.dispatch(workspaceElement, command, null)
+        atomium.commands.dispatch(workspaceElement, command, null)
         expect(Reporter.commandCount[command]).toBe(2)
 
         expect(Reporter.addCustomEvent.mostRecentCall.args[1].ev).toEqual(2)
@@ -244,8 +244,8 @@ describe('Metrics', () => {
     it('reports timing metrics', async () => {
       spyOn(Reporter, 'addTiming')
 
-      await atom.packages.activatePackage('metrics')
-      const expectedLoadTime = atom.getWindowLoadTime()
+      await atomium.packages.activatePackage('metrics')
+      const expectedLoadTime = atomium.getWindowLoadTime()
 
       const addTimingArgs = Reporter.addTiming.calls[0].args
       expect(addTimingArgs[0]).toEqual('load')
@@ -261,9 +261,9 @@ describe('Metrics', () => {
       expect(event.exd).toContain(expectedMessage)
     }
     beforeEach(async () => {
-      spyOn(atom, 'openDevTools').andReturn(Promise.resolve())
-      spyOn(atom, 'executeJavaScriptInDevTools')
-      await atom.packages.activatePackage('metrics')
+      spyOn(atomium, 'openDevTools').andReturn(Promise.resolve())
+      spyOn(atomium, 'executeJavaScriptInDevTools')
+      await atomium.packages.activatePackage('metrics')
       await conditionPromise(() => Reporter.addCustomEvent.callCount > 0)
     })
 
@@ -312,7 +312,7 @@ describe('Metrics', () => {
 
   describe('reporting deprecations', async () => {
     beforeEach(async () => {
-      await atom.packages.activatePackage('metrics')
+      await atomium.packages.activatePackage('metrics')
       await conditionPromise(() => Reporter.addCustomEvent.callCount > 0)
     })
 
@@ -338,14 +338,14 @@ describe('Metrics', () => {
 
       let stack = [
         {
-          fileName: '/Applications/Atom.app/pathwatcher.js',
+          fileName: '/Applications/Atomium.app/pathwatcher.js',
           functionName: 'foo',
-          location: '/Applications/Atom.app/pathwatcher.js:10:5'
+          location: '/Applications/Atomium.app/pathwatcher.js:10:5'
         },
         {
-          fileName: '/Users/me/.atom/packages/metrics/lib/metrics.js',
+          fileName: '/Users/me/.atomium/packages/metrics/lib/metrics.js',
           functionName: 'bar',
-          location: '/Users/me/.atom/packages/metrics/lib/metrics.js:161:5'
+          location: '/Users/me/.atomium/packages/metrics/lib/metrics.js:161:5'
         }
       ]
       let deprecation = {
@@ -354,8 +354,8 @@ describe('Metrics', () => {
       }
       grim.addSerializedDeprecation(deprecation)
 
-      spyOn(atom.packages.getLoadedPackage('metrics').mainModule, 'getPackagePathsByPackageName').andReturn({
-        metrics: '/Users/me/.atom/packages/metrics'})
+      spyOn(atomium.packages.getLoadedPackage('metrics').mainModule, 'getPackagePathsByPackageName').andReturn({
+        metrics: '/Users/me/.atomium/packages/metrics'})
 
       jasmine.restoreDeprecationsSnapshot()
 
@@ -374,7 +374,7 @@ describe('Metrics', () => {
         spyOn(Reporter, 'sendPaneItem')
         spyOn(Reporter, 'sendEvent')
 
-        const {mainModule} = await atom.packages.activatePackage('metrics')
+        const {mainModule} = await atomium.packages.activatePackage('metrics')
 
         mainModule.shouldIncludePanesAndCommands = false
       })
@@ -383,7 +383,7 @@ describe('Metrics', () => {
         Reporter.addCustomEvent.reset()
         Reporter.sendEvent.reset()
         Reporter.sendPaneItem.reset()
-        await atom.packages.emitter.emit('did-add-pane')
+        await atomium.packages.emitter.emit('did-add-pane')
 
         expect(Reporter.sendPaneItem.callCount).toBe(0)
         expect(Reporter.sendEvent.callCount).toBe(0)
@@ -393,14 +393,14 @@ describe('Metrics', () => {
 
     describe('when shouldIncludePanesAndCommands is true', async () => {
       beforeEach(async () => {
-        const {mainModule} = await atom.packages.activatePackage('metrics')
+        const {mainModule} = await atomium.packages.activatePackage('metrics')
         mainModule.shouldIncludePanesAndCommands = true
 
         await conditionPromise(() => Reporter.addCustomEvent.callCount > 0)
       })
 
       it('will report pane items', async () => {
-        await atom.workspace.open('file1.txt')
+        await atomium.workspace.open('file1.txt')
         const paneItemCalls = Reporter.addCustomEvent.calls.filter((call) => {
           const eventType = call.args[0]
           const event = call.args[1]
@@ -413,17 +413,17 @@ describe('Metrics', () => {
 
   describe('reporting repositories', () => {
     it('reports when a repository gets opened', async () => {
-      // TODO Once atom.project.observeRepositories ships to Atom's stable
-      // channel (likely in Atom 1.30), remove this guard, and update the atom
-      // engine version in package.json to the first Atom version that includes
-      // atom.project.observeRepositories
-      if (atom.project.observeRepositories == null) return
+      // TODO Once atomium.project.observeRepositories ships to Atomium's stable
+      // channel (likely in Atom 1.30), remove this guard, and update the atomium
+      // engine version in package.json to the first Atomium version that includes
+      // atomium.project.observeRepositories
+      if (atomium.project.observeRepositories == null) return
 
-      await atom.packages.activatePackage('metrics')
+      await atomium.packages.activatePackage('metrics')
       Reporter.addCustomEvent.reset()
 
       const repositoryPath = path.join(__dirname, '..')
-      atom.project.addPath(repositoryPath)
+      atomium.project.addPath(repositoryPath)
 
       await conditionPromise(() => {
         return Reporter.addCustomEvent.calls.find((call) => {
@@ -439,24 +439,24 @@ describe('Metrics', () => {
 
   describe('reporting activation of optional packages', () => {
     describe('when optional packages are present', () => {
-      let originalPackageDirPaths = atom.packages.packageDirPaths
+      let originalPackageDirPaths = atomium.packages.packageDirPaths
 
       beforeEach(() => {
         const packageFixturePath = path.join(__dirname, 'fixtures', 'packages')
-        atom.packages.packageDirPaths.push(packageFixturePath)
+        atomium.packages.packageDirPaths.push(packageFixturePath)
       })
 
       it('reports the number of optional packages activated at startup', async () => {
-        await atom.packages.activatePackage('metrics')
-        expect(atom.packages.isBundledPackage('metrics')).toBe(true)
+        await atomium.packages.activatePackage('metrics')
+        expect(atomium.packages.isBundledPackage('metrics')).toBe(true)
 
-        await atom.packages.activatePackage('example')
-        expect(atom.packages.isBundledPackage('example')).toBe(false)
+        await atomium.packages.activatePackage('example')
+        expect(atomium.packages.isBundledPackage('example')).toBe(false)
 
-        // Mimic the event that is emitted when Atom finishes loading all
+        // Mimic the event that is emitted when Atomium finishes loading all
         // packages at startup. (We don't want to weigh down this test with the
         // overhead of actually load _all_ packages.)
-        atom.packages.emitter.emit('did-activate-initial-packages')
+        atomium.packages.emitter.emit('did-activate-initial-packages')
 
         await eventReportedPromise({
           'category': 'package',
@@ -466,19 +466,19 @@ describe('Metrics', () => {
       })
 
       afterEach(() => {
-        atom.packages.packageDirPaths = originalPackageDirPaths
+        atomium.packages.packageDirPaths = originalPackageDirPaths
       })
     })
 
     describe('when only bundled packages are present', () => {
       it('reports a quantity of zero when the user has no optional packages enabled', async () => {
-        await atom.packages.activatePackage('metrics')
-        expect(atom.packages.isBundledPackage('metrics')).toBe(true)
+        await atomium.packages.activatePackage('metrics')
+        expect(atomium.packages.isBundledPackage('metrics')).toBe(true)
 
-        // Mimic the event that is emitted when Atom finishes loading all
+        // Mimic the event that is emitted when Atomium finishes loading all
         // packages at startup. (We don't want to weigh down this test with the
         // overhead of actually load _all_ packages.)
-        atom.packages.emitter.emit('did-activate-initial-packages')
+        atomium.packages.emitter.emit('did-activate-initial-packages')
 
         await eventReportedPromise({
           'category': 'package',
@@ -492,14 +492,14 @@ describe('Metrics', () => {
   describe('reporting presence of user-defined key bindings', () => {
     describe('when user-defined key bindings are present', () => {
       it('reports the number of user-defined key bindings loaded at startup', async () => {
-        await atom.packages.activatePackage('metrics')
+        await atomium.packages.activatePackage('metrics')
 
-        // Manually trigger the keymap loading that Atom performs at startup.
+        // Manually trigger the keymap loading that Atomium performs at startup.
         // (We don't want to weigh down this test with running through the
-        // entire Atom startup process.)
+        // entire Atomium startup process.)
         const keymapFixturePath = path.join(__dirname, 'fixtures', 'keymaps', 'custom-keymap.cson')
-        spyOn(atom.keymaps, 'getUserKeymapPath').andReturn(keymapFixturePath)
-        atom.keymaps.loadUserKeymap()
+        spyOn(atomium.keymaps, 'getUserKeymapPath').andReturn(keymapFixturePath)
+        atomium.keymaps.loadUserKeymap()
 
         await eventReportedPromise({
           'category': 'key-binding',
@@ -509,20 +509,20 @@ describe('Metrics', () => {
       })
 
       afterEach(() => {
-        atom.keymaps.destroy()
+        atomium.keymaps.destroy()
       })
     })
 
     describe('when no user-defined key bindings are present', () => {
       it('reports that zero user-defined key bindings were loaded', async () => {
-        await atom.packages.activatePackage('metrics')
+        await atomium.packages.activatePackage('metrics')
 
-        // Manually trigger the keymap loading that Atom performs at startup.
+        // Manually trigger the keymap loading that Atomium performs at startup.
         // (We don't want to weigh down this test with running through the
-        // entire Atom startup process.)
+        // entire Atomium startup process.)
         const keymapFixturePath = path.join(__dirname, 'fixtures', 'keymaps', 'default-keymap.cson')
-        spyOn(atom.keymaps, 'getUserKeymapPath').andReturn(keymapFixturePath)
-        atom.keymaps.loadUserKeymap()
+        spyOn(atomium.keymaps, 'getUserKeymapPath').andReturn(keymapFixturePath)
+        atomium.keymaps.loadUserKeymap()
 
         await eventReportedPromise({
           'category': 'key-binding',
@@ -532,7 +532,7 @@ describe('Metrics', () => {
       })
 
       afterEach(() => {
-        atom.keymaps.destroy()
+        atomium.keymaps.destroy()
       })
     })
   })
@@ -543,11 +543,11 @@ describe('Metrics', () => {
       const userInitScriptPath = path.join(tempDir, 'init.js')
       fs.writeFileSync(userInitScriptPath, '')
 
-      spyOn(atom, 'getUserInitScriptPath').andReturn(userInitScriptPath)
+      spyOn(atomium, 'getUserInitScriptPath').andReturn(userInitScriptPath)
 
-      await atom.packages.activatePackage('metrics')
+      await atomium.packages.activatePackage('metrics')
 
-      const editor = await atom.workspace.open(userInitScriptPath)
+      const editor = await atomium.workspace.open(userInitScriptPath)
       editor.setText("console.log('hello world')")
       editor.save()
 
@@ -564,12 +564,12 @@ describe('Metrics', () => {
       const userStylesheetPath = path.join(tempDir, 'styles.less')
       fs.writeFileSync(userStylesheetPath, '')
 
-      spyOn(atom.styles, 'getUserStyleSheetPath').andReturn(userStylesheetPath)
+      spyOn(atomium.styles, 'getUserStyleSheetPath').andReturn(userStylesheetPath)
 
-      await atom.packages.activatePackage('metrics')
+      await atomium.packages.activatePackage('metrics')
 
-      const editor = await atom.workspace.open(userStylesheetPath)
-      editor.setText('atom-pane:not(.active) { opacity: 0.75; }')
+      const editor = await atomium.workspace.open(userStylesheetPath)
+      editor.setText('atomium-pane:not(.active) { opacity: 0.75; }')
       editor.save()
 
       await eventReportedPromise({
@@ -584,17 +584,17 @@ describe('Metrics', () => {
       global.localStorage.setItem('metrics.userId', 'd')
       spyOn(Reporter, 'sendPaneItem')
 
-      const {mainModule} = await atom.packages.activatePackage('metrics')
+      const {mainModule} = await atomium.packages.activatePackage('metrics')
       mainModule.shouldIncludePanesAndCommands = true
       await conditionPromise(() => Reporter.addCustomEvent.callCount > 0)
 
-      await atom.workspace.open('file1.txt')
+      await atomium.workspace.open('file1.txt')
       await conditionPromise(() => Reporter.addCustomEvent.callCount > 0)
 
       Reporter.sendPaneItem.reset()
       Reporter.addCustomEvent.reset()
-      await atom.packages.deactivatePackage('metrics')
-      await atom.workspace.open('file2.txt')
+      await atomium.packages.deactivatePackage('metrics')
+      await atomium.workspace.open('file2.txt')
 
       expect(Reporter.sendPaneItem.callCount).toBe(0)
       expect(Reporter.addCustomEvent.callCount).toBe(0)
@@ -604,7 +604,7 @@ describe('Metrics', () => {
   describe('the metrics-reporter service', async () => {
     let reporterService = null
     beforeEach(async () => {
-      await atom.packages.activatePackage('metrics').then(pack => {
+      await atomium.packages.activatePackage('metrics').then(pack => {
         reporterService = pack.mainModule.provideReporter()
       })
     })

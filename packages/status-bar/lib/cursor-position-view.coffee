@@ -1,4 +1,4 @@
-{Disposable} = require 'atom'
+{Disposable} = require 'atomium'
 
 module.exports =
 class CursorPositionView
@@ -11,14 +11,14 @@ class CursorPositionView
     @goToLineLink.classList.add('inline-block')
     @element.appendChild(@goToLineLink)
 
-    @formatString = atom.config.get('status-bar.cursorPositionFormat') ? '%L:%C'
+    @formatString = atomium.config.get('status-bar.cursorPositionFormat') ? '%L:%C'
 
-    @activeItemSubscription = atom.workspace.onDidChangeActiveTextEditor (activeEditor) => @subscribeToActiveTextEditor()
+    @activeItemSubscription = atomium.workspace.onDidChangeActiveTextEditor (activeEditor) => @subscribeToActiveTextEditor()
 
     @subscribeToConfig()
     @subscribeToActiveTextEditor()
 
-    @tooltip = atom.tooltips.add(@element, title: => "Line #{@row}, Column #{@column}")
+    @tooltip = atomium.tooltips.add(@element, title: => "Line #{@row}, Column #{@column}")
 
     @handleClick()
 
@@ -32,18 +32,18 @@ class CursorPositionView
 
   subscribeToActiveTextEditor: ->
     @cursorSubscription?.dispose()
-    selectionsMarkerLayer = atom.workspace.getActiveTextEditor()?.selectionsMarkerLayer
+    selectionsMarkerLayer = atomium.workspace.getActiveTextEditor()?.selectionsMarkerLayer
     @cursorSubscription = selectionsMarkerLayer?.onDidUpdate(@scheduleUpdate.bind(this))
     @scheduleUpdate()
 
   subscribeToConfig: ->
     @configSubscription?.dispose()
-    @configSubscription = atom.config.observe 'status-bar.cursorPositionFormat', (value) =>
+    @configSubscription = atomium.config.observe 'status-bar.cursorPositionFormat', (value) =>
       @formatString = value ? '%L:%C'
       @scheduleUpdate()
 
   handleClick: ->
-    clickHandler = -> atom.commands.dispatch(atom.views.getView(atom.workspace.getActiveTextEditor()), 'go-to-line:toggle')
+    clickHandler = -> atomium.commands.dispatch(atomium.views.getView(atomium.workspace.getActiveTextEditor()), 'go-to-line:toggle')
     @element.addEventListener('click', clickHandler)
     @clickSubscription = new Disposable => @element.removeEventListener('click', clickHandler)
 
@@ -51,9 +51,9 @@ class CursorPositionView
     return if @viewUpdatePending
 
     @viewUpdatePending = true
-    @updateSubscription = atom.views.updateDocument =>
+    @updateSubscription = atomium.views.updateDocument =>
       @viewUpdatePending = false
-      if position = atom.workspace.getActiveTextEditor()?.getCursorBufferPosition()
+      if position = atomium.workspace.getActiveTextEditor()?.getCursorBufferPosition()
         @row = position.row + 1
         @column = position.column + 1
         @goToLineLink.textContent = @formatString.replace('%L', @row).replace('%C', @column)

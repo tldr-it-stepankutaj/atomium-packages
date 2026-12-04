@@ -1,19 +1,20 @@
 {
   "name": "language-todo",
   "version": "1.0.0",
-  "description": "TODO/FIXME highlighting support in Atom",
+  "description": "TODO/FIXME highlighting support in Atomium",
   "engines": {
-    "atom": "*",
+    "atomium": "*",
     "node": "*"
   },
-  "homepage": "http://atom.github.io/language-todo",
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/language-todo#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/atom/language-todo.git"
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/language-todo"
   },
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/atom/language-todo/issues"
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
   },
   "devDependencies": {
     "coffeelint": "^1.10.1"

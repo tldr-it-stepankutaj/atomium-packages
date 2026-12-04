@@ -6,7 +6,7 @@ import {UNAUTHENTICATED, INSUFFICIENT, UNAUTHORIZED, createStrategy} from '../sh
 let instance = null;
 
 export default class GithubLoginModel {
-  // Be sure that we're requesting at least this many scopes on the token we grant through github.atom.io or we'll
+  // Be sure that we're requesting at least this many scopes on the token we grant through github.atomium.app or we'll
   // give everyone a really frustrating experience ;-)
   static REQUIRED_SCOPES = ['repo', 'read:org', 'user:email']
 
@@ -40,7 +40,7 @@ export default class GithubLoginModel {
 
   async getToken(account) {
     const strategy = await this.getStrategy();
-    const password = await strategy.getPassword('atom-github', account);
+    const password = await strategy.getPassword('atomium-github', account);
     if (!password || password === UNAUTHENTICATED) {
       // User is not logged in
       return UNAUTHENTICATED;
@@ -90,19 +90,19 @@ export default class GithubLoginModel {
 
   async setToken(account, token) {
     const strategy = await this.getStrategy();
-    await strategy.replacePassword('atom-github', account, token);
+    await strategy.replacePassword('atomium-github', account, token);
     this.didUpdate();
   }
 
   async removeToken(account) {
     const strategy = await this.getStrategy();
-    await strategy.deletePassword('atom-github', account);
+    await strategy.deletePassword('atomium-github', account);
     this.didUpdate();
   }
 
   /* istanbul ignore next */
   async getScopes(host, token) {
-    if (atom.inSpecMode()) {
+    if (atomium.inSpecMode()) {
       if (token === 'good-token') {
         return this.constructor.REQUIRED_SCOPES;
       }

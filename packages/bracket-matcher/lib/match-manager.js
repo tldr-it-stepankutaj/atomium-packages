@@ -1,5 +1,5 @@
 const _ = require('underscore-plus')
-const {CompositeDisposable} = require('atom')
+const {CompositeDisposable} = require('atomium')
 
 module.exports =
 class MatchManager {
@@ -33,7 +33,7 @@ class MatchManager {
   }
 
   getScopedSetting (key) {
-    return atom.config.get(key, {scope: this.editor.getRootScopeDescriptor()})
+    return atomium.config.get(key, {scope: this.editor.getRootScopeDescriptor()})
   }
 
   constructor (editor, editorElement) {
@@ -46,8 +46,8 @@ class MatchManager {
     // Subscribe to config changes
     const scope = this.editor.getRootScopeDescriptor()
     this.subscriptions.add(
-      atom.config.observe('bracket-matcher.autocompleteCharacters', {scope}, () => this.updateConfig()),
-      atom.config.observe('bracket-matcher.pairsWithExtraNewline', {scope}, () => this.updateConfig()),
+      atomium.config.observe('bracket-matcher.autocompleteCharacters', {scope}, () => this.updateConfig()),
+      atomium.config.observe('bracket-matcher.pairsWithExtraNewline', {scope}, () => this.updateConfig()),
       this.editor.onDidDestroy(this.destroy)
     )
 

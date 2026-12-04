@@ -1,4 +1,4 @@
-const {Range} = require('atom')
+const {Range} = require('atomium')
 const TabStopList = require('./tab-stop-list')
 
 module.exports = class Snippet {

@@ -2,13 +2,13 @@ describe "JSDoc grammar", ->
   grammar = null
 
   beforeEach ->
-    atom.config.set('core.useTreeSitterParsers', false)
+    atomium.config.set('core.useTreeSitterParsers', false)
 
     waitsForPromise ->
-      atom.packages.activatePackage("language-javascript")
+      atomium.packages.activatePackage("language-javascript")
 
     runs ->
-      grammar = atom.grammars.grammarForScopeName("source.js")
+      grammar = atomium.grammars.grammarForScopeName("source.js")
 
   describe "inline tags", ->
     it "tokenises tags without descriptions", ->
@@ -173,12 +173,12 @@ describe "JSDoc grammar", ->
       expect(tokens[6]).toEqual value: ' ', scopes: ['source.js', 'comment.block.documentation.js']
       expect(tokens[7]).toEqual value: '*/', scopes: ['source.js', 'comment.block.documentation.js', 'punctuation.definition.comment.end.js']
 
-      {tokens} = grammar.tokenizeLine('/** @see http://atom.io/ */')
+      {tokens} = grammar.tokenizeLine('/** @see http://atomium.app/ */')
       expect(tokens[0]).toEqual value: '/**', scopes: ['source.js', 'comment.block.documentation.js', 'punctuation.definition.comment.begin.js']
       expect(tokens[2]).toEqual value: '@', scopes: ['source.js', 'comment.block.documentation.js', 'storage.type.class.jsdoc', 'punctuation.definition.block.tag.jsdoc']
       expect(tokens[3]).toEqual value: 'see', scopes: ['source.js', 'comment.block.documentation.js', 'storage.type.class.jsdoc']
       expect(tokens[4]).toEqual value: ' ', scopes: ['source.js', 'comment.block.documentation.js']
-      expect(tokens[5]).toEqual value: 'http://atom.io/', scopes: ['source.js', 'comment.block.documentation.js', 'variable.other.link.underline.jsdoc']
+      expect(tokens[5]).toEqual value: 'http://atomium.app/', scopes: ['source.js', 'comment.block.documentation.js', 'variable.other.link.underline.jsdoc']
       expect(tokens[6]).toEqual value: ' ', scopes: ['source.js', 'comment.block.documentation.js']
       expect(tokens[7]).toEqual value: '*/', scopes: ['source.js', 'comment.block.documentation.js', 'punctuation.definition.comment.end.js']
 

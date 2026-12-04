@@ -9,11 +9,11 @@ const path = require("path");
 
 module.exports = {
   repoForPath(goalPath) {
-    const iterable = atom.project.getPaths();
+    const iterable = atomium.project.getPaths();
     for (let i = 0; i < iterable.length; i++) {
       var projectPath = iterable[i];
       if ((goalPath === projectPath) || (goalPath.indexOf(projectPath + path.sep) === 0)) {
-        return atom.project.getRepositories()[i];
+        return atomium.project.getRepositories()[i];
       }
     }
     return null;

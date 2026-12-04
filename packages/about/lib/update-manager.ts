@@ -1,5 +1,5 @@
 // @ts-nocheck
-const { Emitter, CompositeDisposable } = require('atom');
+const { Emitter, CompositeDisposable } = require('atomium');
 
 const Unsupported = 'unsupported';
 const Idle = 'idle';
@@ -12,39 +12,39 @@ const ErrorState = 'error';
 let UpdateManager = class UpdateManager {
   constructor() {
     this.emitter = new Emitter();
-    this.currentVersion = atom.getVersion();
-    this.availableVersion = atom.getVersion();
+    this.currentVersion = atomium.getVersion();
+    this.availableVersion = atomium.getVersion();
     this.resetState();
-    this.listenForAtomEvents();
+    this.listenForAtomiumEvents();
   }
 
-  listenForAtomEvents() {
+  listenForAtomiumEvents() {
     this.subscriptions = new CompositeDisposable();
 
     this.subscriptions.add(
-      atom.autoUpdater.onDidBeginCheckingForUpdate(() => {
+      atomium.autoUpdater.onDidBeginCheckingForUpdate(() => {
         this.setState(CheckingForUpdate);
       }),
-      atom.autoUpdater.onDidBeginDownloadingUpdate(() => {
+      atomium.autoUpdater.onDidBeginDownloadingUpdate(() => {
         this.setState(DownloadingUpdate);
       }),
-      atom.autoUpdater.onDidCompleteDownloadingUpdate(({ releaseVersion }) => {
+      atomium.autoUpdater.onDidCompleteDownloadingUpdate(({ releaseVersion }) => {
         this.setAvailableVersion(releaseVersion);
       }),
-      atom.autoUpdater.onUpdateNotAvailable(() => {
+      atomium.autoUpdater.onUpdateNotAvailable(() => {
         this.setState(UpToDate);
       }),
-      atom.autoUpdater.onUpdateError(() => {
+      atomium.autoUpdater.onUpdateError(() => {
         this.setState(ErrorState);
       }),
-      atom.config.observe('core.automaticallyUpdate', value => {
+      atomium.config.observe('core.automaticallyUpdate', value => {
         this.autoUpdatesEnabled = value;
         this.emitDidChange();
       })
     );
 
     // TODO: When https://github.com/atom/electron/issues/4587 is closed we can add this support.
-    // atom.autoUpdater.onUpdateAvailable =>
+    // atomium.autoUpdater.onUpdateAvailable =>
     //   @find('.about-updates-item').removeClass('is-shown')
     //   @updateAvailable.addClass('is-shown')
   }
@@ -68,11 +68,11 @@ let UpdateManager = class UpdateManager {
   }
 
   setAutoUpdatesEnabled(enabled) {
-    return atom.config.set('core.automaticallyUpdate', enabled);
+    return atomium.config.set('core.automaticallyUpdate', enabled);
   }
 
   getErrorMessage() {
-    return atom.autoUpdater.getErrorMessage();
+    return atomium.autoUpdater.getErrorMessage();
   }
 
   getState() {
@@ -85,8 +85,8 @@ let UpdateManager = class UpdateManager {
   }
 
   resetState() {
-    this.state = atom.autoUpdater.platformSupportsUpdates()
-      ? atom.autoUpdater.getState()
+    this.state = atomium.autoUpdater.platformSupportsUpdates()
+      ? atomium.autoUpdater.getState()
       : Unsupported;
     this.emitDidChange();
   }
@@ -108,11 +108,11 @@ let UpdateManager = class UpdateManager {
   }
 
   checkForUpdate() {
-    atom.autoUpdater.checkForUpdate();
+    atomium.autoUpdater.checkForUpdate();
   }
 
   restartAndInstallUpdate() {
-    atom.autoUpdater.restartAndInstallUpdate();
+    atomium.autoUpdater.restartAndInstallUpdate();
   }
 
   getReleaseNotesURLForCurrentVersion() {
@@ -134,7 +134,7 @@ let UpdateManager = class UpdateManager {
     }
 
     const releaseRepo =
-      appVersion.indexOf('nightly') > -1 ? 'atom-nightly-releases' : 'atom';
+      appVersion.indexOf('nightly') > -1 ? 'atomium-nightly-releases' : 'atomium';
     return `https://github.com/atom/${releaseRepo}/releases/tag/${appVersion}`;
   }
 };

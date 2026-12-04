@@ -2,10 +2,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 import {blankLabel} from '../helpers';
-import AtomTextEditor from '../atom/atom-text-editor';
-import Decoration from '../atom/decoration';
-import MarkerLayer from '../atom/marker-layer';
-import Gutter from '../atom/gutter';
+import AtomiumTextEditor from '../atomium/atomium-text-editor';
+import Decoration from '../atomium/decoration';
+import MarkerLayer from '../atomium/marker-layer';
+import Gutter from '../atomium/gutter';
 
 export default class PatchPreviewView extends React.Component {
   static propTypes = {
@@ -16,7 +16,7 @@ export default class PatchPreviewView extends React.Component {
     diffRow: PropTypes.number.isRequired,
     maxRowCount: PropTypes.number.isRequired,
 
-    // Atom environment
+    // Atomium environment
     config: PropTypes.shape({
       get: PropTypes.func.isRequired,
     }),
@@ -62,7 +62,7 @@ export default class PatchPreviewView extends React.Component {
 
   render() {
     return (
-      <AtomTextEditor
+      <AtomiumTextEditor
         buffer={this.state.previewPatchBuffer.getBuffer()}
         readOnly={true}
         lineNumberGutterVisible={false}
@@ -77,7 +77,7 @@ export default class PatchPreviewView extends React.Component {
         {this.renderLayerDecorations('addition', 'github-FilePatchView-line--added')}
         {this.renderLayerDecorations('deletion', 'github-FilePatchView-line--deleted')}
 
-      </AtomTextEditor>
+      </AtomiumTextEditor>
     );
   }
 

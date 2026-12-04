@@ -4,7 +4,7 @@ import {addEvent} from '../reporter-proxy';
 import {CompositeDisposable} from 'event-kit';
 
 import CommitDetailItem from '../items/commit-detail-item';
-import URIPattern from '../atom/uri-pattern';
+import URIPattern from '../atomium/uri-pattern';
 import RecentCommitsView from '../views/recent-commits-view';
 import RefHolder from '../models/ref-holder';
 
@@ -63,7 +63,7 @@ export default class RecentCommitsController extends React.Component {
         selectPreviousCommit={this.selectPreviousCommit}
         selectedCommitSha={this.state.selectedCommitSha}
         commands={this.props.commands}
-        clipboard={atom.clipboard}
+        clipboard={atomium.clipboard}
       />
     );
   }

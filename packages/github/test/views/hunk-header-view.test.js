@@ -7,17 +7,17 @@ import Hunk from '../../lib/models/patch/hunk';
 import CommitDetailItem from '../../lib/items/commit-detail-item';
 
 describe('HunkHeaderView', function() {
-  let atomEnv, hunk;
+  let atomiumEnv, hunk;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
     hunk = new Hunk({
       oldStartRow: 0, oldRowCount: 10, newStartRow: 1, newRowCount: 11, sectionHeading: 'section heading', changes: [],
     });
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(overrideProps = {}) {
@@ -31,8 +31,8 @@ describe('HunkHeaderView', function() {
         toggleSelectionLabel={'default'}
         discardSelectionLabel={'default'}
 
-        tooltips={atomEnv.tooltips}
-        keymaps={atomEnv.keymaps}
+        tooltips={atomiumEnv.tooltips}
+        keymaps={atomiumEnv.keymaps}
 
         toggleSelection={() => {}}
         discardSelection={() => {}}
@@ -77,7 +77,7 @@ describe('HunkHeaderView', function() {
     element.className = 'github-HunkHeaderViewTest';
     const refTarget = RefHolder.on(element);
 
-    atomEnv.keymaps.add(__filename, {
+    atomiumEnv.keymaps.add(__filename, {
       '.github-HunkHeaderViewTest': {
         'ctrl-enter': 'core:confirm',
       },

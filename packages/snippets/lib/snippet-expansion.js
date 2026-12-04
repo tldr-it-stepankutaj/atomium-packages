@@ -1,4 +1,4 @@
-const {CompositeDisposable, Range, Point} = require('atom')
+const {CompositeDisposable, Range, Point} = require('atomium')
 
 module.exports = class SnippetExpansion {
   constructor(snippet, editor, cursor, snippets) {

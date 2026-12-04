@@ -1,4 +1,4 @@
-{Notification, CompositeDisposable} = require 'atom'
+{Notification, CompositeDisposable} = require 'atomium'
 fs = require 'fs-plus'
 StackTraceParser = null
 NotificationElement = require './notification-element'
@@ -15,23 +15,23 @@ Notifications =
     CommandLogger.start()
     @subscriptions = new CompositeDisposable
 
-    @addNotificationView(notification) for notification in atom.notifications.getNotifications()
-    @subscriptions.add atom.notifications.onDidAddNotification (notification) => @addNotificationView(notification)
+    @addNotificationView(notification) for notification in atomium.notifications.getNotifications()
+    @subscriptions.add atomium.notifications.onDidAddNotification (notification) => @addNotificationView(notification)
 
-    @subscriptions.add atom.onWillThrowError ({message, url, line, originalError, preventDefault}) ->
+    @subscriptions.add atomium.onWillThrowError ({message, url, line, originalError, preventDefault}) ->
       if originalError.name is 'BufferedProcessError'
         message = message.replace('Uncaught BufferedProcessError: ', '')
-        atom.notifications.addError(message, dismissable: true)
+        atomium.notifications.addError(message, dismissable: true)
 
-      else if originalError.code is 'ENOENT' and not /\/atom/i.test(message) and match = /spawn (.+) ENOENT/.exec(message)
+      else if originalError.code is 'ENOENT' and not /\/atomium/i.test(message) and match = /spawn (.+) ENOENT/.exec(message)
         message = """
           '#{match[1]}' could not be spawned.
           Is it installed and on your path?
           If so please open an issue on the package spawning the process.
         """
-        atom.notifications.addError(message, dismissable: true)
+        atomium.notifications.addError(message, dismissable: true)
 
-      else if not atom.inDevMode() or atom.config.get('notifications.showErrorsInDevMode')
+      else if not atomium.inDevMode() or atomium.config.get('notifications.showErrorsInDevMode')
         preventDefault()
 
         # Ignore errors with no paths in them since they are impossible to trace
@@ -42,15 +42,15 @@ Notifications =
           detail: "#{url}:#{line}"
           stack: originalError.stack
           dismissable: true
-        atom.notifications.addFatalError(message, options)
+        atomium.notifications.addFatalError(message, options)
 
-    @subscriptions.add atom.commands.add 'atom-workspace', 'core:cancel', ->
-      notification.dismiss() for notification in atom.notifications.getNotifications()
+    @subscriptions.add atomium.commands.add 'atomium-workspace', 'core:cancel', ->
+      notification.dismiss() for notification in atomium.notifications.getNotifications()
 
-    @subscriptions.add atom.config.observe 'notifications.defaultTimeout', (value) => @visibilityDuration = value
+    @subscriptions.add atomium.config.observe 'notifications.defaultTimeout', (value) => @visibilityDuration = value
 
-    if atom.inDevMode()
-      @subscriptions.add atom.commands.add 'atom-workspace', 'notifications:trigger-error', ->
+    if atomium.inDevMode()
+      @subscriptions.add atomium.commands.add 'atomium-workspace', 'notifications:trigger-error', ->
         try
           abc + 2 # nope
         catch error
@@ -58,17 +58,17 @@ Notifications =
             detail: error.stack.split('\n')[1]
             stack: error.stack
             dismissable: true
-          atom.notifications.addFatalError("Uncaught #{error.stack.split('\n')[0]}", options)
+          atomium.notifications.addFatalError("Uncaught #{error.stack.split('\n')[0]}", options)
 
     @addNotificationsLogSubscriptions() if @notificationsLog?
-    @subscriptions.add atom.workspace.addOpener (uri) => @createLog() if uri is NotificationsLog::getURI()
-    @subscriptions.add atom.commands.add 'atom-workspace', 'notifications:toggle-log', -> atom.workspace.toggle(NotificationsLog::getURI())
-    @subscriptions.add atom.commands.add 'atom-workspace', 'notifications:clear-log', ->
-      for notification in atom.notifications.getNotifications()
+    @subscriptions.add atomium.workspace.addOpener (uri) => @createLog() if uri is NotificationsLog::getURI()
+    @subscriptions.add atomium.commands.add 'atomium-workspace', 'notifications:toggle-log', -> atomium.workspace.toggle(NotificationsLog::getURI())
+    @subscriptions.add atomium.commands.add 'atomium-workspace', 'notifications:clear-log', ->
+      for notification in atomium.notifications.getNotifications()
         notification.options.dismissable = true
         notification.dismissed = false
         notification.dismiss()
-      atom.notifications.clear()
+      atomium.notifications.clear()
 
   deactivate: ->
     @subscriptions.dispose()
@@ -85,11 +85,11 @@ Notifications =
   initializeIfNotInitialized: ->
     return if @isInitialized
 
-    @subscriptions.add atom.views.addViewProvider Notification, (model) =>
+    @subscriptions.add atomium.views.addViewProvider Notification, (model) =>
       new NotificationElement(model, @visibilityDuration)
 
-    @notificationsElement = document.createElement('atom-notifications')
-    atom.views.getView(atom.workspace).appendChild(@notificationsElement)
+    @notificationsElement = document.createElement('atomium-notifications')
+    atomium.views.getView(atomium.workspace).appendChild(@notificationsElement)
 
     @isInitialized = true
 
@@ -101,7 +101,7 @@ Notifications =
   addNotificationsLogSubscriptions: ->
     @subscriptions.add @notificationsLog.onDidDestroy => @notificationsLog = null
     @subscriptions.add @notificationsLog.onItemClick (notification) =>
-      view = atom.views.getView(notification)
+      view = atomium.views.getView(notification)
       view.makeDismissable()
 
       return unless view.element.classList.contains('remove')
@@ -119,10 +119,10 @@ Notifications =
       # do not show duplicates unless some amount of time has passed
       timeSpan = notification.getTimestamp() - @lastNotification.getTimestamp()
       unless timeSpan < @duplicateTimeDelay and notification.isEqual(@lastNotification)
-        @notificationsElement.appendChild(atom.views.getView(notification).element)
+        @notificationsElement.appendChild(atomium.views.getView(notification).element)
         @notificationsLog?.addNotification(notification)
     else
-      @notificationsElement.appendChild(atom.views.getView(notification).element)
+      @notificationsElement.appendChild(atomium.views.getView(notification).element)
       @notificationsLog?.addNotification(notification)
 
     notification.setDisplayed(true)

@@ -3,13 +3,13 @@ describe "Less grammar", ->
 
   beforeEach ->
     waitsForPromise ->
-      atom.packages.activatePackage("language-css")
+      atomium.packages.activatePackage("language-css")
 
     waitsForPromise ->
-      atom.packages.activatePackage("language-less")
+      atomium.packages.activatePackage("language-less")
 
     runs ->
-      grammar = atom.grammars.grammarForScopeName("source.css.less")
+      grammar = atomium.grammars.grammarForScopeName("source.css.less")
 
   it "parses the grammar", ->
     expect(grammar).toBeDefined()

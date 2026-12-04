@@ -3,10 +3,10 @@ describe "CoffeeScript (Literate) grammar", ->
 
   beforeEach ->
     waitsForPromise ->
-      atom.packages.activatePackage("language-coffee-script")
+      atomium.packages.activatePackage("language-coffee-script")
 
     runs ->
-      grammar = atom.grammars.grammarForScopeName("source.litcoffee")
+      grammar = atomium.grammars.grammarForScopeName("source.litcoffee")
 
   it "parses the grammar", ->
     expect(grammar).toBeTruthy()

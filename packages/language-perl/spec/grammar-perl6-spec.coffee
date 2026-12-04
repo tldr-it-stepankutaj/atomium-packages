@@ -3,10 +3,10 @@ describe "Perl 6 grammar", ->
 
   beforeEach ->
     waitsForPromise ->
-      atom.packages.activatePackage("language-perl")
+      atomium.packages.activatePackage("language-perl")
 
     runs ->
-      grammar = atom.grammars.grammarForScopeName("source.perl6")
+      grammar = atomium.grammars.grammarForScopeName("source.perl6")
 
   it "parses the grammar", ->
     expect(grammar).toBeDefined()

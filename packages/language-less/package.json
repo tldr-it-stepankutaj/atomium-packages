@@ -1,19 +1,20 @@
 {
   "name": "language-less",
   "version": "1.0.0",
-  "description": "Less language support in Atom",
+  "description": "Less language support in Atomium",
   "license": "MIT",
   "engines": {
-    "atom": "*",
+    "atomium": "*",
     "node": "*"
   },
-  "homepage": "http://atom.github.io/language-less",
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/language-less#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/atom/language-less.git"
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/language-less"
   },
   "bugs": {
-    "url": "https://github.com/atom/language-less/issues"
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
   },
   "devDependencies": {
     "bluebird": "^2.9.25",

@@ -21,46 +21,46 @@ describe('dalek', function() {
         'an-unduplicated-installed-package': path.join(
           'Users',
           'username',
-          '.atom',
+          '.atomium',
           'packages',
           'an-unduplicated-installed-package'
         ),
         'duplicated-package': path.join(
           'Users',
           'username',
-          '.atom',
+          '.atomium',
           'packages',
           'duplicated-package'
         ),
         'unduplicated-package': path.join(
-          `${atom.getLoadSettings().resourcePath}`,
+          `${atomium.getLoadSettings().resourcePath}`,
           'node_modules',
           'unduplicated-package'
         )
       };
 
-      atom.devMode = false;
+      atomium.devMode = false;
       bundledPackages = ['duplicated-package', 'unduplicated-package'];
-      packageDirPaths = [path.join('Users', 'username', '.atom', 'packages')];
+      packageDirPaths = [path.join('Users', 'username', '.atomium', 'packages')];
       sandbox = sinon.createSandbox();
       sandbox
         .stub(dalek, 'realpath')
         .callsFake(filePath =>
           Promise.resolve(realPaths[filePath] || filePath)
         );
-      sandbox.stub(atom.packages, 'isBundledPackage').callsFake(packageName => {
+      sandbox.stub(atomium.packages, 'isBundledPackage').callsFake(packageName => {
         return bundledPackages.includes(packageName);
       });
       sandbox
-        .stub(atom.packages, 'getAvailablePackageNames')
+        .stub(atomium.packages, 'getAvailablePackageNames')
         .callsFake(() => Object.keys(availablePackages));
-      sandbox.stub(atom.packages, 'getPackageDirPaths').callsFake(() => {
+      sandbox.stub(atomium.packages, 'getPackageDirPaths').callsFake(() => {
         return packageDirPaths;
       });
       sandbox.stub(fs, 'existsSync').callsFake(candidate => {
         return (
           Object.values(availablePackages).includes(candidate) &&
-          !candidate.includes(atom.getLoadSettings().resourcePath)
+          !candidate.includes(atomium.getLoadSettings().resourcePath)
         );
       });
     });
@@ -75,7 +75,7 @@ describe('dalek', function() {
 
     describe('when in dev mode', function() {
       beforeEach(function() {
-        atom.devMode = true;
+        atomium.devMode = true;
       });
 
       it('always returns an empty list', async function() {
@@ -89,7 +89,7 @@ describe('dalek', function() {
         const packagePath = path.join(
           'Users',
           'username',
-          '.atom',
+          '.atomium',
           'packages',
           'duplicated-package'
         );

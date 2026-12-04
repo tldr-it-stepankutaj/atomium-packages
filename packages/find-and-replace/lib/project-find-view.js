@@ -1,7 +1,7 @@
 const fs = require('fs-plus');
 const path = require('path');
 const _ = require('underscore-plus');
-const { TextEditor, Disposable, CompositeDisposable } = require('atom');
+const { TextEditor, Disposable, CompositeDisposable } = require('atomium');
 const etch = require('etch');
 const Util = require('./project/util');
 const ResultsModel = require('./project/results-model');
@@ -137,35 +137,35 @@ class ProjectFindView {
   }
 
   didShow() {
-    atom.views.getView(atom.workspace).classList.add('find-visible');
+    atomium.views.getView(atomium.workspace).classList.add('find-visible');
     if (this.tooltipSubscriptions != null) { return; }
 
     this.updateReplaceAllButtonEnablement();
     this.tooltipSubscriptions = new CompositeDisposable(
-      atom.tooltips.add(this.refs.closeButton, {
+      atomium.tooltips.add(this.refs.closeButton, {
         title: 'Close Panel <span class="keystroke">Esc</span>',
         html: true
       }),
 
-      atom.tooltips.add(this.refs.regexOptionButton, {
+      atomium.tooltips.add(this.refs.regexOptionButton, {
         title: "Use Regex",
         keyBindingCommand: 'project-find:toggle-regex-option',
         keyBindingTarget: this.findEditor.element
       }),
 
-      atom.tooltips.add(this.refs.caseOptionButton, {
+      atomium.tooltips.add(this.refs.caseOptionButton, {
         title: "Match Case",
         keyBindingCommand: 'project-find:toggle-case-option',
         keyBindingTarget: this.findEditor.element
       }),
 
-      atom.tooltips.add(this.refs.wholeWordOptionButton, {
+      atomium.tooltips.add(this.refs.wholeWordOptionButton, {
         title: "Whole Word",
         keyBindingCommand: 'project-find:toggle-whole-word-option',
         keyBindingTarget: this.findEditor.element
       }),
 
-      atom.tooltips.add(this.refs.findAllButton, {
+      atomium.tooltips.add(this.refs.findAllButton, {
         title: "Find All",
         keyBindingCommand: 'find-and-replace:search',
         keyBindingTarget: this.findEditor.element
@@ -175,7 +175,7 @@ class ProjectFindView {
 
   didHide() {
     this.hideAllTooltips();
-    let workspaceElement = atom.views.getView(atom.workspace);
+    let workspaceElement = atomium.views.getView(atomium.workspace);
     workspaceElement.focus();
     workspaceElement.classList.remove('find-visible');
   }
@@ -186,12 +186,12 @@ class ProjectFindView {
   }
 
   handleEvents() {
-    this.subscriptions.add(atom.commands.add('atom-workspace', {
+    this.subscriptions.add(atomium.commands.add('atomium-workspace', {
       'find-and-replace:use-selection-as-find-pattern': () => this.setSelectionAsFindPattern(),
       'find-and-replace:use-selection-as-replace-pattern': () => this.setSelectionAsReplacePattern()
     }));
 
-    this.subscriptions.add(atom.commands.add(this.element, {
+    this.subscriptions.add(atomium.commands.add(this.element, {
       'find-and-replace:focus-next': () => this.focusNextElement(1),
       'find-and-replace:focus-previous': () => this.focusNextElement(-1),
       'core:confirm': () => this.confirm(),
@@ -224,7 +224,7 @@ class ProjectFindView {
     this.handleEvents.resetInterface = resetInterface;
 
     let afterSearch = () => {
-      if (atom.config.get('find-and-replace.closeFindPanelAfterSearch')) {
+      if (atomium.config.get('find-and-replace.closeFindPanelAfterSearch')) {
         this.panel && this.panel.hide();
       }
     }
@@ -303,7 +303,7 @@ class ProjectFindView {
   }
 
   focusFindElement() {
-    const activeEditor = atom.workspace.getCenter().getActiveTextEditor();
+    const activeEditor = atomium.workspace.getCenter().getActiveTextEditor();
     let selectedText = activeEditor && activeEditor.getSelectedText()
     if (selectedText && selectedText.indexOf('\n') < 0) {
       if (this.model.getFindOptions().useRegex) {
@@ -353,14 +353,14 @@ class ProjectFindView {
 
   replaceAll() {
     if (!this.model.matchCount) {
-      atom.beep();
+      atomium.beep();
       return;
     }
 
     const findPattern = this.model.getLastFindPattern();
     const currentPattern = this.findEditor.getText();
     if (findPattern && findPattern !== currentPattern) {
-      atom.confirm({
+      atomium.confirm({
         message: `The searched pattern '${findPattern}' was changed to '${currentPattern}'`,
         detailedMessage: `Please run the search with the new pattern '${currentPattern}' before running a replace-all`,
         buttons: ['OK']
@@ -373,7 +373,7 @@ class ProjectFindView {
       const replacePattern = this.replaceEditor.getText();
 
       const message = `This will replace '${findPattern}' with '${replacePattern}' ${_.pluralize(this.model.matchCount, 'time')} in ${_.pluralize(this.model.pathCount, 'file')}`;
-      const buttonChosen = atom.confirm({
+      const buttonChosen = atomium.confirm({
         message: 'Are you sure you want to replace all?',
         detailedMessage: message,
         buttons: ['OK', 'Cancel']
@@ -392,7 +392,7 @@ class ProjectFindView {
       const pathElement = directoryElement.querySelector('[data-path]')
       return pathElement && pathElement.dataset.path;
     } else {
-      const activeEditor = atom.workspace.getCenter().getActiveTextEditor();
+      const activeEditor = atomium.workspace.getCenter().getActiveTextEditor();
       if (activeEditor) {
         const editorPath = activeEditor.getPath()
         if (editorPath) {
@@ -405,8 +405,8 @@ class ProjectFindView {
   findInCurrentlySelectedDirectory(selectedElement) {
     const absolutePath = this.directoryPathForElement(selectedElement);
     if (absolutePath) {
-      let [rootPath, relativePath] = atom.project.relativizePath(absolutePath);
-      if (rootPath && atom.project.getDirectories().length > 1) {
+      let [rootPath, relativePath] = atomium.project.relativizePath(absolutePath);
+      if (rootPath && atomium.project.getDirectories().length > 1) {
         relativePath = path.join(path.basename(rootPath), relativePath);
       }
       this.pathsEditor.setText(relativePath);
@@ -417,13 +417,13 @@ class ProjectFindView {
 
   showResultPane() {
     let options = {searchAllPanes: true};
-    let openDirection = atom.config.get('find-and-replace.projectSearchResultsPaneSplitDirection');
+    let openDirection = atomium.config.get('find-and-replace.projectSearchResultsPaneSplitDirection');
     if (openDirection !== 'none') { options.split = openDirection; }
-    return atom.workspace.open(ResultsPaneView.URI, options);
+    return atomium.workspace.open(ResultsPaneView.URI, options);
   }
 
   onFinishedReplacing(results) {
-    if (!results.replacedPathCount) atom.beep();
+    if (!results.replacedPathCount) atomium.beep();
     this.refs.replacmentInfoBlock.style.display = 'none';
   }
 
@@ -460,21 +460,21 @@ class ProjectFindView {
 
     if (canReplace) {
       this.refs.replaceAllButton.classList.remove('disabled');
-      this.replaceTooltipSubscriptions.add(atom.tooltips.add(this.refs.replaceAllButton, {
+      this.replaceTooltipSubscriptions.add(atomium.tooltips.add(this.refs.replaceAllButton, {
         title: "Replace All",
         keyBindingCommand: 'project-find:replace-all',
         keyBindingTarget: this.replaceEditor.element
       }));
     } else {
       this.refs.replaceAllButton.classList.add('disabled');
-      this.replaceTooltipSubscriptions.add(atom.tooltips.add(this.refs.replaceAllButton, {
+      this.replaceTooltipSubscriptions.add(atomium.tooltips.add(this.refs.replaceAllButton, {
         title: "Replace All [run a search to enable]"}
       ));
     }
   }
 
   setSelectionAsFindPattern() {
-    const editor = atom.workspace.getCenter().getActivePaneItem();
+    const editor = atomium.workspace.getCenter().getActivePaneItem();
     if (editor && editor.getSelectedText) {
       let pattern = editor.getSelectedText() || editor.getWordUnderCursor();
       if (this.model.getFindOptions().useRegex) {
@@ -489,7 +489,7 @@ class ProjectFindView {
   }
 
   setSelectionAsReplacePattern() {
-    const editor = atom.workspace.getCenter().getActivePaneItem();
+    const editor = atomium.workspace.getCenter().getActivePaneItem();
     if (editor && editor.getSelectedText) {
       let pattern = editor.getSelectedText() || editor.getWordUnderCursor();
       if (this.model.getFindOptions().useRegex) {
@@ -510,11 +510,11 @@ class ProjectFindView {
 
   updateSyntaxHighlighting() {
     if (this.model.getFindOptions().useRegex) {
-      this.findEditor.setGrammar(atom.grammars.grammarForScopeName('source.js.regexp'));
-      return this.replaceEditor.setGrammar(atom.grammars.grammarForScopeName('source.js.regexp.replacement'));
+      this.findEditor.setGrammar(atomium.grammars.grammarForScopeName('source.js.regexp'));
+      return this.replaceEditor.setGrammar(atomium.grammars.grammarForScopeName('source.js.regexp.replacement'));
     } else {
-      this.findEditor.setGrammar(atom.grammars.nullGrammar);
-      return this.replaceEditor.setGrammar(atom.grammars.nullGrammar);
+      this.findEditor.setGrammar(atomium.grammars.nullGrammar);
+      return this.replaceEditor.setGrammar(atomium.grammars.nullGrammar);
     }
   }
 

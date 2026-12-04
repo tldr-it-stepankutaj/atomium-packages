@@ -3,10 +3,10 @@ describe "TOML grammar", ->
 
   beforeEach ->
     waitsForPromise ->
-      atom.packages.activatePackage("language-toml")
+      atomium.packages.activatePackage("language-toml")
 
     runs ->
-      grammar = atom.grammars.grammarForScopeName('source.toml')
+      grammar = atomium.grammars.grammarForScopeName('source.toml')
 
   it "parses the grammar", ->
     expect(grammar).toBeTruthy()

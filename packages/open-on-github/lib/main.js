@@ -1,4 +1,4 @@
-const {Disposable} = require('atom')
+const {Disposable} = require('atomium')
 const GitHubFile = require('./github-file')
 const getActivePath = require('./get-active-path')
 
@@ -13,7 +13,7 @@ function pathCommand (func) {
 }
 
 function getSelectedRange () {
-  const activePaneItem = atom.workspace.getActivePaneItem()
+  const activePaneItem = atomium.workspace.getActivePaneItem()
 
   if (activePaneItem && typeof activePaneItem.getSelectedBufferRange === 'function') {
     return activePaneItem.getSelectedBufferRange()
@@ -23,7 +23,7 @@ function getSelectedRange () {
 module.exports = {
   activate () {
     this.commandsSubscription = new Disposable()
-    this.commandsSubscription = atom.commands.add('atom-pane', {
+    this.commandsSubscription = atomium.commands.add('atomium-pane', {
       'open-on-github:file': pathCommand((itemPath) => {
         GitHubFile.fromPath(itemPath).open(getSelectedRange())
       }),

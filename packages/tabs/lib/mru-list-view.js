@@ -1,7 +1,7 @@
 'use babel'
 
 import MRUItemView from './mru-item-view'
-import {CompositeDisposable} from 'atom'
+import {CompositeDisposable} from 'atomium'
 
 const displayListConfigKey = 'tabs.displayMruTabList'
 
@@ -15,13 +15,13 @@ export default class MRUListView {
     this.pane = pane
     this.pendingShow = false
     this.subscribe()
-    this.panel = atom.workspace.addModalPanel({
+    this.panel = atomium.workspace.addModalPanel({
       item: this.ownerDiv,
       visible: false
     })
     this.element.classList.add('list-group')
 
-    this.displayMruList = atom.config.get(displayListConfigKey)
+    this.displayMruList = atomium.config.get(displayListConfigKey)
     this.hideClickHandler = this.hide.bind(this)
     this.preventPropagationClickHandler = this.preventPropagation.bind(this)
   }
@@ -29,7 +29,7 @@ export default class MRUListView {
   subscribe () {
     this.subscriptions = new CompositeDisposable()
 
-    this.subscriptions.add(atom.config.observe(
+    this.subscriptions.add(atomium.config.observe(
       displayListConfigKey,
       (newValue) => (this.displayMruList = newValue)))
 
@@ -52,7 +52,7 @@ export default class MRUListView {
       this.pane.onDidDestroy(() => this.destroy()))
 
     this.subscriptions.add(
-      atom.commands.add('atom-workspace', {
+      atomium.commands.add('atomium-workspace', {
         'core:cancel': (event) => {
           if (this.hide()) event.stopPropagation()
         }

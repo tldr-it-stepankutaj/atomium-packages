@@ -2,10 +2,14 @@
   "name": "language-gfm",
   "version": "1.0.0",
   "description": "Syntax highlighting and snippets for GitHub Flavored Markdown (GFM).",
-  "repository": "https://github.com/atom/language-gfm",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/language-gfm"
+  },
   "license": "MIT",
   "engines": {
-    "atom": "*"
+    "atomium": "*"
   },
   "devDependencies": {
     "coffee-script": "1.7.0",

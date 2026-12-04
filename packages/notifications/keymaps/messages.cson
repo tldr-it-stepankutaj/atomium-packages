@@ -6,6 +6,6 @@
 # the root workspace element.
 
 # For more detailed documentation see
-# https://atom.io/docs/latest/advanced/keymaps
-'atom-workspace':
+# https://atomium.app/docs/latest/advanced/keymaps
+'atomium-workspace':
   'cmd-alt-t': 'notifications:trigger-error'

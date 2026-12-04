@@ -1,6 +1,6 @@
 import path from 'path';
 import {CompositeDisposable, Disposable, Emitter} from 'event-kit';
-import {watchPath} from 'atom';
+import {watchPath} from 'atomium';
 
 import EventLogger from './event-logger';
 import {autobind} from '../helpers';

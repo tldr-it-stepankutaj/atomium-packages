@@ -11,15 +11,15 @@ import {cloneRepository, buildRepository} from '../helpers';
 import {commitBuilder} from '../builder/commit';
 
 describe('CommitDetailView', function() {
-  let repository, atomEnv;
+  let repository, atomiumEnv;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
     repository = await buildRepository(await cloneRepository('multiple-commits'));
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {
@@ -32,11 +32,11 @@ describe('CommitDetailView', function() {
       isCommitPushed: true,
       itemType: CommitDetailItem,
 
-      workspace: atomEnv.workspace,
-      commands: atomEnv.commands,
-      keymaps: atomEnv.keymaps,
-      tooltips: atomEnv.tooltips,
-      config: atomEnv.config,
+      workspace: atomiumEnv.workspace,
+      commands: atomiumEnv.commands,
+      keymaps: atomiumEnv.keymaps,
+      tooltips: atomiumEnv.tooltips,
+      config: atomiumEnv.config,
 
       destroy: () => { },
       toggleMessage: () => { },
@@ -275,7 +275,7 @@ describe('CommitDetailView', function() {
       const surfaceCommit = sinon.spy();
       const wrapper = mount(buildApp({surfaceCommit}));
 
-      atomEnv.commands.dispatch(wrapper.getDOMNode(), 'github:surface');
+      atomiumEnv.commands.dispatch(wrapper.getDOMNode(), 'github:surface');
 
       assert.isTrue(surfaceCommit.called);
     });
@@ -284,7 +284,7 @@ describe('CommitDetailView', function() {
       const surfaceCommit = sinon.spy();
       const wrapper = mount(buildApp({surfaceCommit}));
 
-      atomEnv.commands.dispatch(wrapper.find('.github-FilePatchView').getDOMNode(), 'github:surface');
+      atomiumEnv.commands.dispatch(wrapper.find('.github-FilePatchView').getDOMNode(), 'github:surface');
 
       assert.isTrue(surfaceCommit.called);
     });

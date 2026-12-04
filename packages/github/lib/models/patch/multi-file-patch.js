@@ -1,4 +1,4 @@
-import {Range} from 'atom';
+import {Range} from 'atomium';
 import {RBTree} from 'bintrees';
 
 import PatchBuffer from './patch-buffer';

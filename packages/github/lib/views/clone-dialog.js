@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {CompositeDisposable} from 'event-kit';
-import {TextBuffer} from 'atom';
+import {TextBuffer} from 'atomium';
 import url from 'url';
 import path from 'path';
 
@@ -20,7 +20,7 @@ export default class CloneDialog extends React.Component {
     inProgress: PropTypes.bool,
     error: PropTypes.instanceOf(Error),
 
-    // Atom environment
+    // Atomium environment
     workspace: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,
     config: PropTypes.object.isRequired,

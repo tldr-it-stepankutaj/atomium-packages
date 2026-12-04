@@ -6,23 +6,23 @@ describe('GrammarSelector', () => {
   let [editor, textGrammar, jsGrammar] = [];
 
   beforeEach(async () => {
-    jasmine.attachToDOM(atom.views.getView(atom.workspace));
-    atom.config.set('grammar-selector.showOnRightSideOfStatusBar', false);
-    atom.config.set('grammar-selector.hideDuplicateTextMateGrammars', false);
+    jasmine.attachToDOM(atomium.views.getView(atomium.workspace));
+    atomium.config.set('grammar-selector.showOnRightSideOfStatusBar', false);
+    atomium.config.set('grammar-selector.hideDuplicateTextMateGrammars', false);
 
-    await atom.packages.activatePackage('status-bar');
-    await atom.packages.activatePackage('grammar-selector');
-    await atom.packages.activatePackage('language-text');
-    await atom.packages.activatePackage('language-javascript');
-    await atom.packages.activatePackage(
+    await atomium.packages.activatePackage('status-bar');
+    await atomium.packages.activatePackage('grammar-selector');
+    await atomium.packages.activatePackage('language-text');
+    await atomium.packages.activatePackage('language-javascript');
+    await atomium.packages.activatePackage(
       path.join(__dirname, 'fixtures', 'language-with-no-name')
     );
 
-    editor = await atom.workspace.open('sample.js');
+    editor = await atomium.workspace.open('sample.js');
 
-    textGrammar = atom.grammars.grammarForScopeName('text.plain');
+    textGrammar = atomium.grammars.grammarForScopeName('text.plain');
     expect(textGrammar).toBeTruthy();
-    jsGrammar = atom.grammars.grammarForScopeName('source.js');
+    jsGrammar = atomium.grammars.grammarForScopeName('source.js');
     expect(jsGrammar).toBeTruthy();
     expect(editor.getGrammar()).toBe(jsGrammar);
   });
@@ -34,7 +34,7 @@ describe('GrammarSelector', () => {
       // -1 for removing nullGrammar, +1 for adding "Auto Detect"
       // Tree-sitter names the regex and JSDoc grammars
       expect(grammarView.querySelectorAll('li').length).toBe(
-        atom.grammars
+        atomium.grammars
           .getGrammars({ includeTreeSitter: true })
           .filter(g => g.name).length
       );
@@ -45,7 +45,7 @@ describe('GrammarSelector', () => {
       grammarView
         .querySelectorAll('li')
         .forEach(li =>
-          expect(li.textContent).not.toBe(atom.grammars.nullGrammar.name)
+          expect(li.textContent).not.toBe(atomium.grammars.nullGrammar.name)
         );
       expect(grammarView.textContent.includes('Tree-sitter')).toBe(true); // check we are showing and labelling Tree-sitter grammars
     }));
@@ -70,7 +70,7 @@ describe('GrammarSelector', () => {
 
   describe("when the editor's current grammar is the null grammar", () =>
     it('displays Auto Detect as the selected grammar', async () => {
-      editor.setGrammar(atom.grammars.nullGrammar);
+      editor.setGrammar(atomium.grammars.nullGrammar);
       const grammarView = (await getGrammarView(editor)).element;
       expect(grammarView.querySelector('li.active').textContent).toBe(
         'Auto Detect'
@@ -79,7 +79,7 @@ describe('GrammarSelector', () => {
 
   describe('when editor is untitled', () =>
     it('sets the new grammar on the editor', async () => {
-      editor = await atom.workspace.open();
+      editor = await atomium.workspace.open();
       expect(editor.getGrammar()).not.toBe(jsGrammar);
 
       const grammarView = await getGrammarView(editor);
@@ -97,7 +97,7 @@ describe('GrammarSelector', () => {
 
       // Wait for status bar service hook to fire
       while (!grammarStatus || !grammarStatus.textContent) {
-        await atom.views.getNextUpdatePromise();
+        await atomium.views.getNextUpdatePromise();
         grammarStatus = document.querySelector('.grammar-status');
       }
     });
@@ -110,8 +110,8 @@ describe('GrammarSelector', () => {
     });
 
     it('displays Plain Text when the current grammar is the null grammar', async () => {
-      editor.setGrammar(atom.grammars.nullGrammar);
-      await atom.views.getNextUpdatePromise();
+      editor.setGrammar(atomium.grammars.nullGrammar);
+      await atomium.views.getNextUpdatePromise();
 
       expect(grammarStatus.querySelector('a').textContent).toBe('Plain Text');
       expect(grammarStatus).toBeVisible();
@@ -119,8 +119,8 @@ describe('GrammarSelector', () => {
         'File uses the Plain Text grammar'
       );
 
-      editor.setGrammar(atom.grammars.grammarForScopeName('source.js'));
-      await atom.views.getNextUpdatePromise();
+      editor.setGrammar(atomium.grammars.grammarForScopeName('source.js'));
+      await atomium.views.getNextUpdatePromise();
 
       expect(grammarStatus.querySelector('a').textContent).toBe('JavaScript');
       expect(grammarStatus).toBeVisible();
@@ -129,8 +129,8 @@ describe('GrammarSelector', () => {
     it('hides the label when the current grammar is null', async () => {
       jasmine.attachToDOM(editor.getElement());
       spyOn(editor, 'getGrammar').andReturn(null);
-      editor.setGrammar(atom.grammars.nullGrammar);
-      await atom.views.getNextUpdatePromise();
+      editor.setGrammar(atomium.grammars.nullGrammar);
+      await atomium.views.getNextUpdatePromise();
       expect(grammarStatus.offsetHeight).toBe(0);
     });
 
@@ -143,7 +143,7 @@ describe('GrammarSelector', () => {
           statusBar.getRightTiles().map(tile => tile.getItem())
         ).not.toContain(grammarStatus);
 
-        atom.config.set('grammar-selector.showOnRightSideOfStatusBar', true);
+        atomium.config.set('grammar-selector.showOnRightSideOfStatusBar', true);
 
         expect(
           statusBar.getLeftTiles().map(tile => tile.getItem())
@@ -152,7 +152,7 @@ describe('GrammarSelector', () => {
           grammarStatus
         );
 
-        atom.config.set('grammar-selector.showOnRightSideOfStatusBar', false);
+        atomium.config.set('grammar-selector.showOnRightSideOfStatusBar', false);
 
         expect(statusBar.getLeftTiles().map(tile => tile.getItem())).toContain(
           grammarStatus
@@ -164,16 +164,16 @@ describe('GrammarSelector', () => {
 
     describe("when the editor's grammar changes", () =>
       it('displays the new grammar of the editor', async () => {
-        editor.setGrammar(atom.grammars.grammarForScopeName('text.plain'));
-        await atom.views.getNextUpdatePromise();
+        editor.setGrammar(atomium.grammars.grammarForScopeName('text.plain'));
+        await atomium.views.getNextUpdatePromise();
 
         expect(grammarStatus.querySelector('a').textContent).toBe('Plain Text');
         expect(getTooltipText(grammarStatus)).toBe(
           'File uses the Plain Text grammar'
         );
 
-        editor.setGrammar(atom.grammars.grammarForScopeName('source.a'));
-        await atom.views.getNextUpdatePromise();
+        editor.setGrammar(atomium.grammars.grammarForScopeName('source.a'));
+        await atomium.views.getNextUpdatePromise();
 
         expect(grammarStatus.querySelector('a').textContent).toBe('source.a');
         expect(getTooltipText(grammarStatus)).toBe(
@@ -184,7 +184,7 @@ describe('GrammarSelector', () => {
     describe('when toggling hideDuplicateTextMateGrammars', () => {
       it('shows only the Tree-sitter if true and both exist', async () => {
         // the main JS grammar has both a TextMate and Tree-sitter implementation
-        atom.config.set('grammar-selector.hideDuplicateTextMateGrammars', true);
+        atomium.config.set('grammar-selector.hideDuplicateTextMateGrammars', true);
         const grammarView = await getGrammarView(editor);
         const observedNames = new Set();
         grammarView.element.querySelectorAll('li').forEach(li => {
@@ -194,7 +194,7 @@ describe('GrammarSelector', () => {
         });
 
         // check the seen JS is actually the Tree-sitter one
-        const list = atom.workspace.getModalPanels()[0].item;
+        const list = atomium.workspace.getModalPanels()[0].item;
         for (const item of list.items) {
           if (item.name === 'JavaScript') {
             expect(item.constructor.name === 'TreeSitterGrammar');
@@ -203,15 +203,15 @@ describe('GrammarSelector', () => {
       });
 
       it('shows both if false', async () => {
-        await atom.packages.activatePackage('language-c'); // punctuation making it sort wrong
-        atom.config.set(
+        await atomium.packages.activatePackage('language-c'); // punctuation making it sort wrong
+        atomium.config.set(
           'grammar-selector.hideDuplicateTextMateGrammars',
           false
         );
         await getGrammarView(editor);
         let cppCount = 0;
 
-        const listItems = atom.workspace.getModalPanels()[0].item.items;
+        const listItems = atomium.workspace.getModalPanels()[0].item.items;
         for (let i = 0; i < listItems.length; i++) {
           const grammar = listItems[i];
           const name = grammar.name;
@@ -235,7 +235,7 @@ describe('GrammarSelector', () => {
       it('adds a label to identify it as Tree-sitter', async () => {
         const grammarView = await getGrammarView(editor);
         const elements = grammarView.element.querySelectorAll('li');
-        const listItems = atom.workspace.getModalPanels()[0].item.items;
+        const listItems = atomium.workspace.getModalPanels()[0].item.items;
         for (let i = 0; i < listItems.length; i++) {
           if (listItems[i].constructor.name === 'TreeSitterGrammar') {
             expect(
@@ -251,7 +251,7 @@ describe('GrammarSelector', () => {
     describe('when clicked', () =>
       it('shows the grammar selector modal', () => {
         const eventHandler = jasmine.createSpy('eventHandler');
-        atom.commands.add(
+        atomium.commands.add(
           editor.getElement(),
           'grammar-selector:show',
           eventHandler
@@ -263,19 +263,19 @@ describe('GrammarSelector', () => {
     describe('when the package is deactivated', () =>
       it('removes the view', () => {
         spyOn(grammarTile, 'destroy');
-        atom.packages.deactivatePackage('grammar-selector');
+        atomium.packages.deactivatePackage('grammar-selector');
         expect(grammarTile.destroy).toHaveBeenCalled();
       }));
   });
 });
 
 function getTooltipText(element) {
-  const [tooltip] = atom.tooltips.findTooltips(element);
+  const [tooltip] = atomium.tooltips.findTooltips(element);
   return tooltip.getTitle();
 }
 
 async function getGrammarView(editor) {
-  atom.commands.dispatch(editor.getElement(), 'grammar-selector:show');
+  atomium.commands.dispatch(editor.getElement(), 'grammar-selector:show');
   await SelectListView.getScheduler().getNextUpdatePromise();
-  return atom.workspace.getModalPanels()[0].getItem();
+  return atomium.workspace.getModalPanels()[0].getItem();
 }

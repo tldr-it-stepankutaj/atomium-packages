@@ -2,43 +2,43 @@ import React from 'react';
 import {mount} from 'enzyme';
 
 import CommitDetailItem from '../../lib/items/commit-detail-item';
-import PaneItem from '../../lib/atom/pane-item';
+import PaneItem from '../../lib/atomium/pane-item';
 import WorkdirContextPool from '../../lib/models/workdir-context-pool';
 import {cloneRepository} from '../helpers';
 
 describe('CommitDetailItem', function() {
-  let atomEnv, repository, pool;
+  let atomiumEnv, repository, pool;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
     const workdir = await cloneRepository('multiple-commits');
 
     pool = new WorkdirContextPool({
-      workspace: atomEnv.workspace,
+      workspace: atomiumEnv.workspace,
     });
 
     repository = pool.add(workdir).getRepository();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
     pool.clear();
   });
 
   function buildPaneApp(override = {}) {
     const props = {
       workdirContextPool: pool,
-      workspace: atomEnv.workspace,
-      commands: atomEnv.commands,
-      keymaps: atomEnv.keymaps,
-      tooltips: atomEnv.tooltips,
-      config: atomEnv.config,
+      workspace: atomiumEnv.workspace,
+      commands: atomiumEnv.commands,
+      keymaps: atomiumEnv.keymaps,
+      tooltips: atomiumEnv.tooltips,
+      config: atomiumEnv.config,
       discardLines: () => {},
       ...override,
     };
 
     return (
-      <PaneItem workspace={atomEnv.workspace} uriPattern={CommitDetailItem.uriPattern}>
+      <PaneItem workspace={atomiumEnv.workspace} uriPattern={CommitDetailItem.uriPattern}>
         {({itemHolder, params}) => {
           return (
             <CommitDetailItem
@@ -60,7 +60,7 @@ describe('CommitDetailItem', function() {
       ...options,
     };
     const uri = CommitDetailItem.buildURI(opts.workingDirectory, opts.sha);
-    return atomEnv.workspace.open(uri);
+    return atomiumEnv.workspace.open(uri);
   }
 
   it('constructs and opens the correct URI', async function() {
@@ -83,13 +83,13 @@ describe('CommitDetailItem', function() {
     const item0 = await open({workingDirectory: '/dir0', sha: '420'});
     assert.deepEqual(item0.serialize(), {
       deserializer: 'CommitDetailStub',
-      uri: 'atom-github://commit-detail?workdir=%2Fdir0&sha=420',
+      uri: 'atomium-github://commit-detail?workdir=%2Fdir0&sha=420',
     });
 
     const item1 = await open({workingDirectory: '/dir1', sha: '1337'});
     assert.deepEqual(item1.serialize(), {
       deserializer: 'CommitDetailStub',
-      uri: 'atom-github://commit-detail?workdir=%2Fdir1&sha=1337',
+      uri: 'atomium-github://commit-detail?workdir=%2Fdir1&sha=1337',
     });
   });
 

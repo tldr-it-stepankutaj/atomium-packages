@@ -1,6 +1,6 @@
 /** @babel */
 
-import { BufferedProcess, Point } from 'atom';
+import { BufferedProcess, Point } from 'atomium';
 import path from 'path';
 import fs from 'fs-plus';
 
@@ -11,7 +11,7 @@ export default class TagGenerator {
   }
 
   getPackageRoot() {
-    const {resourcePath} = atom.getLoadSettings();
+    const {resourcePath} = atomium.getLoadSettings();
     const currentFileWasRequiredFromSnapshot = !fs.isAbsolute(__dirname);
     const packageRoot = currentFileWasRequiredFromSnapshot
       ? path.join(resourcePath, 'node_modules', 'symbols-view')
@@ -83,7 +83,7 @@ export default class TagGenerator {
     const defaultCtagsFile = path.join(packageRoot, 'lib', 'ctags-config');
     const args = [`--options=${defaultCtagsFile}`, '--fields=+KS'];
 
-    if (atom.config.get('symbols-view.useEditorGrammarAsCtagsLanguage')) {
+    if (atomium.config.get('symbols-view.useEditorGrammarAsCtagsLanguage')) {
       const language = this.getLanguage();
       if (language) {
         args.push(`--language-force=${language}`);

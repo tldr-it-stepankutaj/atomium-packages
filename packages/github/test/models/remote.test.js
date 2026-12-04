@@ -4,13 +4,13 @@ describe('Remote', function() {
   it('detects and extracts information from GitHub repository URLs', function() {
     const urls = [
       ['git@github.com:atom/github.git', 'ssh'],
-      ['git@github.com:/atom/github.git', 'ssh'],
+      ['git@github.com:/atomium/github.git', 'ssh'],
       ['https://github.com/atom/github.git', 'https'],
       ['https://git:pass@github.com/atom/github.git', 'https'],
       ['ssh+https://github.com/atom/github.git', 'ssh+https'],
       ['git://github.com/atom/github', 'git'],
       ['ssh://git@github.com:atom/github.git', 'ssh'],
-      ['ssh://git@github.com:/atom/github.git', 'ssh'],
+      ['ssh://git@github.com:/atomium/github.git', 'ssh'],
     ];
 
     for (const [url, proto] of urls) {
@@ -23,7 +23,7 @@ describe('Remote', function() {
       assert.isTrue(remote.isGithubRepo());
       assert.strictEqual(remote.getDomain(), 'github.com');
       assert.strictEqual(remote.getProtocol(), proto);
-      assert.strictEqual(remote.getOwner(), 'atom');
+      assert.strictEqual(remote.getOwner(), 'atomium');
       assert.strictEqual(remote.getRepo(), 'github');
       assert.strictEqual(remote.getSlug(), 'atom/github');
     }

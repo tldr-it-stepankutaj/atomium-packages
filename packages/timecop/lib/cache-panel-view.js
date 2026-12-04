@@ -70,7 +70,7 @@ export default class CachePanelView {
 
   getCompileCacheStats () {
     try {
-      return require(path.join(atom.getLoadSettings().resourcePath, 'src', 'compile-cache')).getCacheStats()
+      return require(path.join(atomium.getLoadSettings().resourcePath, 'src', 'compile-cache')).getCacheStats()
     } catch (error) {
       return null
     }
@@ -78,7 +78,7 @@ export default class CachePanelView {
 
   getCsonCompiles () {
     try {
-      const CSON = require(path.join(atom.getLoadSettings().resourcePath, 'node_modules', 'season'))
+      const CSON = require(path.join(atomium.getLoadSettings().resourcePath, 'node_modules', 'season'))
       if (CSON.getCacheMisses) {
         return CSON.getCacheMisses() || 0
       } else {
@@ -90,7 +90,7 @@ export default class CachePanelView {
   }
 
   getLessCompiles () {
-    const lessCache = atom.themes.lessCache
+    const lessCache = atomium.themes.lessCache
     if (lessCache && lessCache.cache && lessCache.cache.stats && lessCache.cache.stats.misses) {
       return lessCache.cache.stats.misses || 0
     } else {

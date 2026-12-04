@@ -26,10 +26,10 @@ export default class ChangedFileItem extends React.Component {
     surfaceFileAtPath: PropTypes.func.isRequired,
   }
 
-  static uriPattern = 'atom-github://file-patch/{relPath...}?workdir={workingDirectory}&stagingStatus={stagingStatus}'
+  static uriPattern = 'atomium-github://file-patch/{relPath...}?workdir={workingDirectory}&stagingStatus={stagingStatus}'
 
   static buildURI(relPath, workingDirectory, stagingStatus) {
-    return 'atom-github://file-patch/' +
+    return 'atomium-github://file-patch/' +
       encodeURIComponent(relPath) +
       `?workdir=${encodeURIComponent(workingDirectory)}` +
       `&stagingStatus=${encodeURIComponent(stagingStatus)}`;

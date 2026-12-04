@@ -1402,7 +1402,7 @@ import * as reporterProxy from '../lib/reporter-proxy';
 
           const [args, options] = execStub.getCall(0).args;
           assertGitConfigSetting(args, op.command, 'gpg.program', '.*gpg-wrapper\\.sh$');
-          assert.isUndefined(options.env.ATOM_GITHUB_GPG_PROMPT);
+          assert.isUndefined(options.env.ATOMIUM_GITHUB_GPG_PROMPT);
         });
 
         it(`retries and overrides gpg.program when ${op.progressiveTense}`, async function() {
@@ -1424,8 +1424,8 @@ import * as reporterProxy from '../lib/reporter-proxy';
 
           const [args, options] = execStub.getCall(1).args;
           assertGitConfigSetting(args, op.command, 'gpg.program', '.*gpg-wrapper\\.sh$');
-          assert.isDefined(options.env.ATOM_GITHUB_SOCK_ADDR);
-          assert.isDefined(options.env.ATOM_GITHUB_GPG_PROMPT);
+          assert.isDefined(options.env.ATOMIUM_GITHUB_SOCK_ADDR);
+          assert.isDefined(options.env.ATOMIUM_GITHUB_GPG_PROMPT);
         });
 
         if (!op.usesPromptServerAlready) {
@@ -1450,13 +1450,13 @@ import * as reporterProxy from '../lib/reporter-proxy';
 
             const [args0, options0] = execStub.getCall(0).args;
             assertGitConfigSetting(args0, op.command, 'gpg.program', '.*gpg-wrapper\\.sh$');
-            assert.isUndefined(options0.env.ATOM_GITHUB_SOCK_ADDR);
-            assert.isUndefined(options0.env.ATOM_GITHUB_GPG_PROMPT);
+            assert.isUndefined(options0.env.ATOMIUM_GITHUB_SOCK_ADDR);
+            assert.isUndefined(options0.env.ATOMIUM_GITHUB_GPG_PROMPT);
 
             const [args1, options1] = execStub.getCall(1).args;
             assertGitConfigSetting(args1, op.command, 'gpg.program', '.*gpg-wrapper\\.sh$');
-            assert.isDefined(options1.env.ATOM_GITHUB_SOCK_ADDR);
-            assert.isDefined(options1.env.ATOM_GITHUB_GPG_PROMPT);
+            assert.isDefined(options1.env.ATOMIUM_GITHUB_SOCK_ADDR);
+            assert.isDefined(options1.env.ATOMIUM_GITHUB_GPG_PROMPT);
           });
         }
       });
@@ -1530,20 +1530,20 @@ import * as reporterProxy from '../lib/reporter-proxy';
           const [args, options] = execStub.getCall(0).args;
 
           // Used by https remotes
-          assertGitConfigSetting(args, op.command, 'credential.helper', '.*git-credential-atom\\.sh');
+          assertGitConfigSetting(args, op.command, 'credential.helper', '.*git-credential-atomium\\.sh');
 
           // Used by SSH remotes
           assert.match(options.env.DISPLAY, /^.+$/);
-          assert.match(options.env.SSH_ASKPASS, /git-askpass-atom\.sh$/);
-          assert.match(options.env.GIT_ASKPASS, /git-askpass-atom\.sh$/);
+          assert.match(options.env.SSH_ASKPASS, /git-askpass-atomium\.sh$/);
+          assert.match(options.env.GIT_ASKPASS, /git-askpass-atomium\.sh$/);
           if (process.platform === 'linux') {
             assert.match(options.env.GIT_SSH_COMMAND, /linux-ssh-wrapper\.sh$/);
           }
 
           // Preserved environment variables for subprocesses
-          assert.equal(options.env.ATOM_GITHUB_ORIGINAL_GIT_ASKPASS, '/some/git-askpass.sh');
-          assert.equal(options.env.ATOM_GITHUB_ORIGINAL_SSH_ASKPASS, '/some/ssh-askpass.sh');
-          assert.equal(options.env.ATOM_GITHUB_ORIGINAL_GIT_SSH_COMMAND, '/original/ssh-command');
+          assert.equal(options.env.ATOMIUM_GITHUB_ORIGINAL_GIT_ASKPASS, '/some/git-askpass.sh');
+          assert.equal(options.env.ATOMIUM_GITHUB_ORIGINAL_SSH_ASKPASS, '/some/ssh-askpass.sh');
+          assert.equal(options.env.ATOMIUM_GITHUB_ORIGINAL_GIT_SSH_COMMAND, '/original/ssh-command');
         });
       });
     });
@@ -1746,7 +1746,7 @@ import * as reporterProxy from '../lib/reporter-proxy';
 
     describe('executeGitCommand', function() {
       it('shells out in process until WorkerManager instance is ready', async function() {
-        if (process.env.ATOM_GITHUB_INLINE_GIT_EXEC) {
+        if (process.env.ATOMIUM_GITHUB_INLINE_GIT_EXEC) {
           this.skip();
           return;
         }
@@ -1836,7 +1836,7 @@ import * as reporterProxy from '../lib/reporter-proxy';
         });
       }
 
-      it('prompts for authentication data through Atom', async function() {
+      it('prompts for authentication data through Atomium', async function() {
         let query = null;
         const git = await withHttpRemote({
           prompt: q => {
@@ -1873,7 +1873,7 @@ import * as reporterProxy from '../lib/reporter-proxy';
       });
 
       it('fails the command on dialog cancel', async function() {
-        if (process.env.ATOM_GITHUB_INLINE_GIT_EXEC) {
+        if (process.env.ATOMIUM_GITHUB_INLINE_GIT_EXEC) {
           this.skip();
           return;
         }
@@ -1916,7 +1916,7 @@ import * as reporterProxy from '../lib/reporter-proxy';
         assert.isNull(query);
       });
 
-      it('falls back to Atom credential prompts if credential helpers are present but fail', async function() {
+      it('falls back to Atomium credential prompts if credential helpers are present but fail', async function() {
         let query = null;
         const git = await withHttpRemote({
           prompt: q => {
@@ -1939,7 +1939,7 @@ import * as reporterProxy from '../lib/reporter-proxy';
         assert.isTrue(query.includeUsername);
       });
 
-      it('falls back to Atom credential prompts if credential helpers are present but explode', async function() {
+      it('falls back to Atomium credential prompts if credential helpers are present but explode', async function() {
         this.retries(5);
         let query = null;
         const git = await withHttpRemote({
@@ -2002,7 +2002,7 @@ import * as reporterProxy from '../lib/reporter-proxy';
         return git;
       }
 
-      it('prompts for an SSH password through Atom', async function() {
+      it('prompts for an SSH password through Atomium', async function() {
         let query = null;
         const git = await withSSHRemote({
           prompt: q => {
@@ -2062,7 +2062,7 @@ import * as reporterProxy from '../lib/reporter-proxy';
         assert.isNull(query);
       });
 
-      it('falls back to Atom credential prompts if SSH_ASKPASS is present but goes boom', async function() {
+      it('falls back to Atomium credential prompts if SSH_ASKPASS is present but goes boom', async function() {
         let query = null;
         const git = await withSSHRemote({
           prompt: q => {

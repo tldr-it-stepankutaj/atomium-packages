@@ -1,11 +1,10 @@
-// @ts-nocheck
-const { BufferedProcess } = require('atom');
+const { BufferedProcess } = require('atomium');
 const UpdatePackageDependenciesStatusView = require('./update-package-dependencies-status-view');
 
 module.exports = {
   activate() {
-    this.subscription = atom.commands.add(
-      'atom-workspace',
+    this.subscription = atomium.commands.add(
+      'atomium-workspace',
       'update-package-dependencies:update',
       () => this.update()
     );
@@ -32,7 +31,7 @@ module.exports = {
 
     let errorOutput = '';
 
-    const command = atom.packages.getApmPath();
+    const command = atomium.packages.getApmPath();
     const args = ['install', '--no-color'];
     const stderr = output => {
       errorOutput += output;
@@ -48,9 +47,9 @@ module.exports = {
         this.updatePackageDependenciesStatusView.detach();
 
       if (code === 0) {
-        atom.notifications.addSuccess('Package dependencies updated');
+        atomium.notifications.addSuccess('Package dependencies updated');
       } else {
-        atom.notifications.addError('Failed to update package dependencies', {
+        atomium.notifications.addError('Failed to update package dependencies', {
           detail: errorOutput,
           dismissable: true
         });
@@ -72,11 +71,11 @@ module.exports = {
   },
 
   getActiveProjectPath() {
-    const activeItem = atom.workspace.getActivePaneItem();
+    const activeItem = atomium.workspace.getActivePaneItem();
     if (activeItem && typeof activeItem.getPath === 'function') {
-      return atom.project.relativizePath(activeItem.getPath())[0];
+      return atomium.project.relativizePath(activeItem.getPath())[0];
     } else {
-      return atom.project.getPaths()[0];
+      return atomium.project.getPaths()[0];
     }
   }
 };

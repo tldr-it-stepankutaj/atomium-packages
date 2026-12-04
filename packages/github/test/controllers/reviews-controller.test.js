@@ -32,11 +32,11 @@ import updateReviewCommentMutation from '../../lib/mutations/__generated__/updat
 import updatePrReviewMutation from '../../lib/mutations/__generated__/updatePrReviewSummaryMutation.graphql';
 
 describe('ReviewsController', function() {
-  let atomEnv, relayEnv, localRepository, noop, clock;
+  let atomiumEnv, relayEnv, localRepository, noop, clock;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
-    registerGitHubOpener(atomEnv);
+    atomiumEnv = global.buildAtomiumEnvironment();
+    registerGitHubOpener(atomiumEnv);
 
     localRepository = await buildRepository(await cloneRepository());
 
@@ -46,7 +46,7 @@ describe('ReviewsController', function() {
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
 
     if (clock) {
       clock.restore();
@@ -73,15 +73,15 @@ describe('ReviewsController', function() {
 
       endpoint: getEndpoint('github.com'),
 
-      owner: 'atom',
+      owner: 'atomium',
       repo: 'github',
       number: 1995,
       workdir: localRepository.getWorkingDirectoryPath(),
 
-      workspace: atomEnv.workspace,
-      config: atomEnv.config,
-      commands: atomEnv.commands,
-      tooltips: atomEnv.tooltips,
+      workspace: atomiumEnv.workspace,
+      config: atomiumEnv.config,
+      commands: atomiumEnv.commands,
+      tooltips: atomiumEnv.tooltips,
       confirm: () => {},
       reportRelayError: () => {},
 
@@ -187,7 +187,7 @@ describe('ReviewsController', function() {
       await opWrapper.find(ReviewsView).prop('openIssueish')('owner', 'repo', 10);
 
       assert.include(
-        atomEnv.workspace.getPaneItems().map(item => item.getURI()),
+        atomiumEnv.workspace.getPaneItems().map(item => item.getURI()),
         IssueishDetailItem.buildURI({host: 'github.enterprise.horse', owner: 'owner', repo: 'repo', number: 10}),
       );
     });
@@ -208,7 +208,7 @@ describe('ReviewsController', function() {
       await opWrapper.find(ReviewsView).prop('openIssueish')('owner', 'repo', 10);
 
       assert.include(
-        atomEnv.workspace.getPaneItems().map(item => item.getURI()),
+        atomiumEnv.workspace.getPaneItems().map(item => item.getURI()),
         IssueishDetailItem.buildURI({host: 'github.com', owner: 'owner', repo: 'repo', number: 10, workdir: otherDir}),
       );
     });
@@ -236,7 +236,7 @@ describe('ReviewsController', function() {
       await opWrapper.find(ReviewsView).prop('openIssueish')('owner', 'repo', 10);
 
       assert.include(
-        atomEnv.workspace.getPaneItems().map(item => item.getURI()),
+        atomiumEnv.workspace.getPaneItems().map(item => item.getURI()),
         IssueishDetailItem.buildURI({
           host: 'github.com', owner: 'owner', repo: 'repo', number: 10, workdir: currentDir,
         }),
@@ -601,7 +601,7 @@ describe('ReviewsController', function() {
 
   describe('unresolving threads', function() {
     it('calls the unresolve mutation', async function() {
-      sinon.stub(atomEnv.notifications, 'addError').returns();
+      sinon.stub(atomiumEnv.notifications, 'addError').returns();
 
       expectRelayQuery({
         name: unresolveThreadMutation.operation.name,
@@ -616,7 +616,7 @@ describe('ReviewsController', function() {
 
       await wrapper.find(ReviewsView).prop('unresolveThread')({id: 'thread1', viewerCanUnresolve: true});
 
-      assert.isFalse(atomEnv.notifications.addError.called);
+      assert.isFalse(atomiumEnv.notifications.addError.called);
     });
 
     it("is a no-op if the viewer can't unresolve the thread", async function() {
@@ -749,7 +749,7 @@ describe('ReviewsController', function() {
     beforeEach(function() {
       openFilesTab = sinon.spy();
       onTabSelected = sinon.spy();
-      sinon.stub(atomEnv.workspace, 'open').resolves({openFilesTab, onTabSelected});
+      sinon.stub(atomiumEnv.workspace, 'open').resolves({openFilesTab, onTabSelected});
       sinon.stub(reporterProxy, 'addEvent');
       wrapper = shallow(buildApp())
         .find(PullRequestCheckoutController)
@@ -758,7 +758,7 @@ describe('ReviewsController', function() {
 
     it('opens file on disk', async function() {
       await wrapper.find(ReviewsView).prop('openFile')('filepath', 420);
-      assert.isTrue(atomEnv.workspace.open.calledWith(
+      assert.isTrue(atomiumEnv.workspace.open.calledWith(
         path.join(localRepository.getWorkingDirectoryPath(), 'filepath'), {
           initialLine: 420 - 1,
           initialColumn: 0,
@@ -770,10 +770,10 @@ describe('ReviewsController', function() {
 
     it('opens diff in PR detail item', async function() {
       await wrapper.find(ReviewsView).prop('openDiff')('filepath', 420);
-      assert.isTrue(atomEnv.workspace.open.calledWith(
+      assert.isTrue(atomiumEnv.workspace.open.calledWith(
         IssueishDetailItem.buildURI({
           host: 'github.com',
-          owner: 'atom',
+          owner: 'atomium',
           repo: 'github',
           number: 1995,
           workdir: localRepository.getWorkingDirectoryPath(),
@@ -790,10 +790,10 @@ describe('ReviewsController', function() {
 
     it('opens overview of a PR detail item', async function() {
       await wrapper.find(ReviewsView).prop('openPR')();
-      assert.isTrue(atomEnv.workspace.open.calledWith(
+      assert.isTrue(atomiumEnv.workspace.open.calledWith(
         IssueishDetailItem.buildURI({
           host: 'github.com',
-          owner: 'atom',
+          owner: 'atomium',
           repo: 'github',
           number: 1995,
           workdir: localRepository.getWorkingDirectoryPath(),

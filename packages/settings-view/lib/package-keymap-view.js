@@ -3,7 +3,7 @@
 
 import path from 'path'
 import _ from 'underscore-plus'
-import {Disposable, CompositeDisposable} from 'atom'
+import {Disposable, CompositeDisposable} from 'atomium'
 import etch from 'etch'
 import KeybindingsPanel from './keybindings-panel'
 
@@ -16,16 +16,16 @@ export default class PackageKeymapView {
     this.disposables = new CompositeDisposable()
     etch.initialize(this)
 
-    const packagesWithKeymapsDisabled = atom.config.get('core.packagesWithKeymapsDisabled') || []
+    const packagesWithKeymapsDisabled = atomium.config.get('core.packagesWithKeymapsDisabled') || []
     this.refs.keybindingToggle.checked = !packagesWithKeymapsDisabled.includes(this.namespace)
 
     const changeHandler = (event) => {
       event.stopPropagation()
       const value = this.refs.keybindingToggle.checked
       if (value) {
-        atom.config.removeAtKeyPath('core.packagesWithKeymapsDisabled', this.namespace)
+        atomium.config.removeAtKeyPath('core.packagesWithKeymapsDisabled', this.namespace)
       } else {
-        atom.config.pushAtKeyPath('core.packagesWithKeymapsDisabled', this.namespace)
+        atomium.config.pushAtKeyPath('core.packagesWithKeymapsDisabled', this.namespace)
       }
 
       this.updateKeyBindingView()
@@ -48,7 +48,7 @@ export default class PackageKeymapView {
 
     let hasKeymaps = false
     // eslint-disable-next-line no-unused-vars
-    for (let [packageKeymapsPath, keymap] of atom.packages.getLoadedPackage(this.namespace).keymaps) {
+    for (let [packageKeymapsPath, keymap] of atomium.packages.getLoadedPackage(this.namespace).keymaps) {
       if (keymap.length > 0) {
         hasKeymaps = true
         break
@@ -98,7 +98,7 @@ export default class PackageKeymapView {
   updateKeyBindingView () {
     this.refs.keybindingItems.innerHTML = ''
 
-    const packagesWithKeymapsDisabled = atom.config.get('core.packagesWithKeymapsDisabled') || []
+    const packagesWithKeymapsDisabled = atomium.config.get('core.packagesWithKeymapsDisabled') || []
     const keybindingsDisabled = packagesWithKeymapsDisabled.includes(this.namespace)
     if (keybindingsDisabled) {
       this.refs.keybindingItems.classList.add('text-subtle')
@@ -107,14 +107,14 @@ export default class PackageKeymapView {
     }
 
     const keyBindings = []
-    if (atom.keymaps.build) {
+    if (atomium.keymaps.build) {
       // eslint-disable-next-line no-unused-vars
-      for (const [keymapPath, keymap] of atom.packages.getLoadedPackage(this.namespace).keymaps) {
-        keyBindings.push(...atom.keymaps.build(this.namespace, keymap, 0, false))
+      for (const [keymapPath, keymap] of atomium.packages.getLoadedPackage(this.namespace).keymaps) {
+        keyBindings.push(...atomium.keymaps.build(this.namespace, keymap, 0, false))
       }
     } else {
-      // Backwards compatibility for Atom <= 1.19
-      for (const keyBinding of atom.keymaps.getKeyBindings()) {
+      // Backwards compatibility for Atomium <= 1.19
+      for (const keyBinding of atomium.keymaps.getKeyBindings()) {
         const {command} = keyBinding
         if (command && command.indexOf && command.indexOf(`${this.namespace}:`) === 0) {
           keyBindings.push(keyBinding)
@@ -167,7 +167,7 @@ export default class PackageKeymapView {
 
   writeKeyBindingToClipboard ({selector, keystrokes, command}) {
     let content
-    const keymapExtension = path.extname(atom.keymaps.getUserKeymapPath())
+    const keymapExtension = path.extname(atomium.keymaps.getUserKeymapPath())
     if (keymapExtension === '.cson') {
       content = `\
 '${selector}':
@@ -181,6 +181,6 @@ export default class PackageKeymapView {
 `
     }
 
-    atom.clipboard.write(content)
+    atomium.clipboard.write(content)
   }
 }

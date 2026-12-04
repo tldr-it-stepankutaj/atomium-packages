@@ -1,7 +1,7 @@
 /** @babel */
 /** @jsx etch.dom */
 
-import {CompositeDisposable} from 'atom'
+import {CompositeDisposable} from 'atomium'
 import asyncQueue from 'async/queue'
 import etch from 'etch'
 
@@ -21,7 +21,7 @@ export default class UpdatesPanel {
     this.refs.updateAllButton.style.display = 'none'
     this.checkForUpdates()
 
-    this.disposables.add(atom.commands.add(this.element, {
+    this.disposables.add(atomium.commands.add(this.element, {
       'core:move-up': () => { this.scrollUp() },
       'core:move-down': () => { this.scrollDown() },
       'core:page-up': () => { this.pageUp() },
@@ -165,8 +165,8 @@ export default class UpdatesPanel {
     let successfulUpdatesCount = 0
     let failedUpdatesCount = 0
 
-    const concurrency = atom.config.get('settings-view.packageUpdateConcurrency') > 0
-      ? atom.config.get('settings-view.packageUpdateConcurrency')
+    const concurrency = atomium.config.get('settings-view.packageUpdateConcurrency') > 0
+      ? atomium.config.get('settings-view.packageUpdateConcurrency')
       : Number.POSITIVE_INFINITY
 
     const queue = asyncQueue(function (packageCard, callback) {
@@ -186,7 +186,7 @@ export default class UpdatesPanel {
     await queue.drain()
 
     if (successfulUpdatesCount > 0) {
-      const message = `Restart Atom to complete the update of ${successfulUpdatesCount} ${pluralize('package', successfulUpdatesCount)}:`
+      const message = `Restart Atomium to complete the update of ${successfulUpdatesCount} ${pluralize('package', successfulUpdatesCount)}:`
       let detail = ''
       this.packageCards.forEach((card) => {
         let oldVersion = ''
@@ -206,11 +206,11 @@ export default class UpdatesPanel {
       })
       detail = detail.trim()
 
-      const notification = atom.notifications.addSuccess(message, {
+      const notification = atomium.notifications.addSuccess(message, {
         dismissable: true,
         buttons: [{
           text: 'Restart now',
-          onDidClick () { return atom.restartApplication() }
+          onDidClick () { return atomium.restartApplication() }
         },
         {
           text: 'I\'ll do it later',

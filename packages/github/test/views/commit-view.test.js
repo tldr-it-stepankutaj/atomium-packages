@@ -1,4 +1,4 @@
-import {TextBuffer} from 'atom';
+import {TextBuffer} from 'atomium';
 import React from 'react';
 import {shallow, mount} from 'enzyme';
 
@@ -15,15 +15,15 @@ import StagingView from '../../lib/views/staging-view';
 import * as reporterProxy from '../../lib/reporter-proxy';
 
 describe('CommitView', function() {
-  let atomEnv, commands, tooltips, config, lastCommit;
+  let atomiumEnv, commands, tooltips, config, lastCommit;
   let messageBuffer;
   let app;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
-    commands = atomEnv.commands;
-    tooltips = atomEnv.tooltips;
-    config = atomEnv.config;
+    atomiumEnv = global.buildAtomiumEnvironment();
+    commands = atomiumEnv.commands;
+    tooltips = atomiumEnv.tooltips;
+    config = atomiumEnv.config;
 
     lastCommit = new Commit({sha: '1234abcd', message: 'commit message'});
     const noop = () => {};
@@ -34,7 +34,7 @@ describe('CommitView', function() {
 
     app = (
       <CommitView
-        workspace={atomEnv.workspace}
+        workspace={atomiumEnv.workspace}
         commands={commands}
         tooltips={tooltips}
         config={config}
@@ -61,7 +61,7 @@ describe('CommitView', function() {
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
   describe('amend', function() {
     it('increments a counter when amend is called', function() {
@@ -161,7 +161,7 @@ describe('CommitView', function() {
     assert.isFalse(wrapper.find('.github-CommitView-remaining-characters').hasClass('is-error'));
     assert.isFalse(wrapper.find('.github-CommitView-remaining-characters').hasClass('is-warning'));
 
-    wrapper.find('AtomTextEditor').instance().getModel().setCursorBufferPosition([0, 3]);
+    wrapper.find('AtomiumTextEditor').instance().getModel().setCursorBufferPosition([0, 3]);
     assert.strictEqual(wrapper.find('.github-CommitView-remaining-characters').text(), '67');
     assert.isFalse(wrapper.find('.github-CommitView-remaining-characters').hasClass('is-error'));
     assert.isFalse(wrapper.find('.github-CommitView-remaining-characters').hasClass('is-warning'));
@@ -260,7 +260,7 @@ describe('CommitView', function() {
       app = React.cloneElement(app, {stagedChangesExist: true, prepareToCommit, commit});
       wrapper = mount(app);
 
-      editorElement = wrapper.find('AtomTextEditor').getDOMNode().querySelector('atom-text-editor');
+      editorElement = wrapper.find('AtomiumTextEditor').getDOMNode().querySelector('atomium-text-editor');
       sinon.spy(editorElement, 'focus');
       editor = editorElement.getModel();
 
@@ -269,7 +269,7 @@ describe('CommitView', function() {
       wrapper.setProps({});
 
       commitButton = wrapper.find('.github-CommitView-commit');
-      workspaceElement = atomEnv.views.getView(atomEnv.workspace);
+      workspaceElement = atomiumEnv.views.getView(atomiumEnv.workspace);
     });
 
     describe('when props.prepareToCommit() resolves true', function() {
@@ -524,7 +524,7 @@ describe('CommitView', function() {
     wrapper.update();
 
     const foci = [
-      ['AtomTextEditor', CommitView.focus.EDITOR, 'atom-text-editor'],
+      ['AtomiumTextEditor', CommitView.focus.EDITOR, 'atomium-text-editor'],
       ['.github-CommitView-abortMerge', CommitView.focus.ABORT_MERGE_BUTTON],
       ['.github-CommitView-commit', CommitView.focus.COMMIT_BUTTON],
       ['.github-CommitView-coAuthorEditor input', CommitView.focus.COAUTHOR_INPUT],
@@ -562,7 +562,7 @@ describe('CommitView', function() {
 
     it('to the editor', function() {
       const wrapper = mount(app);
-      const element = wrapper.find('AtomTextEditor').getDOMNode().querySelector('atom-text-editor');
+      const element = wrapper.find('AtomiumTextEditor').getDOMNode().querySelector('atomium-text-editor');
       sinon.spy(element, 'focus');
 
       assert.isTrue(wrapper.instance().setFocus(CommitView.focus.EDITOR));
@@ -573,7 +573,7 @@ describe('CommitView', function() {
       messageBuffer.setText('# Template text here');
 
       const wrapper = mount(app);
-      const element = wrapper.find('AtomTextEditor').getDOMNode().querySelector('atom-text-editor');
+      const element = wrapper.find('AtomiumTextEditor').getDOMNode().querySelector('atomium-text-editor');
       sinon.spy(element, 'focus');
 
       assert.isTrue(wrapper.instance().setFocus(CommitView.focus.EDITOR));
@@ -639,7 +639,7 @@ describe('CommitView', function() {
 
     it("to the last element when it's the editor", function() {
       const wrapper = mount(app);
-      const element = wrapper.find('AtomTextEditor').getDOMNode().querySelector('atom-text-editor');
+      const element = wrapper.find('AtomiumTextEditor').getDOMNode().querySelector('atomium-text-editor');
       sinon.spy(element, 'focus');
 
       assert.isTrue(wrapper.instance().setFocus(CommitView.lastFocus));
@@ -653,7 +653,7 @@ describe('CommitView', function() {
 
     it('when the named element is no longer rendered', function() {
       const wrapper = mount(app);
-      const element = wrapper.find('AtomTextEditor').getDOMNode().querySelector('atom-text-editor');
+      const element = wrapper.find('AtomiumTextEditor').getDOMNode().querySelector('atomium-text-editor');
       sinon.spy(element, 'focus');
 
       assert.isTrue(wrapper.instance().setFocus(CommitView.focus.ABORT_MERGE_BUTTON));

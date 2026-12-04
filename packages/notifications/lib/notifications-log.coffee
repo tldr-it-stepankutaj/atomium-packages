@@ -1,4 +1,4 @@
-{Emitter, CompositeDisposable, Disposable} = require 'atom'
+{Emitter, CompositeDisposable, Disposable} = require 'atomium'
 NotificationsLogItem = require './notifications-log-item'
 
 typeIcons =
@@ -22,7 +22,7 @@ module.exports = class NotificationsLog
     @typesHidden = typesHidden if typesHidden?
     @emitter = new Emitter
     @subscriptions = new CompositeDisposable
-    @subscriptions.add atom.notifications.onDidClearNotifications => @clearLogItems()
+    @subscriptions.add atomium.notifications.onDidClearNotifications => @clearLogItems()
     @render()
     @subscriptions.add new Disposable => @clearLogItems()
 
@@ -44,17 +44,17 @@ module.exports = class NotificationsLog
       @list.classList.toggle("hide-#{type}", @typesHidden[type])
       button.dataset.type = type
       button.addEventListener 'click', (e) => @toggleType(e.target.dataset.type)
-      @subscriptions.add atom.tooltips.add(button, {title: "Toggle #{type} notifications"})
+      @subscriptions.add atomium.tooltips.add(button, {title: "Toggle #{type} notifications"})
       header.appendChild(button)
 
     button = document.createElement('button')
     button.classList.add('notifications-clear-log', 'btn', 'icon', 'icon-trashcan')
-    button.addEventListener 'click', (e) -> atom.commands.dispatch(atom.views.getView(atom.workspace), "notifications:clear-log")
-    @subscriptions.add atom.tooltips.add(button, {title: "Clear notifications"})
+    button.addEventListener 'click', (e) -> atomium.commands.dispatch(atomium.views.getView(atomium.workspace), "notifications:clear-log")
+    @subscriptions.add atomium.tooltips.add(button, {title: "Clear notifications"})
     header.appendChild(button)
 
     lastNotification = null
-    for notification in atom.notifications.getNotifications()
+    for notification in atomium.notifications.getNotifications()
       if lastNotification?
         # do not show duplicates unless some amount of time has passed
         timeSpan = notification.getTimestamp() - lastNotification.getTimestamp()
@@ -73,7 +73,7 @@ module.exports = class NotificationsLog
 
   getElement: -> @element
 
-  getURI: -> 'atom://notifications/log'
+  getURI: -> 'atomium://notifications/log'
 
   getTitle: -> 'Log'
 

@@ -1,6 +1,6 @@
 # dalek
 
-**EXTERMINATEs** core packages installed in `~/.atom/packages`.
+**EXTERMINATEs** core packages installed in `~/.atomium/packages`.
 
 ## Why worry?
 

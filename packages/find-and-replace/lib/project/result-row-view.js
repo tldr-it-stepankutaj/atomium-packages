@@ -1,5 +1,5 @@
 const getIconServices = require('../get-icon-services');
-const { Range } = require('atom');
+const { Range } = require('atomium');
 const {
   LeadingContextRow,
   TrailingContextRow,
@@ -43,10 +43,10 @@ class ResultPathRowView {
 
   render() {
     let relativePath = this.props.groupData.filePath;
-    if (atom.project) {
+    if (atomium.project) {
       let rootPath;
-      [rootPath, relativePath] = atom.project.relativizePath(this.props.groupData.filePath);
-      if (rootPath && atom.project.getDirectories().length > 1) {
+      [rootPath, relativePath] = atomium.project.relativizePath(this.props.groupData.filePath);
+      if (rootPath && atomium.project.getDirectories().length > 1) {
         relativePath = path.join(path.basename(rootPath), relativePath);
       }
     }
@@ -56,7 +56,7 @@ class ResultPathRowView {
         {
           className: [
             // This triggers the CSS displaying the "expand / collapse" arrows
-            // See `styles/lists.less` in the atom-ui repository for details
+            // See `styles/lists.less` in the atomium-ui repository for details
             'list-nested-item',
             groupData.isCollapsed ? 'collapsed' : '',
             this.props.isSelected ? 'selected' : ''

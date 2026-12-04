@@ -1,14 +1,12 @@
 // @ts-nocheck
-'use babel';
-
-import { CompositeDisposable } from 'atom';
+import { CompositeDisposable } from 'atomium';
 import repositoryForPath from './helpers';
 
 const MAX_BUFFER_LENGTH_TO_DIFF = 2 * 1024 * 1024;
 
 /**
  * @describe Handles per-editor event and repository subscriptions.
- * @param editor {Atom.TextEditor} - The editor this view will manage.
+ * @param editor {Atomium.TextEditor} - The editor this view will manage.
  */
 export default class GitDiffView {
   constructor(editor, editorElement) {
@@ -32,7 +30,7 @@ export default class GitDiffView {
     subscribeToRepository();
 
     this.subscriptions.add(
-      atom.project.onDidChangePaths(subscribeToRepository)
+      atomium.project.onDidChangePaths(subscribeToRepository)
     );
   }
 
@@ -109,21 +107,21 @@ export default class GitDiffView {
           this.buffer = this.editor.getBuffer();
           scheduleUpdate();
         }),
-        atom.commands.add(
+        atomium.commands.add(
           this.editorElement,
           'git-diff:move-to-next-diff',
           this.moveToNextDiff.bind(this)
         ),
-        atom.commands.add(
+        atomium.commands.add(
           this.editorElement,
           'git-diff:move-to-previous-diff',
           this.moveToPreviousDiff.bind(this)
         ),
-        atom.config.onDidChange(
+        atomium.config.onDidChange(
           'git-diff.showIconsInEditorGutter',
           updateIconDecoration
         ),
-        atom.config.onDidChange('editor.showLineNumbers', updateIconDecoration),
+        atomium.config.onDidChange('editor.showLineNumbers', updateIconDecoration),
         this.editorElement.onDidAttach(updateIconDecoration)
       );
 
@@ -157,7 +155,7 @@ export default class GitDiffView {
 
     // Wrap around to the first diff in the file
     if (
-      atom.config.get('git-diff.wrapAroundOnMoveToDiff') &&
+      atomium.config.get('git-diff.wrapAroundOnMoveToDiff') &&
       nextDiffLineNumber == null
     ) {
       nextDiffLineNumber = firstDiffLineNumber;
@@ -179,7 +177,7 @@ export default class GitDiffView {
 
     // Wrap around to the last diff in the file
     if (
-      atom.config.get('git-diff.wrapAroundOnMoveToDiff') &&
+      atomium.config.get('git-diff.wrapAroundOnMoveToDiff') &&
       previousDiffLineNumber === null
     ) {
       previousDiffLineNumber = lastDiffLineNumber;
@@ -192,8 +190,8 @@ export default class GitDiffView {
     const gutter = this.editorElement.querySelector('.gutter');
     if (gutter) {
       if (
-        atom.config.get('editor.showLineNumbers') &&
-        atom.config.get('git-diff.showIconsInEditorGutter')
+        atomium.config.get('editor.showLineNumbers') &&
+        atomium.config.get('git-diff.showIconsInEditorGutter')
       ) {
         gutter.classList.add('git-diff-icon');
       } else {

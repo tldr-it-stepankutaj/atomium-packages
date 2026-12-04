@@ -9,18 +9,18 @@ import {userBuilder} from '../builder/graphql/user';
 import userQuery from '../../lib/controllers/__generated__/createDialogController_user.graphql';
 
 describe('CreateDialogController', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
 
-    atomEnv.config.set('core.projectHome', path.join('/home/me/src'));
-    atomEnv.config.set('github.sourceRemoteName', 'origin');
-    atomEnv.config.set('github.remoteFetchProtocol', 'https');
+    atomiumEnv.config.set('core.projectHome', path.join('/home/me/src'));
+    atomiumEnv.config.set('github.sourceRemoteName', 'origin');
+    atomiumEnv.config.set('github.remoteFetchProtocol', 'https');
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {
@@ -30,46 +30,46 @@ describe('CreateDialogController', function() {
         request={dialogRequests.create()}
         isLoading={false}
         inProgress={false}
-        currentWindow={atomEnv.getCurrentWindow()}
-        workspace={atomEnv.workspace}
-        commands={atomEnv.commands}
-        config={atomEnv.config}
+        currentWindow={atomiumEnv.getCurrentWindow()}
+        workspace={atomiumEnv.workspace}
+        commands={atomiumEnv.commands}
+        config={atomiumEnv.config}
         {...override}
       />
     );
   }
 
-  it('synchronizes the source remote name from Atom configuration', function() {
+  it('synchronizes the source remote name from Atomium configuration', function() {
     const wrapper = shallow(buildApp());
     const buffer = wrapper.find(CreateDialogView).prop('sourceRemoteName');
     assert.strictEqual(buffer.getText(), 'origin');
 
-    atomEnv.config.set('github.sourceRemoteName', 'upstream');
+    atomiumEnv.config.set('github.sourceRemoteName', 'upstream');
     assert.strictEqual(buffer.getText(), 'upstream');
 
     buffer.setText('home');
-    assert.strictEqual(atomEnv.config.get('github.sourceRemoteName'), 'home');
+    assert.strictEqual(atomiumEnv.config.get('github.sourceRemoteName'), 'home');
 
-    sinon.spy(atomEnv.config, 'set');
+    sinon.spy(atomiumEnv.config, 'set');
     buffer.setText('home');
-    assert.isFalse(atomEnv.config.set.called);
+    assert.isFalse(atomiumEnv.config.set.called);
 
     wrapper.unmount();
   });
 
-  it('synchronizes the source protocol from Atom configuration', async function() {
+  it('synchronizes the source protocol from Atomium configuration', async function() {
     const wrapper = shallow(buildApp());
     assert.strictEqual(wrapper.find(CreateDialogView).prop('selectedProtocol'), 'https');
 
-    atomEnv.config.set('github.remoteFetchProtocol', 'ssh');
+    atomiumEnv.config.set('github.remoteFetchProtocol', 'ssh');
     assert.strictEqual(wrapper.find(CreateDialogView).prop('selectedProtocol'), 'ssh');
 
     await wrapper.find(CreateDialogView).prop('didChangeProtocol')('https');
-    assert.strictEqual(atomEnv.config.get('github.remoteFetchProtocol'), 'https');
+    assert.strictEqual(atomiumEnv.config.get('github.remoteFetchProtocol'), 'https');
 
-    sinon.spy(atomEnv.config, 'set');
+    sinon.spy(atomiumEnv.config, 'set');
     await wrapper.find(CreateDialogView).prop('didChangeProtocol')('https');
-    assert.isFalse(atomEnv.config.set.called);
+    assert.isFalse(atomiumEnv.config.set.called);
   });
 
   it('begins with an empty owner ID while loading', function() {

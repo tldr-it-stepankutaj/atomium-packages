@@ -232,7 +232,7 @@ class SpellCheckerManager {
                 this.log('check intersections', intersection);
             }
 
-            // Convert the text ranges (index into the string) into Atom buffer
+            // Convert the text ranges (index into the string) into Atomium buffer
             // coordinates ( row and column).
             let row = 0;
             let rangeIndex = 0;
@@ -423,7 +423,7 @@ class SpellCheckerManager {
 
     init() {
         // Set up logging.
-        if (atom.config.get('spell-check.enableDebug')) {
+        if (atomium.config.get('spell-check.enableDebug')) {
             debug = require('debug');
             this.log = debug('spell-check:spell-check-manager');
         } else {

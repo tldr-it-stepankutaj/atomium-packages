@@ -18,14 +18,14 @@ class DurationSet {
     this.marks = [];
     this.markCount = 0;
 
-    if (atom.config.get('github.performanceToConsole')) {
+    if (atomium.config.get('github.performanceToConsole')) {
       // eslint-disable-next-line no-console
       console.log('%cbegin %c%s:begin',
         'font-weight: bold',
         'font-weight: normal; font-style: italic; color: blue', this.name);
     }
 
-    if (atom.config.get('github.performanceToProfile')) {
+    if (atomium.config.get('github.performanceToProfile')) {
       // eslint-disable-next-line no-console
       console.profile(this.name);
     }
@@ -34,7 +34,7 @@ class DurationSet {
   mark(eventName) {
     const duration = performance.now() - this.startTimestamp;
 
-    if (atom.config.get('github.performanceToConsole')) {
+    if (atomium.config.get('github.performanceToConsole')) {
       // eslint-disable-next-line no-console
       console.log('%cmark %c%s:%s %c%dms',
         'font-weight: bold',
@@ -42,7 +42,7 @@ class DurationSet {
         'font-style: normal; color: black', duration);
     }
 
-    if (atom.config.get('github.performanceToDirectory') !== '') {
+    if (atomium.config.get('github.performanceToDirectory') !== '') {
       this.marks.push({eventName, duration});
     }
 
@@ -55,7 +55,7 @@ class DurationSet {
   finish() {
     this.mark('finish');
 
-    if (atom.config.get('github.performanceToProfile')) {
+    if (atomium.config.get('github.performanceToProfile')) {
       // eslint-disable-next-line no-console
       console.profileEnd(this.name);
     }
@@ -79,14 +79,14 @@ const activeSets = new Map();
 
 function shouldCapture(seriesName, eventName) {
   const anyActive = ['Console', 'Directory', 'Profile'].some(kind => {
-    const value = atom.config.get(`github.performanceTo${kind}`);
+    const value = atomium.config.get(`github.performanceTo${kind}`);
     return value !== '' && value !== false;
   });
   if (!anyActive) {
     return false;
   }
 
-  const mask = new RegExp(atom.config.get('github.performanceMask'));
+  const mask = new RegExp(atomium.config.get('github.performanceMask'));
   if (!mask.test(`${seriesName}:${eventName}`)) {
     return false;
   }
@@ -96,7 +96,7 @@ function shouldCapture(seriesName, eventName) {
 
 const yardstick = {
   async save() {
-    const destDir = atom.config.get('github.performanceToDirectory');
+    const destDir = atomium.config.get('github.performanceToDirectory');
     if (destDir === '' || destDir === undefined || destDir === null) {
       return;
     }
@@ -109,7 +109,7 @@ const yardstick = {
     const payload = JSON.stringify(durationSets.map(set => set.serialize()));
     await fs.writeFile(fileName, payload, {encoding: 'utf8'});
 
-    if (atom.config.get('github.performanceToConsole')) {
+    if (atomium.config.get('github.performanceToConsole')) {
       // eslint-disable-next-line no-console
       console.log('%csaved %c%d series to %s',
         'font-weight: bold',

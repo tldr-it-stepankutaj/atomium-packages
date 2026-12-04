@@ -2,12 +2,21 @@
   "name": "atomium-packages",
   "private": true,
   "version": "1.0.0",
-  "description": "All Atom packages bundled with / published for Atomium (one folder per package)",
+  "description": "All Atomium packages bundled with / published for Atomium (one folder per package)",
   "scripts": {
-    "pack": "node script/pack.js",
     "pack": "node script/pack.js",
     "list": "node script/publish-registry.js --list",
     "check": "node script/publish-registry.js --check",
-    "publish-registry": "node script/publish-registry.js"
+    "publish-registry": "node script/publish-registry.js",
+    "typecheck": "node script/typecheck.js",
+    "lint": "oxlint packages",
+    "fmt": "oxfmt packages",
+    "fmt:check": "oxfmt --check packages"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "oxfmt": "^0.50.0",
+    "oxlint": "^1.0.0",
+    "typescript": "^5.9.0"
   }
 }

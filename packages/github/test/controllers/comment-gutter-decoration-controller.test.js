@@ -2,12 +2,12 @@ import React from 'react';
 import {shallow} from 'enzyme';
 import CommentGutterDecorationController from '../../lib/controllers/comment-gutter-decoration-controller';
 import {getEndpoint} from '../../lib/models/endpoint';
-import {Range} from 'atom';
+import {Range} from 'atomium';
 import * as reporterProxy from '../../lib/reporter-proxy';
 import ReviewsItem from '../../lib/items/reviews-item';
 
 describe('CommentGutterDecorationController', function() {
-  let atomEnv, workspace, editor;
+  let atomiumEnv, workspace, editor;
 
   function buildApp(opts = {}) {
     const props = {
@@ -28,13 +28,13 @@ describe('CommentGutterDecorationController', function() {
   }
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
-    workspace = atomEnv.workspace;
+    atomiumEnv = global.buildAtomiumEnvironment();
+    workspace = atomiumEnv.workspace;
     editor = await workspace.open(__filename);
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
 
@@ -55,11 +55,11 @@ describe('CommentGutterDecorationController', function() {
   it('opens review dock and jumps to thread when clicked', async function() {
     sinon.stub(reporterProxy, 'addEvent');
     const jumpToThread = sinon.spy();
-    sinon.stub(atomEnv.workspace, 'open').resolves({jumpToThread});
+    sinon.stub(atomiumEnv.workspace, 'open').resolves({jumpToThread});
     const wrapper = shallow(buildApp());
 
     wrapper.find('button.icon-comment').simulate('click');
-    assert.isTrue(atomEnv.workspace.open.calledWith(
+    assert.isTrue(atomiumEnv.workspace.open.calledWith(
       ReviewsItem.buildURI({host: 'github.com', owner: 'owner', repo: 'repo', number: 1337, workdir: 'dir/path'}),
       {searchAllPanes: true},
     ));

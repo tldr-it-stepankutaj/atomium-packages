@@ -92,7 +92,7 @@ export default class GithubPackage {
     // Handle events from all resident contexts.
     this.subscriptions = new CompositeDisposable(
       this.contextPool.onDidChangeWorkdirOrHead(context => {
-        this.refreshAtomGitRepository(context.getWorkingDirectory());
+        this.refreshAtomiumGitRepository(context.getWorkingDirectory());
       }),
       this.contextPool.onDidUpdateRepository(context => {
         this.switchboard.didUpdateRepository(context.getRepository());
@@ -192,7 +192,7 @@ export default class GithubPackage {
           }
         `,
       ),
-      atom.contextMenu.add({
+      atomium.contextMenu.add({
         '.github-UnstagedChanges .github-FilePatchListView': [
           {
             label: 'Stage',
@@ -369,11 +369,11 @@ export default class GithubPackage {
     // always return an empty stub
     // but only set it as the active item for a tab type
     // if it doesn't already exist
-    case 'atom-github://dock-item/git':
+    case 'atomium-github://dock-item/git':
       item = this.createGitStub(uri);
       this.gitTabStubItem = this.gitTabStubItem || item;
       break;
-    case 'atom-github://dock-item/github':
+    case 'atomium-github://dock-item/github':
       item = this.createGitHubStub(uri);
       this.githubTabStubItem = this.githubTabStubItem || item;
       break;
@@ -470,7 +470,7 @@ export default class GithubPackage {
       this.project.addPath(projectPath);
     }
 
-    await this.refreshAtomGitRepository(projectPath);
+    await this.refreshAtomiumGitRepository(projectPath);
     await this.scheduleActiveContextUpdate();
   }
 
@@ -536,7 +536,7 @@ export default class GithubPackage {
 
   /**
    * Derive the git working directory context that should be used for the package's git operations based on the current
-   * state of the Atom workspace. In priority, this prefers:
+   * state of the Atomium workspace. In priority, this prefers:
    *
    * - When activating: the working directory that was active when the package was last serialized, if it still a viable
    *   option. (usePath)
@@ -720,15 +720,15 @@ export default class GithubPackage {
     this.setActiveContext(nextActiveContext, options.lock);
   }
 
-  async refreshAtomGitRepository(workdir) {
+  async refreshAtomiumGitRepository(workdir) {
     const directory = this.project.getDirectoryForProjectPath(workdir);
     if (!directory) {
       return;
     }
 
-    const atomGitRepo = await this.project.repositoryForDirectory(directory);
-    if (atomGitRepo) {
-      await atomGitRepo.refreshStatus();
+    const atomiumGitRepo = await this.project.repositoryForDirectory(directory);
+    if (atomiumGitRepo) {
+      await atomiumGitRepo.refreshStatus();
     }
   }
 }

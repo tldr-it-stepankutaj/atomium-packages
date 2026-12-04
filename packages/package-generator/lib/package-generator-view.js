@@ -1,6 +1,6 @@
 const path = require('path')
 const _ = require('underscore-plus')
-const {TextEditor, BufferedProcess, CompositeDisposable, Disposable} = require('atom')
+const {TextEditor, BufferedProcess, CompositeDisposable, Disposable} = require('atomium')
 const fs = require('fs-plus')
 
 module.exports =
@@ -22,7 +22,7 @@ class PackageGeneratorView {
     this.message.classList.add('message')
     this.element.appendChild(this.message)
 
-    this.disposables.add(atom.commands.add('atom-workspace', {
+    this.disposables.add(atomium.commands.add('atomium-workspace', {
       'package-generator:generate-package': () => this.attach('package'),
       'package-generator:generate-language-package': () => this.attach('language'),
       'package-generator:generate-syntax-theme': () => this.attach('theme')
@@ -31,7 +31,7 @@ class PackageGeneratorView {
     const blurHandler = () => this.close()
     this.miniEditor.element.addEventListener('blur', blurHandler)
     this.disposables.add(new Disposable(() => this.miniEditor.element.removeEventListener('blur', blurHandler)))
-    this.disposables.add(atom.commands.add(this.element, {
+    this.disposables.add(atomium.commands.add(this.element, {
       'core:confirm': () => this.confirm(),
       'core:cancel': () => this.close()
     }))
@@ -44,7 +44,7 @@ class PackageGeneratorView {
 
   attach (mode) {
     this.mode = mode
-    if (this.panel == null) this.panel = atom.workspace.addModalPanel({item: this, visible: false})
+    if (this.panel == null) this.panel = atomium.workspace.addModalPanel({item: this, visible: false})
     this.previouslyFocusedElement = document.activeElement
     this.panel.show()
     this.message.textContent = `Enter ${this.mode} path`
@@ -77,7 +77,7 @@ class PackageGeneratorView {
     if (this.validPackagePath()) {
       this.createPackageFiles(() => {
         const packagePath = this.getPackagePath()
-        atom.open({pathsToOpen: [packagePath]})
+        atomium.open({pathsToOpen: [packagePath]})
         this.close()
       })
     }
@@ -90,7 +90,7 @@ class PackageGeneratorView {
   }
 
   getPackagesDirectory () {
-    return process.env.ATOM_REPOS_HOME || atom.config.get('core.projectHome') || path.join(fs.getHomeDirectory(), 'github')
+    return process.env.ATOMIUM_REPOS_HOME || atomium.config.get('core.projectHome') || path.join(fs.getHomeDirectory(), 'github')
   }
 
   validPackagePath () {
@@ -106,7 +106,7 @@ class PackageGeneratorView {
   getInitOptions (packagePath) {
     const options = [`--${this.mode}`, packagePath]
     if (this.mode !== 'theme') {
-      return [...options, '--syntax', atom.config.get('package-generator.packageSyntax')]
+      return [...options, '--syntax', atomium.config.get('package-generator.packageSyntax')]
     } else {
       return options
     }
@@ -114,29 +114,29 @@ class PackageGeneratorView {
 
   initPackage (packagePath, callback) {
     const command = ['init'].concat(this.getInitOptions(packagePath))
-    this.runCommand(atom.packages.getApmPath(), command, callback)
+    this.runCommand(atomium.packages.getApmPath(), command, callback)
   }
 
   linkPackage (packagePath, callback) {
     const args = ['link']
-    if (atom.config.get('package-generator.createInDevMode')) args.push('--dev')
+    if (atomium.config.get('package-generator.createInDevMode')) args.push('--dev')
     args.push(packagePath.toString())
 
-    this.runCommand(atom.packages.getApmPath(), args, callback)
+    this.runCommand(atomium.packages.getApmPath(), args, callback)
   }
 
-  isStoredInDotAtom (packagePath) {
-    const packagesPath = path.join(atom.getConfigDirPath(), 'packages', path.sep)
+  isStoredInDotAtomium (packagePath) {
+    const packagesPath = path.join(atomium.getConfigDirPath(), 'packages', path.sep)
     if (packagePath.startsWith(packagesPath)) return true
 
-    const devPackagesPath = path.join(atom.getConfigDirPath(), 'dev', 'packages', path.sep)
+    const devPackagesPath = path.join(atomium.getConfigDirPath(), 'dev', 'packages', path.sep)
     return packagePath.startsWith(devPackagesPath)
   }
 
   createPackageFiles (callback) {
     const packagePath = this.getPackagePath()
 
-    if (this.isStoredInDotAtom(packagePath)) {
+    if (this.isStoredInDotAtomium(packagePath)) {
       this.initPackage(packagePath, callback)
     } else {
       this.initPackage(packagePath, () => this.linkPackage(packagePath, callback))

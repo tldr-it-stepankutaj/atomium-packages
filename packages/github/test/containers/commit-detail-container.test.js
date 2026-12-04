@@ -8,17 +8,17 @@ import {cloneRepository, buildRepository} from '../helpers';
 const VALID_SHA = '18920c900bfa6e4844853e7e246607a31c3e2e8c';
 
 describe('CommitDetailContainer', function() {
-  let atomEnv, repository;
+  let atomiumEnv, repository;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
 
     const workdir = await cloneRepository('multiple-commits');
     repository = await buildRepository(workdir);
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {
@@ -28,11 +28,11 @@ describe('CommitDetailContainer', function() {
       sha: VALID_SHA,
 
       itemType: CommitDetailItem,
-      workspace: atomEnv.workspace,
-      commands: atomEnv.commands,
-      keymaps: atomEnv.keymaps,
-      tooltips: atomEnv.tooltips,
-      config: atomEnv.config,
+      workspace: atomiumEnv.workspace,
+      commands: atomiumEnv.commands,
+      keymaps: atomiumEnv.keymaps,
+      tooltips: atomiumEnv.tooltips,
+      config: atomiumEnv.config,
 
       destroy: () => {},
       surfaceCommit: () => {},

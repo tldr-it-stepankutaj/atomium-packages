@@ -1,4 +1,4 @@
-const {Range} = require('atom')
+const {Range} = require('atomium')
 const _ = require('underscore-plus')
 const SelfClosingTags = require('./self-closing-tags')
 

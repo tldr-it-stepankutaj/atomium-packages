@@ -1,7 +1,7 @@
 /** @babel */
 /** @jsx etch.dom */
 
-import {CompositeDisposable} from 'atom'
+import {CompositeDisposable} from 'atomium'
 import etch from 'etch'
 
 function isSupported () {
@@ -9,13 +9,13 @@ function isSupported () {
 }
 
 function isDefaultProtocolClient () {
-  return require('electron').remote.app.isDefaultProtocolClient('atom', process.execPath, ['--uri-handler', '--'])
+  return require('electron').remote.app.isDefaultProtocolClient('atomium', process.execPath, ['--uri-handler', '--'])
 }
 
 function setAsDefaultProtocolClient () {
   // This Electron API is only available on Windows and macOS. There might be some
   // hacks to make it work on Linux; see https://github.com/electron/electron/issues/6440
-  return isSupported() && require('electron').remote.app.setAsDefaultProtocolClient('atom', process.execPath, ['--uri-handler', '--'])
+  return isSupported() && require('electron').remote.app.setAsDefaultProtocolClient('atomium', process.execPath, ['--uri-handler', '--'])
 }
 
 export default class UriHandlerPanel {
@@ -28,7 +28,7 @@ export default class UriHandlerPanel {
 
     this.subscriptions = new CompositeDisposable()
     this.subscriptions.add(
-      atom.commands.add(this.element, {
+      atomium.commands.add(this.element, {
         'core:move-up': () => { this.scrollUp() },
         'core:move-down': () => { this.scrollDown() },
         'core:page-up': () => { this.pageUp() },
@@ -36,8 +36,8 @@ export default class UriHandlerPanel {
         'core:move-to-top': () => { this.scrollToTop() },
         'core:move-to-bottom': () => { this.scrollToBottom() }
       }),
-      atom.uriHandlerRegistry.onHistoryChange(() => {
-        this.uriHistory = atom.uriHandlerRegistry.getRecentlyHandledURIs()
+      atomium.uriHandlerRegistry.onHistoryChange(() => {
+        this.uriHistory = atomium.uriHandlerRegistry.getRecentlyHandledURIs()
         etch.update(this)
       })
     )
@@ -51,7 +51,7 @@ export default class UriHandlerPanel {
   update () {}
 
   render () {
-    const schema = atom.config.getSchema('core.uriHandlerRegistration')
+    const schema = atomium.config.getSchema('core.uriHandlerRegistration')
 
     return (
       <div className='panels-item' tabIndex='0'>
@@ -59,7 +59,7 @@ export default class UriHandlerPanel {
           <div className='settings-panel'>
             <div className='section-container'>
               <div className='block section-heading icon icon-device-desktop'>URI Handling</div>
-              <div className='text icon icon-question'>These settings determine how Atom handles atom:// URIs.</div>
+              <div className='text icon icon-question'>These settings determine how Atomium handles atomium:// URIs.</div>
               <div className='section-body'>
                 <div className='control-group'>
                   <div className='controls'>
@@ -75,7 +75,7 @@ export default class UriHandlerPanel {
                       style={{fontSize: '1.25em', display: 'block'}}
                       onClick={this.handleBecomeProtocolClient}
                     >
-                      Register as default atom:// protocol handler
+                      Register as default atomium:// protocol handler
                     </button>
                   </div>
                 </div>
@@ -92,7 +92,7 @@ export default class UriHandlerPanel {
                       id='core.uriHandlerRegistration'
                       className='form-control'
                       onChange={this.handleChange}
-                      value={atom.config.get('core.uriHandlerRegistration')}
+                      value={atomium.config.get('core.uriHandlerRegistration')}
                     >
                       {schema.enum.map(({description, value}) => (
                         <option value={value}>{description}</option>
@@ -143,27 +143,27 @@ export default class UriHandlerPanel {
     if (item.host === 'core') {
       return <em>core</em>
     } else {
-      return <a href={`atom://config/packages/${item.host}`} onClick={this.handlePackageLinkClicked}>{item.host}</a>
+      return <a href={`atomium://config/packages/${item.host}`} onClick={this.handlePackageLinkClicked}>{item.host}</a>
     }
   }
 
   handlePackageLinkClicked (evt) {
     evt.preventDefault()
-    atom.workspace.open(evt.target.getAttribute('href'))
+    atomium.workspace.open(evt.target.getAttribute('href'))
   }
 
   renderRegistrationDescription () {
     if (this.isDefaultProtocolClient) {
-      return 'Atom is already the default handler for atom:// URIs.'
+      return 'Atomium is already the default handler for atomium:// URIs.'
     } else if (isSupported()) {
-      return 'Register Atom as the default handler for atom:// URIs.'
+      return 'Register Atomium as the default handler for atomium:// URIs.'
     } else {
-      return 'Registration as the default handler for atom:// URIs is only supported on Windows and macOS.'
+      return 'Registration as the default handler for atomium:// URIs is only supported on Windows and macOS.'
     }
   }
 
   handleChange (evt) {
-    atom.config.set('core.uriHandlerRegistration', evt.target.value)
+    atomium.config.set('core.uriHandlerRegistration', evt.target.value)
   }
 
   handleBecomeProtocolClient (evt) {
@@ -172,7 +172,7 @@ export default class UriHandlerPanel {
       this.isDefaultProtocolClient = isDefaultProtocolClient()
       etch.update(this)
     } else {
-      atom.notifications.addError('Could not become default protocol client')
+      atomium.notifications.addError('Could not become default protocol client')
     }
   }
 

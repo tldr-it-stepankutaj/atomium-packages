@@ -1,19 +1,20 @@
 {
   "name": "language-perl",
   "version": "1.0.0",
-  "description": "Perl language support in Atom",
+  "description": "Perl language support in Atomium",
   "engines": {
-    "atom": "*",
+    "atomium": "*",
     "node": "*"
   },
-  "homepage": "http://atom.github.io/language-perl",
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/language-perl#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/atom/language-perl.git"
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/language-perl"
   },
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/atom/language-perl/issues"
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
   },
   "devDependencies": {
     "coffeelint": "^1.10.1"

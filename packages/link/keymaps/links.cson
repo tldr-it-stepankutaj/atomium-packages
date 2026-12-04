@@ -1,2 +1,2 @@
-'.platform-darwin atom-text-editor':
+'.platform-darwin atomium-text-editor':
   'ctrl-shift-o': 'link:open'

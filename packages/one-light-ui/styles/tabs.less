@@ -145,7 +145,7 @@
 
   // Tabs in the docks ----------------------
 
-  atom-dock & {
+  atomium-dock & {
     .tab.active {
       background-color: @tool-panel-background-color;
     }
@@ -215,8 +215,8 @@
 
 // Active/focused pane marker --------------
 
-atom-pane-axis > atom-pane.active,
-atom-pane-container > atom-pane.pane {
+atomium-pane-axis > atomium-pane.active,
+atomium-pane-container > atomium-pane.pane {
   .tab.active:before {
     content: "";
     position: absolute;
@@ -236,7 +236,7 @@ atom-pane-container > atom-pane.pane {
 }
 
 // hide marker in docks
-atom-dock .tab-bar .tab::before {
+atomium-dock .tab-bar .tab::before {
   display: none;
 }
 

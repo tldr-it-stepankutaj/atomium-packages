@@ -1,9 +1,9 @@
-// An active workspace item that embeds an AtomTextEditor we wish to expose to Find and Replace.
+// An active workspace item that embeds an AtomiumTextEditor we wish to expose to Find and Replace.
 
 const etch = require('etch');
 const $ = etch.dom;
 
-const { TextEditor } = require('atom');
+const { TextEditor } = require('atomium');
 
 class EmbeddedEditorItem {
   static opener(u) {
@@ -33,6 +33,6 @@ class EmbeddedEditorItem {
   }
 }
 
-EmbeddedEditorItem.uri = 'atom://find-and-replace/spec/embedded-editor'
+EmbeddedEditorItem.uri = 'atomium://find-and-replace/spec/embedded-editor'
 
 module.exports = EmbeddedEditorItem

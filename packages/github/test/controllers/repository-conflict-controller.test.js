@@ -8,18 +8,18 @@ import RepositoryConflictController from '../../lib/controllers/repository-confl
 import EditorConflictController from '../../lib/controllers/editor-conflict-controller';
 
 describe('RepositoryConflictController', () => {
-  let atomEnv, workspace, app;
+  let atomiumEnv, workspace, app;
 
   beforeEach(() => {
-    atomEnv = global.buildAtomEnvironment();
-    atomEnv.config.set('github.graphicalConflictResolution', true);
-    workspace = atomEnv.workspace;
-    const commands = atomEnv.commands;
+    atomiumEnv = global.buildAtomiumEnvironment();
+    atomiumEnv.config.set('github.graphicalConflictResolution', true);
+    workspace = atomiumEnv.workspace;
+    const commands = atomiumEnv.commands;
 
-    app = <RepositoryConflictController workspace={workspace} config={atomEnv.config} commands={commands} />;
+    app = <RepositoryConflictController workspace={workspace} config={atomiumEnv.config} commands={commands} />;
   });
 
-  afterEach(() => atomEnv.destroy());
+  afterEach(() => atomiumEnv.destroy());
 
   describe('with no conflicts', () => {
     it('renders no children', async () => {
@@ -71,7 +71,7 @@ describe('RepositoryConflictController', () => {
 
   describe('with the configuration option disabled', function() {
     beforeEach(function() {
-      atomEnv.config.set('github.graphicalConflictResolution', false);
+      atomiumEnv.config.set('github.graphicalConflictResolution', false);
     });
 
     it('renders no children', async function() {

@@ -4,13 +4,13 @@ export default {
   activate() {
     this.stack = [];
 
-    this.workspaceSubscription = atom.commands.add('atom-workspace', {
+    this.workspaceSubscription = atomium.commands.add('atomium-workspace', {
       'symbols-view:toggle-project-symbols': () => {
         this.createProjectView().toggle();
       },
     });
 
-    this.editorSubscription = atom.commands.add('atom-text-editor', {
+    this.editorSubscription = atomium.commands.add('atomium-text-editor', {
       'symbols-view:toggle-file-symbols': () => {
         this.createFileView().toggle();
       },

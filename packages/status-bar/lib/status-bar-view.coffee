@@ -1,4 +1,4 @@
-{Disposable} = require 'atom'
+{Disposable} = require 'atomium'
 Tile = require './tile'
 
 module.exports =
@@ -31,7 +31,7 @@ class StatusBarView
 
     @bufferSubscriptions = []
 
-    @activeItemSubscription = atom.workspace.getCenter().onDidChangeActivePaneItem =>
+    @activeItemSubscription = atomium.workspace.getCenter().onDidChangeActivePaneItem =>
       @unsubscribeAllFromBuffer()
       @storeActiveBuffer()
       @subscribeAllToBuffer()
@@ -56,8 +56,8 @@ class StatusBarView
 
     newTile = new Tile(newItem, newPriority, @leftTiles)
     @leftTiles.splice(index, 0, newTile)
-    newElement = atom.views.getView(newItem)
-    nextElement = atom.views.getView(nextItem)
+    newElement = atomium.views.getView(newItem)
+    nextElement = atomium.views.getView(nextItem)
     @leftPanel.insertBefore(newElement, nextElement)
     newTile
 
@@ -72,8 +72,8 @@ class StatusBarView
 
     newTile = new Tile(newItem, newPriority, @rightTiles)
     @rightTiles.splice(index, 0, newTile)
-    newElement = atom.views.getView(newItem)
-    nextElement = atom.views.getView(nextItem)
+    newElement = atomium.views.getView(newItem)
+    nextElement = atomium.views.getView(nextItem)
     @rightPanel.insertBefore(newElement, nextElement)
     newTile
 
@@ -87,7 +87,7 @@ class StatusBarView
     @buffer
 
   getActiveItem: ->
-    atom.workspace.getCenter().getActivePaneItem()
+    atomium.workspace.getCenter().getActivePaneItem()
 
   storeActiveBuffer: ->
     @buffer = @getActiveItem()?.getBuffer?()

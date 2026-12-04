@@ -1,16 +1,16 @@
 const fs = require('fs-plus')
-const {Task} = require('atom')
+const {Task} = require('atomium')
 
 module.exports = {
   startTask (callback, metricsReporter) {
     const results = []
     const taskPath = require.resolve('./load-paths-handler')
-    const followSymlinks = atom.config.get('core.followSymlinks')
-    let ignoredNames = atom.config.get('fuzzy-finder.ignoredNames') || []
-    ignoredNames = ignoredNames.concat(atom.config.get('core.ignoredNames') || [])
-    const ignoreVcsIgnores = atom.config.get('core.excludeVcsIgnoredPaths')
-    const projectPaths = atom.project.getPaths().map((path) => fs.realpathSync(path))
-    const useRipGrep = atom.config.get('fuzzy-finder.useRipGrep')
+    const followSymlinks = atomium.config.get('core.followSymlinks')
+    let ignoredNames = atomium.config.get('fuzzy-finder.ignoredNames') || []
+    ignoredNames = ignoredNames.concat(atomium.config.get('core.ignoredNames') || [])
+    const ignoreVcsIgnores = atomium.config.get('core.excludeVcsIgnoredPaths')
+    const projectPaths = atomium.project.getPaths().map((path) => fs.realpathSync(path))
+    const useRipGrep = atomium.config.get('fuzzy-finder.useRipGrep')
 
     const startTime = performance.now()
 

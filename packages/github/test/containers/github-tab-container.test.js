@@ -14,10 +14,10 @@ import BranchSet from '../../lib/models/branch-set';
 import RefHolder from '../../lib/models/ref-holder';
 
 describe('GitHubTabContainer', function() {
-  let atomEnv, repository, defaultRepositoryData;
+  let atomiumEnv, repository, defaultRepositoryData;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
     repository = await buildRepository(await cloneRepository());
 
     defaultRepositoryData = {
@@ -31,13 +31,13 @@ describe('GitHubTabContainer', function() {
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(props = {}) {
     return (
       <GitHubTabContainer
-        workspace={atomEnv.workspace}
+        workspace={atomiumEnv.workspace}
         repository={repository}
         loginModel={new GithubLoginModel(InMemoryStrategy)}
         rootHolder={new RefHolder()}
@@ -226,7 +226,7 @@ describe('GitHubTabContainer', function() {
     });
 
     it('identifies the current remote from the config key', async function() {
-      await loadedRepo.setConfig('atomGithub.currentRemote', 'yes1');
+      await loadedRepo.setConfig('atomiumGithub.currentRemote', 'yes1');
       await installRemoteSet(multiGitHubRemoteSet);
 
       const wrapper = shallow(buildApp({repository: loadedRepo}));

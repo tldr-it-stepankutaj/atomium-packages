@@ -31,20 +31,20 @@ import * as reporterProxy from '../../lib/reporter-proxy';
 import RootController from '../../lib/controllers/root-controller';
 
 describe('RootController', function() {
-  let atomEnv, app;
+  let atomiumEnv, app;
   let workspace, commands, notificationManager, tooltips, config, confirm, deserializers, grammars, project;
   let workdirContextPool;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
-    workspace = atomEnv.workspace;
-    commands = atomEnv.commands;
-    deserializers = atomEnv.deserializers;
-    grammars = atomEnv.grammars;
-    notificationManager = atomEnv.notifications;
-    tooltips = atomEnv.tooltips;
-    config = atomEnv.config;
-    project = atomEnv.project;
+    atomiumEnv = global.buildAtomiumEnvironment();
+    workspace = atomiumEnv.workspace;
+    commands = atomiumEnv.commands;
+    deserializers = atomiumEnv.deserializers;
+    grammars = atomiumEnv.grammars;
+    notificationManager = atomiumEnv.notifications;
+    tooltips = atomiumEnv.tooltips;
+    config = atomiumEnv.config;
+    project = atomiumEnv.project;
 
     workdirContextPool = new WorkdirContextPool();
 
@@ -52,7 +52,7 @@ describe('RootController', function() {
     const absentRepository = Repository.absent();
     const emptyResolutionProgress = new ResolutionProgress();
 
-    confirm = sinon.stub(atomEnv, 'confirm');
+    confirm = sinon.stub(atomiumEnv, 'confirm');
     app = (
       <RootController
         workspace={workspace}
@@ -60,12 +60,12 @@ describe('RootController', function() {
         deserializers={deserializers}
         notificationManager={notificationManager}
         tooltips={tooltips}
-        keymaps={atomEnv.keymaps}
+        keymaps={atomiumEnv.keymaps}
         grammars={grammars}
         config={config}
         project={project}
         confirm={confirm}
-        currentWindow={atomEnv.getCurrentWindow()}
+        currentWindow={atomiumEnv.getCurrentWindow()}
 
         loginModel={loginModel}
         workdirContextPool={workdirContextPool}
@@ -87,7 +87,7 @@ describe('RootController', function() {
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   describe('initial dock item visibility', function() {
@@ -146,7 +146,7 @@ describe('RootController', function() {
           tabTracker.reveal();
           assert.equal(workspace.open.callCount, 1);
           assert.deepEqual(workspace.open.args[0], [
-            `atom-github://dock-item/${tabName}`,
+            `atomium-github://dock-item/${tabName}`,
             {searchAllPanes: true, activateItem: true, activatePane: true},
           ]);
         });
@@ -167,7 +167,7 @@ describe('RootController', function() {
           tabTracker.hide();
           assert.equal(workspace.hide.callCount, 1);
           assert.deepEqual(workspace.hide.args[0], [
-            `atom-github://dock-item/${tabName}`,
+            `atomium-github://dock-item/${tabName}`,
           ]);
         });
         it('increments counter with correct name', function() {
@@ -434,7 +434,7 @@ describe('RootController', function() {
       assert.isTrue(workspace.open.calledWith(
         IssueishDetailItem.buildURI({
           host: 'github.com',
-          owner: 'atom',
+          owner: 'atomium',
           repo: 'github',
           number: 123,
           workdir,
@@ -468,7 +468,7 @@ describe('RootController', function() {
 
     beforeEach(async function() {
       sinon.stub(reporterProxy, 'addEvent');
-      sinon.stub(atomEnv.workspace, 'open').resolves('item');
+      sinon.stub(atomiumEnv.workspace, 'open').resolves('item');
 
       workdirPath = await cloneRepository('multiple-commits');
       repository = await buildRepository(workdirPath);
@@ -1285,7 +1285,7 @@ describe('RootController', function() {
 
         await assert.async.equal(workspace.open.callCount, 1);
         assert.deepEqual(workspace.open.args[0], [
-          `atom-github://file-patch/a.txt?workdir=${encodeURIComponent(workdirPath)}&stagingStatus=unstaged`,
+          `atomium-github://file-patch/a.txt?workdir=${encodeURIComponent(workdirPath)}&stagingStatus=unstaged`,
           {pending: true, activatePane: true, activateItem: true},
         ]);
         await assert.async.equal(changedFileItem.goToDiffLine.callCount, 1);
@@ -1330,7 +1330,7 @@ describe('RootController', function() {
 
         await assert.async.equal(workspace.open.callCount, 1);
         assert.deepEqual(workspace.open.args[0], [
-          `atom-github://file-patch/a.txt?workdir=${encodeURIComponent(workdirPath)}&stagingStatus=staged`,
+          `atomium-github://file-patch/a.txt?workdir=${encodeURIComponent(workdirPath)}&stagingStatus=staged`,
           {pending: true, activatePane: true, activateItem: true},
         ]);
         await assert.async.equal(changedFileItem.goToDiffLine.callCount, 1);
@@ -1359,7 +1359,7 @@ describe('RootController', function() {
 
       const wrapper = mount(app);
 
-      const item = await atomEnv.workspace.open(uri);
+      const item = await atomiumEnv.workspace.open(uri);
       assert.strictEqual(item.getTitle(), 'Commit: abcdef');
       assert.isTrue(wrapper.update().find('CommitDetailItem').exists());
     });
@@ -1376,7 +1376,7 @@ describe('RootController', function() {
       });
       const wrapper = mount(app);
 
-      const item = await atomEnv.workspace.open(uri);
+      const item = await atomiumEnv.workspace.open(uri);
       assert.strictEqual(item.getTitle(), 'owner/repo#123');
       assert.lengthOf(wrapper.update().find('IssueishDetailItem'), 1);
     });
@@ -1389,7 +1389,7 @@ describe('RootController', function() {
       const wrapper = mount(React.cloneElement(app, {repository}));
 
       const uri = CommitPreviewItem.buildURI(workdir);
-      const item = await atomEnv.workspace.open(uri);
+      const item = await atomiumEnv.workspace.open(uri);
 
       assert.strictEqual(item.getTitle(), 'Staged Changes');
       assert.lengthOf(wrapper.update().find('CommitPreviewItem'), 1);
@@ -1401,7 +1401,7 @@ describe('RootController', function() {
       const wrapper = mount(React.cloneElement(app, {repository}));
       assert.isFalse(wrapper.find('CommitPreviewItem').exists());
 
-      atomEnv.commands.dispatch(workspace.getElement(), 'github:toggle-commit-preview');
+      atomiumEnv.commands.dispatch(workspace.getElement(), 'github:toggle-commit-preview');
 
       assert.lengthOf(wrapper.update().find('CommitPreviewItem'), 1);
     });

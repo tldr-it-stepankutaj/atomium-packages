@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {CompositeDisposable} from 'atom';
+import {CompositeDisposable} from 'atomium';
 import {nullAuthor} from '../models/author';
 import GitTabHeaderView from '../views/git-tab-header-view';
 

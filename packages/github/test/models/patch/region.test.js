@@ -1,4 +1,4 @@
-import {TextBuffer} from 'atom';
+import {TextBuffer} from 'atomium';
 import {Addition, Deletion, NoNewline, Unchanged} from '../../../lib/models/patch/region';
 
 describe('Region', function() {

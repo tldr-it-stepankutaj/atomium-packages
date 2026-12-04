@@ -1,7 +1,7 @@
 /** @babel */
 /** @jsx etch.dom */
 
-import {CompositeDisposable, Disposable} from 'atom'
+import {CompositeDisposable, Disposable} from 'atomium'
 import {shell} from 'electron'
 import etch from 'etch'
 
@@ -53,7 +53,7 @@ export default class PackageCard {
       this.refs.enablementButton.remove()
     }
 
-    if (atom.packages.isBundledPackage(this.pack.name)) {
+    if (atomium.packages.isBundledPackage(this.pack.name)) {
       this.refs.installButtonGroup.remove()
       this.refs.uninstallButton.remove()
     }
@@ -100,11 +100,11 @@ export default class PackageCard {
 
         <div className='meta'>
           <div ref='metaUserContainer' className='meta-user'>
-            <a ref='avatarLink' href={`https://atom.io/users/${owner}`}>
+            <a ref='avatarLink' href={`https://atomium.app/users/${owner}`}>
               {/* A transparent gif so there is no "broken border" */}
               <img ref='avatar' className='avatar' src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' />
             </a>
-            <a ref='loginLink' className='author' href={`https://atom.io/users/${owner}`}>{owner}</a>
+            <a ref='loginLink' className='author' href={`https://atomium.app/users/${owner}`}>{owner}</a>
           </div>
           <div className='meta-controls'>
             <div className='btn-toolbar'>
@@ -148,7 +148,7 @@ export default class PackageCard {
         if (packageVersion !== this.pack.version) {
           this.refs.versionValue.classList.add('text-warning')
           this.refs.packageMessage.classList.add('text-warning')
-          this.refs.packageMessage.textContent = `Version ${packageVersion} is not the latest version available for this package, but it's the latest that is compatible with your version of Atom.`
+          this.refs.packageMessage.textContent = `Version ${packageVersion} is not the latest version available for this package, but it's the latest that is compatible with your version of Atomium.`
         }
 
         this.installablePack = pack
@@ -159,9 +159,9 @@ export default class PackageCard {
         this.refs.packageMessage.classList.add('text-error')
         this.refs.packageMessage.insertAdjacentText(
           'beforeend',
-          `There's no version of this package that is compatible with your Atom version. The version must satisfy ${this.pack.engines.atom}.`
+          `There's no version of this package that is compatible with your Atomium version. The version must satisfy ${this.pack.engines.atomium}.`
         )
-        console.error(`No available version compatible with the installed Atom version: ${atom.getVersion()}`)
+        console.error(`No available version compatible with the installed Atomium version: ${atomium.getVersion()}`)
       }
 
       callback()
@@ -224,11 +224,11 @@ export default class PackageCard {
           detail = `${oldVersion} -> ${newVersion}`
         }
 
-        const notification = atom.notifications.addSuccess(`Restart Atom to complete the update of \`${this.pack.name}\`.`, {
+        const notification = atomium.notifications.addSuccess(`Restart Atomium to complete the update of \`${this.pack.name}\`.`, {
           dismissable: true,
           buttons: [{
             text: 'Restart now',
-            onDidClick () { return atom.restartApplication() }
+            onDidClick () { return atomium.restartApplication() }
           },
           {
             text: 'I\'ll do it later',
@@ -244,7 +244,7 @@ export default class PackageCard {
     const packageNameClickHandler = (event) => {
       event.stopPropagation()
       const packageType = this.pack.theme ? 'themes' : 'packages'
-      shell.openExternal(`https://atom.io/${packageType}/${this.pack.name}`)
+      shell.openExternal(`https://atomium.app/${packageType}/${this.pack.name}`)
     }
     this.refs.packageName.addEventListener('click', packageNameClickHandler)
     this.disposables.add(new Disposable(() => { this.refs.packageName.removeEventListener('click', packageNameClickHandler) }))
@@ -253,9 +253,9 @@ export default class PackageCard {
       event.stopPropagation()
       event.preventDefault()
       if (this.isDisabled()) {
-        atom.packages.enablePackage(this.pack.name)
+        atomium.packages.enablePackage(this.pack.name)
       } else {
-        atom.packages.disablePackage(this.pack.name)
+        atomium.packages.disablePackage(this.pack.name)
       }
     }
     this.refs.enablementButton.addEventListener('click', enablementButtonClickHandler)
@@ -266,8 +266,8 @@ export default class PackageCard {
       if (target) {
         event.stopPropagation()
         event.preventDefault()
-        if (target.href && target.href.startsWith('atom:')) {
-          atom.workspace.open(target.href)
+        if (target.href && target.href.startsWith('atomium:')) {
+          atomium.workspace.open(target.href)
         }
       }
     }
@@ -391,8 +391,8 @@ export default class PackageCard {
 
   displayNotInstalledState () {
     this.refs.uninstallButton.style.display = 'none'
-    const atomVersion = this.packageManager.normalizeVersion(atom.getVersion())
-    if (!this.packageManager.satisfiesVersion(atomVersion, this.pack)) {
+    const atomiumVersion = this.packageManager.normalizeVersion(atomium.getVersion())
+    if (!this.packageManager.satisfiesVersion(atomiumVersion, this.pack)) {
       this.hasCompatibleVersion = false
       this.setNotInstalledStateButtons()
       this.locateCompatiblePackageVersion(() => { this.setNotInstalledStateButtons() })
@@ -469,14 +469,14 @@ export default class PackageCard {
         this.refs.settingsButton.remove()
         this.refs.enablementButton.remove()
       } else if (isInstalled) {
-        message = `\`${this.pack.name}\` has been replaced by [\`${alt}\`](atom://config/install/package:${alt}).`
+        message = `\`${this.pack.name}\` has been replaced by [\`${alt}\`](atomium://config/install/package:${alt}).`
         this.refs.installAlternativeButton.textContent = `Install ${alt}`
         this.refs.installAlternativeButtonGroup.style.display = ''
         this.refs.packageActionButtonGroup.style.display = ''
         this.refs.settingsButton.remove()
         this.refs.enablementButton.remove()
       } else {
-        message = `\`${this.pack.name}\` has been replaced by [\`${alt}\`](atom://config/install/package:${alt}).`
+        message = `\`${this.pack.name}\` has been replaced by [\`${alt}\`](atomium://config/install/package:${alt}).`
         this.refs.installButtonGroup.style.display = 'none'
         this.refs.installAlternativeButtonGroup.style.display = 'none'
         this.refs.packageActionButtonGroup.style.display = 'none'
@@ -534,19 +534,19 @@ export default class PackageCard {
   }
 
   handlePackageEvents () {
-    this.disposables.add(atom.packages.onDidDeactivatePackage((pack) => {
+    this.disposables.add(atomium.packages.onDidDeactivatePackage((pack) => {
       if (pack.name === this.pack.name) {
         this.updateDisabledState()
       }
     }))
 
-    this.disposables.add(atom.packages.onDidActivatePackage((pack) => {
+    this.disposables.add(atomium.packages.onDidActivatePackage((pack) => {
       if (pack.name === this.pack.name) {
         this.updateDisabledState()
       }
     }))
 
-    this.disposables.add(atom.config.onDidChange('core.disabledPackages', () => {
+    this.disposables.add(atomium.config.onDidChange('core.disabledPackages', () => {
       this.updateDisabledState()
     }))
 
@@ -576,7 +576,7 @@ export default class PackageCard {
     })
 
     this.subscribeToPackageEvent('package-installed package-install-failed theme-installed theme-install-failed', () => {
-      const loadedPack = atom.packages.getLoadedPackage(this.pack.name)
+      const loadedPack = atomium.packages.getLoadedPackage(this.pack.name)
       const version = loadedPack && loadedPack.metadata ? loadedPack.metadata.version : null
       if (version) {
         this.pack.version = version
@@ -587,7 +587,7 @@ export default class PackageCard {
     })
 
     this.subscribeToPackageEvent('package-updated theme-updated', () => {
-      const loadedPack = atom.packages.getLoadedPackage(this.pack.name)
+      const loadedPack = atomium.packages.getLoadedPackage(this.pack.name)
       const metadata = loadedPack ? loadedPack.metadata : null
       if (metadata && metadata.version) {
         this.pack.version = metadata.version
@@ -631,16 +631,16 @@ export default class PackageCard {
   }
 
   isDisabled () {
-    return atom.packages.isPackageDisabled(this.pack.name)
+    return atomium.packages.isPackageDisabled(this.pack.name)
   }
 
   isDeprecated (version) {
     const packVersion = version != null ? version : this.pack.version
-    return atom.packages.isDeprecatedPackage(this.pack.name, packVersion)
+    return atomium.packages.isDeprecatedPackage(this.pack.name, packVersion)
   }
 
   getDeprecatedPackageMetadata () {
-    return atom.packages.getDeprecatedPackageMetadata(this.pack.name)
+    return atomium.packages.getDeprecatedPackageMetadata(this.pack.name)
   }
 
   hasSettings () {
@@ -671,7 +671,7 @@ export default class PackageCard {
       } else {
         // if a package was disabled before installing it, re-enable it
         if (this.isDisabled()) {
-          atom.packages.enablePackage(this.pack.name)
+          atomium.packages.enablePackage(this.pack.name)
         }
       }
     })
@@ -687,7 +687,7 @@ export default class PackageCard {
     return new Promise((resolve, reject) => {
       this.packageManager.update(pack, this.newVersion, error => {
         if (error != null) {
-          atom.assert(false, 'Package update failed', assertionError => {
+          atomium.assert(false, 'Package update failed', assertionError => {
             assertionError.metadata = {
               type: this.type,
               name: pack.name,
@@ -716,7 +716,7 @@ export default class PackageCard {
 
   installAlternative () {
     const metadata = this.getDeprecatedPackageMetadata()
-    const loadedPack = atom.packages.getLoadedPackage(metadata ? metadata.alternative : null)
+    const loadedPack = atomium.packages.getLoadedPackage(metadata ? metadata.alternative : null)
     if (!metadata || !metadata.hasAlternative || metadata.alternative === 'core' || loadedPack) {
       return
     }

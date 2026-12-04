@@ -26,7 +26,7 @@ describe('DefaultFileIcons', function() {
   return describe('symlinks', function() {
     let [tempDir] = Array.from([]);
 
-    beforeEach(() => tempDir = temp.mkdirSync('atom-tree-view'));
+    beforeEach(() => tempDir = temp.mkdirSync('atomium-tree-view'));
 
     it('recognizes symlinks', function() {
       const filePath = path.join(tempDir, 'foo.bar');

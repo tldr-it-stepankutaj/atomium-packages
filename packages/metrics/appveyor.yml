@@ -16,8 +16,8 @@ environment:
   APM_TEST_PACKAGES:
 
   matrix:
-  - ATOM_CHANNEL: stable
-  - ATOM_CHANNEL: beta
+  - ATOMIUM_CHANNEL: stable
+  - ATOMIUM_CHANNEL: beta
 
 install:
   - ps: Install-Product node 4

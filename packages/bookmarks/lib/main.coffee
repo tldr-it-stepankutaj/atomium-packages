@@ -1,4 +1,4 @@
-{CompositeDisposable} = require 'atom'
+{CompositeDisposable} = require 'atomium'
 
 Bookmarks = null
 ReactBookmarks = null
@@ -13,12 +13,12 @@ module.exports =
     bookmarksView = null
     disposables = new CompositeDisposable
 
-    atom.commands.add 'atom-workspace',
+    atomium.commands.add 'atomium-workspace',
       'bookmarks:view-all', ->
         bookmarksView ?= new BookmarksView(editorsBookmarks)
         bookmarksView.show()
 
-    atom.workspace.observeTextEditors (textEditor) ->
+    atomium.workspace.observeTextEditors (textEditor) ->
       return if watchedEditors.has(textEditor)
 
       Bookmarks ?= require './bookmarks'

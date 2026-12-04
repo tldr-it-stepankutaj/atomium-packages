@@ -1,4 +1,4 @@
 // @ts-nocheck
 /** @babel */
 
-export default 'atom://incompatible-packages';
+export default 'atomium://incompatible-packages';

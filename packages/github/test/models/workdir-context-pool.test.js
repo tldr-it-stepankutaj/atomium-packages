@@ -207,7 +207,7 @@ describe('WorkdirContextPool', function() {
 
       pool.add(dirs[2]);
 
-      assert.strictEqual(await pool.getMatchingContext('github.com', 'atom', 'github'), matchingContext);
+      assert.strictEqual(await pool.getMatchingContext('github.com', 'atomium', 'github'), matchingContext);
     });
 
     it('returns a null context when no contexts have suitable repositories', async function() {
@@ -216,7 +216,7 @@ describe('WorkdirContextPool', function() {
 
       pool.add(dirs[1]);
 
-      const match = await pool.getMatchingContext('github.com', 'atom', 'github');
+      const match = await pool.getMatchingContext('github.com', 'atomium', 'github');
       assert.isFalse(match.isPresent());
     });
 
@@ -229,7 +229,7 @@ describe('WorkdirContextPool', function() {
 
       pool.add(dirs[2]);
 
-      const match = await pool.getMatchingContext('github.com', 'atom', 'github');
+      const match = await pool.getMatchingContext('github.com', 'atomium', 'github');
       assert.isFalse(match.isPresent());
     });
   });
@@ -382,25 +382,25 @@ describe('WorkdirContextPool', function() {
       await Promise.all([repo0, repo1, repo2].map(repo => repo.getLoadPromise()));
 
       const [before0, before1, before2] = await Promise.all(
-        [repo0, repo1, repo2].map(repo => repo.getConfig('atomGithub.test')),
+        [repo0, repo1, repo2].map(repo => repo.getConfig('atomiumGithub.test')),
       );
 
       assert.notInclude([before0, before1, before2], value0);
 
-      await repo2.setConfig('atomGithub.test', value0, {global: true});
+      await repo2.setConfig('atomiumGithub.test', value0, {global: true});
 
       const [after0, after1, after2] = await Promise.all(
-        [repo0, repo1, repo2].map(repo => repo.getConfig('atomGithub.test')),
+        [repo0, repo1, repo2].map(repo => repo.getConfig('atomiumGithub.test')),
       );
 
       assert.strictEqual(after0, value0);
       assert.strictEqual(after1, value0);
       assert.strictEqual(after2, value0);
 
-      await repo0.setConfig('atomGithub.test', value1, {global: true});
+      await repo0.setConfig('atomiumGithub.test', value1, {global: true});
 
       const [final0, final1, final2] = await Promise.all(
-        [repo0, repo1, repo2].map(repo => repo.getConfig('atomGithub.test')),
+        [repo0, repo1, repo2].map(repo => repo.getConfig('atomiumGithub.test')),
       );
 
       assert.strictEqual(final0, value1);

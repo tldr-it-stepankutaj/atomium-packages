@@ -3,10 +3,10 @@ describe 'PHP grammar', ->
 
   beforeEach ->
     waitsForPromise ->
-      atom.packages.activatePackage 'language-php'
+      atomium.packages.activatePackage 'language-php'
 
     runs ->
-      grammar = atom.grammars.grammarForScopeName 'source.php'
+      grammar = atomium.grammars.grammarForScopeName 'source.php'
       @addMatchers
         toContainAll: (arr) ->
           arr.every (el) =>
@@ -2933,7 +2933,7 @@ describe 'PHP grammar', ->
 
   it 'should tokenize embedded SQL in a string', ->
     waitsForPromise ->
-      atom.packages.activatePackage('language-sql')
+      atomium.packages.activatePackage('language-sql')
 
     runs ->
       delimsByScope =
@@ -3224,7 +3224,7 @@ describe 'PHP grammar', ->
 
   it 'should tokenize a heredoc with embedded HTML and interpolation correctly', ->
     waitsForPromise ->
-      atom.packages.activatePackage('language-html')
+      atomium.packages.activatePackage('language-html')
 
     runs ->
       lines = grammar.tokenizeLines '''
@@ -3270,7 +3270,7 @@ describe 'PHP grammar', ->
 
   it 'should tokenize a nowdoc with embedded HTML and interpolation correctly', ->
     waitsForPromise ->
-      atom.packages.activatePackage('language-html')
+      atomium.packages.activatePackage('language-html')
 
     runs ->
       lines = grammar.tokenizeLines '''
@@ -3328,7 +3328,7 @@ describe 'PHP grammar', ->
 
   it 'should tokenize a heredoc with embedded XML correctly', ->
     waitsForPromise ->
-      atom.packages.activatePackage('language-xml')
+      atomium.packages.activatePackage('language-xml')
 
     runs ->
       lines = grammar.tokenizeLines '''
@@ -3355,7 +3355,7 @@ describe 'PHP grammar', ->
 
   it 'should tokenize a nowdoc with embedded XML correctly', ->
     waitsForPromise ->
-      atom.packages.activatePackage('language-xml')
+      atomium.packages.activatePackage('language-xml')
 
     runs ->
       lines = grammar.tokenizeLines '''
@@ -3384,7 +3384,7 @@ describe 'PHP grammar', ->
 
   it 'should tokenize a heredoc with embedded SQL correctly', ->
     waitsForPromise ->
-      atom.packages.activatePackage('language-sql')
+      atomium.packages.activatePackage('language-sql')
 
     runs ->
       lines = grammar.tokenizeLines '''
@@ -3417,7 +3417,7 @@ describe 'PHP grammar', ->
 
   it 'should tokenize a nowdoc with embedded SQL correctly', ->
     waitsForPromise ->
-      atom.packages.activatePackage('language-sql')
+      atomium.packages.activatePackage('language-sql')
 
     runs ->
       lines = grammar.tokenizeLines '''
@@ -3452,7 +3452,7 @@ describe 'PHP grammar', ->
 
   it 'should tokenize a heredoc with embedded javascript correctly', ->
     waitsForPromise ->
-      atom.packages.activatePackage('language-javascript')
+      atomium.packages.activatePackage('language-javascript')
 
     runs ->
       lines = grammar.tokenizeLines '''
@@ -3511,7 +3511,7 @@ describe 'PHP grammar', ->
 
   it 'should tokenize a nowdoc with embedded javascript correctly', ->
     waitsForPromise ->
-      atom.packages.activatePackage('language-javascript')
+      atomium.packages.activatePackage('language-javascript')
 
     runs ->
       lines = grammar.tokenizeLines '''
@@ -3574,7 +3574,7 @@ describe 'PHP grammar', ->
 
   it 'should tokenize a heredoc with embedded json correctly', ->
     waitsForPromise ->
-      atom.packages.activatePackage('language-json')
+      atomium.packages.activatePackage('language-json')
 
     runs ->
       lines = grammar.tokenizeLines '''
@@ -3613,7 +3613,7 @@ describe 'PHP grammar', ->
 
   it 'should tokenize a nowdoc with embedded json correctly', ->
     waitsForPromise ->
-      atom.packages.activatePackage('language-json')
+      atomium.packages.activatePackage('language-json')
 
     runs ->
       lines = grammar.tokenizeLines '''
@@ -3654,7 +3654,7 @@ describe 'PHP grammar', ->
 
   it 'should tokenize a heredoc with embedded css correctly', ->
     waitsForPromise ->
-      atom.packages.activatePackage('language-css')
+      atomium.packages.activatePackage('language-css')
 
     runs ->
       lines = grammar.tokenizeLines '''
@@ -3681,7 +3681,7 @@ describe 'PHP grammar', ->
 
   it 'should tokenize a nowdoc with embedded css correctly', ->
     waitsForPromise ->
-      atom.packages.activatePackage('language-css')
+      atomium.packages.activatePackage('language-css')
 
     runs ->
       lines = grammar.tokenizeLines '''

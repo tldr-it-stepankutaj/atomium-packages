@@ -2,13 +2,13 @@ describe "TextMate Ruby grammar", ->
   grammar = null
 
   beforeEach ->
-    atom.config.set('core.useTreeSitterParsers', false)
+    atomium.config.set('core.useTreeSitterParsers', false)
 
     waitsForPromise ->
-      atom.packages.activatePackage("language-ruby")
+      atomium.packages.activatePackage("language-ruby")
 
     runs ->
-      grammar = atom.grammars.grammarForScopeName("source.ruby")
+      grammar = atomium.grammars.grammarForScopeName("source.ruby")
 
   it "parses the grammar", ->
     expect(grammar).toBeTruthy()

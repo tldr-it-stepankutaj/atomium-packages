@@ -13,7 +13,7 @@ packagesToTest =
     file: 'test.postcss'
 
 Object.keys(packagesToTest).forEach (packageLabel) ->
-  unless atom.packages.getAvailablePackageNames().includes(packagesToTest[packageLabel].name)
+  unless atomium.packages.getAvailablePackageNames().includes(packagesToTest[packageLabel].name)
     console.warn "Skipping tests for #{packageLabel} because it is not installed"
     delete packagesToTest[packageLabel]
 
@@ -34,20 +34,20 @@ describe "CSS property name and value autocompletions", ->
     provider.getSuggestions(request)
 
   beforeEach ->
-    waitsForPromise -> atom.packages.activatePackage('autocomplete-css')
-    waitsForPromise -> atom.packages.activatePackage('language-css') # Used in all CSS languages
+    waitsForPromise -> atomium.packages.activatePackage('autocomplete-css')
+    waitsForPromise -> atomium.packages.activatePackage('language-css') # Used in all CSS languages
 
     runs ->
-      provider = atom.packages.getActivePackage('autocomplete-css').mainModule.getProvider()
+      provider = atomium.packages.getActivePackage('autocomplete-css').mainModule.getProvider()
 
     waitsFor -> Object.keys(provider.properties).length > 0
 
   Object.keys(packagesToTest).forEach (packageLabel) ->
     describe "#{packageLabel} files", ->
       beforeEach ->
-        waitsForPromise -> atom.packages.activatePackage(packagesToTest[packageLabel].name)
-        waitsForPromise -> atom.workspace.open(packagesToTest[packageLabel].file)
-        runs -> editor = atom.workspace.getActiveTextEditor()
+        waitsForPromise -> atomium.packages.activatePackage(packagesToTest[packageLabel].name)
+        waitsForPromise -> atomium.workspace.open(packagesToTest[packageLabel].file)
+        runs -> editor = atomium.workspace.getActiveTextEditor()
 
       it "returns tag completions when not in a property list", ->
         editor.setText('')
@@ -223,15 +223,15 @@ describe "CSS property name and value autocompletions", ->
         expect(completions[0].displayText).toBe 'width'
 
       it "triggers autocomplete when an property name has been inserted", ->
-        spyOn(atom.commands, 'dispatch')
+        spyOn(atomium.commands, 'dispatch')
         suggestion = {type: 'property', text: 'whatever'}
         provider.onDidInsertSuggestion({editor, suggestion})
 
         advanceClock 1
-        expect(atom.commands.dispatch).toHaveBeenCalled()
+        expect(atomium.commands.dispatch).toHaveBeenCalled()
 
-        args = atom.commands.dispatch.mostRecentCall.args
-        expect(args[0].tagName.toLowerCase()).toBe 'atom-text-editor'
+        args = atomium.commands.dispatch.mostRecentCall.args
+        expect(args[0].tagName.toLowerCase()).toBe 'atomium-text-editor'
         expect(args[1]).toBe 'autocomplete-plus:activate'
 
       it "autocompletes property values without a prefix", ->
@@ -559,9 +559,9 @@ describe "CSS property name and value autocompletions", ->
     unless packagesToTest[packageLabel].name is 'language-css'
       describe "#{packageLabel} files", ->
         beforeEach ->
-          waitsForPromise -> atom.packages.activatePackage(packagesToTest[packageLabel].name)
-          waitsForPromise -> atom.workspace.open(packagesToTest[packageLabel].file)
-          runs -> editor = atom.workspace.getActiveTextEditor()
+          waitsForPromise -> atomium.packages.activatePackage(packagesToTest[packageLabel].name)
+          waitsForPromise -> atomium.workspace.open(packagesToTest[packageLabel].file)
+          runs -> editor = atomium.workspace.getActiveTextEditor()
 
         it "autocompletes tags and properties when nesting inside the property list", ->
           editor.setText """
@@ -630,9 +630,9 @@ describe "CSS property name and value autocompletions", ->
 
   describe "SASS files", ->
     beforeEach ->
-      waitsForPromise -> atom.packages.activatePackage('language-sass')
-      waitsForPromise -> atom.workspace.open('test.sass')
-      runs -> editor = atom.workspace.getActiveTextEditor()
+      waitsForPromise -> atomium.packages.activatePackage('language-sass')
+      waitsForPromise -> atomium.workspace.open('test.sass')
+      runs -> editor = atomium.workspace.getActiveTextEditor()
 
     it "autocompletes property names with a prefix", ->
       editor.setText """
@@ -683,15 +683,15 @@ describe "CSS property name and value autocompletions", ->
       expect(completions[0].replacementPrefix).toBe 'bord'
 
     it "triggers autocomplete when an property name has been inserted", ->
-      spyOn(atom.commands, 'dispatch')
+      spyOn(atomium.commands, 'dispatch')
       suggestion = {type: 'property', text: 'whatever'}
       provider.onDidInsertSuggestion({editor, suggestion})
 
       advanceClock 1
-      expect(atom.commands.dispatch).toHaveBeenCalled()
+      expect(atomium.commands.dispatch).toHaveBeenCalled()
 
-      args = atom.commands.dispatch.mostRecentCall.args
-      expect(args[0].tagName.toLowerCase()).toBe 'atom-text-editor'
+      args = atomium.commands.dispatch.mostRecentCall.args
+      expect(args[0].tagName.toLowerCase()).toBe 'atomium-text-editor'
       expect(args[1]).toBe 'autocomplete-plus:activate'
 
     it "autocompletes property values without a prefix", ->

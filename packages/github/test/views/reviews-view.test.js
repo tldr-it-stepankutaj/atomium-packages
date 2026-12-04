@@ -2,7 +2,7 @@ import React from 'react';
 import {shallow} from 'enzyme';
 import path from 'path';
 
-import {Command} from '../../lib/atom/commands';
+import {Command} from '../../lib/atomium/commands';
 import ReviewsView from '../../lib/views/reviews-view';
 import EnableableOperation from '../../lib/models/enableable-operation';
 import {aggregatedReviewsBuilder} from '../builder/graphql/aggregated-reviews-builder';
@@ -12,14 +12,14 @@ import * as reporterProxy from '../../lib/reporter-proxy';
 import {GHOST_USER} from '../../lib/helpers';
 
 describe('ReviewsView', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {
@@ -40,13 +40,13 @@ describe('ReviewsView', function() {
 
       number: 100,
       repo: 'github',
-      owner: 'atom',
+      owner: 'atomium',
       workdir: __dirname,
 
-      workspace: atomEnv.workspace,
-      config: atomEnv.config,
-      commands: atomEnv.commands,
-      tooltips: atomEnv.tooltips,
+      workspace: atomiumEnv.workspace,
+      config: atomiumEnv.config,
+      commands: atomiumEnv.commands,
+      tooltips: atomiumEnv.tooltips,
 
       openFile: () => {},
       openDiff: () => {},
@@ -71,7 +71,7 @@ describe('ReviewsView', function() {
     return <ReviewsView {...props} />;
   }
 
-  it('registers atom commands', async function() {
+  it('registers atomium commands', async function() {
     const moreContext = sinon.stub();
     const lessContext = sinon.stub();
     const wrapper = shallow(buildApp({moreContext, lessContext}));

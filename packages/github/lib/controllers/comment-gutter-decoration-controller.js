@@ -1,9 +1,9 @@
 import React from 'react';
-import {Range} from 'atom';
+import {Range} from 'atomium';
 import PropTypes from 'prop-types';
 import {EndpointPropType} from '../prop-types';
-import Decoration from '../atom/decoration';
-import Marker from '../atom/marker';
+import Decoration from '../atomium/decoration';
+import Marker from '../atomium/marker';
 import ReviewsItem from '../items/reviews-item';
 import {addEvent} from '../reporter-proxy';
 

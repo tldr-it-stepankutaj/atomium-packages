@@ -10,24 +10,24 @@ describe('Autocomplete Manager', () => {
 
   beforeEach(() => {
     // Set to live completion
-    atom.config.set('autocomplete-plus.enableAutoActivation', true)
-    atom.config.set('editor.fontSize', '16')
+    atomium.config.set('autocomplete-plus.enableAutoActivation', true)
+    atomium.config.set('editor.fontSize', '16')
 
-    let workspaceElement = atom.views.getView(atom.workspace)
+    let workspaceElement = atomium.views.getView(atomium.workspace)
     jasmine.attachToDOM(workspaceElement)
   })
 
   describe('Undo a completion', () => {
     beforeEach(async () => {
       jasmine.useRealClock()
-      atom.config.set('autocomplete-plus.enableAutoActivation', true)
+      atomium.config.set('autocomplete-plus.enableAutoActivation', true)
 
-      editor = await atom.workspace.open('sample.js')
+      editor = await atomium.workspace.open('sample.js')
 
-      await atom.packages.activatePackage('language-javascript')
+      await atomium.packages.activatePackage('language-javascript')
 
       // Activate the package
-      mainModule = (await atom.packages.activatePackage('autocomplete-plus')).mainModule
+      mainModule = (await atomium.packages.activatePackage('autocomplete-plus')).mainModule
 
       await conditionPromise(() =>
         mainModule.autocompleteManager && mainModule.autocompleteManager.ready
@@ -43,8 +43,8 @@ describe('Autocomplete Manager', () => {
       await waitForAutocomplete(editor)
 
       // Accept suggestion
-      editorView = atom.views.getView(editor)
-      atom.commands.dispatch(editorView, 'autocomplete-plus:confirm')
+      editorView = atomium.views.getView(editor)
+      atomium.commands.dispatch(editorView, 'autocomplete-plus:confirm')
 
       expect(editor.getBuffer().getLastLine()).toEqual('function')
 

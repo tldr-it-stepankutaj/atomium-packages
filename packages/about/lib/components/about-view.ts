@@ -1,32 +1,32 @@
 // @ts-nocheck
-const { Disposable } = require('atom');
+const { Disposable } = require('atomium');
 const etch = require('etch');
 const { shell } = require('electron');
-const AtomLogo = require('./atom-logo');
+const AtomiumLogo = require('./atomium-logo');
 const EtchComponent = require('../etch-component');
 const UpdateView = require('./update-view');
 
 const $ = etch.dom;
 
 module.exports = class AboutView extends EtchComponent {
-  handleAtomVersionClick(e) {
+  handleAtomiumVersionClick(e) {
     e.preventDefault();
-    atom.clipboard.write(this.props.currentAtomVersion);
+    atomium.clipboard.write(this.props.currentAtomiumVersion);
   }
 
   handleElectronVersionClick(e) {
     e.preventDefault();
-    atom.clipboard.write(this.props.currentElectronVersion);
+    atomium.clipboard.write(this.props.currentElectronVersion);
   }
 
   handleChromeVersionClick(e) {
     e.preventDefault();
-    atom.clipboard.write(this.props.currentChromeVersion);
+    atomium.clipboard.write(this.props.currentChromeVersion);
   }
 
   handleNodeVersionClick(e) {
     e.preventDefault();
-    atom.clipboard.write(this.props.currentNodeVersion);
+    atomium.clipboard.write(this.props.currentNodeVersion);
   }
 
   handleReleaseNotesClick(e) {
@@ -38,8 +38,8 @@ module.exports = class AboutView extends EtchComponent {
 
   handleLicenseClick(e) {
     e.preventDefault();
-    atom.commands.dispatch(
-      atom.views.getView(atom.workspace),
+    atomium.commands.dispatch(
+      atomium.views.getView(atomium.workspace),
       'application:open-license'
     );
   }
@@ -52,7 +52,7 @@ module.exports = class AboutView extends EtchComponent {
   handleHowToUpdateClick(e) {
     e.preventDefault();
     shell.openExternal(
-      'https://flight-manual.atomium.app/getting-started/sections/installing-atom/'
+      'https://flight-manual.atomium.app/getting-started/sections/installing-atomium/'
     );
   }
 
@@ -80,19 +80,19 @@ module.exports = class AboutView extends EtchComponent {
         $.header(
           { className: 'about-header' },
           $.a(
-            { className: 'about-atom-io', href: 'https://atomium.app' },
-            $(AtomLogo)
+            { className: 'about-atomium-io', href: 'https://atomium.app' },
+            $(AtomiumLogo)
           ),
           $.div(
             { className: 'about-header-info' },
             $.span(
               {
-                className: 'about-version-container inline-block atom',
-                onclick: this.handleAtomVersionClick.bind(this)
+                className: 'about-version-container inline-block atomium',
+                onclick: this.handleAtomiumVersionClick.bind(this)
               },
               $.span(
                 { className: 'about-version' },
-                `${this.props.currentAtomVersion} ${process.arch}`
+                `${this.props.currentAtomiumVersion} ${process.arch}`
               ),
               $.span({ className: 'icon icon-clippy about-copy-version' })
             ),

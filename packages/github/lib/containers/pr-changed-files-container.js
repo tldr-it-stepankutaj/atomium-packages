@@ -25,7 +25,7 @@ export default class PullRequestChangedFilesContainer extends React.Component {
     // action methods
     destroy: PropTypes.func.isRequired,
 
-    // Atom environment
+    // Atomium environment
     workspace: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,
     keymaps: PropTypes.object.isRequired,

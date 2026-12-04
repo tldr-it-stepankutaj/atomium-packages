@@ -1,6 +1,6 @@
 # Events specification
 
-This document specifies all the data (along with the format) which gets sent from the Atom editor core to the GitHub analytics pipeline.
+This document specifies all the data (along with the format) which gets sent from the Atomium editor core to the GitHub analytics pipeline.
 
 This does not include data that's logged by packages on other repositories. Here are links to the events specs of these packages:
 
@@ -20,7 +20,7 @@ There are 3 different types of events:
 
 These events are used to count how many times a certain action happens. They don't hold any metadata and they only log the name of the counter and the number of times it was incremented.
 
-Currently Atom core is not logging any counter events, but the [GitHub package](https://github.com/atom/github) is using counters to log things like the number of created PRs.
+Currently Atomium core is not logging any counter events, but the [GitHub package](https://github.com/atom/github) is using counters to log things like the number of created PRs.
 
 ## Timing events
 
@@ -34,7 +34,7 @@ Timing events log the duration that a specific action took plus some metadata th
 | `metadata` | `Object` | Any additional metadata.
 
 
-#### Window load time ([more info](https://atom.io/docs/api/v1.35.1/AtomEnvironment#instance-getWindowLoadTime))
+#### Window load time ([more info](https://atomium.app/docs/api/v1.35.1/AtomiumEnvironment#instance-getWindowLoadTime))
 
 * **eventType**: `load`
 * **metadata**
@@ -54,7 +54,7 @@ Timing events log the duration that a specific action took plus some metadata th
 
 #### Startup markers
 
-We're logging a bunch of markers to understand where is the startup time spent in Atom.
+We're logging a bunch of markers to understand where is the startup time spent in Atomium.
 
 A list of all the markers can be found by using [GitHub search](https://github.com/atom/atom/search?q=StartupTime.addMarker%28&unscoped_q=StartupTime.addMarker%28).
 
@@ -115,7 +115,7 @@ Standard events have a free form and can log any data in its `metadata` object. 
   | `ea` | `open`
   | `el` | `source.${grammarType}`
 
-#### Execute Atom command
+#### Execute Atomium command
 
 * **eventType**: `command`
 * **metadata**
@@ -218,7 +218,7 @@ Standard events have a free form and can log any data in its `metadata` object. 
   |-------|------|
   | `metadata.t` | `exception`
   | `exd` | Exception stack trace.
-  | `exf` | `0` \| `1` (whether Atom is in Dev mode).
+  | `exf` | `0` \| `1` (whether Atomium is in Dev mode).
 
 ## Common metadata fields
 
@@ -231,5 +231,5 @@ All the timing and the standard events contain some common metadata fields which
 | `cm1` | `number` | Size of used memory heap (in MiB).
 | `cm2` | `number` | Percentage of used heap (from 0-100).
 | `sr` | `string`  | Screen size in pixels (e.g `1024x768`).
-| `vp` | `string`  | Atom window size in pixels (e.g `400x300`).
+| `vp` | `string`  | Atomium window size in pixels (e.g `400x300`).
 | `aiid` | `string`  | Release channel (`stable` \| `beta` \| `dev` \| `unrecognized`).

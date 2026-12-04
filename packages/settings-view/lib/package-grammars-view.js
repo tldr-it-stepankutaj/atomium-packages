@@ -1,7 +1,7 @@
 /** @babel */
 
 import path from 'path'
-import {CompositeDisposable} from 'atom'
+import {CompositeDisposable} from 'atomium'
 import SettingsPanel from './settings-panel'
 
 // View to display the grammars that a package has registered.
@@ -16,8 +16,8 @@ export default class PackageGrammarsView {
     this.disposables = new CompositeDisposable()
     this.packagePath = path.join(packagePath, path.sep)
     this.addGrammars()
-    this.disposables.add(atom.grammars.onDidAddGrammar(() => this.addGrammars()))
-    this.disposables.add(atom.grammars.onDidUpdateGrammar(() => this.addGrammars()))
+    this.disposables.add(atomium.grammars.onDidAddGrammar(() => this.addGrammars()))
+    this.disposables.add(atomium.grammars.onDidUpdateGrammar(() => this.addGrammars()))
   }
 
   destroy () {
@@ -27,7 +27,7 @@ export default class PackageGrammarsView {
 
   getPackageGrammars () {
     const packageGrammars = []
-    const grammars = atom.grammars.grammars != null ? atom.grammars.grammars : []
+    const grammars = atomium.grammars.grammars != null ? atomium.grammars.grammars : []
     for (let grammar of grammars) {
       if (grammar.path) {
         if (grammar.path.indexOf(this.packagePath) === 0) {

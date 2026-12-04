@@ -6,7 +6,7 @@ PackageKeymapView = require '../lib/package-keymap-view'
 PackageSnippetsView = require '../lib/package-snippets-view'
 _ = require 'underscore-plus'
 SnippetsProvider =
-  getSnippets: -> atom.config.scopedSettingsStore.propertySets
+  getSnippets: -> atomium.config.scopedSettingsStore.propertySets
 
 describe "InstalledPackageView", ->
   beforeEach ->
@@ -16,10 +16,10 @@ describe "InstalledPackageView", ->
     settingsPanels = null
 
     waitsForPromise ->
-      atom.packages.activatePackage(path.join(__dirname, 'fixtures', 'language-test'))
+      atomium.packages.activatePackage(path.join(__dirname, 'fixtures', 'language-test'))
 
     runs ->
-      pack = atom.packages.getActivePackage('language-test')
+      pack = atomium.packages.getActivePackage('language-test')
       view = new PackageDetailView(pack, new SettingsView(), new PackageManager(), SnippetsProvider)
       settingsPanels = view.element.querySelectorAll('.package-grammars .settings-panel')
 
@@ -42,13 +42,13 @@ describe "InstalledPackageView", ->
 
     # Relies on behavior not present in the snippets package before 1.33.
     # TODO: These tests should always run once 1.33 is released.
-    shouldRunScopeTest = parseFloat(atom.getVersion()) >= 1.33
+    shouldRunScopeTest = parseFloat(atomium.getVersion()) >= 1.33
 
     waitsForPromise ->
-      atom.packages.activatePackage(path.join(__dirname, 'fixtures', 'language-test'))
+      atomium.packages.activatePackage(path.join(__dirname, 'fixtures', 'language-test'))
 
     waitsForPromise ->
-      atom.packages.activatePackage('snippets').then (p) ->
+      atomium.packages.activatePackage('snippets').then (p) ->
         snippetsModule = p.mainModule
         return unless snippetsModule.provideSnippets().getUnparsedSnippets?
 
@@ -58,7 +58,7 @@ describe "InstalledPackageView", ->
     waitsFor 'snippets to load', -> snippetsModule.provideSnippets().bundledSnippetsLoaded()
 
     runs ->
-      pack = atom.packages.getActivePackage('language-test')
+      pack = atomium.packages.getActivePackage('language-test')
       view = new PackageDetailView(pack, new SettingsView(), new PackageManager(), SnippetsProvider)
       snippetsTable = view.element.querySelector('.package-snippets-table tbody')
 
@@ -82,10 +82,10 @@ describe "InstalledPackageView", ->
       snippetsModule = null
 
       waitsForPromise ->
-        atom.packages.activatePackage(path.join(__dirname, 'fixtures', 'language-test'))
+        atomium.packages.activatePackage(path.join(__dirname, 'fixtures', 'language-test'))
 
       waitsForPromise ->
-        atom.packages.activatePackage('snippets').then (p) ->
+        atomium.packages.activatePackage('snippets').then (p) ->
           snippetsModule = p.mainModule
           return unless snippetsModule.provideSnippets().getUnparsedSnippets?
 
@@ -95,7 +95,7 @@ describe "InstalledPackageView", ->
       waitsFor 'snippets to load', -> snippetsModule.provideSnippets().bundledSnippetsLoaded()
 
       runs ->
-        pack = atom.packages.getActivePackage('language-test')
+        pack = atomium.packages.getActivePackage('language-test')
         view = new PackageDetailView(pack, new SettingsView(), new PackageManager(), SnippetsProvider)
         snippetsTable = view.element.querySelector('.package-snippets-table tbody')
 
@@ -111,7 +111,7 @@ describe "InstalledPackageView", ->
 
   # Relies on behavior not present in the snippets package before 1.33.
   # TODO: These tests should always run once 1.33 is released.
-  if parseFloat(atom.getVersion()) >= 1.33
+  if parseFloat(atomium.getVersion()) >= 1.33
     describe "when a snippet is copied", ->
       [pack, card] = []
       snippetsTable = null
@@ -119,10 +119,10 @@ describe "InstalledPackageView", ->
 
       beforeEach ->
         waitsForPromise ->
-          atom.packages.activatePackage(path.join(__dirname, 'fixtures', 'language-test'))
+          atomium.packages.activatePackage(path.join(__dirname, 'fixtures', 'language-test'))
 
         waitsForPromise ->
-          atom.packages.activatePackage('snippets').then (p) ->
+          atomium.packages.activatePackage('snippets').then (p) ->
             snippetsModule = p.mainModule
             return unless snippetsModule.provideSnippets().getUnparsedSnippets?
 
@@ -133,7 +133,7 @@ describe "InstalledPackageView", ->
         waitsFor 'snippets to load', -> snippetsModule.provideSnippets().bundledSnippetsLoaded()
 
         runs ->
-          pack = atom.packages.getActivePackage('language-test')
+          pack = atomium.packages.getActivePackage('language-test')
           card = new PackageSnippetsView(pack, SnippetsProvider)
           snippetsTable = card.element.querySelector('.package-snippets-table tbody')
 
@@ -144,7 +144,7 @@ describe "InstalledPackageView", ->
         it "writes a CSON snippet to the clipboard", ->
           spyOn(SnippetsProvider, 'getUserSnippetsPath').andReturn('snippets.cson')
           card.element.querySelector('.package-snippets-table tbody tr:nth-child(1) td.snippet-body .snippet-copy-btn').click()
-          expect(atom.clipboard.read()).toBe """
+          expect(atomium.clipboard.read()).toBe """
             \n'.b.source':
               'BAR':
                 'prefix': 'b'
@@ -155,7 +155,7 @@ describe "InstalledPackageView", ->
         it "writes a JSON snippet to the clipboard", ->
           spyOn(SnippetsProvider, 'getUserSnippetsPath').andReturn('snippets.json')
           card.element.querySelector('.package-snippets-table tbody tr:nth-child(1) td.snippet-body .btn:nth-child(2)').click()
-          expect(atom.clipboard.read()).toBe """
+          expect(atomium.clipboard.read()).toBe """
             \n  ".b.source": {
                 "BAR": {
                   "prefix": "b",
@@ -170,10 +170,10 @@ describe "InstalledPackageView", ->
       snippetsModule = []
 
       waitsForPromise ->
-        atom.packages.activatePackage(path.join(__dirname, 'fixtures', 'language-test'))
+        atomium.packages.activatePackage(path.join(__dirname, 'fixtures', 'language-test'))
 
       waitsForPromise ->
-        atom.packages.activatePackage('snippets').then (p) ->
+        atomium.packages.activatePackage('snippets').then (p) ->
           snippetsModule = p.mainModule
           return unless snippetsModule.provideSnippets().getUnparsedSnippets?
 
@@ -183,13 +183,13 @@ describe "InstalledPackageView", ->
       waitsFor 'snippets to load', -> snippetsModule.provideSnippets().bundledSnippetsLoaded()
 
       runs ->
-        pack = atom.packages.getActivePackage('language-test')
+        pack = atomium.packages.getActivePackage('language-test')
         card = new PackageSnippetsView(pack, SnippetsProvider)
         jasmine.attachToDOM(card.element)
 
         card.refs.snippetToggle.click()
         expect(card.refs.snippetToggle.checked).toBe false
-        expect(_.include(atom.config.get('core.packagesWithSnippetsDisabled') ? [], 'language-test')).toBe true
+        expect(_.include(atomium.config.get('core.packagesWithSnippetsDisabled') ? [], 'language-test')).toBe true
 
       waitsFor 'snippets table to update', ->
         card.refs.snippets.classList.contains('text-subtle')
@@ -197,7 +197,7 @@ describe "InstalledPackageView", ->
       runs ->
         card.refs.snippetToggle.click()
         expect(card.refs.snippetToggle.checked).toBe true
-        expect(_.include(atom.config.get('core.packagesWithSnippetsDisabled') ? [], 'language-test')).toBe false
+        expect(_.include(atomium.config.get('core.packagesWithSnippetsDisabled') ? [], 'language-test')).toBe false
 
       waitsFor 'snippets table to update', ->
         not card.refs.snippets.classList.contains('text-subtle')
@@ -206,10 +206,10 @@ describe "InstalledPackageView", ->
     keybindingsTable = null
 
     waitsForPromise ->
-      atom.packages.activatePackage(path.join(__dirname, 'fixtures', 'language-test'))
+      atomium.packages.activatePackage(path.join(__dirname, 'fixtures', 'language-test'))
 
     runs ->
-      pack = atom.packages.getActivePackage('language-test')
+      pack = atomium.packages.getActivePackage('language-test')
       view = new PackageDetailView(pack, new SettingsView(), new PackageManager(), SnippetsProvider)
       keybindingsTable = view.element.querySelector('.package-keymap-table tbody')
       expect(keybindingsTable.children.length).toBe 1
@@ -217,26 +217,26 @@ describe "InstalledPackageView", ->
   describe "when the keybindings toggle is clicked", ->
     it "sets the packagesWithKeymapsDisabled config to include the package name", ->
       waitsForPromise ->
-        atom.packages.activatePackage(path.join(__dirname, 'fixtures', 'language-test'))
+        atomium.packages.activatePackage(path.join(__dirname, 'fixtures', 'language-test'))
 
       runs ->
-        pack = atom.packages.getActivePackage('language-test')
+        pack = atomium.packages.getActivePackage('language-test')
         card = new PackageKeymapView(pack)
         jasmine.attachToDOM(card.element)
 
         card.refs.keybindingToggle.click()
         expect(card.refs.keybindingToggle.checked).toBe false
-        expect(_.include(atom.config.get('core.packagesWithKeymapsDisabled') ? [], 'language-test')).toBe true
+        expect(_.include(atomium.config.get('core.packagesWithKeymapsDisabled') ? [], 'language-test')).toBe true
 
-        if atom.keymaps.build?
+        if atomium.keymaps.build?
           keybindingRows = card.element.querySelectorAll('.package-keymap-table tbody.text-subtle tr')
           expect(keybindingRows.length).toBe 1
 
         card.refs.keybindingToggle.click()
         expect(card.refs.keybindingToggle.checked).toBe true
-        expect(_.include(atom.config.get('core.packagesWithKeymapsDisabled') ? [], 'language-test')).toBe false
+        expect(_.include(atomium.config.get('core.packagesWithKeymapsDisabled') ? [], 'language-test')).toBe false
 
-        if atom.keymaps.build?
+        if atomium.keymaps.build?
           keybindingRows = card.element.querySelectorAll('.package-keymap-table tbody tr')
           expect(keybindingRows.length).toBe 1
 
@@ -245,26 +245,26 @@ describe "InstalledPackageView", ->
 
     beforeEach ->
       waitsForPromise ->
-        atom.packages.activatePackage(path.join(__dirname, 'fixtures', 'language-test'))
+        atomium.packages.activatePackage(path.join(__dirname, 'fixtures', 'language-test'))
 
       runs ->
-        pack = atom.packages.getActivePackage('language-test')
+        pack = atomium.packages.getActivePackage('language-test')
         card = new PackageKeymapView(pack)
 
     describe "when the keybinding file ends in .cson", ->
       it "writes a CSON snippet to the clipboard", ->
-        spyOn(atom.keymaps, 'getUserKeymapPath').andReturn 'keymap.cson'
+        spyOn(atomium.keymaps, 'getUserKeymapPath').andReturn 'keymap.cson'
         card.element.querySelector('.copy-icon').click()
-        expect(atom.clipboard.read()).toBe """
+        expect(atomium.clipboard.read()).toBe """
           'test':
             'cmd-g': 'language-test:run'
         """
 
     describe "when the keybinding file ends in .json", ->
       it "writes a JSON snippet to the clipboard", ->
-        spyOn(atom.keymaps, 'getUserKeymapPath').andReturn 'keymap.json'
+        spyOn(atomium.keymaps, 'getUserKeymapPath').andReturn 'keymap.json'
         card.element.querySelector('.copy-icon').click()
-        expect(atom.clipboard.read()).toBe """
+        expect(atomium.clipboard.read()).toBe """
           "test": {
             "cmd-g": "language-test:run"
           }
@@ -275,62 +275,62 @@ describe "InstalledPackageView", ->
       packageCard = null
 
       waitsForPromise ->
-        atom.packages.activatePackage('status-bar')
+        atomium.packages.activatePackage('status-bar')
 
       runs ->
-        expect(atom.packages.isPackageActive('status-bar')).toBe(true)
-        pack = atom.packages.getLoadedPackage('status-bar')
+        expect(atomium.packages.isPackageActive('status-bar')).toBe(true)
+        pack = atomium.packages.getLoadedPackage('status-bar')
         view = new PackageDetailView(pack, new SettingsView(), new PackageManager(), SnippetsProvider)
         packageCard = view.element.querySelector('.package-card')
 
       runs ->
         # Trigger observeDisabledPackages() here
         # because it is not default in specs
-        atom.packages.observeDisabledPackages()
-        atom.packages.disablePackage('status-bar')
-        expect(atom.packages.isPackageDisabled('status-bar')).toBe(true)
+        atomium.packages.observeDisabledPackages()
+        atomium.packages.disablePackage('status-bar')
+        expect(atomium.packages.isPackageDisabled('status-bar')).toBe(true)
         expect(packageCard.classList.contains('disabled')).toBe(true)
 
   describe "when the package is not active", ->
     it "displays the correct enablement state", ->
-      atom.packages.loadPackage('status-bar')
-      expect(atom.packages.isPackageActive('status-bar')).toBe(false)
-      pack = atom.packages.getLoadedPackage('status-bar')
+      atomium.packages.loadPackage('status-bar')
+      expect(atomium.packages.isPackageActive('status-bar')).toBe(false)
+      pack = atomium.packages.getLoadedPackage('status-bar')
       view = new PackageDetailView(pack, new SettingsView(), new PackageManager(), SnippetsProvider)
       packageCard = view.element.querySelector('.package-card')
 
       # Trigger observeDisabledPackages() here
       # because it is not default in specs
-      atom.packages.observeDisabledPackages()
-      atom.packages.disablePackage('status-bar')
-      expect(atom.packages.isPackageDisabled('status-bar')).toBe(true)
+      atomium.packages.observeDisabledPackages()
+      atomium.packages.disablePackage('status-bar')
+      expect(atomium.packages.isPackageDisabled('status-bar')).toBe(true)
       expect(packageCard.classList.contains('disabled')).toBe(true)
 
     it "still loads the config schema for the package", ->
-      atom.packages.loadPackage(path.join(__dirname, 'fixtures', 'package-with-config'))
+      atomium.packages.loadPackage(path.join(__dirname, 'fixtures', 'package-with-config'))
 
       waitsFor ->
-        atom.packages.isPackageLoaded('package-with-config') is true
+        atomium.packages.isPackageLoaded('package-with-config') is true
 
       runs ->
-        expect(atom.config.get('package-with-config.setting')).toBe undefined
+        expect(atomium.config.get('package-with-config.setting')).toBe undefined
 
-        pack = atom.packages.getLoadedPackage('package-with-config')
+        pack = atomium.packages.getLoadedPackage('package-with-config')
         new PackageDetailView(pack, new SettingsView(), new PackageManager(), SnippetsProvider)
 
-        expect(atom.config.get('package-with-config.setting')).toBe 'something'
+        expect(atomium.config.get('package-with-config.setting')).toBe 'something'
 
-  describe "when the package was not installed from atom.io", ->
+  describe "when the package was not installed from atomium.app", ->
     normalizePackageDataReadmeError = 'ERROR: No README data found!'
 
     it "still displays the Readme", ->
-      atom.packages.loadPackage(path.join(__dirname, 'fixtures', 'package-with-readme'))
+      atomium.packages.loadPackage(path.join(__dirname, 'fixtures', 'package-with-readme'))
 
       waitsFor ->
-        atom.packages.isPackageLoaded('package-with-readme') is true
+        atomium.packages.isPackageLoaded('package-with-readme') is true
 
       runs ->
-        pack = atom.packages.getLoadedPackage('package-with-readme')
+        pack = atomium.packages.getLoadedPackage('package-with-readme')
         expect(pack.metadata.readme).toBe normalizePackageDataReadmeError
 
         view = new PackageDetailView(pack, new SettingsView(), new PackageManager(), SnippetsProvider)

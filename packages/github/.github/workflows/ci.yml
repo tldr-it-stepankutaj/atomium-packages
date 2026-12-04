@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
     runs-on: ${{ matrix.os }}
     env:
-      ATOM_GITHUB_BABEL_ENV: coverage
+      ATOMIUM_GITHUB_BABEL_ENV: coverage
       MOCHA_TIMEOUT: 60000
       UNTIL_TIMEOUT: 30000
     steps:
     - uses: actions/checkout@v1
-    - name: install Atom
+    - name: install Atomium
       uses: UziTech/action-setup-atom@v1
       with:
         channel: ${{ matrix.channel }}
@@ -35,12 +35,12 @@ jobs:
 
     - name: Run the tests
       if: ${{ !contains(matrix.os, 'windows') }}
-      run: atom --test test
+      run: atomium --test test
 
     - name: Run the tests on Windows
       if: ${{ contains(matrix.os, 'windows') }}
       continue-on-error: true # due to https://github.com/atom/github/pull/2459#issuecomment-624725972
-      run: atom --test test
+      run: atomium --test test
 
     - name: report code coverage
       shell: bash
@@ -65,7 +65,7 @@ jobs:
     runs-on: ubuntu-18.04
     steps:
     - uses: actions/checkout@v1
-    - name: install Atom
+    - name: install Atomium
       uses: UziTech/action-setup-atom@v1
       with:
         channel: nightly
@@ -78,15 +78,15 @@ jobs:
     name: snapshot tests
     runs-on: ubuntu-18.04
     env:
-      ATOM_GITHUB_BABEL_ENV: coverage
-      ATOM_GITHUB_TEST_SUITE: snapshot
+      ATOMIUM_GITHUB_BABEL_ENV: coverage
+      ATOMIUM_GITHUB_TEST_SUITE: snapshot
     steps:
     - uses: actions/checkout@v1
-    - name: install Atom
+    - name: install Atomium
       uses: UziTech/action-setup-atom@v1
       with:
         channel: nightly
     - name: install dependencies
       run: apm ci
     - name: run snapshot tests
-      run: atom --test test/
+      run: atomium --test test/

@@ -1,6 +1,6 @@
-const {CompositeDisposable} = require('atom')
+const {CompositeDisposable} = require('atomium')
 const _ = require('underscore-plus')
-const {Range, Point} = require('atom')
+const {Range, Point} = require('atomium')
 const TagFinder = require('./tag-finder')
 
 const MAX_ROWS_TO_SCAN = 10000
@@ -35,27 +35,27 @@ class BracketMatcherView {
       this.editor.onDidAddCursor(this.updateMatch),
       this.editor.onDidRemoveCursor(this.updateMatch),
 
-      atom.commands.add(editorElement, 'bracket-matcher:go-to-matching-bracket', () =>
+      atomium.commands.add(editorElement, 'bracket-matcher:go-to-matching-bracket', () =>
         this.goToMatchingBracket()
       ),
 
-      atom.commands.add(editorElement, 'bracket-matcher:go-to-enclosing-bracket', () =>
+      atomium.commands.add(editorElement, 'bracket-matcher:go-to-enclosing-bracket', () =>
         this.gotoPrecedingStartBracket()
       ),
 
-      atom.commands.add(editorElement, 'bracket-matcher:select-inside-brackets', () =>
+      atomium.commands.add(editorElement, 'bracket-matcher:select-inside-brackets', () =>
         this.selectInsideBrackets()
       ),
 
-      atom.commands.add(editorElement, 'bracket-matcher:close-tag', () =>
+      atomium.commands.add(editorElement, 'bracket-matcher:close-tag', () =>
         this.closeTag()
       ),
 
-      atom.commands.add(editorElement, 'bracket-matcher:remove-matching-brackets', () =>
+      atomium.commands.add(editorElement, 'bracket-matcher:remove-matching-brackets', () =>
         this.removeMatchingBrackets()
       ),
 
-      atom.commands.add(editorElement, 'bracket-matcher:select-matching-brackets', () =>
+      atomium.commands.add(editorElement, 'bracket-matcher:select-matching-brackets', () =>
         this.selectMatchingBrackets()
       ),
 
@@ -387,7 +387,7 @@ class BracketMatcherView {
   createMarker (bufferRange) {
     const marker = this.editor.markBufferRange(bufferRange)
     this.editor.decorateMarker(marker, {type: 'highlight', class: 'bracket-matcher', deprecatedRegionClass: 'bracket-matcher'})
-    if (atom.config.get('bracket-matcher.highlightMatchingLineNumber', {scope: this.editor.getRootScopeDescriptor()}) && this.gutter) {
+    if (atomium.config.get('bracket-matcher.highlightMatchingLineNumber', {scope: this.editor.getRootScopeDescriptor()}) && this.gutter) {
       this.gutter.decorateMarker(marker, {type: 'highlight', class: 'bracket-matcher', deprecatedRegionClass: 'bracket-matcher'})
     }
     return marker

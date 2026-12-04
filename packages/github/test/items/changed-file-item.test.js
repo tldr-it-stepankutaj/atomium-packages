@@ -2,38 +2,38 @@ import path from 'path';
 import React from 'react';
 import {mount} from 'enzyme';
 
-import PaneItem from '../../lib/atom/pane-item';
+import PaneItem from '../../lib/atomium/pane-item';
 import ChangedFileItem from '../../lib/items/changed-file-item';
 import WorkdirContextPool from '../../lib/models/workdir-context-pool';
 import {cloneRepository} from '../helpers';
 
 describe('ChangedFileItem', function() {
-  let atomEnv, repository, pool;
+  let atomiumEnv, repository, pool;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
 
     const workdirPath = await cloneRepository();
 
     pool = new WorkdirContextPool({
-      workspace: atomEnv.workspace,
+      workspace: atomiumEnv.workspace,
     });
     repository = pool.add(workdirPath).getRepository();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
     pool.clear();
   });
 
   function buildPaneApp(overrideProps = {}) {
     const props = {
       workdirContextPool: pool,
-      workspace: atomEnv.workspace,
-      commands: atomEnv.commands,
-      keymaps: atomEnv.keymaps,
-      tooltips: atomEnv.tooltips,
-      config: atomEnv.config,
+      workspace: atomiumEnv.workspace,
+      commands: atomiumEnv.commands,
+      keymaps: atomiumEnv.keymaps,
+      tooltips: atomiumEnv.tooltips,
+      config: atomiumEnv.config,
       discardLines: () => {},
       undoLastDiscard: () => {},
       surfaceFileAtPath: () => {},
@@ -41,7 +41,7 @@ describe('ChangedFileItem', function() {
     };
 
     return (
-      <PaneItem workspace={atomEnv.workspace} uriPattern={ChangedFileItem.uriPattern}>
+      <PaneItem workspace={atomiumEnv.workspace} uriPattern={ChangedFileItem.uriPattern}>
         {({itemHolder, params}) => {
           return (
             <ChangedFileItem
@@ -65,7 +65,7 @@ describe('ChangedFileItem', function() {
       ...options,
     };
     const uri = ChangedFileItem.buildURI(opts.relPath, opts.workingDirectory, opts.stagingStatus);
-    return atomEnv.workspace.open(uri);
+    return atomiumEnv.workspace.open(uri);
   }
 
   it('locates the repository from the context pool', async function() {
@@ -154,13 +154,13 @@ describe('ChangedFileItem', function() {
     const item0 = await open({relPath: 'a.txt', workingDirectory: '/dir0', stagingStatus: 'unstaged'});
     assert.deepEqual(item0.serialize(), {
       deserializer: 'FilePatchControllerStub',
-      uri: 'atom-github://file-patch/a.txt?workdir=%2Fdir0&stagingStatus=unstaged',
+      uri: 'atomium-github://file-patch/a.txt?workdir=%2Fdir0&stagingStatus=unstaged',
     });
 
     const item1 = await open({relPath: 'b.txt', workingDirectory: '/dir1', stagingStatus: 'staged'});
     assert.deepEqual(item1.serialize(), {
       deserializer: 'FilePatchControllerStub',
-      uri: 'atom-github://file-patch/b.txt?workdir=%2Fdir1&stagingStatus=staged',
+      uri: 'atomium-github://file-patch/b.txt?workdir=%2Fdir1&stagingStatus=staged',
     });
   });
 

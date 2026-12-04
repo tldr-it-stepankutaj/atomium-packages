@@ -1,4 +1,4 @@
-'atom-text-editor':
+'atomium-text-editor':
   'ctrl-shift-m': 'markdown-preview:toggle'
 
 '.platform-darwin .markdown-preview':

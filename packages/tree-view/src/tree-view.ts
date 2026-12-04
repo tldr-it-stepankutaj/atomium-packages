@@ -15,7 +15,7 @@ const path = require('path');
 const {shell} = require('electron');
 
 const _ = require('underscore-plus');
-const {BufferedProcess, CompositeDisposable, Emitter} = require('atom');
+const {BufferedProcess, CompositeDisposable, Emitter} = require('atomium');
 const {repoForPath, getStyleObject, getFullExtension, lstatSyncNoException} = require("./helpers");
 const fs = require('fs-plus');
 
@@ -30,9 +30,9 @@ const Directory = require('./directory');
 const DirectoryView = require('./directory-view');
 const RootDragAndDrop = require('./root-drag-and-drop');
 
-const TREE_VIEW_URI = 'atom://tree-view';
+const TREE_VIEW_URI = 'atomium://tree-view';
 
-const toggleConfig = keyPath => atom.config.set(keyPath, !atom.config.get(keyPath));
+const toggleConfig = keyPath => atomium.config.set(keyPath, !atomium.config.get(keyPath));
 
 let nextId = 1;
 
@@ -71,9 +71,9 @@ module.exports =
     process.nextTick(() => {
       this.onStylesheetsChanged();
       const onStylesheetsChanged = _.debounce(this.onStylesheetsChanged, 100);
-      this.disposables.add(atom.styles.onDidAddStyleElement(onStylesheetsChanged));
-      this.disposables.add(atom.styles.onDidRemoveStyleElement(onStylesheetsChanged));
-      return this.disposables.add(atom.styles.onDidUpdateStyleElement(onStylesheetsChanged));
+      this.disposables.add(atomium.styles.onDidAddStyleElement(onStylesheetsChanged));
+      this.disposables.add(atomium.styles.onDidRemoveStyleElement(onStylesheetsChanged));
+      return this.disposables.add(atomium.styles.onDidUpdateStyleElement(onStylesheetsChanged));
     });
 
     this.updateRoots(state.directoryExpansionStates);
@@ -98,7 +98,7 @@ module.exports =
     if (state.width > 0) { this.element.style.width = `${state.width}px`; }
 
     this.disposables.add(this.onWillMoveEntry(({initialPath, newPath}) => {
-      const editors = atom.workspace.getTextEditors();
+      const editors = atomium.workspace.getTextEditors();
       if (fs.isDirectorySync(initialPath)) {
         initialPath += path.sep; // Avoid moving lib2's editors when lib was moved
         return (() => {
@@ -133,7 +133,7 @@ module.exports =
     this.disposables.add(this.onEntryMoved(({initialPath, newPath}) => {
       return (() => {
         const result = [];
-        for (var editor of Array.from(atom.workspace.getTextEditors())) {
+        for (var editor of Array.from(atomium.workspace.getTextEditors())) {
           var filePath = editor.getPath();
           var index = this.editorsToMove.indexOf(filePath);
           if (index !== -1) {
@@ -155,7 +155,7 @@ module.exports =
     );
 
     this.disposables.add(this.onWillDeleteEntry(({pathToDelete}) => {
-      const editors = atom.workspace.getTextEditors();
+      const editors = atomium.workspace.getTextEditors();
       if (fs.isDirectorySync(pathToDelete)) {
         pathToDelete += path.sep; // Avoid destroying lib2's editors when lib was deleted
         return (() => {
@@ -190,7 +190,7 @@ module.exports =
     this.disposables.add(this.onEntryDeleted(({pathToDelete}) => {
       return (() => {
         const result = [];
-        for (var editor of Array.from(atom.workspace.getTextEditors())) {
+        for (var editor of Array.from(atomium.workspace.getTextEditors())) {
           var index = this.editorsToDestroy.indexOf(editor.getPath());
           if (index !== -1) {
             editor.destroy();
@@ -240,7 +240,7 @@ module.exports =
   getURI() { return TREE_VIEW_URI; }
 
   getPreferredLocation() {
-    if (atom.config.get('tree-view.showOnRightSide')) {
+    if (atomium.config.get('tree-view.showOnRightSide')) {
       return 'right';
     } else {
       return 'left';
@@ -309,7 +309,7 @@ module.exports =
     this.element.addEventListener('dragover', e => this.onDragOver(e));
     this.element.addEventListener('drop', e => this.onDrop(e));
 
-    atom.commands.add(this.element, {
+    atomium.commands.add(this.element, {
      'core:move-up': e => this.moveUp(e),
      'core:move-down': e => this.moveDown(e),
      'core:page-up': () => this.pageUp(),
@@ -342,59 +342,59 @@ module.exports =
     );
 
     [0, 1, 2, 3, 4, 5, 6, 7, 8].forEach(index => {
-      return atom.commands.add(this.element, `tree-view:open-selected-entry-in-pane-${index + 1}`, () => {
+      return atomium.commands.add(this.element, `tree-view:open-selected-entry-in-pane-${index + 1}`, () => {
         return this.openSelectedEntryInPane(index);
       });
     });
 
-    this.disposables.add(atom.workspace.getCenter().onDidChangeActivePaneItem(() => {
+    this.disposables.add(atomium.workspace.getCenter().onDidChangeActivePaneItem(() => {
       this.selectActiveFile();
-      if (atom.config.get('tree-view.autoReveal')) { return this.revealActiveFile({show: false, focus: false}); }
+      if (atomium.config.get('tree-view.autoReveal')) { return this.revealActiveFile({show: false, focus: false}); }
     })
     );
-    this.disposables.add(atom.project.onDidChangePaths(() => {
+    this.disposables.add(atomium.project.onDidChangePaths(() => {
       return this.updateRoots();
     })
     );
-    this.disposables.add(atom.config.onDidChange('tree-view.hideVcsIgnoredFiles', () => {
+    this.disposables.add(atomium.config.onDidChange('tree-view.hideVcsIgnoredFiles', () => {
       return this.updateRoots();
     })
     );
-    this.disposables.add(atom.config.onDidChange('tree-view.hideIgnoredNames', () => {
+    this.disposables.add(atomium.config.onDidChange('tree-view.hideIgnoredNames', () => {
       return this.updateRoots();
     })
     );
-    this.disposables.add(atom.config.onDidChange('core.ignoredNames', () => {
-      if (atom.config.get('tree-view.hideIgnoredNames')) { return this.updateRoots(); }
+    this.disposables.add(atomium.config.onDidChange('core.ignoredNames', () => {
+      if (atomium.config.get('tree-view.hideIgnoredNames')) { return this.updateRoots(); }
     })
     );
-    this.disposables.add(atom.config.onDidChange('tree-view.sortFoldersBeforeFiles', () => {
+    this.disposables.add(atomium.config.onDidChange('tree-view.sortFoldersBeforeFiles', () => {
       return this.updateRoots();
     })
     );
-    return this.disposables.add(atom.config.onDidChange('tree-view.squashDirectoryNames', () => {
+    return this.disposables.add(atomium.config.onDidChange('tree-view.squashDirectoryNames', () => {
       return this.updateRoots();
     })
     );
   }
 
   toggle() {
-    return atom.workspace.toggle(this);
+    return atomium.workspace.toggle(this);
   }
 
   show(focus) {
-    return atom.workspace.open(this, {
+    return atomium.workspace.open(this, {
       searchAllPanes: true,
       activatePane: false,
       activateItem: false,
     }).then(() => {
-      atom.workspace.paneContainerForURI(this.getURI()).show();
+      atomium.workspace.paneContainerForURI(this.getURI()).show();
       if (focus) { return this.focus(); }
     });
   }
 
   hide() {
-    return atom.workspace.hide(this);
+    return atomium.workspace.hide(this);
   }
 
   focus() {
@@ -402,7 +402,7 @@ module.exports =
   }
 
   unfocus() {
-    return atom.workspace.getCenter().activate();
+    return atomium.workspace.getCenter().activate();
   }
 
   hasFocus() {
@@ -433,10 +433,10 @@ module.exports =
   fileViewEntryClicked(e) {
     const filePath = e.target.closest('.entry').getPath();
     const detail = e.detail != null ? e.detail : 1;
-    const alwaysOpenExisting = atom.config.get('tree-view.alwaysOpenExisting');
+    const alwaysOpenExisting = atomium.config.get('tree-view.alwaysOpenExisting');
     if (detail === 1) {
-      if (atom.config.get('core.allowPendingPaneItems')) {
-        const openPromise = atom.workspace.open(filePath, {pending: true, activatePane: false, searchAllPanes: alwaysOpenExisting});
+      if (atomium.config.get('core.allowPendingPaneItems')) {
+        const openPromise = atomium.workspace.open(filePath, {pending: true, activatePane: false, searchAllPanes: alwaysOpenExisting});
         this.currentlyOpening.set(filePath, openPromise);
         return openPromise.then(() => this.currentlyOpening.delete(filePath));
       }
@@ -448,9 +448,9 @@ module.exports =
   openAfterPromise(uri, options) {
     let promise;
     if ((promise = this.currentlyOpening.get(uri))) {
-      return promise.then(() => atom.workspace.open(uri, options));
+      return promise.then(() => atomium.workspace.open(uri, options));
     } else {
-      return atom.workspace.open(uri, options);
+      return atomium.workspace.open(uri, options);
     }
   }
 
@@ -468,7 +468,7 @@ module.exports =
 
     this.roots = [];
 
-    const projectPaths = atom.project.getPaths();
+    const projectPaths = atomium.project.getPaths();
     if (projectPaths.length > 0) {
       if (!this.element.querySelector('tree-view-root')) { this.element.appendChild(this.list); }
 
@@ -515,7 +515,7 @@ module.exports =
     }
   }
 
-  getActivePath() { return __guardMethod__(atom.workspace.getCenter().getActivePaneItem(), 'getPath', o => o.getPath()); }
+  getActivePath() { return __guardMethod__(atomium.workspace.getCenter().getActivePaneItem(), 'getPath', o => o.getPath()); }
 
   selectActiveFile() {
     const activeFilePath = this.getActivePath();
@@ -529,17 +529,17 @@ module.exports =
 
   revealActiveFile(options) {
     if (options == null) { options = {}; }
-    if (!atom.project.getPaths().length) { return Promise.resolve(); }
+    if (!atomium.project.getPaths().length) { return Promise.resolve(); }
 
     let {show, focus} = options;
 
-    if (focus == null) { focus = atom.config.get('tree-view.focusOnReveal'); }
+    if (focus == null) { focus = atomium.config.get('tree-view.focusOnReveal'); }
     const promise = show || focus ? this.show(focus) : Promise.resolve();
     return promise.then(() => {
       let activeFilePath;
       if (!(activeFilePath = this.getActivePath())) { return; }
 
-      const [rootPath, relativePath] = Array.from(atom.project.relativizePath(activeFilePath));
+      const [rootPath, relativePath] = Array.from(atomium.project.relativizePath(activeFilePath));
       if (rootPath == null) { return; }
 
       const activePathComponents = relativePath.split(path.sep);
@@ -568,8 +568,8 @@ module.exports =
     let pathToCopy;
     if (relativePath == null) { relativePath = false; }
     if (pathToCopy = this.selectedPath) {
-      if (relativePath) { pathToCopy = atom.project.relativize(pathToCopy); }
-      return atom.clipboard.write(pathToCopy);
+      if (relativePath) { pathToCopy = atomium.project.relativize(pathToCopy); }
+      return atomium.clipboard.write(pathToCopy);
     }
   }
 
@@ -718,7 +718,7 @@ module.exports =
         return selectedEntry.toggleExpansion();
       }
     } else if (selectedEntry.classList.contains('file')) {
-      if (atom.config.get('tree-view.alwaysOpenExisting')) {
+      if (atomium.config.get('tree-view.alwaysOpenExisting')) {
         options = Object.assign({searchAllPanes: true}, options);
       }
       return this.openAfterPromise(selectedEntry.getPath(), options);
@@ -729,11 +729,11 @@ module.exports =
     const selectedEntry = this.selectedEntry();
     if (selectedEntry == null) { return; }
 
-    const pane = atom.workspace.getCenter().getActivePane();
+    const pane = atomium.workspace.getCenter().getActivePane();
     if (pane && selectedEntry.classList.contains('file')) {
-      if (atom.workspace.getCenter().getActivePaneItem()) {
+      if (atomium.workspace.getCenter().getActivePaneItem()) {
         const split = pane.split(orientation, side);
-        return atom.workspace.openURIInPane(selectedEntry.getPath(), split);
+        return atomium.workspace.openURIInPane(selectedEntry.getPath(), split);
       } else {
         return this.openSelectedEntry(true);
       }
@@ -760,9 +760,9 @@ module.exports =
     const selectedEntry = this.selectedEntry();
     if (selectedEntry == null) { return; }
 
-    const pane = atom.workspace.getCenter().getPanes()[index];
+    const pane = atomium.workspace.getCenter().getPanes()[index];
     if (pane && selectedEntry.classList.contains('file')) {
-      return atom.workspace.openURIInPane(selectedEntry.getPath(), pane);
+      return atomium.workspace.openURIInPane(selectedEntry.getPath(), pane);
     }
   }
 
@@ -797,7 +797,7 @@ module.exports =
     if (!(filePath = __guard__(this.selectedEntry(), x => x.getPath()))) { return; }
 
     if (!fs.existsSync(filePath)) {
-      return atom.notifications.addWarning(`Unable to show ${filePath} in ${this.getFileManagerName()}`);
+      return atomium.notifications.addWarning(`Unable to show ${filePath} in ${this.getFileManagerName()}`);
     }
 
     return shell.showItemInFolder(filePath);
@@ -805,10 +805,10 @@ module.exports =
 
   showCurrentFileInFileManager() {
     let filePath;
-    if (!(filePath = __guard__(atom.workspace.getCenter().getActiveTextEditor(), x => x.getPath()))) { return; }
+    if (!(filePath = __guard__(atomium.workspace.getCenter().getActiveTextEditor(), x => x.getPath()))) { return; }
 
     if (!fs.existsSync(filePath)) {
-      return atom.notifications.addWarning(`Unable to show ${filePath} in ${this.getFileManagerName()}`);
+      return atomium.notifications.addWarning(`Unable to show ${filePath} in ${this.getFileManagerName()}`);
     }
 
     return shell.showItemInFolder(filePath);
@@ -828,7 +828,7 @@ module.exports =
   openSelectedEntryInNewWindow() {
     let pathToOpen;
     if (pathToOpen = __guard__(this.selectedEntry(), x => x.getPath())) {
-      return atom.open({pathsToOpen: [pathToOpen], newWindow: true});
+      return atomium.open({pathsToOpen: [pathToOpen], newWindow: true});
     }
   }
 
@@ -866,7 +866,7 @@ module.exports =
     for (var root of Array.from(this.roots)) {
       var needle;
       if ((needle = root.getPath(), Array.from(selectedPaths).includes(needle))) {
-        atom.confirm({
+        atomium.confirm({
           message: `The root directory '${root.directory.name}' can't be removed.`,
           buttons: ['OK']
         }, function() {} // noop
@@ -875,7 +875,7 @@ module.exports =
       }
     }
 
-    return atom.confirm({
+    return atomium.confirm({
       message: `Are you sure you want to delete the selected ${selectedPaths.length > 1 ? 'items' : 'item'}?`,
       detailedMessage: `You are deleting:\n${selectedPaths.join('\n')}`,
       buttons: ['Move to Trash', 'Cancel']
@@ -888,7 +888,7 @@ module.exports =
         const failedDeletions = [];
         for (var selectedPath of Array.from(selectedPaths)) {
           // Don't delete entries which no longer exist. This can happen, for example, when:
-          // * The entry is deleted outside of Atom before "Move to Trash" is selected
+          // * The entry is deleted outside of Atomium before "Move to Trash" is selected
           // * A folder and one of its children are both selected for deletion,
           //   but the parent folder is deleted first
           var repo;
@@ -910,7 +910,7 @@ module.exports =
         }
 
         if (failedDeletions.length > 0) {
-          atom.notifications.addError(this.formatTrashFailureMessage(failedDeletions), {
+          atomium.notifications.addError(this.formatTrashFailureMessage(failedDeletions), {
             description: this.formatTrashEnabledMessage(),
             detail: `${failedDeletions.join('\n')}`,
             dismissable: true
@@ -922,7 +922,7 @@ module.exports =
         if (firstSelectedEntry) {
           this.selectEntry(parentToSelect);
         }
-        if (atom.config.get('tree-view.squashDirectoryNames')) { return this.updateRoots(); }
+        if (atomium.config.get('tree-view.squashDirectoryNames')) { return this.updateRoots(); }
       }
     });
   }
@@ -943,7 +943,7 @@ module.exports =
 
   // Public: Copy the path of the selected entry element.
   //         Save the path in localStorage, so that copying from 2 different
-  //         instances of atom works as intended
+  //         instances of atomium works as intended
   //
   //
   // Returns `copyPath`.
@@ -957,7 +957,7 @@ module.exports =
 
   // Public: Cut the path of the selected entry element.
   //         Save the path in localStorage, so that cutting from 2 different
-  //         instances of atom works as intended
+  //         instances of atomium works as intended
   //
   //
   // Returns `cutPath`
@@ -1014,13 +1014,13 @@ module.exports =
     dialog.onDidCreateDirectory(createdPath => {
       __guard__(this.entryForPath(createdPath), x => x.reload());
       this.selectEntryForPath(createdPath);
-      if (atom.config.get('tree-view.squashDirectoryNames')) { this.updateRoots(); }
+      if (atomium.config.get('tree-view.squashDirectoryNames')) { this.updateRoots(); }
       return this.emitter.emit('directory-created', {path: createdPath});
   });
     dialog.onDidCreateFile(createdPath => {
       __guard__(this.entryForPath(createdPath), x => x.reload());
-      atom.workspace.open(createdPath);
-      if (atom.config.get('tree-view.squashDirectoryNames')) { this.updateRoots(); }
+      atomium.workspace.open(createdPath);
+      if (atomium.config.get('tree-view.squashDirectoryNames')) { this.updateRoots(); }
       return this.emitter.emit('file-created', {path: createdPath});
   });
     return dialog.attach();
@@ -1033,7 +1033,7 @@ module.exports =
     if (pathToRemove == null) { pathToRemove = __guard__(__guard__(__guard__(__guard__(this.selectedEntry(), x5 => x5.closest(".project-root")), x4 => x4.querySelector(".header")), x3 => x3.querySelector(".name")), x2 => x2.dataset.path); }
     // Finally, if only one project folder exists and nothing is selected, remove that folder
     if (this.roots.length === 1) { if (pathToRemove == null) { pathToRemove = __guard__(__guard__(this.roots[0].querySelector(".header"), x7 => x7.querySelector(".name")), x6 => x6.dataset.path); } }
-    if (pathToRemove != null) { return atom.project.removePath(pathToRemove); }
+    if (pathToRemove != null) { return atomium.project.removePath(pathToRemove); }
   }
 
   selectedEntry() {
@@ -1118,7 +1118,7 @@ module.exports =
     const realInitialPath = fs.realpathSync(initialPath) + path.sep;
     if (initialPathIsDirectory && realNewDirectoryPath.startsWith(realInitialPath)) {
       if (!fs.isSymbolicLinkSync(initialPath)) {
-        atom.notifications.addWarning('Cannot copy a folder into itself');
+        atomium.notifications.addWarning('Cannot copy a folder into itself');
         return;
       }
     }
@@ -1159,7 +1159,7 @@ module.exports =
 
     } catch (error) {
       this.emitter.emit('copy-entry-failed', {initialPath, newPath});
-      return atom.notifications.addWarning(`Failed to copy entry ${initialPath} to ${newDirectoryPath}`, {detail: error.message});
+      return atomium.notifications.addWarning(`Failed to copy entry ${initialPath} to ${newDirectoryPath}`, {detail: error.message});
     }
   }
 
@@ -1173,13 +1173,13 @@ module.exports =
       const realInitialPath = fs.realpathSync(initialPath) + path.sep;
       if (fs.isDirectorySync(initialPath) && realNewDirectoryPath.startsWith(realInitialPath)) {
         if (!fs.isSymbolicLinkSync(initialPath)) {
-          atom.notifications.addWarning('Cannot move a folder into itself');
+          atomium.notifications.addWarning('Cannot move a folder into itself');
           return;
         }
       }
     } catch (error1) {
       error = error1;
-      atom.notifications.addWarning(`Failed to move entry ${initialPath} to ${newDirectoryPath}`, {detail: error.message});
+      atomium.notifications.addWarning(`Failed to move entry ${initialPath} to ${newDirectoryPath}`, {detail: error.message});
     }
 
     const newPath = path.join(newDirectoryPath, path.basename(initialPath));
@@ -1201,7 +1201,7 @@ module.exports =
         return this.moveConflictingEntry(initialPath, newPath, newDirectoryPath);
       } else {
         this.emitter.emit('move-entry-failed', {initialPath, newPath});
-        atom.notifications.addWarning(`Failed to move entry ${initialPath} to ${newDirectoryPath}`, {detail: error.message});
+        atomium.notifications.addWarning(`Failed to move entry ${initialPath} to ${newDirectoryPath}`, {detail: error.message});
       }
     }
 
@@ -1213,7 +1213,7 @@ module.exports =
       if (!fs.isDirectorySync(initialPath)) {
         // Files, symlinks, anything but a directory
         let repo;
-        const chosen = atom.confirm({
+        const chosen = atomium.confirm({
           message: `'${path.relative(newDirectoryPath, newPath)}' already exists`,
           detailedMessage: 'Do you want to replace it?',
           buttons: ['Replace file', 'Skip', 'Cancel']});
@@ -1247,7 +1247,7 @@ module.exports =
       }
     } catch (error) {
       this.emitter.emit('move-entry-failed', {initialPath, newPath});
-      atom.notifications.addWarning(`Failed to move entry ${initialPath} to ${newPath}`, {detail: error.message});
+      atomium.notifications.addWarning(`Failed to move entry ${initialPath} to ${newPath}`, {detail: error.message});
     }
 
     return true;
@@ -1411,7 +1411,7 @@ module.exports =
     let entry;
     if (entry = e.target.closest('.entry.directory')) {
       if (this.rootDragAndDrop.isDragging(e)) { return; }
-      if (!this.isAtomTreeViewEvent(e)) { return; }
+      if (!this.isAtomiumTreeViewEvent(e)) { return; }
 
       e.stopPropagation();
 
@@ -1428,7 +1428,7 @@ module.exports =
     let entry;
     if (entry = e.target.closest('.entry.directory')) {
       if (this.rootDragAndDrop.isDragging(e)) { return; }
-      if (!this.isAtomTreeViewEvent(e)) { return; }
+      if (!this.isAtomiumTreeViewEvent(e)) { return; }
 
       e.stopPropagation();
 
@@ -1488,7 +1488,7 @@ module.exports =
       e.dataTransfer.effectAllowed = "move";
       e.dataTransfer.setDragImage(dragImage, 0, 0);
       e.dataTransfer.setData("initialPaths", JSON.stringify(initialPaths));
-      e.dataTransfer.setData("atom-tree-view-event", "true");
+      e.dataTransfer.setData("atomium-tree-view-event", "true");
 
       return window.requestAnimationFrame(() => dragImage.remove());
     }
@@ -1499,7 +1499,7 @@ module.exports =
     let entry;
     if (entry = e.target.closest('.entry.directory')) {
       if (this.rootDragAndDrop.isDragging(e)) { return; }
-      if (!this.isAtomTreeViewEvent(e)) { return; }
+      if (!this.isAtomiumTreeViewEvent(e)) { return; }
 
       e.preventDefault();
       e.stopPropagation();
@@ -1516,7 +1516,7 @@ module.exports =
     this.dragEventCounts = new WeakMap;
     if (entry = e.target.closest('.entry.directory')) {
       if (this.rootDragAndDrop.isDragging(e)) { return; }
-      if (!this.isAtomTreeViewEvent(e)) { return; }
+      if (!this.isAtomiumTreeViewEvent(e)) { return; }
 
       e.preventDefault();
       e.stopPropagation();
@@ -1527,7 +1527,7 @@ module.exports =
       let initialPaths = e.dataTransfer.getData('initialPaths');
 
       if (initialPaths) {
-        // Drop event from Atom
+        // Drop event from Atomium
         initialPaths = JSON.parse(initialPaths);
         if (initialPaths.includes(newDirectoryPath)) { return; }
 
@@ -1540,7 +1540,7 @@ module.exports =
           // Note: this is necessary on Windows to circumvent node-pathwatcher
           // holding a lock on expanded folders and preventing them from
           // being moved or deleted
-          // TODO: This can be removed when tree-view is switched to @atom/watcher
+          // TODO: This can be removed when tree-view is switched to @atomium/watcher
             var initialPath = initialPaths[i];
             __guardMethod__(this.entryForPath(initialPath), 'collapse', o => o.collapse());
             if (((process.platform === 'darwin') && e.metaKey) || e.ctrlKey) {
@@ -1574,16 +1574,16 @@ module.exports =
       // Drop event from OS that isn't targeting a folder: add a new project folder
       return (() => {
         const result2 = [];
-        for (entry of Array.from(e.dataTransfer.files)) {           result2.push(atom.project.addPath(entry.path));
+        for (entry of Array.from(e.dataTransfer.files)) {           result2.push(atomium.project.addPath(entry.path));
         }
         return result2;
       })();
     }
   }
 
-  isAtomTreeViewEvent(e) {
+  isAtomiumTreeViewEvent(e) {
     for (var item of Array.from(e.dataTransfer.items)) {
-      if ((item.type === 'atom-tree-view-event') || (item.kind === 'file')) {
+      if ((item.type === 'atomium-tree-view-event') || (item.kind === 'file')) {
         return true;
       }
     }

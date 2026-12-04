@@ -18,15 +18,15 @@ import createRepositoryQuery from '../../lib/mutations/__generated__/createRepos
 const CREATED_REMOTE = Symbol('created-remote');
 
 describe('CreateDialog', function() {
-  let atomEnv, relayEnvironment;
+  let atomiumEnv, relayEnvironment;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
     relayEnvironment = RelayNetworkLayerManager.getEnvironmentForHost(getEndpoint('github.com'), 'good-token');
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   it('passes everything to the CreateDialogContainer', function() {
@@ -38,10 +38,10 @@ describe('CreateDialog', function() {
         loginModel={loginModel}
         request={request}
         inProgress={false}
-        currentWindow={atomEnv.getCurrentWindow()}
-        workspace={atomEnv.workspace}
-        commands={atomEnv.commands}
-        config={atomEnv.config}
+        currentWindow={atomiumEnv.getCurrentWindow()}
+        workspace={atomiumEnv.workspace}
+        commands={atomiumEnv.commands}
+        config={atomiumEnv.config}
       />,
     );
 
@@ -49,10 +49,10 @@ describe('CreateDialog', function() {
     assert.strictEqual(container.prop('loginModel'), loginModel);
     assert.strictEqual(container.prop('request'), request);
     assert.isFalse(container.prop('inProgress'));
-    assert.strictEqual(container.prop('currentWindow'), atomEnv.getCurrentWindow());
-    assert.strictEqual(container.prop('workspace'), atomEnv.workspace);
-    assert.strictEqual(container.prop('commands'), atomEnv.commands);
-    assert.strictEqual(container.prop('config'), atomEnv.config);
+    assert.strictEqual(container.prop('currentWindow'), atomiumEnv.getCurrentWindow());
+    assert.strictEqual(container.prop('workspace'), atomiumEnv.workspace);
+    assert.strictEqual(container.prop('commands'), atomiumEnv.commands);
+    assert.strictEqual(container.prop('config'), atomiumEnv.config);
   });
 
   describe('createRepository', function() {

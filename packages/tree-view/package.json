@@ -5,11 +5,12 @@
   "description": "Explore and open files in the current project.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-tree-view.git"
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/tree-view"
   },
   "license": "MIT",
   "engines": {
-    "atom": "*"
+    "atomium": "*"
   },
   "private": true,
   "dependencies": {
@@ -28,7 +29,7 @@
     "TreeView": "getTreeViewInstance"
   },
   "consumedServices": {
-    "atom.file-icons": {
+    "atomium.file-icons": {
       "versions": {
         "1.0.0": "consumeFileIcons"
       }
@@ -46,20 +47,6 @@
         "1.0.0": "provideTreeView"
       }
     }
-  },
-  "standard": {
-    "env": [
-      "browser",
-      "node",
-      "atomtest",
-      "jasmine"
-    ],
-    "globals": [
-      "atom"
-    ],
-    "ignore": [
-      "/spec/fixtures/"
-    ]
   },
   "configSchema": {
     "squashDirectoryNames": {
@@ -102,11 +89,11 @@
     "hiddenOnStartup": {
       "type": "boolean",
       "default": false,
-      "description": "When Atom is opened, the view is hidden."
+      "description": "When Atomium is opened, the view is hidden."
     }
   },
   "bugs": {
-    "url": "https://github.com/tldr-it-stepankutaj/atomium-tree-view/issues"
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
   },
   "scripts": {
     "build": "node script/build.js",

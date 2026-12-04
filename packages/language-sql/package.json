@@ -1,19 +1,20 @@
 {
   "name": "language-sql",
   "version": "1.0.0",
-  "description": "SQL language support in Atom",
+  "description": "SQL language support in Atomium",
   "engines": {
-    "atom": "*",
+    "atomium": "*",
     "node": "*"
   },
-  "homepage": "http://atom.github.io/language-sql",
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/language-sql#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/atom/language-sql.git"
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/language-sql"
   },
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/atom/language-sql/issues"
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
   },
   "devDependencies": {
     "coffeelint": "^1.10.1"

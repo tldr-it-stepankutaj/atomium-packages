@@ -11,7 +11,7 @@ describe('integration: file patches', function() {
   // once the underlying problem is solved.  See atom/github#2617 for details.
   if (process.env.CI_PROVIDER === 'VSTS') { return; }
 
-  let context, wrapper, atomEnv;
+  let context, wrapper, atomiumEnv;
   let workspace;
   let commands, workspaceElement;
   let repoRoot, git;
@@ -38,16 +38,16 @@ describe('integration: file patches', function() {
     });
 
     wrapper = context.wrapper;
-    atomEnv = context.atomEnv;
-    commands = atomEnv.commands;
-    workspace = atomEnv.workspace;
+    atomiumEnv = context.atomiumEnv;
+    commands = atomiumEnv.commands;
+    workspace = atomiumEnv.workspace;
 
-    repoRoot = atomEnv.project.getPaths()[0];
+    repoRoot = atomiumEnv.project.getPaths()[0];
     git = new GitShellOutStrategy(repoRoot);
 
     usesWorkspaceObserver = context.githubPackage.getContextPool().getContext(repoRoot).useWorkspaceChangeObserver();
 
-    workspaceElement = atomEnv.views.getView(workspace);
+    workspaceElement = atomiumEnv.views.getView(workspace);
 
     // Open the git tab
     await commands.dispatch(workspaceElement, 'github:toggle-git-tab-focus');
@@ -91,7 +91,7 @@ describe('integration: file patches', function() {
   }
 
   function getPatchEditor(stagingStatus, relativePath) {
-    const component = getPatchItem(stagingStatus, relativePath).find('.github-FilePatchView').find('AtomTextEditor');
+    const component = getPatchItem(stagingStatus, relativePath).find('.github-FilePatchView').find('AtomiumTextEditor');
 
     if (!component.exists()) {
       return null;

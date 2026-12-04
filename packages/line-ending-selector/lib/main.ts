@@ -1,8 +1,6 @@
 // @ts-nocheck
-'use babel';
-
 import _ from 'underscore-plus';
-import { CompositeDisposable, Disposable } from 'atom';
+import { CompositeDisposable, Disposable } from 'atomium';
 import { Selector } from './selector';
 import StatusBarItem from './status-bar-item';
 import helpers from './helpers';
@@ -24,7 +22,7 @@ export function activate() {
   let selector;
 
   disposables.add(
-    atom.commands.add('atom-text-editor', {
+    atomium.commands.add('atomium-text-editor', {
       'line-ending-selector:show': () => {
         // Initiating Selector object - called only once when `line-ending-selector:show` is called
         if (!selectorDisposable) {
@@ -42,12 +40,12 @@ export function activate() {
       },
 
       'line-ending-selector:convert-to-LF': event => {
-        const editorElement = event.target.closest('atom-text-editor');
+        const editorElement = event.target.closest('atomium-text-editor');
         setLineEnding(editorElement.getModel(), '\n');
       },
 
       'line-ending-selector:convert-to-CRLF': event => {
-        const editorElement = event.target.closest('atom-text-editor');
+        const editorElement = event.target.closest('atomium-text-editor');
         setLineEnding(editorElement.getModel(), '\r\n');
       }
     })
@@ -75,7 +73,7 @@ export function consumeStatusBar(statusBar) {
   }, 0);
 
   disposables.add(
-    atom.workspace.observeActiveTextEditor(editor => {
+    atomium.workspace.observeActiveTextEditor(editor => {
       if (currentBufferDisposable) currentBufferDisposable.dispose();
 
       if (editor && editor.getBuffer) {
@@ -103,7 +101,7 @@ export function consumeStatusBar(statusBar) {
         disposables.remove(tooltipDisposable);
         tooltipDisposable.dispose();
       }
-      tooltipDisposable = atom.tooltips.add(statusBarItem.element, {
+      tooltipDisposable = atomium.tooltips.add(statusBarItem.element, {
         title() {
           return `File uses ${statusBarItem.description()} line endings`;
         }
@@ -119,9 +117,9 @@ export function consumeStatusBar(statusBar) {
   );
 
   statusBarItem.onClick(() => {
-    const editor = atom.workspace.getActiveTextEditor();
-    atom.commands.dispatch(
-      atom.views.getView(editor),
+    const editor = atomium.workspace.getActiveTextEditor();
+    atomium.commands.dispatch(
+      atomium.views.getView(editor),
       'line-ending-selector:show'
     );
   });
@@ -131,7 +129,7 @@ export function consumeStatusBar(statusBar) {
 }
 
 function getDefaultLineEnding() {
-  switch (atom.config.get('line-ending-selector.defaultLineEnding')) {
+  switch (atomium.config.get('line-ending-selector.defaultLineEnding')) {
     case 'LF':
       return '\n';
     case 'CRLF':

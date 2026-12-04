@@ -2,9 +2,9 @@
 
 View useful information about your Atomium installation.
 
-![About Atom](https://cloud.githubusercontent.com/assets/16760489/19395499/69bbb780-922d-11e6-9779-2b8327027ea5.png)
+![About Atomium](https://cloud.githubusercontent.com/assets/16760489/19395499/69bbb780-922d-11e6-9779-2b8327027ea5.png)
 
-This is a package for [Atom](https://atomium.app), a hackable text editor for the 21st Century.
+This is a package for [Atomium](https://atomium.app), a hackable text editor for the 21st Century.
 
 ## Usage
 

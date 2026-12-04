@@ -8,12 +8,12 @@ import {cloneRepository, buildRepository} from '../helpers';
 import WorkspaceChangeObserver from '../../lib/models/workspace-change-observer';
 
 describe('WorkspaceChangeObserver', function() {
-  let atomEnv, workspace, observer, changeSpy;
+  let atomiumEnv, workspace, observer, changeSpy;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
-    atomEnv.config.set('core.fileSystemWatcher', 'native');
-    workspace = atomEnv.workspace;
+    atomiumEnv = global.buildAtomiumEnvironment();
+    atomiumEnv.config.set('core.fileSystemWatcher', 'native');
+    workspace = atomiumEnv.workspace;
     changeSpy = sinon.spy();
   });
 
@@ -27,7 +27,7 @@ describe('WorkspaceChangeObserver', function() {
     if (observer) {
       await observer.destroy();
     }
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   it('emits a change event when the window is focused', async function() {

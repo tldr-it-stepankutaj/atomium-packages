@@ -7,14 +7,14 @@ import EmojiReactionsController from '../../lib/controllers/emoji-reactions-cont
 import {GHOST_USER} from '../../lib/helpers';
 
 describe('ReviewCommentView', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {
@@ -22,8 +22,8 @@ describe('ReviewCommentView', function() {
       comment: {},
       isPosting: false,
       confirm: () => {},
-      tooltips: atomEnv.tooltips,
-      commands: atomEnv.commands,
+      tooltips: atomiumEnv.tooltips,
+      commands: atomiumEnv.commands,
       renderEditedLink: () => <div />,
       renderAuthorAssociation: () => <div />,
       openIssueish: () => {},

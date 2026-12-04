@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import cx from 'classnames';
 
-import Octicon from '../atom/octicon';
+import Octicon from '../atomium/octicon';
 
 const typeAndStateToIcon = {
   Issue: {

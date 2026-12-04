@@ -11,10 +11,10 @@ import RemoteController from '../../lib/controllers/remote-controller';
 import * as reporterProxy from '../../lib/reporter-proxy';
 
 describe('RemoteController', function() {
-  let atomEnv, remote, remoteSet, currentBranch, branchSet;
+  let atomiumEnv, remote, remoteSet, currentBranch, branchSet;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
 
     remote = new Remote('origin', 'git@github.com:atom/github');
     remoteSet = new RemoteSet([remote]);
@@ -24,7 +24,7 @@ describe('RemoteController', function() {
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function createApp(props = {}) {
@@ -36,7 +36,7 @@ describe('RemoteController', function() {
         token="1234"
 
         workingDirectory={__dirname}
-        workspace={atomEnv.workspace}
+        workspace={atomiumEnv.workspace}
         remote={remote}
         remotes={remoteSet}
         branches={branchSet}

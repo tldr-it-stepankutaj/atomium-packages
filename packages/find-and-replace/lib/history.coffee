@@ -1,5 +1,5 @@
 _ = require 'underscore-plus'
-{Emitter} = require 'atom'
+{Emitter} = require 'atomium'
 
 HISTORY_MAX = 25
 
@@ -40,7 +40,7 @@ class HistoryCycler
       @buffer.setText(text) if text isnt @buffer.getText()
 
   addEditorElement: (editorElement) ->
-    atom.commands.add editorElement,
+    atomium.commands.add editorElement,
       'core:move-up': => @previous()
       'core:move-down': => @next()
 

@@ -3,9 +3,13 @@
   "theme": "syntax",
   "version": "1.0.0",
   "description": "A dark syntax theme using the solarized colors",
-  "repository": "https://github.com/atom/atom",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/solarized-dark-syntax"
+  },
   "license": "MIT",
   "engines": {
-    "atom": ">0.50.0"
+    "atomium": ">0.50.0"
   }
 }

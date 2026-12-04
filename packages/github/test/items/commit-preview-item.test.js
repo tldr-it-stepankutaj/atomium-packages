@@ -2,37 +2,37 @@ import React from 'react';
 import {mount} from 'enzyme';
 
 import CommitPreviewItem from '../../lib/items/commit-preview-item';
-import PaneItem from '../../lib/atom/pane-item';
+import PaneItem from '../../lib/atomium/pane-item';
 import WorkdirContextPool from '../../lib/models/workdir-context-pool';
 import {cloneRepository} from '../helpers';
 
 describe('CommitPreviewItem', function() {
-  let atomEnv, repository, pool;
+  let atomiumEnv, repository, pool;
 
   beforeEach(async function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
     const workdir = await cloneRepository();
 
     pool = new WorkdirContextPool({
-      workspace: atomEnv.workspace,
+      workspace: atomiumEnv.workspace,
     });
 
     repository = pool.add(workdir).getRepository();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
     pool.clear();
   });
 
   function buildPaneApp(override = {}) {
     const props = {
       workdirContextPool: pool,
-      workspace: atomEnv.workspace,
-      commands: atomEnv.commands,
-      keymaps: atomEnv.keymaps,
-      tooltips: atomEnv.tooltips,
-      config: atomEnv.config,
+      workspace: atomiumEnv.workspace,
+      commands: atomiumEnv.commands,
+      keymaps: atomiumEnv.keymaps,
+      tooltips: atomiumEnv.tooltips,
+      config: atomiumEnv.config,
       discardLines: () => {},
       undoLastDiscard: () => {},
       surfaceToCommitPreviewButton: () => {},
@@ -40,7 +40,7 @@ describe('CommitPreviewItem', function() {
     };
 
     return (
-      <PaneItem workspace={atomEnv.workspace} uriPattern={CommitPreviewItem.uriPattern}>
+      <PaneItem workspace={atomiumEnv.workspace} uriPattern={CommitPreviewItem.uriPattern}>
         {({itemHolder, params}) => {
           return (
             <CommitPreviewItem
@@ -60,7 +60,7 @@ describe('CommitPreviewItem', function() {
       ...options,
     };
     const uri = CommitPreviewItem.buildURI(opts.workingDirectory);
-    return atomEnv.workspace.open(uri);
+    return atomiumEnv.workspace.open(uri);
   }
 
   it('constructs and opens the correct URI', async function() {
@@ -135,13 +135,13 @@ describe('CommitPreviewItem', function() {
     const item0 = await open({workingDirectory: '/dir0'});
     assert.deepEqual(item0.serialize(), {
       deserializer: 'CommitPreviewStub',
-      uri: 'atom-github://commit-preview?workdir=%2Fdir0',
+      uri: 'atomium-github://commit-preview?workdir=%2Fdir0',
     });
 
     const item1 = await open({workingDirectory: '/dir1'});
     assert.deepEqual(item1.serialize(), {
       deserializer: 'CommitPreviewStub',
-      uri: 'atom-github://commit-preview?workdir=%2Fdir1',
+      uri: 'atomium-github://commit-preview?workdir=%2Fdir1',
     });
   });
 

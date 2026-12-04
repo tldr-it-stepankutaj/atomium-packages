@@ -14,15 +14,15 @@ import addReactionQuery from '../../lib/mutations/__generated__/addReactionMutat
 import removeReactionQuery from '../../lib/mutations/__generated__/removeReactionMutation.graphql';
 
 describe('EmojiReactionsController', function() {
-  let atomEnv, relayEnv;
+  let atomiumEnv, relayEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
     relayEnv = RelayNetworkLayerManager.getEnvironmentForHost(getEndpoint('github.com'), '1234');
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(override = {}) {
@@ -31,7 +31,7 @@ describe('EmojiReactionsController', function() {
         environment: relayEnv,
       },
       reactable: issueBuilder(reactableQuery).build(),
-      tooltips: atomEnv.tooltips,
+      tooltips: atomiumEnv.tooltips,
       reportRelayError: () => {},
       ...override,
     };

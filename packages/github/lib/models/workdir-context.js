@@ -23,8 +23,8 @@ export default class WorkdirContext {
   /*
    * Available options:
    * - `options.window`: Browser window global, used on Linux by the WorkspaceChangeObserver.
-   * - `options.workspace`: Atom's workspace singleton, used on Linux by the WorkspaceChangeObserver.
-   * - `options.promptCallback`: Callback used to collect information interactively through Atom.
+   * - `options.workspace`: Atomium's workspace singleton, used on Linux by the WorkspaceChangeObserver.
+   * - `options.promptCallback`: Callback used to collect information interactively through Atomium.
    */
   constructor(directory, options = {}) {
     autobind(this, 'repositoryChangedState');
@@ -116,7 +116,7 @@ export default class WorkdirContext {
   }
 
   useWorkspaceChangeObserver() {
-    return !!process.env.ATOM_GITHUB_WORKSPACE_OBSERVER || process.platform === 'linux';
+    return !!process.env.ATOMIUM_GITHUB_WORKSPACE_OBSERVER || process.platform === 'linux';
   }
 
   // Event subscriptions

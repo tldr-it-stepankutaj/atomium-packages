@@ -56,7 +56,7 @@ export default class WorkdirCache {
       return this.revParse(path.resolve(gitDir, '..'));
     } catch (e) {
       /* istanbul ignore if */
-      if (atom.config.get('github.reportCannotLocateWorkspaceError')) {
+      if (atomium.config.get('github.reportCannotLocateWorkspaceError')) {
         // eslint-disable-next-line no-console
         console.error(
           `Unable to locate git workspace root for ${startPath}. Expected if ${startPath} is not in a git repository.`,

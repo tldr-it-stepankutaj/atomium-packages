@@ -3,10 +3,14 @@
   "version": "1.0.0",
   "main": "./lib/main",
   "description": "Display possible completions in the editor while typing",
-  "repository": "https://github.com/atom/autocomplete-plus",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/autocomplete-plus"
+  },
   "license": "MIT",
   "engines": {
-    "atom": ">=0.189.0 <2.0.0"
+    "atomium": ">=0.189.0 <2.0.0"
   },
   "dependencies": {
     "atom-slick": "^2.0.0",
@@ -23,7 +27,6 @@
   "devDependencies": {
     "coffeelint": "^1.9.7",
     "fs-plus": ">=2.4.0",
-    "standard": "^8.3.0",
     "temp": ">=0.7.0"
   },
   "providedServices": {
@@ -107,7 +110,7 @@
     },
     "scopeBlacklist": {
       "title": "Scope Blacklist",
-      "description": "Suggestions will not be provided for scopes matching this list. See: http://flight-manual.atom.io/behind-atom/sections/scoped-settings-scopes-and-scope-descriptors/",
+      "description": "Suggestions will not be provided for scopes matching this list. See: http://flight-manual.atomium.app/behind-atomium/sections/scoped-settings-scopes-and-scope-descriptors/",
       "type": "array",
       "default": [],
       "items": {
@@ -241,18 +244,5 @@
       "default": false,
       "order": 23
     }
-  },
-  "standard": {
-    "globals": [
-      "CustomEvent",
-      "HTMLElement",
-      "advanceClock",
-      "atom",
-      "getComputedStyle",
-      "waitsForPromise"
-    ],
-    "ignore": [
-      "**/spec/fixtures/**"
-    ]
   }
 }

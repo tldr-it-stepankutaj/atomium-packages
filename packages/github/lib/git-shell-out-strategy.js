@@ -19,7 +19,7 @@ import GitTempDir from './git-temp-dir';
 import AsyncQueue from './async-queue';
 import {incrementCounter} from './reporter-proxy';
 import {
-  getDugitePath, getSharedModulePath, getAtomHelperPath,
+  getDugitePath, getSharedModulePath, getAtomiumHelperPath,
   extractCoAuthorsAndRawCommitMessage, fileExists, isFileExecutable, isFileSymlink, isBinary,
   normalizeGitHelperPath, toNativePathSep, toGitPathSep, LINE_ENDING_REGEX, CO_AUTHOR_REGEX,
 } from './helpers';
@@ -75,7 +75,7 @@ export default class GitShellOutStrategy {
     stdin: null,
     useGitPromptServer: false,
     useGpgWrapper: false,
-    useGpgAtomPrompt: false,
+    useGpgAtomiumPrompt: false,
     writeOperation: false,
   }
 
@@ -109,10 +109,10 @@ export default class GitShellOutStrategy {
   // Execute a command and read the output using the embedded Git environment
   async exec(args, options = GitShellOutStrategy.defaultExecArgs) {
     /* eslint-disable no-console,no-control-regex */
-    const {stdin, useGitPromptServer, useGpgWrapper, useGpgAtomPrompt, writeOperation} = options;
+    const {stdin, useGitPromptServer, useGpgWrapper, useGpgAtomiumPrompt, writeOperation} = options;
     const commandName = args[0];
     const subscriptions = new CompositeDisposable();
-    const diagnosticsEnabled = process.env.ATOM_GITHUB_GIT_DIAGNOSTICS || atom.config.get('github.gitDiagnostics');
+    const diagnosticsEnabled = process.env.ATOMIUM_GITHUB_GIT_DIAGNOSTICS || atomium.config.get('github.gitDiagnostics');
 
     const formattedArgs = `git ${args.join(' ')} in ${this.workingDir}`;
     const timingMarker = GitTimingsView.generateMarker(`git ${args.join(' ')}`);
@@ -167,29 +167,29 @@ export default class GitShellOutStrategy {
         gitPromptServer = new GitPromptServer(gitTempDir);
         await gitPromptServer.start(this.prompt);
 
-        env.ATOM_GITHUB_TMP = gitTempDir.getRootPath();
-        env.ATOM_GITHUB_ASKPASS_PATH = normalizeGitHelperPath(gitTempDir.getAskPassJs());
-        env.ATOM_GITHUB_CREDENTIAL_PATH = normalizeGitHelperPath(gitTempDir.getCredentialHelperJs());
-        env.ATOM_GITHUB_ELECTRON_PATH = normalizeGitHelperPath(getAtomHelperPath());
-        env.ATOM_GITHUB_SOCK_ADDR = gitPromptServer.getAddress();
+        env.ATOMIUM_GITHUB_TMP = gitTempDir.getRootPath();
+        env.ATOMIUM_GITHUB_ASKPASS_PATH = normalizeGitHelperPath(gitTempDir.getAskPassJs());
+        env.ATOMIUM_GITHUB_CREDENTIAL_PATH = normalizeGitHelperPath(gitTempDir.getCredentialHelperJs());
+        env.ATOMIUM_GITHUB_ELECTRON_PATH = normalizeGitHelperPath(getAtomiumHelperPath());
+        env.ATOMIUM_GITHUB_SOCK_ADDR = gitPromptServer.getAddress();
 
-        env.ATOM_GITHUB_WORKDIR_PATH = this.workingDir;
-        env.ATOM_GITHUB_DUGITE_PATH = getDugitePath();
-        env.ATOM_GITHUB_KEYTAR_STRATEGY_PATH = getSharedModulePath('keytar-strategy');
+        env.ATOMIUM_GITHUB_WORKDIR_PATH = this.workingDir;
+        env.ATOMIUM_GITHUB_DUGITE_PATH = getDugitePath();
+        env.ATOMIUM_GITHUB_KEYTAR_STRATEGY_PATH = getSharedModulePath('keytar-strategy');
 
         // "ssh" won't respect SSH_ASKPASS unless:
         // (a) it's running without a tty
         // (b) DISPLAY is set to something nonempty
         // But, on a Mac, DISPLAY is unset. Ensure that it is so our SSH_ASKPASS is respected.
         if (!process.env.DISPLAY || process.env.DISPLAY.length === 0) {
-          env.DISPLAY = 'atom-github-placeholder';
+          env.DISPLAY = 'atomium-github-placeholder';
         }
 
-        env.ATOM_GITHUB_ORIGINAL_PATH = process.env.PATH || '';
-        env.ATOM_GITHUB_ORIGINAL_GIT_ASKPASS = process.env.GIT_ASKPASS || '';
-        env.ATOM_GITHUB_ORIGINAL_SSH_ASKPASS = process.env.SSH_ASKPASS || '';
-        env.ATOM_GITHUB_ORIGINAL_GIT_SSH_COMMAND = process.env.GIT_SSH_COMMAND || '';
-        env.ATOM_GITHUB_SPEC_MODE = atom.inSpecMode() ? 'true' : 'false';
+        env.ATOMIUM_GITHUB_ORIGINAL_PATH = process.env.PATH || '';
+        env.ATOMIUM_GITHUB_ORIGINAL_GIT_ASKPASS = process.env.GIT_ASKPASS || '';
+        env.ATOMIUM_GITHUB_ORIGINAL_SSH_ASKPASS = process.env.SSH_ASKPASS || '';
+        env.ATOMIUM_GITHUB_ORIGINAL_GIT_SSH_COMMAND = process.env.GIT_SSH_COMMAND || '';
+        env.ATOMIUM_GITHUB_SPEC_MODE = atomium.inSpecMode() ? 'true' : 'false';
 
         env.SSH_ASKPASS = normalizeGitHelperPath(gitTempDir.getAskPassSh());
         env.GIT_ASKPASS = normalizeGitHelperPath(gitTempDir.getAskPassSh());
@@ -206,8 +206,8 @@ export default class GitShellOutStrategy {
         args.unshift('-c', `credential.helper=${credentialHelperSh}`);
       }
 
-      if (useGpgWrapper && useGitPromptServer && useGpgAtomPrompt) {
-        env.ATOM_GITHUB_GPG_PROMPT = 'true';
+      if (useGpgWrapper && useGitPromptServer && useGpgAtomiumPrompt) {
+        env.ATOMIUM_GITHUB_GPG_PROMPT = 'true';
       }
 
       /* istanbul ignore if */
@@ -241,7 +241,7 @@ export default class GitShellOutStrategy {
             expectCancel = true;
             await cancel();
 
-            // On Windows, the SSH_ASKPASS handler is executed as a non-child process, so the bin\git-askpass-atom.sh
+            // On Windows, the SSH_ASKPASS handler is executed as a non-child process, so the bin\git-askpass-atomium.sh
             // process does not terminate when the git process is killed.
             // Kill the handler process *after* the git process has been killed to ensure that git doesn't have a
             // chance to fall back to GIT_ASKPASS from the credential handler.
@@ -365,7 +365,7 @@ export default class GitShellOutStrategy {
     try {
       return await this.exec(args.slice(), {
         useGpgWrapper: true,
-        useGpgAtomPrompt: false,
+        useGpgAtomiumPrompt: false,
         ...options,
       });
     } catch (e) {
@@ -373,7 +373,7 @@ export default class GitShellOutStrategy {
         return await this.exec(args, {
           useGitPromptServer: true,
           useGpgWrapper: true,
-          useGpgAtomPrompt: true,
+          useGpgAtomiumPrompt: true,
           ...options,
         });
       } else {
@@ -383,7 +383,7 @@ export default class GitShellOutStrategy {
   }
 
   executeGitCommand(args, options, marker = null) {
-    if (process.env.ATOM_GITHUB_INLINE_GIT_EXEC || !WorkerManager.getInstance().isReady()) {
+    if (process.env.ATOMIUM_GITHUB_INLINE_GIT_EXEC || !WorkerManager.getInstance().isReady()) {
       marker && marker.mark('nexttick');
 
       let childPid;

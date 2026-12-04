@@ -1,19 +1,20 @@
 {
   "name": "language-mustache",
   "version": "1.0.0",
-  "description": "Mustache language support in Atom",
+  "description": "Mustache language support in Atomium",
   "license": "MIT",
   "engines": {
-    "atom": "*",
+    "atomium": "*",
     "node": "*"
   },
-  "homepage": "http://atom.github.io/language-mustache",
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/language-mustache#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/atom/language-mustache.git"
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/language-mustache"
   },
   "bugs": {
-    "url": "https://github.com/atom/language-mustache/issues"
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
   },
   "devDependencies": {
     "coffeelint": "^1.10.1"

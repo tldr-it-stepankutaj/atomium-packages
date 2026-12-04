@@ -16,14 +16,14 @@ import {UNAUTHENTICATED, INSUFFICIENT} from '../../lib/shared/keytar-strategy';
 import {buildRepository, cloneRepository} from '../helpers';
 
 describe('GitHubTabView', function() {
-  let atomEnv;
+  let atomiumEnv;
 
   beforeEach(function() {
-    atomEnv = global.buildAtomEnvironment();
+    atomiumEnv = global.buildAtomiumEnvironment();
   });
 
   afterEach(function() {
-    atomEnv.destroy();
+    atomiumEnv.destroy();
   });
 
   function buildApp(props) {
@@ -37,7 +37,7 @@ describe('GitHubTabView', function() {
         endpoint={DOTCOM}
         token="1234"
 
-        workspace={atomEnv.workspace}
+        workspace={atomiumEnv.workspace}
         workingDirectory={repo.getWorkingDirectoryPath()}
         getCurrentWorkDirs={() => []}
         changeWorkingDirectory={() => {}}

@@ -1,14 +1,13 @@
-// @ts-nocheck
 const root = document.documentElement;
 const themeName = 'one-light-ui';
 
 module.exports = {
   activate(state) {
-    atom.config.observe(`${themeName}.fontSize`, setFontSize);
-    atom.config.observe(`${themeName}.tabSizing`, setTabSizing);
-    atom.config.observe(`${themeName}.tabCloseButton`, setTabCloseButton);
-    atom.config.observe(`${themeName}.hideDockButtons`, setHideDockButtons);
-    atom.config.observe(`${themeName}.stickyHeaders`, setStickyHeaders);
+    atomium.config.observe(`${themeName}.fontSize`, setFontSize);
+    atomium.config.observe(`${themeName}.tabSizing`, setTabSizing);
+    atomium.config.observe(`${themeName}.tabCloseButton`, setTabCloseButton);
+    atomium.config.observe(`${themeName}.hideDockButtons`, setHideDockButtons);
+    atomium.config.observe(`${themeName}.stickyHeaders`, setStickyHeaders);
   },
 
   deactivate() {

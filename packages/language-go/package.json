@@ -1,22 +1,23 @@
 {
   "name": "language-go",
-  "description": "Go language support in Atom",
+  "description": "Go language support in Atomium",
   "keywords": [
     "tree-sitter"
   ],
   "version": "1.0.0",
   "license": "MIT",
   "engines": {
-    "atom": "*",
+    "atomium": "*",
     "node": "*"
   },
-  "homepage": "http://atom.github.io/language-go",
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/language-go#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/atom/language-go.git"
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/language-go"
   },
   "bugs": {
-    "url": "https://github.com/atom/language-go/issues"
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
   },
   "dependencies": {
     "tree-sitter-go": "^0.15.1"

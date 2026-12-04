@@ -2,13 +2,13 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import cx from 'classnames';
 
-import Commands, {Command} from '../atom/commands';
+import Commands, {Command} from '../atomium/commands';
 import {BranchPropType, BranchSetPropType} from '../prop-types';
 import {GitError} from '../git-shell-out-strategy';
 
 export default class BranchMenuView extends React.Component {
   static propTypes = {
-    // Atom environment
+    // Atomium environment
     workspace: PropTypes.object.isRequired,
     commands: PropTypes.object.isRequired,
     notificationManager: PropTypes.object.isRequired,
@@ -52,7 +52,7 @@ export default class BranchMenuView extends React.Component {
 
     const newBranchEditor = (
       <div className={branchEditorClasses}>
-        <atom-text-editor
+        <atomium-text-editor
           ref={e => { this.editorElement = e; }}
           mini={true}
           readonly={disableControls ? true : undefined}
@@ -78,7 +78,7 @@ export default class BranchMenuView extends React.Component {
 
     return (
       <div className="github-BranchMenuView">
-        <Commands registry={this.props.commands} target=".github-BranchMenuView-editor atom-text-editor[mini]">
+        <Commands registry={this.props.commands} target=".github-BranchMenuView-editor atomium-text-editor[mini]">
           <Command command="tool-panel:unfocus" callback={this.cancelCreateNewBranch} />
           <Command command="core:cancel" callback={this.cancelCreateNewBranch} />
           <Command command="core:confirm" callback={this.createBranch} />

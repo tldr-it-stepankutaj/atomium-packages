@@ -1,4 +1,4 @@
-const {CompositeDisposable} = require('atom')
+const {CompositeDisposable} = require('atomium')
 
 const path = require('path')
 const Reporter = require('./reporter')
@@ -47,7 +47,7 @@ module.exports = {
     if (sessionLength) { Reporter.sendEvent('window', 'ended', null, sessionLength) }
     Reporter.sendEvent('window', 'started')
 
-    this.subscriptions.add(atom.onDidThrowError((event) => {
+    this.subscriptions.add(atomium.onDidThrowError((event) => {
       let errorMessage = event
       if (typeof event !== 'string') { errorMessage = event.message }
       errorMessage = stripPath(errorMessage) || 'Unknown'
@@ -55,14 +55,14 @@ module.exports = {
       Reporter.sendException(errorMessage)
     }))
 
-    this.subscriptions.add(atom.textEditors.observe((editor) => {
+    this.subscriptions.add(atomium.textEditors.observe((editor) => {
       const grammar = editor.getGrammar()
       if (grammar) {
         Reporter.sendEvent('file', 'open', grammar.scopeName)
       }
     }))
 
-    this.subscriptions.add(atom.config.onDidChange('core.telemetryConsent', ({newValue, oldValue}) => {
+    this.subscriptions.add(atomium.config.onDidChange('core.telemetryConsent', ({newValue, oldValue}) => {
       if (newValue !== 'undecided') {
         Reporter.sendEvent('setting', 'core.telemetryConsent', newValue)
       }
@@ -80,19 +80,19 @@ module.exports = {
     this.watchCommands()
     this.watchDeprecations()
 
-    if (atom.getLoadSettings().shellLoadTime != null) {
+    if (atomium.getLoadSettings().shellLoadTime != null) {
       // Only send shell load time for the first window
-      Reporter.addTiming('load', atom.getLoadSettings().shellLoadTime, { ec: 'shell' })
+      Reporter.addTiming('load', atomium.getLoadSettings().shellLoadTime, { ec: 'shell' })
     }
 
     process.nextTick(() => {
       // Wait until window is fully bootstrapped before sending the load time
-      Reporter.addTiming('load', atom.getWindowLoadTime(), { ec: 'core' })
+      Reporter.addTiming('load', atomium.getWindowLoadTime(), { ec: 'core' })
 
-      // atom.getStartupMarkers() is not available in the current Atom stable version
+      // atomium.getStartupMarkers() is not available in the current Atomium stable version
       // so we need to check for it to make CI pass. This can be removed once v1.37
       // is released.
-      const markers = atom.getStartupMarkers ? atom.getStartupMarkers() : []
+      const markers = atomium.getStartupMarkers ? atomium.getStartupMarkers() : []
       for (const marker of markers) {
         Reporter.addTiming('startup', marker.time, { ec: marker.label })
       }
@@ -100,9 +100,9 @@ module.exports = {
   },
 
   watchActivationOfOptionalPackages () {
-    this.subscriptions.add(atom.packages.onDidActivateInitialPackages(() => {
-      const optionalPackages = atom.packages.getActivePackages().filter((pack) => {
-        return !atom.packages.isBundledPackage(pack.name)
+    this.subscriptions.add(atomium.packages.onDidActivateInitialPackages(() => {
+      const optionalPackages = atomium.packages.getActivePackages().filter((pack) => {
+        return !atomium.packages.isBundledPackage(pack.name)
       })
 
       Reporter.sendEvent(
@@ -115,9 +115,9 @@ module.exports = {
   },
 
   watchLoadingOfUserDefinedKeyBindings () {
-    this.subscriptions.add(atom.keymaps.onDidLoadUserKeymap(() => {
-      const userKeymapPath = atom.keymaps.getUserKeymapPath()
-      const userDefinedKeyBindings = atom.keymaps.getKeyBindings().filter((binding) => {
+    this.subscriptions.add(atomium.keymaps.onDidLoadUserKeymap(() => {
+      const userKeymapPath = atomium.keymaps.getUserKeymapPath()
+      const userDefinedKeyBindings = atomium.keymaps.getKeyBindings().filter((binding) => {
         return binding.source === userKeymapPath
       })
 
@@ -131,8 +131,8 @@ module.exports = {
   },
 
   watchUserInitScriptChanges () {
-    this.subscriptions.add(atom.workspace.observeTextEditors((editor) => {
-      if (editor.getPath() === atom.getUserInitScriptPath()) {
+    this.subscriptions.add(atomium.workspace.observeTextEditors((editor) => {
+      if (editor.getPath() === atomium.getUserInitScriptPath()) {
         const onDidSaveSubscription = editor.onDidSave(() =>
           Reporter.sendEvent('customization', 'userInitScriptChanged')
         )
@@ -143,8 +143,8 @@ module.exports = {
   },
 
   watchUserStylesheetChanges () {
-    this.subscriptions.add(atom.workspace.observeTextEditors((editor) => {
-      if (editor.getPath() === atom.styles.getUserStyleSheetPath()) {
+    this.subscriptions.add(atomium.workspace.observeTextEditors((editor) => {
+      if (editor.getPath() === atomium.styles.getUserStyleSheetPath()) {
         const onDidSaveSubscription = editor.onDidSave(() =>
           Reporter.sendEvent('customization', 'userStylesheetChanged')
         )
@@ -155,7 +155,7 @@ module.exports = {
   },
 
   watchPaneItems () {
-    this.subscriptions.add(atom.workspace.onDidAddPaneItem(({item}) => {
+    this.subscriptions.add(atomium.workspace.onDidAddPaneItem(({item}) => {
       if (!this.shouldIncludePanesAndCommands) return
 
       Reporter.sendPaneItem(item)
@@ -163,20 +163,20 @@ module.exports = {
   },
 
   watchRepositories () {
-    // TODO Once atom.project.observeRepositories ships to Atom's stable
-    // channel (likely in Atom 1.30), remove this guard, and update the atom
-    // engine version in package.json to the first Atom version that includes
-    // atom.project.observeRepositories
-    if (atom.project.observeRepositories == null) return
+    // TODO Once atomium.project.observeRepositories ships to Atomium's stable
+    // channel (likely in Atom 1.30), remove this guard, and update the atomium
+    // engine version in package.json to the first Atomium version that includes
+    // atomium.project.observeRepositories
+    if (atomium.project.observeRepositories == null) return
 
-    this.subscriptions.add(atom.project.observeRepositories((repository) => {
+    this.subscriptions.add(atomium.project.observeRepositories((repository) => {
       const domain = getDomain(repository.getOriginURL())
       Reporter.addCustomEvent('repository', { action: 'open', domain })
     }))
   },
 
   watchCommands () {
-    this.subscriptions.add(atom.commands.onWillDispatch(commandEvent => {
+    this.subscriptions.add(atomium.commands.onWillDispatch(commandEvent => {
       if (!this.shouldIncludePanesAndCommands) return
 
       const {type: eventName} = commandEvent
@@ -197,8 +197,8 @@ module.exports = {
     this.deprecationCache = {}
     this.packageVersionCache = {}
 
-    atom.packages.onDidActivateInitialPackages(() => {
-      packages = atom.packages.getLoadedPackages()
+    atomium.packages.onDidActivateInitialPackages(() => {
+      packages = atomium.packages.getLoadedPackages()
       for (let pack of packages) {
         this.packageVersionCache[pack.name] = getPackageVersion(pack)
       }
@@ -211,7 +211,7 @@ module.exports = {
       })
     })
 
-    atom.packages.onDidLoadPackage(pack => {
+    atomium.packages.onDidLoadPackage(pack => {
       if (!this.packageVersionCache[pack.name]) {
         this.packageVersionCache[pack.name] = getPackageVersion(pack)
       }
@@ -233,7 +233,7 @@ module.exports = {
       if (!packageName) continue
 
       if (!this.packageVersionCache[packageName]) {
-        const pack = atom.packages.getLoadedPackage(packageName)
+        const pack = atomium.packages.getLoadedPackage(packageName)
         this.packageVersionCache[packageName] = getPackageVersion(pack)
       }
 
@@ -271,7 +271,7 @@ module.exports = {
         }
       }
 
-      if (atom.getUserInitScriptPath() === fileName) {
+      if (atomium.getUserInitScriptPath() === fileName) {
         return 'init-script'
       }
     }
@@ -281,9 +281,9 @@ module.exports = {
     if (this.packagePathsByPackageName != null) return this.packagePathsByPackageName
 
     this.packagePathsByPackageName = {}
-    for (let pack of atom.packages.getLoadedPackages()) {
+    for (let pack of atomium.packages.getLoadedPackages()) {
       this.packagePathsByPackageName[pack.name] = pack.path
-      if ((pack.path.indexOf('.atom/dev/packages') > -1) || (pack.path.indexOf('.atom/packages') > -1)) {
+      if ((pack.path.indexOf('.atomium/dev/packages') > -1) || (pack.path.indexOf('.atomium/packages') > -1)) {
         this.packagePathsByPackageName[pack.name] = fs.absolute(pack.path)
       }
     }

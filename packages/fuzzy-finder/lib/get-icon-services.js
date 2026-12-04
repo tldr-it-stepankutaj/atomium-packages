@@ -1,5 +1,5 @@
 const DefaultFileIcons = require('./default-file-icons')
-const {Emitter, CompositeDisposable} = require('atom')
+const {Emitter, CompositeDisposable} = require('atomium')
 
 let iconServices
 module.exports = function () {

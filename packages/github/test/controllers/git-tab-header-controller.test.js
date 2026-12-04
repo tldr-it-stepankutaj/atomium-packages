@@ -3,7 +3,7 @@ import {shallow} from 'enzyme';
 
 import GitTabHeaderController from '../../lib/controllers/git-tab-header-controller';
 import Author, {nullAuthor} from '../../lib/models/author';
-import {Disposable} from 'atom';
+import {Disposable} from 'atomium';
 
 describe('GitTabHeaderController', function() {
   function *createWorkdirs(workdirs) {

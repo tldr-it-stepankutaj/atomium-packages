@@ -1,22 +1,22 @@
 TextEditor = null
 buildTextEditor = (params) ->
-  if atom.workspace.buildTextEditor?
-    atom.workspace.buildTextEditor(params)
+  if atomium.workspace.buildTextEditor?
+    atomium.workspace.buildTextEditor(params)
   else
-    TextEditor ?= require('atom').TextEditor
+    TextEditor ?= require('atomium').TextEditor
     new TextEditor(params)
 
 describe "Shell script grammar", ->
   grammar = null
 
   beforeEach ->
-    atom.config.set('core.useTreeSitterParsers', false)
+    atomium.config.set('core.useTreeSitterParsers', false)
 
     waitsForPromise ->
-      atom.packages.activatePackage("language-shellscript")
+      atomium.packages.activatePackage("language-shellscript")
 
     runs ->
-      grammar = atom.grammars.grammarForScopeName("source.shell")
+      grammar = atomium.grammars.grammarForScopeName("source.shell")
 
   it "parses the grammar", ->
     expect(grammar).toBeDefined()
