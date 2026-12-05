@@ -7,6 +7,11 @@ Per-package versions are in each `packages/<name>/package.json`.
 
 ## [Unreleased]
 
+### Fixed
+- `atomium-editorconfig` 1.0.1: the published package contained only TypeScript sources, which the installed
+  editor cannot transpile at runtime ("Failed to construct 'Worker'" on activation). It now ships compiled output in
+  `dist/`, built by `npm run build` (run by `npm run pack`).
+
 ### Added
 - `atomium-editorconfig` 1.0.0: applies `.editorconfig` rules (indent style and size, line endings, trailing
   whitespace, final newline) to open editors.
