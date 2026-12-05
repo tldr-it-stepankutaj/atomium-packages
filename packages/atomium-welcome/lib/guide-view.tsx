@@ -8,9 +8,6 @@ export default class GuideView {
   constructor(props) {
     this.props = props;
     this.didClickProjectButton = this.didClickProjectButton.bind(this);
-    this.didClickGitButton = this.didClickGitButton.bind(this);
-    this.didClickGitHubButton = this.didClickGitHubButton.bind(this);
-    this.didClickTeletypeButton = this.didClickTeletypeButton.bind(this);
     this.didClickPackagesButton = this.didClickPackagesButton.bind(this);
     this.didClickThemesButton = this.didClickThemesButton.bind(this);
     this.didClickStylingButton = this.didClickStylingButton.bind(this);
@@ -63,75 +60,6 @@ export default class GuideView {
                   <strong>Next time:</strong> You can also open projects from
                   the menu, keyboard shortcut or by dragging a folder onto the
                   Atomium dock icon.
-                </p>
-              </div>
-            </details>
-
-            <details className="welcome-card" {...this.getSectionProps('git')}>
-              <summary className="welcome-summary icon icon-mark-github">
-                Version control with{' '}
-                <span class="welcome-highlight">Git and GitHub</span>
-              </summary>
-              <div className="welcome-detail">
-                <p>
-                  <img
-                    className="welcome-img"
-                    src="atomium://welcome/assets/package.svg"
-                  />
-                </p>
-                <p>
-                  Track changes to your code as you work. Branch, commit, push,
-                  and pull without leaving the comfort of your editor.
-                  Collaborate with other developers on GitHub.
-                </p>
-                <p>
-                  <button
-                    onclick={this.didClickGitButton}
-                    className="btn btn-primary inline-block"
-                  >
-                    Open the Git panel
-                  </button>
-                  <button
-                    onclick={this.didClickGitHubButton}
-                    className="btn btn-primary inline-block"
-                  >
-                    Open the GitHub panel
-                  </button>
-                </p>
-                <p className="welcome-note">
-                  <strong>Next time:</strong> You can toggle the Git tab by
-                  clicking on the
-                  <span className="icon icon-diff" /> button in your status bar.
-                </p>
-              </div>
-            </details>
-
-            <details
-              className="welcome-card"
-              {...this.getSectionProps('teletype')}
-            >
-              <summary className="welcome-summary icon icon-radio-tower">
-                Collaborate in real time with{' '}
-                <span class="welcome-highlight">Teletype</span>
-              </summary>
-              <div className="welcome-detail">
-                <p>
-                  <img
-                    className="welcome-img"
-                    src="atomium://welcome/assets/code.svg"
-                  />
-                </p>
-                <p>
-                  Share your workspace with team members and collaborate on code
-                  in real time.
-                </p>
-                <p>
-                  <button
-                    onclick={this.didClickTeletypeButton}
-                    className="btn btn-primary inline-block"
-                  >
-                    Install Teletype for Atomium
-                  </button>
                 </p>
               </div>
             </details>
@@ -422,22 +350,6 @@ export default class GuideView {
     );
   }
 
-  didClickGitButton() {
-    this.props.reporterProxy.sendEvent('clicked-git-cta');
-    atomium.commands.dispatch(
-      atomium.views.getView(atomium.workspace),
-      'github:toggle-git-tab'
-    );
-  }
-
-  didClickGitHubButton() {
-    this.props.reporterProxy.sendEvent('clicked-github-cta');
-    atomium.commands.dispatch(
-      atomium.views.getView(atomium.workspace),
-      'github:toggle-github-tab'
-    );
-  }
-
   didClickPackagesButton() {
     this.props.reporterProxy.sendEvent('clicked-packages-cta');
     atomium.workspace.open('atomium://config/install', { split: 'left' });
@@ -461,11 +373,6 @@ export default class GuideView {
   didClickSnippetsButton() {
     this.props.reporterProxy.sendEvent('clicked-snippets-cta');
     atomium.workspace.open('atomium://.atomium/snippets', { split: 'left' });
-  }
-
-  didClickTeletypeButton() {
-    this.props.reporterProxy.sendEvent('clicked-teletype-cta');
-    atomium.workspace.open('atomium://config/packages/teletype', { split: 'left' });
   }
 
   didExpandOrCollapseSection(event) {
