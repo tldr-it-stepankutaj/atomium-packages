@@ -71,12 +71,6 @@ module.exports = {
     if (this.projectView) this.projectView.setTeletypeService(teletypeService)
   },
 
-  consumeMetricsReporter (metricsReporterService) {
-    metricsReporter.setReporter(metricsReporterService)
-
-    return new Disposable(() => metricsReporter.unsetReporter())
-  },
-
   serialize () {
     const paths = {}
     for (let editor of atomium.workspace.getTextEditors()) {

@@ -1,7 +1,7 @@
 {
   "name": "atomium-welcome",
   "displayName": "Welcome",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Welcome users to Atomium with useful information",
   "author": {
     "name": "Stepan Kutaj",
@@ -22,13 +22,6 @@
   "scripts": {
     "test": "atomium --test test/*.test.ts"
   },
-  "consumedServices": {
-    "metrics-reporter": {
-      "versions": {
-        "^1.1.0": "consumeReporter"
-      }
-    }
-  },
   "configSchema": {
     "showOnStartup": {
       "type": "boolean",
@@ -44,7 +37,6 @@
   "deserializers": {
     "WelcomeView": "createWelcomeView",
     "GuideView": "createGuideView",
-    "ConsentView": "createConsentView",
     "AnnouncementView": "createAnnouncementView"
   },
   "dependencies": {

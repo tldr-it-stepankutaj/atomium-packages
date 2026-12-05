@@ -135,11 +135,6 @@ module.exports =
       'find-and-replace:select-skip': (event) ->
         selectNextObjectForEditorElement(this).skipCurrentSelection()
 
-  consumeMetricsReporter: (service) ->
-    metricsReporter.setReporter(service)
-    new Disposable ->
-      metricsReporter.unsetReporter()
-
   consumeElementIcons: (service) ->
     getIconServices().setElementIcons service
     new Disposable ->

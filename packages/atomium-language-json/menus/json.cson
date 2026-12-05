@@ -1,0 +1,15 @@
+'context-menu':
+  'atomium-text-editor[data-grammar~="json"]': [
+    {'label': 'Format JSON', 'command': 'json:format'}
+  ]
+'menu': [
+  {
+    'label': 'Packages'
+    'submenu': [
+      'label': 'JSON'
+      'submenu': [
+        {'label': 'Format JSON', 'command': 'json:format'}
+      ]
+    ]
+  }
+]

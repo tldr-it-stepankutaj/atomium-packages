@@ -346,10 +346,6 @@ export default class GithubPackage {
     this.rerender();
   }
 
-  consumeReporter(reporter) {
-    reporterProxy.setReporter(reporter);
-  }
-
   createGitTimingsView() {
     return StubItem.create('git-timings-view', {
       title: 'GitHub Package Timings View',
