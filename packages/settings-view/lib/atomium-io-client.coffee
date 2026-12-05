@@ -8,7 +8,7 @@ request = require 'request'
 module.exports =
 class AtomiumIoClient
   constructor: (@packageManager, @baseURL) ->
-    @baseURL ?= 'https://atomium.app/api/'
+    @baseURL ?= (process.env.ATOMIUM_API_URL ? 'https://api.atomium.app/api').replace(/\/*$/, '/')
     # 12 hour expiry
     @expiry = 1000 * 60 * 60 * 12
     @createAvatarCache()
@@ -188,33 +188,36 @@ class AtomiumIoClient
     else if options.packages
       qs.filter = 'package'
 
-    options = {
-      url: "#{@baseURL}packages/search"
-      headers: {'User-Agent': navigator.userAgent}
-      qs: qs
-      gzip: true
-    }
+    # New registry: GET <api>/packages?q=<query>; older servers: GET <api>/packages/search?q=<query>
+    requestSearch = (url) ->
+      new Promise (resolve, reject) ->
+        request {url, headers: {'User-Agent': navigator.userAgent}, qs, gzip: true}, (err, res, body) ->
+          if err
+            reject(err)
+          else if res.statusCode >= 400
+            reject(new Error("HTTP #{res.statusCode}"))
+          else
+            resolve(body)
 
-    new Promise (resolve, reject) =>
-      request options, (err, res, body) =>
-        if err
-          error = new Error("Searching for \u201C#{query}\u201D failed.")
-          error.stderr = err.message
-          reject(error)
-        else
-          try
-            # NOTE: request's json option does not populate err if parsing fails,
-            # so we do it manually
-            body = @parseJSON(body)
-            resolve(
-              body.filter (pkg) -> pkg.releases?.latest?
-                  .map ({readme, metadata, downloads, stargazers_count, repository}) ->
-                    Object.assign metadata, {readme, downloads, stargazers_count, repository: repository.url}
-            )
-          catch e
-            error = new Error("Searching for \u201C#{query}\u201D failed.")
-            error.stderr = e.message + '\n' + body
-            reject error
+    fail = (message, stderr) ->
+      error = new Error("Searching for \u201C#{query}\u201D failed.")
+      error.stderr = stderr
+      error
+
+    requestSearch("#{@baseURL}packages")
+      .catch => requestSearch("#{@baseURL}packages/search")
+      .catch (err) -> throw fail(null, err.message)
+      .then (body) =>
+        try
+          # NOTE: request's json option does not populate err if parsing fails,
+          # so we do it manually
+          body = @parseJSON(body)
+          body = body.packages if body? and not Array.isArray(body) and Array.isArray(body.packages)
+          body.filter (pkg) -> pkg.releases?.latest?
+            .map ({readme, metadata, downloads, stargazers_count, repository}) ->
+              Object.assign metadata, {readme, downloads, stargazers_count, repository: repository?.url ? repository}
+        catch e
+          throw fail(null, e.message + '\n' + body)
 
   parseJSON: (s) ->
     JSON.parse(s)

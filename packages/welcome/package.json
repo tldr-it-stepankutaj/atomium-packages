@@ -29,17 +29,17 @@
       "default": true,
       "description": "Show welcome panes with useful information when opening a new Atomium window."
     },
-    "showSunsettingOnStartup": {
+    "showAnnouncementOnStartup": {
       "type": "boolean",
       "default": true,
-      "description": "Show sunsetting pane when opening a new Atomium window."
+      "description": "Show the Atomium announcement pane when opening a new Atomium window."
     }
   },
   "deserializers": {
     "WelcomeView": "createWelcomeView",
     "GuideView": "createGuideView",
     "ConsentView": "createConsentView",
-    "SunsettingView": "createSunsettingView"
+    "AnnouncementView": "createAnnouncementView"
   },
   "dependencies": {
     "etch": "0.14.1"

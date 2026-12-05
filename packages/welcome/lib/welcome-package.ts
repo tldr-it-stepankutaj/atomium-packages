@@ -4,9 +4,9 @@
 import { CompositeDisposable } from 'atomium';
 import ReporterProxy from './reporter-proxy';
 
-let WelcomeView, GuideView, ConsentView, SunsettingView;
+let WelcomeView, GuideView, ConsentView, AnnouncementView;
 
-const SUNSETTING_URI = 'atomium://welcome/sunsetting';
+const ANNOUNCEMENT_URI = 'atomium://welcome/announcement';
 const WELCOME_URI = 'atomium://welcome/welcome';
 const GUIDE_URI = 'atomium://welcome/guide';
 const CONSENT_URI = 'atomium://welcome/consent';
@@ -21,8 +21,8 @@ export default class WelcomePackage {
 
     this.subscriptions.add(
       atomium.workspace.addOpener(filePath => {
-        if (filePath === SUNSETTING_URI) {
-          return this.createSunsettingView({ uri: SUNSETTING_URI });
+        if (filePath === ANNOUNCEMENT_URI) {
+          return this.createAnnouncementView({ uri: ANNOUNCEMENT_URI });
         }
       })
     );
@@ -66,9 +66,9 @@ export default class WelcomePackage {
       this.reporterProxy.sendEvent('show-on-initial-load');
     }
 
-    if (atomium.config.get('welcome.showSunsettingOnStartup')) {
-      await this.showSunsetting();
-      this.reporterProxy.sendEvent('show-sunsetting-on-initial-load');
+    if (atomium.config.get('welcome.showAnnouncementOnStartup')) {
+      await this.showAnnouncement();
+      this.reporterProxy.sendEvent('show-announcement-on-initial-load');
     }
   }
 
@@ -79,8 +79,8 @@ export default class WelcomePackage {
     ]);
   }
 
-  showSunsetting() {
-    return atomium.workspace.open(SUNSETTING_URI, { split: 'left' });
+  showAnnouncement() {
+    return atomium.workspace.open(ANNOUNCEMENT_URI, { split: 'left' });
   }
 
   consumeReporter(reporter) {
@@ -91,9 +91,9 @@ export default class WelcomePackage {
     this.subscriptions.dispose();
   }
 
-  createSunsettingView(state) {
-    if (SunsettingView == null) SunsettingView = require('./sunsetting-view');
-    return new SunsettingView({ reporterProxy: this.reporterProxy, ...state });
+  createAnnouncementView(state) {
+    if (AnnouncementView == null) AnnouncementView = require('./announcement-view');
+    return new AnnouncementView({ reporterProxy: this.reporterProxy, ...state });
   }
 
   createWelcomeView(state) {
