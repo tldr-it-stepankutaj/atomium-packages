@@ -9,8 +9,11 @@ module.exports =
 class AtomiumIoClient
   constructor: (@packageManager, @baseURL) ->
     @baseURL ?= (process.env.ATOMIUM_API_URL ? 'https://api.atomium.app/api').replace(/\/*$/, '/')
-    # 12 hour expiry
+    # 12 hour expiry for avatars
     @expiry = 1000 * 60 * 60 * 12
+    # Package data (featured lists, package details) changes whenever a version
+    # is published, so it is only cached briefly.
+    @dataExpiry = 1000 * 60 * 10
     @createAvatarCache()
     @expireAvatarCache()
 
@@ -100,7 +103,7 @@ class AtomiumIoClient
   fetchFromCache: (packagePath) ->
     cached = localStorage.getItem(@cacheKeyForPath(packagePath))
     cached = if cached then @parseJSON(cached)
-    if cached? and (not @online() or Date.now() - cached.createdOn < @expiry)
+    if cached? and (not @online() or Date.now() - cached.createdOn < @dataExpiry)
       return cached.data
     else
       # falsy data means "try to hit the network"
