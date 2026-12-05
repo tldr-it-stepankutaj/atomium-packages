@@ -1,7 +1,7 @@
 {
   "name": "atomium-language-csharp",
   "displayName": "Language Csharp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "C# language support for Atomium",
   "author": {

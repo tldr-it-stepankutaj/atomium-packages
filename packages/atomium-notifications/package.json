@@ -2,7 +2,7 @@
   "name": "atomium-notifications",
   "displayName": "Notifications",
   "main": "./lib/main",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A tidy way to display Atomium notifications.",
   "author": {
     "name": "Stepan Kutaj",

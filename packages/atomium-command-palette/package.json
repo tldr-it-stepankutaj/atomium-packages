@@ -1,7 +1,7 @@
 {
   "name": "atomium-command-palette",
   "displayName": "Command Palette",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "./lib/command-palette-package",
   "description": "Find and run available commands using `cmd-shift-p` (macOS) or `ctrl-shift-p` (Linux/Windows).",
   "author": {

@@ -1,7 +1,7 @@
 {
   "name": "atomium-language-toml",
   "displayName": "Language Toml",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Syntax highlighting for Tom's Obvious, Minimal Language (TOML).",
   "author": {
     "name": "Stepan Kutaj",

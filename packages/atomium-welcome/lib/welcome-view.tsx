@@ -47,17 +47,15 @@ export default class WelcomeView {
               >
                 <svg x="0" y="0" width="68" height="68" viewBox="0 0 100 100">
                   <g
+                    transform="translate(10 10) scale(0.15625)"
+                    fill="none"
                     stroke="currentColor"
-                    stroke-width="7"
+                    stroke-width="40"
                     stroke-linecap="round"
-                    fill="currentColor"
+                    stroke-linejoin="round"
                   >
-                    <path d="M18 89 L50 11 L82 89 M29.9 60 L70.1 60" fill="none" />
-                    <circle cx="50" cy="11" r="9" stroke="none" />
-                    <circle cx="18" cy="89" r="8" stroke="none" />
-                    <circle cx="82" cy="89" r="8" stroke="none" />
-                    <circle cx="29.9" cy="60" r="5.5" stroke="none" />
-                    <circle cx="70.1" cy="60" r="5.5" stroke="none" />
+                    <circle cx="256" cy="256" r="60" />
+                    <path d="M347.79 23.49A294 159 -45 1 1 230.49 73.33M179.42 401.2A294 159 45 1 1 266.64 459.41" />
                   </g>
                 </svg>
                 <text

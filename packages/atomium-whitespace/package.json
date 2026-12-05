@@ -1,7 +1,7 @@
 {
   "name": "atomium-whitespace",
   "displayName": "Whitespace",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "./lib/main",
   "description": "Strips trailing whitespace and adds a trailing newline when an editor is saved.",
   "author": {

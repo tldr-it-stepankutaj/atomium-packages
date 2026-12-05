@@ -1,7 +1,7 @@
 {
   "name": "atomium-snippets",
   "displayName": "Snippets",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "./lib/snippets",
   "description": "Expand snippets matching the current prefix with `tab`.",
   "author": {

@@ -2,7 +2,7 @@
   "name": "atomium-update-package-dependencies",
   "displayName": "Update Package Dependencies",
   "main": "./lib/update-package-dependencies",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Runs `apm install` for the current project",
   "author": {

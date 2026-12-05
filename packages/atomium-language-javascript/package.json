@@ -1,7 +1,7 @@
 {
   "name": "atomium-language-javascript",
   "displayName": "Language Javascript",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "JavaScript language support in Atomium",
   "author": {
     "name": "Stepan Kutaj",

@@ -117,9 +117,9 @@ class Reporter {
         atomium.inDevMode(),
         () => {},
         {
-          logInDevMode: atomium.config.get('metrics.dev.sendMetricsInDevMode'),
-          reportingFrequency: atomium.config.get('metrics.dev.reportingFrequency') * 60 * 1000,
-          verboseMode: atomium.config.get('metrics.dev.verboseMode')
+          logInDevMode: atomium.config.get('atomium-metrics.dev.sendMetricsInDevMode'),
+          reportingFrequency: atomium.config.get('atomium-metrics.dev.reportingFrequency') * 60 * 1000,
+          verboseMode: atomium.config.get('atomium-metrics.dev.verboseMode')
         }
       )
       const notOptedIn = atomium.config.get('core.telemetryConsent') !== 'limited'

@@ -68,7 +68,7 @@ module.exports = SpellCheckView = class SpellCheckView {
         );
 
         this.disposables.add(
-            atomium.config.onDidChange('spell-check.grammars', () => {
+            atomium.config.onDidChange('atomium-spell-check.grammars', () => {
                 return this.subscribeToBuffer();
             })
         );
@@ -131,7 +131,7 @@ module.exports = SpellCheckView = class SpellCheckView {
 
     spellCheckCurrentGrammar() {
         const grammar = this.editor.getGrammar().scopeName;
-        return _.contains(atomium.config.get('spell-check.grammars'), grammar);
+        return _.contains(atomium.config.get('atomium-spell-check.grammars'), grammar);
     }
 
     destroyMarkers() {

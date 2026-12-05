@@ -1,7 +1,7 @@
 {
   "name": "atomium-language-source",
   "displayName": "Language Source",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "engines": {
     "atomium": "*",
     "node": "*"

@@ -213,7 +213,7 @@ class LocaleChecker {
                         className: 'btn',
                         onDidClick() {
                             return atomium.workspace.open(
-                                'atomium://config/packages/spell-check'
+                                'atomium://config/packages/atomium-spell-check'
                             );
                         },
                         text: 'Settings',

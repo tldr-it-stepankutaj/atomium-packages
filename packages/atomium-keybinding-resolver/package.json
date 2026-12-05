@@ -2,7 +2,7 @@
   "name": "atomium-keybinding-resolver",
   "displayName": "Keybinding Resolver",
   "main": "./lib/main",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Show what commands a keybinding resolves to",
   "author": {
     "name": "Stepan Kutaj",

@@ -1,7 +1,7 @@
 {
   "name": "atomium-welcome",
   "displayName": "Welcome",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Welcome users to Atomium with useful information",
   "author": {
     "name": "Stepan Kutaj",

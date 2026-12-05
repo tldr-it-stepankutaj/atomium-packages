@@ -17,7 +17,7 @@ module.exports = {
     this.commandSubscriptions = new CompositeDisposable()
 
     this.disposables.add(
-      atomium.config.observe('markdown-preview.grammars', grammars => {
+      atomium.config.observe('atomium-markdown-preview.grammars', grammars => {
         this.commandSubscriptions.dispose()
         this.commandSubscriptions = new CompositeDisposable()
 
@@ -119,7 +119,7 @@ module.exports = {
       return
     }
 
-    const grammars = atomium.config.get('markdown-preview.grammars') || []
+    const grammars = atomium.config.get('atomium-markdown-preview.grammars') || []
     if (!grammars.includes(editor.getGrammar().scopeName)) {
       return
     }
@@ -209,7 +209,7 @@ module.exports = {
       return
     }
 
-    const grammars = atomium.config.get('markdown-preview.grammars') || []
+    const grammars = atomium.config.get('atomium-markdown-preview.grammars') || []
     if (!grammars.includes(editor.getGrammar().scopeName)) {
       return
     }

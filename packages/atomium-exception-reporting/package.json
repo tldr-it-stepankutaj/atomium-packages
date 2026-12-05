@@ -2,7 +2,7 @@
   "name": "atomium-exception-reporting",
   "displayName": "Exception Reporting",
   "main": "./lib/main",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Reports uncaught Atomium exceptions to the Atomium team via bugsnag.com",
   "author": {
     "name": "Stepan Kutaj",

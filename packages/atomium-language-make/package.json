@@ -1,7 +1,7 @@
 {
   "name": "atomium-language-make",
   "displayName": "Language Make",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Make language support in Atomium",
   "author": {
     "name": "Stepan Kutaj",

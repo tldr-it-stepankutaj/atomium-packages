@@ -2,7 +2,7 @@
   "name": "atomium-autocomplete-snippets",
   "displayName": "Autocomplete Snippets",
   "main": "./lib/autocomplete-snippets",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Adds snippets to autocomplete+ suggestions",
   "author": {
     "name": "Stepan Kutaj",

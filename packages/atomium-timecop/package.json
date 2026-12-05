@@ -1,7 +1,7 @@
 {
   "name": "atomium-timecop",
   "displayName": "Timecop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Displays information about where time is spent while Atomium loads.",
   "author": {
     "name": "Stepan Kutaj",
