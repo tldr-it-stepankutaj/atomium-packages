@@ -1,10 +1,15 @@
 {
   "name": "atomium-editorconfig",
   "displayName": "EditorConfig",
-  "version": "1.0.0",
-  "main": "./lib/main",
+  "version": "1.0.1",
+  "main": "./dist/main",
   "description": "Applies the indentation, line ending and whitespace rules of .editorconfig files to your editors.",
-  "keywords": ["editorconfig", "indentation", "tabs", "whitespace"],
+  "keywords": [
+    "editorconfig",
+    "indentation",
+    "tabs",
+    "whitespace"
+  ],
   "author": {
     "name": "Stepan Kutaj",
     "email": "stepan.kutaj@tldr-it.com",
@@ -12,6 +17,7 @@
   },
   "license": "MIT",
   "scripts": {
+    "build": "esbuild lib/main.ts lib/editorconfig.ts --format=cjs --platform=node --target=node20 --outdir=dist",
     "typecheck": "tsc -p ."
   },
   "repository": {
@@ -31,6 +37,12 @@
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
+    "esbuild": "^0.28.0",
     "typescript": "^5.9.0"
-  }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE.md"
+  ]
 }
