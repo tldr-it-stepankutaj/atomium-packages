@@ -4,14 +4,14 @@
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
 [![last commit](https://img.shields.io/github/last-commit/tldr-it-stepankutaj/atomium-packages?color=5B4FE9)](https://github.com/tldr-it-stepankutaj/atomium-packages/commits/main)
 
-All Atomium packages used by Atomium, one folder per package in `packages/`.
+All packages bundled with [Atomium](https://github.com/tldr-it-stepankutaj/atomium), one folder per package in `packages/`.
 
 - Every folder is named `atomium-<name>` (same for the `name` in its `package.json`); author: Stepan Kutaj, original authors in `contributors`.
 - 28 first-party packages (themes, `about`, `git-diff`, `welcome`, ...) copied from `atomium/packages`.
 - `github`, `tree-view`: our modernized forks (from `atomium-github`, `atomium-tree-view`).
 - 63 former `atomium/*` packages, source taken at the commit pinned in Atomium's `package.json`
   (listed in `UPSTREAM.txt`: name, upstream repo, commit). History was not kept.
-- Every package has version `1.0.2` (like Atomium, apm and the libs); `engines.atomium` was lowered to `>=1.0.0` where needed.
+- Packages are versioned independently (most are at `1.0.2`; see `npm run list`); `engines.atomium` was lowered to `>=1.0.0` where needed.
 
 ## Development
     npm install            # typescript, oxlint, oxfmt
@@ -73,3 +73,10 @@ list only the latest version of each package, `packages/<name>` has all versions
 again from the current versions.
 
 GitHub Pages are no longer used (no custom domain needed, Settings > Pages can be turned off).
+
+## Contributing, changelog, license
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) and [SECURITY.md](SECURITY.md).
+Released under the [MIT license](LICENSE.md); individual packages keep their original authors in `contributors`.
+Related: [atomium](https://github.com/tldr-it-stepankutaj/atomium), [apm](https://github.com/tldr-it-stepankutaj/apm),
+[atomium-libs](https://github.com/tldr-it-stepankutaj/atomium-libs).
