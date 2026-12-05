@@ -1,7 +1,7 @@
 {
   "name": "atomium-settings-view",
   "displayName": "Settings View",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "main": "./lib/main",
   "description": "Edit config settings, install packages, and change themes",
   "author": {
