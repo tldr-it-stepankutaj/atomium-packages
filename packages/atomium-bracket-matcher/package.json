@@ -1,7 +1,7 @@
 {
   "name": "atomium-bracket-matcher",
   "displayName": "Bracket Matcher",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "main": "./lib/main",
   "description": "Highlight the matching bracket for the `(){}[]` character under the cursor. Move the cursor to the matching bracket with `ctrl-m`.",
   "author": {

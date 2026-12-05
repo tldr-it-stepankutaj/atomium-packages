@@ -2,7 +2,7 @@
   "name": "atomium-autosave",
   "displayName": "Autosave",
   "main": "./lib/autosave",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "license": "MIT",
   "private": true,
   "description": "Save editors when they lose focus or are closed",

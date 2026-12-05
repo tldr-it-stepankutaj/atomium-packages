@@ -1,7 +1,7 @@
 {
   "name": "atomium-language-php",
   "displayName": "Language PHP",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "PHP language support in Atomium",
   "author": {
     "name": "Stepan Kutaj",

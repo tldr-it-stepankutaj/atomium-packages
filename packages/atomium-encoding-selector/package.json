@@ -1,7 +1,7 @@
 {
   "name": "atomium-encoding-selector",
   "displayName": "Encoding Selector",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "main": "./lib/main",
   "description": "Select the encoding to use for the current editor with `ctrl-shift-U`.",
   "author": {

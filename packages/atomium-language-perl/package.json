@@ -1,7 +1,7 @@
 {
   "name": "atomium-language-perl",
   "displayName": "Language Perl",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Perl language support in Atomium",
   "author": {
     "name": "Stepan Kutaj",

@@ -2,7 +2,7 @@
   "name": "atomium-language-html",
   "displayName": "Language HTML",
   "main": "lib/main",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "HTML language support in Atomium",
   "author": {
     "name": "Stepan Kutaj",

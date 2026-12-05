@@ -2,7 +2,7 @@
   "name": "atomium-dev-live-reload",
   "displayName": "Dev Live Reload",
   "main": "./lib/main",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Live reload atomium themes and packages.",
   "author": {
     "name": "Stepan Kutaj",

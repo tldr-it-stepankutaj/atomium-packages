@@ -1,7 +1,7 @@
 {
   "name": "atomium-autocomplete-html",
   "displayName": "Autocomplete HTML",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "HTML element and attribute autocompletions",
   "author": {
     "name": "Stepan Kutaj",

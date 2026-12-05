@@ -1,5 +1,5 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "atomium-language-coffee-script",
   "displayName": "Language Coffee Script",
   "description": "CoffeeScript language support in Atomium",

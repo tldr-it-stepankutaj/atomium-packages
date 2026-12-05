@@ -1,7 +1,7 @@
 {
   "name": "atomium-language-yaml",
   "displayName": "Language YAML",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "YAML language support in Atomium",
   "author": {
     "name": "Stepan Kutaj",

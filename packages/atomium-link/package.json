@@ -1,7 +1,7 @@
 {
   "name": "atomium-link",
   "displayName": "Link",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "main": "./lib/link",
   "description": "Opens http(s) links under the cursor",
   "author": {

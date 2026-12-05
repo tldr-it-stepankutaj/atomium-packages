@@ -1,5 +1,5 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "atomium-language-c",
   "displayName": "Language C",
   "description": "Atomium language support for C/C++",

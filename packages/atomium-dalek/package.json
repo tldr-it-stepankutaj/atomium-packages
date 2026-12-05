@@ -2,7 +2,7 @@
   "name": "atomium-dalek",
   "displayName": "Dalek",
   "main": "./lib/main",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "EXTERMINATEs built-in packages installed in ~/.atomium/packages",
   "author": {
     "name": "Stepan Kutaj",

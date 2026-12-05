@@ -2,7 +2,7 @@
   "name": "atomium-solarized-light-syntax",
   "displayName": "Solarized Light Syntax",
   "theme": "syntax",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A light syntax theme using the solarized colors",
   "author": {
     "name": "Stepan Kutaj",

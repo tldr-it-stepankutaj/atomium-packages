@@ -1,7 +1,7 @@
 {
   "name": "atomium-tree-view",
   "displayName": "Tree View",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "main": "./lib/main",
   "description": "Explore and open files in the current project.",
   "author": {

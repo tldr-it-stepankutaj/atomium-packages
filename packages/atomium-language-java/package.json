@@ -1,7 +1,7 @@
 {
   "name": "atomium-language-java",
   "displayName": "Language Java",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Java language support in Atomium",
   "author": {
     "name": "Stepan Kutaj",

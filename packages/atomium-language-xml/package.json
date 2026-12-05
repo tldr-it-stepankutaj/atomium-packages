@@ -1,7 +1,7 @@
 {
   "name": "atomium-language-xml",
   "displayName": "Language XML",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "XML language support in Atomium",
   "author": {
     "name": "Stepan Kutaj",
