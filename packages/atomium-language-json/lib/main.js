@@ -1,4 +1,5 @@
-const {CompositeDisposable} = require('atomium')
+// Nothing may touch Node/Electron APIs at load time: the main file is part of
+// the V8 startup snapshot, so `require('atomium')` happens inside activate().
 
 // Files whose content is one long unstructured line are offered for formatting.
 const MIN_UNFORMATTED_LENGTH = 200
@@ -21,6 +22,7 @@ function looksUnformatted (text) {
 
 module.exports = {
   activate () {
+    const {CompositeDisposable} = require('atomium')
     this.subscriptions = new CompositeDisposable()
     this.offered = new WeakSet()
 
