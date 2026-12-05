@@ -1,0 +1,33 @@
+// Tokyo Night palette
+// Palette by enkia/tokyo-night-vscode-theme  https://github.com/enkia/tokyo-night-vscode-theme  MIT.
+
+// Base colors -----------------------------------
+@syntax-bg:     #1a1b26;
+@syntax-fg:     #c0caf5;
+
+// Derived from the background, used by cursor line and the adaptive UI themes
+@syntax-hue:        hue(@syntax-bg);
+@syntax-saturation: saturation(@syntax-bg);
+@syntax-brightness: lightness(@syntax-bg);
+
+// Monochrome -----------------------------------
+@mono-1: @syntax-fg; // default text
+@mono-2: #9aa5ce;
+@mono-3: #565f89; // comments
+
+// Colors -----------------------------------
+@hue-1:   #7dcfff; // <-cyan
+@hue-2:   #7aa2f7; // <-blue (functions)
+@hue-3:   #bb9af7; // <-purple (keywords)
+@hue-4:   #9ece6a; // <-green (strings)
+
+@hue-5:   #f7768e; // <-red 1 (variables, tags)
+@hue-5-2: #db4b4b; // <-red 2
+
+@hue-6:   #ff9e64; // <-orange 1 (constants, attributes)
+@hue-6-2: #e0af68; // <-orange 2 (classes)
+
+@syntax-selection: #283457;
+@syntax-gutter: @mono-3;
+@syntax-guide:  fade(@syntax-fg, 12%);
+@syntax-accent: #7aa2f7;

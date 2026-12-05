@@ -7,6 +7,11 @@ Per-package versions are in each `packages/<name>/package.json`.
 
 ## [Unreleased]
 
+### Added
+- Five new syntax themes (version 1.0.0): `atomium-catppuccin-mocha-syntax`, `atomium-tokyo-night-syntax`,
+  `atomium-dracula-syntax`, `atomium-github-dark-syntax` and `atomium-nord-syntax`. They are derived from the One Dark
+  Syntax stylesheets with the palette moved to `styles/colors.less`; the One UI themes adapt to their background.
+
 ## [1.0.6] - 2026-12-05
 
 ### Fixed
