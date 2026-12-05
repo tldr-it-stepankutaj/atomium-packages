@@ -39,7 +39,7 @@ module.exports = class AtomiumLogo extends EtchComponent {
           'font-weight': '600',
           'letter-spacing': '1'
         },
-        'atomium'
+        'Atomium'
       )
     );
   }

@@ -106,15 +106,15 @@ module.exports = class UpdateView extends EtchComponent {
           { className: 'about-updates-item app-unsupported' },
           $.span(
             { className: 'about-updates-label is-strong' },
-            'Your system does not support automatic updates'
+            'Support Atomium'
           ),
-          $.a(
-            {
-              className: 'about-updates-instructions',
-              onclick: this.props.viewUpdateInstructions
-            },
-            'How to update'
-          )
+          $.img({
+            className: 'about-support-qr',
+            src: 'atomium://atomium-about/resources/support-qr.png',
+            alt: 'Buy me a coffee (QR code)',
+            width: '160',
+            height: '160'
+          })
         );
         break;
       case UpdateManager.State.Error:
