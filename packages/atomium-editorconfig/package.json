@@ -1,0 +1,36 @@
+{
+  "name": "atomium-editorconfig",
+  "displayName": "EditorConfig",
+  "version": "1.0.0",
+  "main": "./lib/main",
+  "description": "Applies the indentation, line ending and whitespace rules of .editorconfig files to your editors.",
+  "keywords": ["editorconfig", "indentation", "tabs", "whitespace"],
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-editorconfig"
+  },
+  "engines": {
+    "atomium": "*"
+  },
+  "configSchema": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Apply the settings found in `.editorconfig` files. Turn off to use only Atomium's own settings."
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

@@ -79,13 +79,18 @@ module.exports = class Whitespace {
       return buffer.transact(() => {
         let scopeDescriptor = editor.getRootScopeDescriptor()
 
-        if (atomium.config.get('atomium-whitespace.removeTrailingWhitespace', {
-          scope: scopeDescriptor
-        }) && !this.ignore) {
+        // `editor.editorconfig` is set by atomium-editorconfig and wins over the package settings.
+        const editorconfig = editor.editorconfig || {}
+        const trim = editorconfig.trimTrailingWhitespace !== undefined
+          ? editorconfig.trimTrailingWhitespace
+          : atomium.config.get('atomium-whitespace.removeTrailingWhitespace', {scope: scopeDescriptor})
+
+        if (trim && !this.ignore) {
           this.removeTrailingWhitespace(editor, editor.getGrammar().scopeName)
         }
 
-        if (atomium.config.get('atomium-whitespace.ensureSingleTrailingNewline', {scope: scopeDescriptor})) {
+        if (editorconfig.insertFinalNewline === undefined &&
+            atomium.config.get('atomium-whitespace.ensureSingleTrailingNewline', {scope: scopeDescriptor})) {
           return this.ensureSingleTrailingNewline(editor)
         }
       })
