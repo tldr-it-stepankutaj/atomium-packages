@@ -97,7 +97,6 @@
   },
   "scripts": {
     "build": "node script/build.js",
-    "typecheck": "tsc --noEmit",
-    "prepare": "npm run build"
+    "typecheck": "tsc --noEmit"
   }
 }
