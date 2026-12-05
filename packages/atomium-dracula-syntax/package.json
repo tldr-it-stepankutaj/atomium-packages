@@ -1,0 +1,27 @@
+{
+  "name": "atomium-dracula-syntax",
+  "displayName": "Dracula Syntax",
+  "theme": "syntax",
+  "version": "1.0.0",
+  "description": "A dark syntax theme based on the Dracula palette",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
+  "keywords": [
+    "dark",
+    "purple",
+    "vibrant",
+    "syntax"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-dracula-syntax"
+  },
+  "license": "MIT",
+  "engines": {
+    "atomium": ">0.50.0"
+  }
+}

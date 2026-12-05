@@ -1,0 +1,33 @@
+// Catppuccin Mocha palette
+// Palette by Catppuccin  https://github.com/catppuccin/catppuccin  MIT.
+
+// Base colors -----------------------------------
+@syntax-bg:     #1e1e2e;
+@syntax-fg:     #cdd6f4;
+
+// Derived from the background, used by cursor line and the adaptive UI themes
+@syntax-hue:        hue(@syntax-bg);
+@syntax-saturation: saturation(@syntax-bg);
+@syntax-brightness: lightness(@syntax-bg);
+
+// Monochrome -----------------------------------
+@mono-1: @syntax-fg; // default text
+@mono-2: #a6adc8;
+@mono-3: #6c7086; // comments
+
+// Colors -----------------------------------
+@hue-1:   #94e2d5; // <-cyan
+@hue-2:   #89b4fa; // <-blue (functions)
+@hue-3:   #cba6f7; // <-purple (keywords)
+@hue-4:   #a6e3a1; // <-green (strings)
+
+@hue-5:   #f38ba8; // <-red 1 (variables, tags)
+@hue-5-2: #eba0ac; // <-red 2
+
+@hue-6:   #fab387; // <-orange 1 (constants, attributes)
+@hue-6-2: #f9e2af; // <-orange 2 (classes)
+
+@syntax-selection: #45475a;
+@syntax-gutter: @mono-3;
+@syntax-guide:  fade(@syntax-fg, 12%);
+@syntax-accent: #b4befe;

@@ -1,0 +1,27 @@
+{
+  "name": "atomium-catppuccin-mocha-syntax",
+  "displayName": "Catppuccin Mocha Syntax",
+  "theme": "syntax",
+  "version": "1.0.0",
+  "description": "A soft pastel dark syntax theme based on the Catppuccin Mocha palette",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
+  "keywords": [
+    "dark",
+    "pastel",
+    "purple",
+    "syntax"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-catppuccin-mocha-syntax"
+  },
+  "license": "MIT",
+  "engines": {
+    "atomium": ">0.50.0"
+  }
+}

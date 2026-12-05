@@ -1,0 +1,33 @@
+// Dracula palette
+// Palette by Dracula Theme  https://draculatheme.com  MIT.
+
+// Base colors -----------------------------------
+@syntax-bg:     #282a36;
+@syntax-fg:     #f8f8f2;
+
+// Derived from the background, used by cursor line and the adaptive UI themes
+@syntax-hue:        hue(@syntax-bg);
+@syntax-saturation: saturation(@syntax-bg);
+@syntax-brightness: lightness(@syntax-bg);
+
+// Monochrome -----------------------------------
+@mono-1: @syntax-fg; // default text
+@mono-2: #bfc3d9;
+@mono-3: #6272a4; // comments
+
+// Colors -----------------------------------
+@hue-1:   #8be9fd; // <-cyan
+@hue-2:   #50fa7b; // <-blue (functions)
+@hue-3:   #ff79c6; // <-purple (keywords)
+@hue-4:   #f1fa8c; // <-green (strings)
+
+@hue-5:   #ff5555; // <-red 1 (variables, tags)
+@hue-5-2: #ff6e6e; // <-red 2
+
+@hue-6:   #bd93f9; // <-orange 1 (constants, attributes)
+@hue-6-2: #ffb86c; // <-orange 2 (classes)
+
+@syntax-selection: #44475a;
+@syntax-gutter: @mono-3;
+@syntax-guide:  fade(@syntax-fg, 12%);
+@syntax-accent: #ff79c6;
