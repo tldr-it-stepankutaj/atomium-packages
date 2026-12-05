@@ -1,0 +1,27 @@
+{
+  "name": "atomium-nord-syntax",
+  "displayName": "Nord Syntax",
+  "theme": "syntax",
+  "version": "1.0.0",
+  "description": "An arctic, north-bluish dark syntax theme based on the Nord palette",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
+  "keywords": [
+    "dark",
+    "arctic",
+    "blue",
+    "syntax"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-nord-syntax"
+  },
+  "license": "MIT",
+  "engines": {
+    "atomium": ">0.50.0"
+  }
+}

@@ -1,0 +1,33 @@
+// Nord palette
+// Palette by Nord  https://www.nordtheme.com  MIT.
+
+// Base colors -----------------------------------
+@syntax-bg:     #2e3440;
+@syntax-fg:     #d8dee9;
+
+// Derived from the background, used by cursor line and the adaptive UI themes
+@syntax-hue:        hue(@syntax-bg);
+@syntax-saturation: saturation(@syntax-bg);
+@syntax-brightness: lightness(@syntax-bg);
+
+// Monochrome -----------------------------------
+@mono-1: @syntax-fg; // default text
+@mono-2: #a3adbf;
+@mono-3: #616e88; // comments
+
+// Colors -----------------------------------
+@hue-1:   #8fbcbb; // <-cyan
+@hue-2:   #88c0d0; // <-blue (functions)
+@hue-3:   #81a1c1; // <-purple (keywords)
+@hue-4:   #a3be8c; // <-green (strings)
+
+@hue-5:   #bf616a; // <-red 1 (variables, tags)
+@hue-5-2: #d08770; // <-red 2
+
+@hue-6:   #d08770; // <-orange 1 (constants, attributes)
+@hue-6-2: #ebcb8b; // <-orange 2 (classes)
+
+@syntax-selection: #434c5e;
+@syntax-gutter: @mono-3;
+@syntax-guide:  fade(@syntax-fg, 12%);
+@syntax-accent: #88c0d0;
