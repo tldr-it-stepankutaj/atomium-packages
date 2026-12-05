@@ -1,4 +1,4 @@
-**Please be sure to read the [contributor's guide to the GitHub package](https://github.com/atom/github/blob/master/CONTRIBUTING.md) before submitting any pull requests.**
+**Please be sure to read the [contributor's guide to the GitHub package](https://github.com/tldr-it-stepankutaj/atomium-packages/blob/main/packages/atomium-github/CONTRIBUTING.md) before submitting any pull requests.**
 
 ### Requirements
 

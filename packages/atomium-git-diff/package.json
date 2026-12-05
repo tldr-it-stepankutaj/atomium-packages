@@ -4,6 +4,11 @@
   "version": "1.0.0",
   "main": "./lib/main",
   "description": "Marks lines in the editor gutter that have been added, edited, or deleted since the last commit.",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",

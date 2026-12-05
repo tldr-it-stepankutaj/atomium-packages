@@ -4,6 +4,11 @@
   "version": "1.0.0",
   "main": "./lib/main",
   "description": "Select the grammar to use for the current editor with `ctrl-shift-L`.",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",

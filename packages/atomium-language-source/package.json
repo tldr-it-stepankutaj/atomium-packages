@@ -7,6 +7,11 @@
     "node": "*"
   },
   "description": "Source code support in Atomium",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-language-source#readme",
   "repository": {
     "type": "git",

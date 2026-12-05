@@ -4,6 +4,11 @@
   "theme": "syntax",
   "version": "1.0.0",
   "description": "Atomium One light syntax theme",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "keywords": [
     "light",
     "syntax"

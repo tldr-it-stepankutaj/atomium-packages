@@ -1,7 +1,12 @@
 # atomium-packages
 
+[![CI](https://github.com/tldr-it-stepankutaj/atomium-packages/actions/workflows/build-publish.yml/badge.svg)](https://github.com/tldr-it-stepankutaj/atomium-packages/actions/workflows/build-publish.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
+[![last commit](https://img.shields.io/github/last-commit/tldr-it-stepankutaj/atomium-packages?color=5B4FE9)](https://github.com/tldr-it-stepankutaj/atomium-packages/commits/main)
+
 All Atomium packages used by Atomium, one folder per package in `packages/`.
 
+- Every folder is named `atomium-<name>` (same for the `name` in its `package.json`); author: Stepan Kutaj, original authors in `contributors`.
 - 28 first-party packages (themes, `about`, `git-diff`, `welcome`, ...) copied from `atomium/packages`.
 - `github`, `tree-view`: our modernized forks (from `atomium-github`, `atomium-tree-view`).
 - 63 former `atomium/*` packages, source taken at the commit pinned in Atomium's `package.json`
@@ -15,8 +20,8 @@ All Atomium packages used by Atomium, one folder per package in `packages/`.
 
 Packages are TypeScript. A package is *typed* when it has a `tsconfig.json` (extends `tsconfig.base.json`,
 types for the `atomium` global/module live in `types/atomium.d.ts`) and its files have no `// @ts-nocheck`.
-Typed so far: `go-to-line`, `dalek`, `autoflow`, `update-package-dependencies`, `link`, `one-dark-ui`,
-`one-light-ui`, `language-rust-bundled`. To type another package: remove `// @ts-nocheck`, add the
+Typed so far: `atomium-go-to-line`, `atomium-dalek`, `atomium-autoflow`, `atomium-update-package-dependencies`, `atomium-link`,
+`atomium-one-dark-ui`, `atomium-one-light-ui`, `atomium-language-rust-bundled`. To type another package: remove `// @ts-nocheck`, add the
 `tsconfig.json`, fix what `npm run typecheck` reports (extend `types/atomium.d.ts` as needed).
 `npm run pack` builds packages that define a `build` script (tree-view) before packing.
 
@@ -35,14 +40,15 @@ A release of the tarballs themselves: `git tag v1.0.0 && git push --tags` attach
 
 ## GitHub Packages (npm)
 Every push to `main` also publishes the packages to https://github.com/orgs/tldr-it-stepankutaj/packages as
-`@tldr-it-stepankutaj/atomium-<name>` (GitHub Packages requires scoped names; the Atomium package itself stays `<name>`).
-Use one from another project with an npm alias, so it keeps its plain name in `node_modules`:
+`@tldr-it-stepankutaj/atomium-<name>` (GitHub Packages requires scoped names). The folder, the `name` in `package.json` and the config namespace are `atomium-<name>` too
+(`packages/atomium-tree-view`, `atomium-tree-view.hideVcsIgnoredFiles`); commands (`tree-view:toggle`), CSS classes and service names are unchanged,
+and `displayName` keeps the readable title. Use a package from another project like this:
 
     # .npmrc
     @tldr-it-stepankutaj:registry=https://npm.pkg.github.com
     //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}     # a token with read:packages
     # package.json
-    "tree-view": "npm:@tldr-it-stepankutaj/atomium-tree-view@1.0.0"
+    "atomium-tree-view": "npm:@tldr-it-stepankutaj/atomium-tree-view@1.0.0"
 
 ## Registry API: https://api.atomium.app/api
 

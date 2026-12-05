@@ -4,6 +4,11 @@
   "version": "1.0.0",
   "main": "./lib/main",
   "description": "Highlights misspelled words and shows possible corrections.",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "dependencies": {
     "atom-pathspec": "^0.0.0",
     "atom-select-list": "^0.7.0",
@@ -42,7 +47,7 @@
         "source.rst",
         "text.restructuredtext"
       ],
-      "description": "List of scopes for languages which will be checked for misspellings. See [the README](https://github.com/atom/spell-check#spell-check-package) for more information on finding the correct scope for a specific language.",
+      "description": "List of scopes for languages which will be checked for misspellings. See [the README](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-spell-check#spell-check-package) for more information on finding the correct scope for a specific language.",
       "order": 1
     },
     "excludedScopes": {
@@ -51,7 +56,7 @@
         "type": "string"
       },
       "default": [],
-      "description": "List of sub-scopes that will be ignored. Specify the most detailed scope to avoid ignoring otherwise relevant text. The scopes will be parsed as regular expressions. See [the README](https://github.com/atom/spell-check#spell-check-package-) for more information on finding the correct scope for a specific language.",
+      "description": "List of sub-scopes that will be ignored. Specify the most detailed scope to avoid ignoring otherwise relevant text. The scopes will be parsed as regular expressions. See [the README](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-spell-check#spell-check-package-) for more information on finding the correct scope for a specific language.",
       "order": 2
     },
     "useSystem": {

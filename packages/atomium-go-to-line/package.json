@@ -4,6 +4,11 @@
   "version": "1.0.0",
   "main": "./lib/go-to-line-view",
   "description": "Jump to a specific editor line number with `ctrl-g`.",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "license": "MIT",
   "scripts": {
     "typecheck": "tsc -p ."

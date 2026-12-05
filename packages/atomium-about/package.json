@@ -1,7 +1,17 @@
 {
   "name": "atomium-about",
   "displayName": "About",
-  "author": "Machisté N. Quintana <mnquintana@users.noreply.github.com>",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
+  "contributors": [
+    {
+      "name": "Machisté N. Quintana",
+      "email": "mnquintana@users.noreply.github.com"
+    }
+  ],
   "main": "./lib/main",
   "version": "1.0.0",
   "description": "View useful information about your Atomium installation.",

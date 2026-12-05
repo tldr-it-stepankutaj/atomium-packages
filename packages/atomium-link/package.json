@@ -4,6 +4,11 @@
   "version": "1.0.0",
   "main": "./lib/link",
   "description": "Opens http(s) links under the cursor",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",

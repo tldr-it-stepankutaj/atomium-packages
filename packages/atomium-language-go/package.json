@@ -2,6 +2,11 @@
   "name": "atomium-language-go",
   "displayName": "Language Go",
   "description": "Go language support in Atomium",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "keywords": [
     "tree-sitter"
   ],

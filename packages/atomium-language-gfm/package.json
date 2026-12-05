@@ -3,6 +3,11 @@
   "displayName": "Language GFM",
   "version": "1.0.0",
   "description": "Syntax highlighting and snippets for GitHub Flavored Markdown (GFM).",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",

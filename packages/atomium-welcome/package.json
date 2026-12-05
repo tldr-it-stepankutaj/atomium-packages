@@ -3,6 +3,11 @@
   "displayName": "Welcome",
   "version": "1.0.0",
   "description": "Welcome users to Atomium with useful information",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "main": "./lib/main",
   "atomiumTestRunner": "atom-mocha-test-runner",
   "repository": {

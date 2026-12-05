@@ -1,5 +1,12 @@
+##### This is a package of [Atomium](https://github.com/tldr-it-stepankutaj/atomium), a community fork of Atom. The original Atom repositories were archived by GitHub on December 15, 2022.
+
 # Settings View package
-[![macOS Build Status](https://travis-ci.org/atomium/settings-view.svg?branch=master)](https://travis-ci.org/atomium/settings-view) [![Windows Build Status](https://ci.appveyor.com/api/projects/status/hatgxg6k2g3grafq/branch/master?svg=true)](https://ci.appveyor.com/project/Atomium/settings-view/branch/master) [![Dependency Status](https://david-dm.org/atomium/settings-view.svg)](https://david-dm.org/atomium/settings-view)
+
+[![CI](https://github.com/tldr-it-stepankutaj/atomium-packages/actions/workflows/build-publish.yml/badge.svg)](https://github.com/tldr-it-stepankutaj/atomium-packages/actions/workflows/build-publish.yml)
+[![version](https://img.shields.io/github/package-json/v/tldr-it-stepankutaj/atomium-packages?filename=packages%2Fatomium-settings-view%2Fpackage.json&label=version&color=5B4FE9)](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-settings-view)
+[![GitHub Packages](https://img.shields.io/badge/GitHub%20Packages-@tldr--it--stepankutaj%2Fatomium--settings--view-24292f?logo=github)](https://github.com/tldr-it-stepankutaj/atomium-packages/pkgs/npm/atomium-settings-view)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/tldr-it-stepankutaj/atomium-packages/blob/main/packages/atomium-settings-view/LICENSE.md)
+[![Atomium](https://img.shields.io/badge/part%20of-Atomium-5B4FE9.svg)](https://github.com/tldr-it-stepankutaj/atomium)
 
 Edit core configuration settings, install and configure packages, and change themes from within Atomium.
 
@@ -49,7 +56,7 @@ The Settings View package uses the `ui-variables` to match a theme's color schem
 Use the [developer tools](http://flight-manual.atomium.app/hacking-atomium/sections/creating-a-theme/#developer-tools) to find more selectors.
 
 ## Contributing
-Always feel free to help out!  Whether it's [filing bugs and feature requests](https://github.com/atom/settings-view/issues/new) or working on some of the [open issues](https://github.com/atom/settings-view/issues), Atomium's [contributing guide](https://github.com/atom/atom/blob/master/CONTRIBUTING.md) will help get you started while the [guide for contributing to packages](https://github.com/atom/atom/blob/master/docs/contributing-to-packages.md) has some extra information.
+Always feel free to help out!  Whether it's [filing bugs and feature requests](https://github.com/atom/settings-view/issues/new) or working on some of the [open issues](https://github.com/tldr-it-stepankutaj/atomium-packages/issues), Atomium's [contributing guide](https://github.com/tldr-it-stepankutaj/atomium/blob/main/CONTRIBUTING.md) will help get you started while the [guide for contributing to packages](https://github.com/tldr-it-stepankutaj/atomium/blob/main/docs/contributing-to-packages.md) has some extra information.
 
 ## License
 MIT License.  See [the license](LICENSE.md) for more details.
