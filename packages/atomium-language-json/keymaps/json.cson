@@ -1,0 +1,2 @@
+'atomium-text-editor[data-grammar~="json"]':
+  'ctrl-alt-shift-f': 'json:format'

@@ -1,7 +1,7 @@
 {
   "name": "atomium-language-json",
   "displayName": "Language JSON",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "JSON language support in Atomium",
   "author": {
     "name": "Stepan Kutaj",
@@ -19,6 +19,7 @@
     "directory": "packages/atomium-language-json"
   },
   "license": "MIT",
+  "main": "./lib/main",
   "bugs": {
     "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
   },

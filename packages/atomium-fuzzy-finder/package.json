@@ -1,7 +1,7 @@
 {
   "name": "atomium-fuzzy-finder",
   "displayName": "Fuzzy Finder",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "main": "./lib/main",
   "description": "Open an editor to a file in the project with `cmd-t`.",
   "author": {
@@ -49,11 +49,6 @@
     "file-icons.element-icons": {
       "versions": {
         "1.0.0": "consumeElementIcons"
-      }
-    },
-    "metrics-reporter": {
-      "versions": {
-        "^1.1.0": "consumeMetricsReporter"
       }
     }
   },

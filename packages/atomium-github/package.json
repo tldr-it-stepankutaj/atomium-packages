@@ -2,7 +2,7 @@
   "name": "atomium-github",
   "displayName": "GitHub",
   "main": "./lib/index",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "GitHub integration",
   "author": {
     "name": "Stepan Kutaj",
@@ -91,11 +91,6 @@
     "status-bar": {
       "versions": {
         "^1.0.0": "consumeStatusBar"
-      }
-    },
-    "metrics-reporter": {
-      "versions": {
-        "^1.1.0": "consumeReporter"
       }
     }
   },
