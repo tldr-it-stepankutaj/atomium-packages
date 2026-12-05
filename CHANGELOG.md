@@ -1,0 +1,66 @@
+# Changelog
+
+Release history of the `atomium-packages` repository. Every tag `vX.Y.Z` publishes the packages whose version
+changed; unchanged packages stay at their last version. The format is based on
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Per-package versions are in each `packages/<name>/package.json`.
+
+## [Unreleased]
+
+## [1.0.6] - 2026-12-05
+
+### Fixed
+- `atomium-language-json` 1.0.3: the package no longer requires `atomium` at load time, which broke the V8
+  startup snapshot of the editor.
+
+## [1.0.5] - 2026-12-01
+
+### Changed
+- `atomium-about` 1.0.4: release-notes link points to the project's releases (there was no release yet at the time
+  of the previous version); the support section explains how support helps the project.
+- `atomium-welcome` 1.0.3: removed the Git/GitHub and Teletype sections of the guide.
+
+## [1.0.4] - 2026-11-29
+
+### Fixed
+- `atomium-settings-view` 1.0.3: package data fetched from the registry is cached for 10 minutes instead of 12
+  hours, so *Install* and *Updates* show current versions.
+
+## [1.0.3] - 2026-11-20
+
+### Changed
+- `atomium-about` 1.0.3: Atomium logo and name, link to the community discussions, support QR code in place of
+  the automatic-update notice.
+
+## [1.0.2] - 2026-11-18
+
+### Added
+- `atomium-language-json`: `json:format` command with menu and keymap entries.
+
+### Changed
+- All packages unified at version 1.0.2 (the bundled `markdown-preview` is kept at 1.0.0 in the editor).
+- Telemetry removed: `metrics`, `exception-reporting`, the consent pane in `welcome`; reporter proxies in other
+  packages are no-ops.
+
+### Fixed
+- Tree-sitter grammars (Go, JSON) failed to load from the packaged editor.
+
+## [1.0.1] - 2026-11-15
+
+### Changed
+- Packages published to GitHub Packages as `@tldr-it-stepankutaj/atomium-<name>`.
+
+## [1.0.0] - 2026-11-01
+
+Initial release: all bundled packages of Atomium in one repository, each named `atomium-<name>`
+(28 first-party packages, modernized `tree-view`, and the former community packages; sources and upstream
+commits are listed in `UPSTREAM.txt`).
+
+[Unreleased]: https://github.com/tldr-it-stepankutaj/atomium-packages/compare/v1.0.6...HEAD
+[1.0.6]: https://github.com/tldr-it-stepankutaj/atomium-packages/releases/tag/v1.0.6
+[1.0.5]: https://github.com/tldr-it-stepankutaj/atomium-packages/releases/tag/v1.0.5
+[1.0.4]: https://github.com/tldr-it-stepankutaj/atomium-packages/releases/tag/v1.0.4
+[1.0.3]: https://github.com/tldr-it-stepankutaj/atomium-packages/releases/tag/v1.0.3
+[1.0.2]: https://github.com/tldr-it-stepankutaj/atomium-packages/releases/tag/v1.0.2
+[1.0.1]: https://github.com/tldr-it-stepankutaj/atomium-packages/releases/tag/v1.0.1
+[1.0.0]: https://github.com/tldr-it-stepankutaj/atomium-packages/releases/tag/v1.0.0
