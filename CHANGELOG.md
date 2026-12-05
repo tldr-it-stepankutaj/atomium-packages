@@ -8,9 +8,15 @@ Per-package versions are in each `packages/<name>/package.json`.
 ## [Unreleased]
 
 ### Added
+- `atomium-editorconfig` 1.0.0: applies `.editorconfig` rules (indent style and size, line endings, trailing
+  whitespace, final newline) to open editors.
 - Five new syntax themes (version 1.0.0): `atomium-catppuccin-mocha-syntax`, `atomium-tokyo-night-syntax`,
   `atomium-dracula-syntax`, `atomium-github-dark-syntax` and `atomium-nord-syntax`. They are derived from the One Dark
   Syntax stylesheets with the palette moved to `styles/colors.less`; the One UI themes adapt to their background.
+
+### Changed
+- `atomium-whitespace` 1.0.3: `trim_trailing_whitespace` and `insert_final_newline` from `.editorconfig` take
+  precedence over its own settings.
 
 ## [1.0.6] - 2026-12-05
 
