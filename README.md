@@ -20,7 +20,7 @@ All Atomium packages used by Atomium, one folder per package in `packages/`.
 
 Packages are TypeScript. A package is *typed* when it has a `tsconfig.json` (extends `tsconfig.base.json`,
 types for the `atomium` global/module live in `types/atomium.d.ts`) and its files have no `// @ts-nocheck`.
-Typed so far: `atomium-go-to-line`, `atomium-dalek`, `atomium-autoflow`, `atomium-update-package-dependencies`, `atomium-link`,
+Typed so far: `atomium-go-to-line`, `atomium-autoflow`, `atomium-update-package-dependencies`, `atomium-link`,
 `atomium-one-dark-ui`, `atomium-one-light-ui`, `atomium-language-rust-bundled`. To type another package: remove `// @ts-nocheck`, add the
 `tsconfig.json`, fix what `npm run typecheck` reports (extend `types/atomium.d.ts` as needed).
 `npm run pack` builds packages that define a `build` script (tree-view) before packing.
