@@ -1,5 +1,6 @@
 {
   "name": "atomium-light-ui",
+  "displayName": "Atomium Light Ui",
   "theme": "ui",
   "version": "1.0.0",
   "description": "A light UI theme for Atomium",

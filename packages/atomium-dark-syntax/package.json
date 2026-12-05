@@ -1,5 +1,6 @@
 {
   "name": "atomium-dark-syntax",
+  "displayName": "Atomium Dark Syntax",
   "theme": "syntax",
   "version": "1.0.0",
   "description": "A dark theme for syntax",

@@ -1,5 +1,6 @@
 {
   "name": "atomium-light-syntax",
+  "displayName": "Atomium Light Syntax",
   "theme": "syntax",
   "version": "1.0.0",
   "description": "A light syntax theme",

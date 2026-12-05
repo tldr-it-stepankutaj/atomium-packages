@@ -1,6 +1,0 @@
-#!/usr/bin/env node
-
-const {runAtomium} = require('./helpers/run-atomium');
-const {projectPath} = require('./helpers/paths');
-
-runAtomium({NODE_ENV: 'development'}, '--test', projectPath('test'));
