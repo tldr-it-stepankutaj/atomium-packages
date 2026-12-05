@@ -11,7 +11,7 @@ All Atomium packages used by Atomium, one folder per package in `packages/`.
 - `github`, `tree-view`: our modernized forks (from `atomium-github`, `atomium-tree-view`).
 - 63 former `atomium/*` packages, source taken at the commit pinned in Atomium's `package.json`
   (listed in `UPSTREAM.txt`: name, upstream repo, commit). History was not kept.
-- Every package has version `1.0.1` (like Atomium, apm and the libs); `engines.atomium` was lowered to `>=1.0.0` where needed.
+- Every package has version `1.0.2` (like Atomium, apm and the libs); `engines.atomium` was lowered to `>=1.0.0` where needed.
 
 ## Development
     npm install            # typescript, oxlint, oxfmt
@@ -36,7 +36,7 @@ packs every package and uploads versions the registry does not have yet.
 
 Secrets needed in GitHub: `REGISTRY_RSYNC`, `REGISTRY_SSH_KEY`.
 
-A release of the tarballs themselves: `git tag v1.0.1 && git push --tags` attaches `dist/*.tgz` to a GitHub Release.
+A release of the tarballs themselves: `git tag v1.0.2 && git push --tags` attaches `dist/*.tgz` to a GitHub Release.
 
 ## GitHub Packages (npm)
 Every push to `main` also publishes the packages to https://github.com/orgs/tldr-it-stepankutaj/packages as
@@ -48,7 +48,7 @@ and `displayName` keeps the readable title. Use a package from another project l
     @tldr-it-stepankutaj:registry=https://npm.pkg.github.com
     //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}     # a token with read:packages
     # package.json
-    "atomium-tree-view": "npm:@tldr-it-stepankutaj/atomium-tree-view@1.0.1"
+    "atomium-tree-view": "npm:@tldr-it-stepankutaj/atomium-tree-view@1.0.2"
 
 ## Registry API: https://api.atomium.app/api
 

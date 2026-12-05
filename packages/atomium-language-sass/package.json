@@ -1,7 +1,7 @@
 {
   "name": "atomium-language-sass",
   "displayName": "Language Sass",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Sass/SCSS language support in Atomium",
   "author": {
     "name": "Stepan Kutaj",

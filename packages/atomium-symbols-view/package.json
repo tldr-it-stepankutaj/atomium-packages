@@ -1,7 +1,7 @@
 {
   "name": "atomium-symbols-view",
   "displayName": "Symbols View",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "main": "./lib/main",
   "description": "Jump to a function/method in the current editor with `cmd-r`.",
   "author": {

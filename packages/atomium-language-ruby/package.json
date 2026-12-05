@@ -1,7 +1,7 @@
 {
   "name": "atomium-language-ruby",
   "displayName": "Language Ruby",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Ruby language support in Atomium",
   "author": {
     "name": "Stepan Kutaj",

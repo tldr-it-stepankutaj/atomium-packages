@@ -1,7 +1,7 @@
 {
   "name": "atomium-spell-check",
   "displayName": "Spell Check",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "main": "./lib/main",
   "description": "Highlights misspelled words and shows possible corrections.",
   "author": {

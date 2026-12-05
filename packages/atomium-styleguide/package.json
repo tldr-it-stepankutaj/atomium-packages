@@ -2,7 +2,7 @@
   "name": "atomium-styleguide",
   "displayName": "Styleguide",
   "main": "./lib/styleguide",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A visual styleguide of the Atomium's UI components.",
   "author": {
     "name": "Stepan Kutaj",

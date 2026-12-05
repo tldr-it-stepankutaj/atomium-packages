@@ -1,7 +1,7 @@
 {
   "name": "atomium-language-git",
   "displayName": "Language Git",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Git editing support in Atomium",
   "author": {
     "name": "Stepan Kutaj",

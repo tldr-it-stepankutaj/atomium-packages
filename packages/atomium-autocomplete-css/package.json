@@ -1,7 +1,7 @@
 {
   "name": "atomium-autocomplete-css",
   "displayName": "Autocomplete CSS",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "CSS property name and value autocompletions",
   "author": {
     "name": "Stepan Kutaj",

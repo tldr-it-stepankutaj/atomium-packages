@@ -1,7 +1,7 @@
 {
   "name": "atomium-autocomplete-atomium-api",
   "displayName": "Autocomplete Atomium API",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Atomium API autocompletions",
   "author": {
     "name": "Stepan Kutaj",
