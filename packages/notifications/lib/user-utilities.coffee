@@ -108,7 +108,7 @@ module.exports =
       accept: 'application/vnd.github.v3+json',
       contentType: "application/json"
     })
-    fetch 'https://atomium.app/api/updates', {headers: githubHeaders}
+    fetch 'https://api.atomium.app/api/updates', {headers: githubHeaders}
       .then (r) -> if r.ok then r.json() else Promise.reject r.statusCode
 
   checkAtomiumUpToDate: ->
@@ -130,7 +130,7 @@ module.exports =
       accept: 'application/vnd.github.v3+json',
       contentType: "application/json"
     })
-    fetch "https://atomium.app/api/packages/#{packageName}", {headers: githubHeaders}
+    fetch "https://api.atomium.app/api/packages/#{packageName}", {headers: githubHeaders}
       .then (r) -> if r.ok then r.json() else Promise.reject r.statusCode
 
   checkPackageUpToDate: (packageName) ->

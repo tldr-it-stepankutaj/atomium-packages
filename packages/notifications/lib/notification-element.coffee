@@ -175,7 +175,7 @@ class NotificationElement
       if packageName? and repoUrl?
         issueButton.textContent = "Create issue on the #{packageName} package"
       else
-        issueButton.textContent = "Create issue on atom/atom"
+        issueButton.textContent = "Create issue on tldr-it-stepankutaj/atomium"
 
       promises = []
       promises.push @issue.findSimilarIssues()
@@ -225,7 +225,7 @@ class NotificationElement
           fatalNotification.innerHTML += """
             Atomium is out of date: #{atomiumCheck.installedVersion} installed;
             #{atomiumCheck.latestVersion} latest.
-            Upgrading to the <a href='https://github.com/atom/atom/releases/tag/v#{atomCheck.latestVersion}'>latest version</a> may fix this issue.
+            Upgrading to the <a href='https://github.com/tldr-it-stepankutaj/atomium/releases/tag/v#{atomCheck.latestVersion}'>latest version</a> may fix this issue.
           """
         else
           fatalNotification.innerHTML += " You can help by creating an issue. Please explain what actions triggered this error."
