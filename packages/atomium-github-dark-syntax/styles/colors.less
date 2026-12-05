@@ -1,0 +1,33 @@
+// GitHub Dark palette
+// Palette by GitHub Primer  https://github.com/primer/primitives  MIT.
+
+// Base colors -----------------------------------
+@syntax-bg:     #0d1117;
+@syntax-fg:     #e6edf3;
+
+// Derived from the background, used by cursor line and the adaptive UI themes
+@syntax-hue:        hue(@syntax-bg);
+@syntax-saturation: saturation(@syntax-bg);
+@syntax-brightness: lightness(@syntax-bg);
+
+// Monochrome -----------------------------------
+@mono-1: @syntax-fg; // default text
+@mono-2: #8b949e;
+@mono-3: #6e7681; // comments
+
+// Colors -----------------------------------
+@hue-1:   #79c0ff; // <-cyan
+@hue-2:   #d2a8ff; // <-blue (functions)
+@hue-3:   #ff7b72; // <-purple (keywords)
+@hue-4:   #a5d6ff; // <-green (strings)
+
+@hue-5:   #ffa657; // <-red 1 (variables, tags)
+@hue-5-2: #ff7b72; // <-red 2
+
+@hue-6:   #79c0ff; // <-orange 1 (constants, attributes)
+@hue-6-2: #ffa657; // <-orange 2 (classes)
+
+@syntax-selection: #264f78;
+@syntax-gutter: @mono-3;
+@syntax-guide:  fade(@syntax-fg, 12%);
+@syntax-accent: #58a6ff;
