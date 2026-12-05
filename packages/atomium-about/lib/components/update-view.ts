@@ -108,6 +108,14 @@ module.exports = class UpdateView extends EtchComponent {
             { className: 'about-updates-label is-strong' },
             'Support Atomium'
           ),
+          $.p(
+            { className: 'about-support-text' },
+            'Atomium is a free, open-source editor developed in my spare time. ' +
+              'If it saves you time, a small coffee helps pay for build servers, ' +
+              'domain and hosting, and keeps new releases, security fixes and ' +
+              'bundled packages coming. Scan the code with your phone to support ' +
+              'the project. Thank you!'
+          ),
           $.img({
             className: 'about-support-qr',
             src: 'atomium://atomium-about/resources/support-qr.png',

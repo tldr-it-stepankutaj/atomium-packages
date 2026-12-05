@@ -124,18 +124,9 @@ let UpdateManager = class UpdateManager {
   }
 
   getReleaseNotesURLForVersion(appVersion) {
-    // Dev versions will not have a releases page
-    if (appVersion.indexOf('dev') > -1) {
-      return 'https://atomium.app/releases';
-    }
-
-    if (!appVersion.startsWith('v')) {
-      appVersion = `v${appVersion}`;
-    }
-
-    const releaseRepo =
-      appVersion.indexOf('nightly') > -1 ? 'atomium-nightly-releases' : 'atomium';
-    return `https://github.com/atom/${releaseRepo}/releases/tag/${appVersion}`;
+    // The releases page lists every published release; a per-version tag URL
+    // would 404 for versions that have no GitHub release (yet).
+    return 'https://github.com/tldr-it-stepankutaj/atomium/releases';
   }
 };
 
