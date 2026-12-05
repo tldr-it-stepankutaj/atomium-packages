@@ -1,7 +1,7 @@
 {
   "name": "atomium-archive-view",
   "displayName": "Archive View",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "View the files and folders inside archive files",
   "author": {
     "name": "Stepan Kutaj",

@@ -1,7 +1,7 @@
 {
   "name": "atomium-language-mustache",
   "displayName": "Language Mustache",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Mustache language support in Atomium",
   "author": {
     "name": "Stepan Kutaj",

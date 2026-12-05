@@ -1,7 +1,7 @@
 {
   "name": "atomium-image-view",
   "displayName": "Image View",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Open images in an editor",
   "author": {
     "name": "Stepan Kutaj",

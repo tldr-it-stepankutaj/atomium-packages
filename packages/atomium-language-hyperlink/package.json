@@ -1,7 +1,7 @@
 {
   "name": "atomium-language-hyperlink",
   "displayName": "Language Hyperlink",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Hyperlink colorization in Atomium",
   "author": {
     "name": "Stepan Kutaj",

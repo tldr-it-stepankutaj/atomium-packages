@@ -1,7 +1,7 @@
 {
   "name": "atomium-tabs",
   "displayName": "Tabs",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "./lib/main",
   "description": "Display a selectable tab for each editor open.",
   "author": {

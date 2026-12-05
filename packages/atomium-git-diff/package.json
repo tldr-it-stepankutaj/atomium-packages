@@ -1,7 +1,7 @@
 {
   "name": "atomium-git-diff",
   "displayName": "Git Diff",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "./lib/main",
   "description": "Marks lines in the editor gutter that have been added, edited, or deleted since the last commit.",
   "author": {

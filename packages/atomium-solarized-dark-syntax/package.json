@@ -2,7 +2,7 @@
   "name": "atomium-solarized-dark-syntax",
   "displayName": "Solarized Dark Syntax",
   "theme": "syntax",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A dark syntax theme using the solarized colors",
   "author": {
     "name": "Stepan Kutaj",

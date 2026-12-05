@@ -1,7 +1,7 @@
 {
   "name": "atomium-language-property-list",
   "displayName": "Language Property List",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Property List support in Atomium",
   "author": {
     "name": "Stepan Kutaj",

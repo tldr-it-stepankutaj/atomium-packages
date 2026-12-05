@@ -2,7 +2,7 @@
   "name": "atomium-incompatible-packages",
   "displayName": "Incompatible Packages",
   "main": "./lib/main",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Show incompatible packages",
   "author": {
     "name": "Stepan Kutaj",

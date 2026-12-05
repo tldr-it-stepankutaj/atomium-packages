@@ -1,7 +1,7 @@
 {
   "name": "atomium-go-to-line",
   "displayName": "Go To Line",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "./lib/go-to-line-view",
   "description": "Jump to a specific editor line number with `ctrl-g`.",
   "author": {
