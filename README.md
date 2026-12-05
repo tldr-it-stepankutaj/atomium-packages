@@ -35,14 +35,14 @@ A release of the tarballs themselves: `git tag v1.0.0 && git push --tags` attach
 
 ## GitHub Packages (npm)
 Every push to `main` also publishes the packages to https://github.com/orgs/tldr-it-stepankutaj/packages as
-`@tldr-it-stepankutaj/<name>` (GitHub Packages requires scoped names; the Atomium package itself stays `<name>`).
+`@tldr-it-stepankutaj/atomium-<name>` (GitHub Packages requires scoped names; the Atomium package itself stays `<name>`).
 Use one from another project with an npm alias, so it keeps its plain name in `node_modules`:
 
     # .npmrc
     @tldr-it-stepankutaj:registry=https://npm.pkg.github.com
     //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}     # a token with read:packages
     # package.json
-    "tree-view": "npm:@tldr-it-stepankutaj/tree-view@1.0.0"
+    "tree-view": "npm:@tldr-it-stepankutaj/atomium-tree-view@1.0.0"
 
 ## Registry API: https://api.atomium.app/api
 
