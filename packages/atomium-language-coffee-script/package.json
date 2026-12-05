@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "name": "atomium-language-coffee-script",
+  "displayName": "Language Coffee Script",
+  "description": "CoffeeScript language support in Atomium",
+  "license": "MIT",
+  "engines": {
+    "atomium": "*",
+    "node": "*"
+  },
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-language-coffee-script#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-language-coffee-script"
+  },
+  "bugs": {
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
+  },
+  "devDependencies": {
+    "coffeelint": "^1.10.1"
+  }
+}

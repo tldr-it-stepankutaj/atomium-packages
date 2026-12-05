@@ -1,0 +1,35 @@
+{
+  "name": "atomium-git-diff",
+  "displayName": "Git Diff",
+  "version": "1.0.0",
+  "main": "./lib/main",
+  "description": "Marks lines in the editor gutter that have been added, edited, or deleted since the last commit.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-git-diff"
+  },
+  "license": "MIT",
+  "engines": {
+    "atomium": "*"
+  },
+  "dependencies": {
+    "atom-select-list": "^0.8.1"
+  },
+  "devDependencies": {
+    "fs-plus": "^3.1.1",
+    "temp": "~0.9.4"
+  },
+  "configSchema": {
+    "showIconsInEditorGutter": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show colored icons for added (`+`), modified (`·`) and removed (`-`) lines in the editor's gutter, instead of colored markers (`|`)."
+    },
+    "wrapAroundOnMoveToDiff": {
+      "type": "boolean",
+      "default": true,
+      "description": "Wraps around to the first/last diff in the file when moving to next/previous diff."
+    }
+  }
+}

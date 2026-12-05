@@ -1,0 +1,22 @@
+{
+  "name": "atomium-language-csharp",
+  "displayName": "Language Csharp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "C# language support for Atomium",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-language-csharp"
+  },
+  "keywords": [
+    "C#",
+    "csharp",
+    ".Net"
+  ],
+  "license": "MIT",
+  "engines": {
+    "atomium": ">0.50.0"
+  },
+  "dependencies": {}
+}

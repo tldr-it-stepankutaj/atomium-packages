@@ -1,0 +1,51 @@
+{
+  "name": "atomium-welcome",
+  "displayName": "Welcome",
+  "version": "1.0.0",
+  "description": "Welcome users to Atomium with useful information",
+  "main": "./lib/main",
+  "atomiumTestRunner": "atom-mocha-test-runner",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-welcome"
+  },
+  "license": "MIT",
+  "engines": {
+    "atomium": ">0.50.0"
+  },
+  "scripts": {
+    "test": "atomium --test test/*.test.ts"
+  },
+  "consumedServices": {
+    "metrics-reporter": {
+      "versions": {
+        "^1.1.0": "consumeReporter"
+      }
+    }
+  },
+  "configSchema": {
+    "showOnStartup": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show welcome panes with useful information when opening a new Atomium window."
+    },
+    "showAnnouncementOnStartup": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the Atomium announcement pane when opening a new Atomium window."
+    }
+  },
+  "deserializers": {
+    "WelcomeView": "createWelcomeView",
+    "GuideView": "createGuideView",
+    "ConsentView": "createConsentView",
+    "AnnouncementView": "createAnnouncementView"
+  },
+  "dependencies": {
+    "etch": "0.14.1"
+  },
+  "devDependencies": {
+    "atom-mocha-test-runner": "^1.2.0"
+  }
+}

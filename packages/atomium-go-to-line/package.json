@@ -1,0 +1,28 @@
+{
+  "name": "atomium-go-to-line",
+  "displayName": "Go To Line",
+  "version": "1.0.0",
+  "main": "./lib/go-to-line-view",
+  "description": "Jump to a specific editor line number with `ctrl-g`.",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "activationCommands": {
+    "atomium-text-editor": [
+      "go-to-line:toggle"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-go-to-line"
+  },
+  "engines": {
+    "atomium": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

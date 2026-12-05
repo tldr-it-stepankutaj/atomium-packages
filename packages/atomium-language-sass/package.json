@@ -1,0 +1,24 @@
+{
+  "name": "atomium-language-sass",
+  "displayName": "Language Sass",
+  "version": "1.0.0",
+  "description": "Sass/SCSS language support in Atomium",
+  "license": "MIT",
+  "engines": {
+    "atomium": "*",
+    "node": "*"
+  },
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-language-sass#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-language-sass"
+  },
+  "bugs": {
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
+  },
+  "devDependencies": {
+    "coffeelint": "^1.10.1",
+    "dedent": "^0.7.0"
+  }
+}

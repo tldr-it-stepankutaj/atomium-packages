@@ -1,0 +1,18 @@
+{
+  "name": "atomium-language-toml",
+  "displayName": "Language Toml",
+  "version": "1.0.0",
+  "description": "Syntax highlighting for Tom's Obvious, Minimal Language (TOML).",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-language-toml"
+  },
+  "license": "MIT",
+  "engines": {
+    "atomium": "*"
+  },
+  "devDependencies": {
+    "coffeelint": "^1.10.1"
+  }
+}

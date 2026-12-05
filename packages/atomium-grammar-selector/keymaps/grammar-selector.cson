@@ -1,0 +1,8 @@
+'.platform-darwin atomium-text-editor':
+  'ctrl-L': 'grammar-selector:show'
+
+'.platform-win32 atomium-text-editor':
+  'ctrl-L': 'grammar-selector:show'
+
+'.platform-linux atomium-text-editor':
+  'ctrl-L': 'grammar-selector:show'

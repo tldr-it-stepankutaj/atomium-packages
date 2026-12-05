@@ -1,0 +1,20 @@
+{
+  "name": "atomium-one-light-syntax",
+  "displayName": "One Light Syntax",
+  "theme": "syntax",
+  "version": "1.0.0",
+  "description": "Atomium One light syntax theme",
+  "keywords": [
+    "light",
+    "syntax"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-one-light-syntax"
+  },
+  "license": "MIT",
+  "engines": {
+    "atomium": ">0.40.0"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "atomium-language-shellscript",
+  "displayName": "Language Shellscript",
+  "version": "1.0.0",
+  "description": "ShellScript language support in Atomium",
+  "keywords": [
+    "tree-sitter"
+  ],
+  "engines": {
+    "atomium": "*",
+    "node": "*"
+  },
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-language-shellscript#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-language-shellscript"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
+  },
+  "dependencies": {
+    "tree-sitter-bash": "^0.16.1"
+  },
+  "devDependencies": {
+    "coffeelint": "^1.10.1"
+  }
+}

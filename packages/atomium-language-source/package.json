@@ -1,0 +1,20 @@
+{
+  "name": "atomium-language-source",
+  "displayName": "Language Source",
+  "version": "1.0.0",
+  "engines": {
+    "atomium": "*",
+    "node": "*"
+  },
+  "description": "Source code support in Atomium",
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-language-source#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-language-source"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
+  }
+}

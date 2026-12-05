@@ -1,0 +1,16 @@
+{
+  "name": "atomium-solarized-light-syntax",
+  "displayName": "Solarized Light Syntax",
+  "theme": "syntax",
+  "version": "1.0.0",
+  "description": "A light syntax theme using the solarized colors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-solarized-light-syntax"
+  },
+  "license": "MIT",
+  "engines": {
+    "atomium": ">0.50.0"
+  }
+}

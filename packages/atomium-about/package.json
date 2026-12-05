@@ -1,0 +1,32 @@
+{
+  "name": "atomium-about",
+  "displayName": "About",
+  "author": "Machisté N. Quintana <mnquintana@users.noreply.github.com>",
+  "main": "./lib/main",
+  "version": "1.0.0",
+  "description": "View useful information about your Atomium installation.",
+  "keywords": [],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-about"
+  },
+  "license": "MIT",
+  "engines": {
+    "atomium": ">=1.0.0 <2.0.0"
+  },
+  "dependencies": {
+    "etch": "0.14.1",
+    "semver": "7.8.6"
+  },
+  "consumedServices": {
+    "status-bar": {
+      "versions": {
+        "^1.0.0": "consumeStatusBar"
+      }
+    }
+  },
+  "deserializers": {
+    "AboutView": "deserializeAboutView"
+  }
+}

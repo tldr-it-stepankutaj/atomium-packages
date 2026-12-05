@@ -1,0 +1,24 @@
+{
+  "name": "atomium-language-rust-bundled",
+  "displayName": "Language Rust Bundled",
+  "version": "1.0.0",
+  "description": "Rust support for Atomium",
+  "keywords": [
+    "language",
+    "grammar",
+    "rust"
+  ],
+  "main": "lib/main",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-language-rust-bundled"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "tree-sitter-rust": "^0.24.0"
+  },
+  "engines": {
+    "atomium": ">=1.0.0 <2.0.0"
+  }
+}

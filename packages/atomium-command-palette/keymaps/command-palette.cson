@@ -1,0 +1,8 @@
+'.platform-darwin, .platform-darwin .command-palette atomium-text-editor':
+  'cmd-shift-p': 'command-palette:toggle'
+
+'.platform-win32, .platform-win32 .command-palette atomium-text-editor':
+  'ctrl-shift-p': 'command-palette:toggle'
+
+'.platform-linux, .platform-linux .command-palette atomium-text-editor':
+  'ctrl-shift-p': 'command-palette:toggle'

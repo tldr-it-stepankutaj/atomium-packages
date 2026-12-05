@@ -1,0 +1,29 @@
+{
+  "name": "atomium-incompatible-packages",
+  "displayName": "Incompatible Packages",
+  "main": "./lib/main",
+  "version": "1.0.0",
+  "description": "Show incompatible packages",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-incompatible-packages"
+  },
+  "license": "MIT",
+  "engines": {
+    "atomium": ">0.50.0"
+  },
+  "dependencies": {
+    "etch": "^0.14.1"
+  },
+  "consumedServices": {
+    "status-bar": {
+      "versions": {
+        "^1.0.0": "consumeStatusBar"
+      }
+    }
+  },
+  "deserializers": {
+    "IncompatiblePackagesComponent": "deserializeIncompatiblePackagesComponent"
+  }
+}

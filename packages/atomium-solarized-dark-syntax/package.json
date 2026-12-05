@@ -1,0 +1,16 @@
+{
+  "name": "atomium-solarized-dark-syntax",
+  "displayName": "Solarized Dark Syntax",
+  "theme": "syntax",
+  "version": "1.0.0",
+  "description": "A dark syntax theme using the solarized colors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-solarized-dark-syntax"
+  },
+  "license": "MIT",
+  "engines": {
+    "atomium": ">0.50.0"
+  }
+}

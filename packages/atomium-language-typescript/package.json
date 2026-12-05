@@ -1,0 +1,27 @@
+{
+  "name": "atomium-language-typescript",
+  "displayName": "Language Typescript",
+  "version": "1.0.0",
+  "description": "TypeScript language support in Atomium",
+  "keywords": [
+    "tree-sitter"
+  ],
+  "engines": {
+    "atomium": ">=1.0.0",
+    "node": "*"
+  },
+  "main": "lib/main",
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-language-typescript#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-language-typescript"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
+  },
+  "dependencies": {
+    "tree-sitter-typescript": "^0.16.1"
+  }
+}

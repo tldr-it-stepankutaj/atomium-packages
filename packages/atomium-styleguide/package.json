@@ -1,0 +1,24 @@
+{
+  "name": "atomium-styleguide",
+  "displayName": "Styleguide",
+  "main": "./lib/styleguide",
+  "version": "1.0.0",
+  "description": "A visual styleguide of the Atomium's UI components.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-styleguide"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "atom-select-list": "^0.7.0",
+    "dedent": "^0.7.0",
+    "etch": "0.9.0"
+  },
+  "deserializers": {
+    "StyleguideView": "createStyleguideView"
+  },
+  "engines": {
+    "atomium": "*"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "atomium-autocomplete-css",
+  "displayName": "Autocomplete CSS",
+  "version": "1.0.0",
+  "description": "CSS property name and value autocompletions",
+  "main": "./lib/main",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-autocomplete-css"
+  },
+  "engines": {
+    "atomium": ">=0.174.0 <2.0.0"
+  },
+  "providedServices": {
+    "autocomplete.provider": {
+      "versions": {
+        "2.0.0": "getProvider"
+      }
+    }
+  },
+  "devDependencies": {
+    "coffeelint": "^1.9.7",
+    "request": "^2.53.0"
+  }
+}

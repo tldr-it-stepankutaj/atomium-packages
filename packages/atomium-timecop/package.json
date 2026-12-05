@@ -1,0 +1,24 @@
+{
+  "name": "atomium-timecop",
+  "displayName": "Timecop",
+  "version": "1.0.0",
+  "description": "Displays information about where time is spent while Atomium loads.",
+  "main": "./lib/main",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-timecop"
+  },
+  "license": "MIT",
+  "engines": {
+    "atomium": "*"
+  },
+  "deserializers": {
+    "TimecopView": "createTimecopView"
+  },
+  "dependencies": {
+    "dedent": "^0.7.0",
+    "etch": "^0.12.6",
+    "underscore-plus": "^1.0.0"
+  }
+}
