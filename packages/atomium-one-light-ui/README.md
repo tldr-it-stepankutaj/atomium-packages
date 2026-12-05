@@ -1,3 +1,13 @@
+##### This is a package of [Atomium](https://github.com/tldr-it-stepankutaj/atomium), a community fork of Atom. The original Atom repositories were archived by GitHub on December 15, 2022.
+
+# One Light Ui
+
+[![CI](https://github.com/tldr-it-stepankutaj/atomium-packages/actions/workflows/build-publish.yml/badge.svg)](https://github.com/tldr-it-stepankutaj/atomium-packages/actions/workflows/build-publish.yml)
+[![version](https://img.shields.io/github/package-json/v/tldr-it-stepankutaj/atomium-packages?filename=packages%2Fatomium-one-light-ui%2Fpackage.json&label=version&color=5B4FE9)](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-one-light-ui)
+[![GitHub Packages](https://img.shields.io/badge/GitHub%20Packages-@tldr--it--stepankutaj%2Fatomium--one--light--ui-24292f?logo=github)](https://github.com/tldr-it-stepankutaj/atomium-packages/pkgs/npm/atomium-one-light-ui)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/tldr-it-stepankutaj/atomium-packages/blob/main/packages/atomium-one-light-ui/LICENSE.md)
+[![Atomium](https://img.shields.io/badge/part%20of-Atomium-5B4FE9.svg)](https://github.com/tldr-it-stepankutaj/atomium)
+
 ## One Light UI theme
 
 A light UI theme that adapts to most syntax themes.
@@ -6,11 +16,9 @@ A light UI theme that adapts to most syntax themes.
 
 > The font used in the screenshot is [Fira Mono](https://github.com/mozilla/Fira).
 
-
 ### Install
 
 This theme comes bundled with Atomium and can be activated by going to the __Settings > Themes__ section and selecting "One Light" from the __UI Themes__ drop-down menu.
-
 
 ### Settings
 
@@ -21,7 +29,6 @@ In the theme settings you can:
 - Hide the  __dock buttons__.
 
 To make changes, go to `Settings > Themes > One Light UI > Settings` or the cog icon next to the theme picker.
-
 
 ### Customize
 
@@ -34,7 +41,6 @@ It's also possible to resize only certain areas by adding the following to your 
   .status-bar { font-size: 12px; }
 }
 ```
-
 
 ### FAQ
 

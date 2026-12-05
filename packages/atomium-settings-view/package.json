@@ -4,6 +4,11 @@
   "version": "1.0.0",
   "main": "./lib/main",
   "description": "Edit config settings, install packages, and change themes",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "license": "MIT",
   "uriHandler": {
     "method": "handleURI",

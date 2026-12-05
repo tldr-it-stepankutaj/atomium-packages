@@ -3,6 +3,11 @@
   "displayName": "Autocomplete HTML",
   "version": "1.0.0",
   "description": "HTML element and attribute autocompletions",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "main": "./lib/main",
   "license": "MIT",
   "repository": {

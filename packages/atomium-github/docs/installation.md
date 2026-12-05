@@ -6,7 +6,7 @@ However! The downside of this is that it can take a while for new work in this r
 
 1. First, the change is done via a pull request to this repository. When it's ready and has full, passing test coverage, it's merged into the default branch.
 2. Periodically, we tag and publish batches of changes as new versions to [apm](https://atomium.app/packages/github). Typically, this is done after a major bugfix or new feature is merged, or after merging a security-related dependency update.
-3. Next, we send a pull request to [the core atomium repository](https://github.com/atom/atom) to bump the versions of the GitHub package dependency in its `package.json` and `package-lock.json` files. When that pull request has a green build, we merge it.
+3. Next, we send a pull request to [the core atomium repository](https://github.com/tldr-it-stepankutaj/atomium) to bump the versions of the GitHub package dependency in its `package.json` and `package-lock.json` files. When that pull request has a green build, we merge it.
 4. The next night that the [Atomium core nightly build](https://github.visualstudio.com/Atomium/_build?definitionId=1) is successful, the new package version is released to the [Atomium nightly channel](https://atomium.app/nightly).
 5. The core Atomium team regularly "rolls the railcars" to tag new release. The first time that this happens after the GitHub package dependency bump is merged, it will be included on the next release of the [Atomium beta channel](https://atomium.app/beta).
 6. The next time that the core Atomium team "rolls the railcars" after that, the new GitHub package version is shipped to [Atomium stable](https://atomium.app/). :rocket: :tada:

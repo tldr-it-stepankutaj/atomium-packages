@@ -5,6 +5,11 @@
   "version": "1.0.0",
   "private": true,
   "description": "Save editors when they lose focus or are closed",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",

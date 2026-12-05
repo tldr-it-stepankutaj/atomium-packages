@@ -3,6 +3,11 @@
   "displayName": "Autocomplete Atomium API",
   "version": "1.0.0",
   "description": "Atomium API autocompletions",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "main": "./lib/main",
   "license": "MIT",
   "repository": {

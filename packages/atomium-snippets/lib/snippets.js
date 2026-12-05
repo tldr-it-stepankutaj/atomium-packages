@@ -153,7 +153,7 @@ module.exports = {
 
           On linux there are currently problems with watch sizes. See
           [this document][watches] for more info.
-          [watches]:https://github.com/atom/atom/blob/master/docs/build-instructions/linux.md#typeerror-unable-to-watch-path\
+          [watches]:https://github.com/tldr-it-stepankutaj/atomium/blob/main/docs/build-instructions/linux.md#typeerror-unable-to-watch-path\
           `
           atomium.notifications.addError(message, {dismissable: true})
         }

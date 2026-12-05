@@ -3,6 +3,11 @@
   "displayName": "Language Objective C",
   "version": "1.0.0",
   "description": "Objective-C language support in Atomium",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "engines": {
     "atomium": "*",
     "node": "*"

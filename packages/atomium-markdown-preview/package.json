@@ -4,6 +4,11 @@
   "version": "1.0.0",
   "main": "./lib/main",
   "description": "Open a rendered version of the Markdown in the current editor with `ctrl-shift-m`.",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
@@ -60,7 +65,7 @@
         "text.plain",
         "text.plain.null-grammar"
       ],
-      "description": "List of scopes for languages for which previewing is enabled. See [this README](https://github.com/atom/spell-check#spell-check-package-) for more information on finding the correct scope for a specific language."
+      "description": "List of scopes for languages for which previewing is enabled. See [this README](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-spell-check#spell-check-package-) for more information on finding the correct scope for a specific language."
     },
     "useGitHubStyle": {
       "title": "Use GitHub.com style",

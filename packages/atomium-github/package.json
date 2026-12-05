@@ -4,6 +4,11 @@
   "main": "./lib/index",
   "version": "1.0.0",
   "description": "GitHub integration",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",

@@ -3,6 +3,11 @@
   "displayName": "Autocomplete CSS",
   "version": "1.0.0",
   "description": "CSS property name and value autocompletions",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "main": "./lib/main",
   "license": "MIT",
   "repository": {

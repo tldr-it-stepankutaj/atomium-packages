@@ -4,6 +4,11 @@
   "main": "./lib/main",
   "version": "1.0.0",
   "description": "Live reload atomium themes and packages.",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",

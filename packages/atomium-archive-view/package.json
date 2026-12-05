@@ -3,6 +3,11 @@
   "displayName": "Archive View",
   "version": "1.0.0",
   "description": "View the files and folders inside archive files",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "main": "./lib/archive-editor",
   "dependencies": {
     "etch": "0.9.0",

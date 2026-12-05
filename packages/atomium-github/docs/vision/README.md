@@ -17,14 +17,14 @@ Some we may never implement. Some may be unrecognizable from their descriptions 
 If you want to see our plans for what we _are_ working on in the very near term, at various layers of granularity:
 
 * Our [short-term roadmap project](https://github.com/atom/github/projects/8) is where we track the issues and pull requests we're working on a day-to-day basis.
-* The [`docs/focus` directory in `atom/atom`](https://github.com/atom/atom/tree/master/docs/focus) contains weekly progress and planning updates from the entire core Atomium team, including us.
-* Our intermediate-scope plans are listed in [the `#github-package` section of the focus README.](https://github.com/atom/atom/tree/master/docs/focus#github-package)
+* The [`docs/focus` directory in `atom/atom`](https://github.com/tldr-it-stepankutaj/atomium/tree/main/docs/focus) contains weekly progress and planning updates from the entire core Atomium team, including us.
+* Our intermediate-scope plans are listed in [the `#github-package` section of the focus README.](https://github.com/tldr-it-stepankutaj/atomium/tree/main/docs/focus#github-package)
 
 ## This sounds cool, how can I help?
 
 I'm glad you asked!
 
-The first step in tackling any of these would be to [submit a Feature Request](../how-we-work.md#new-features). The ideas described here are very rough - before we can get to work shipping any of them, we need to reach consensus on scope, graphic design direction, user experience, and many other details. If one of our bullet points sparks your imagination, start a draft of the writeup following [the template we provide](https://github.com/atom/github/blob/master/docs/feature-requests/000-template.md). It doesn't have to be complete, but it's a great way to get involved and start a more in-depth conversation.
+The first step in tackling any of these would be to [submit a Feature Request](../how-we-work.md#new-features). The ideas described here are very rough - before we can get to work shipping any of them, we need to reach consensus on scope, graphic design direction, user experience, and many other details. If one of our bullet points sparks your imagination, start a draft of the writeup following [the template we provide](https://github.com/tldr-it-stepankutaj/atomium-packages/blob/main/packages/atomium-github/docs/feature-requests/000-template.md). It doesn't have to be complete, but it's a great way to get involved and start a more in-depth conversation.
 
 If that sounds like not much fun to you, and you'd rather just write some code: try making a proof-of-concept as a separate Atomium package! Tell us about it in an issue and show us what you've done. If we like it and you're okay with it, we can help you merge it into this package, or we can help provide the proper plumbing to make it an independent thing.
 

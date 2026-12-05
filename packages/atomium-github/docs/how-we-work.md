@@ -127,7 +127,7 @@ When finalizing your review:
 
 ## How we ship
 
-The github package ships as a bundled part of Atomium, which affects the way that our progress is delivered to users. After using `apm` to publish a new version, we also need to add a commit to [Atomium's `package.json` file](https://github.com/atom/atom/blob/master/package.json#L114) to make our work available.
+The github package ships as a bundled part of Atomium, which affects the way that our progress is delivered to users. After using `apm` to publish a new version, we also need to add a commit to [Atomium's `package.json` file](https://github.com/tldr-it-stepankutaj/atomium/blob/main/package.json#L114) to make our work available.
 
 At the end of each development sprint:
 

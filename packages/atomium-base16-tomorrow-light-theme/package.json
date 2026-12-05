@@ -4,6 +4,11 @@
   "theme": "syntax",
   "version": "1.0.0",
   "description": "Base16 light theme for Atomium",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "keywords": [
     "base16",
     "light",

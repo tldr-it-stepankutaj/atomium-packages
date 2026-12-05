@@ -2,6 +2,14 @@
   "name": "atomium-packages",
   "private": true,
   "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
+  },
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages#readme",
   "description": "All Atomium packages bundled with / published for Atomium (one folder per package)",
   "scripts": {
     "pack": "node script/pack.js",

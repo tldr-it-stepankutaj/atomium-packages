@@ -2,6 +2,11 @@
   "name": "atomium-language-css",
   "displayName": "Language CSS",
   "description": "CSS support in Atomium",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "keywords": [
     "tree-sitter"
   ],

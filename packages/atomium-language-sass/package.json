@@ -3,6 +3,11 @@
   "displayName": "Language Sass",
   "version": "1.0.0",
   "description": "Sass/SCSS language support in Atomium",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "license": "MIT",
   "engines": {
     "atomium": "*",

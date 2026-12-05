@@ -94,7 +94,7 @@ export default class WelcomeView {
               <li>
                 The Atomium forum at{' '}
                 <a
-                  href="https://github.com/atom/atom/discussions"
+                  href="https://github.com/tldr-it-stepankutaj/atomium/discussions"
                   dataset={{ event: 'discussions' }}
                 >
                   Github Discussions

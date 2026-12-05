@@ -3,6 +3,11 @@
   "displayName": "Language Rust Bundled",
   "version": "1.0.0",
   "description": "Rust support for Atomium",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "keywords": [
     "language",
     "grammar",
