@@ -1,0 +1,20 @@
+{
+  "name": "atomium-background-tips",
+  "displayName": "Background Tips",
+  "main": "./lib/background-tips",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Displays tips about Atomium in the background when there are no editors open.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-background-tips"
+  },
+  "license": "MIT",
+  "engines": {
+    "atomium": ">0.42.0"
+  },
+  "dependencies": {
+    "underscore-plus": "1.x"
+  }
+}

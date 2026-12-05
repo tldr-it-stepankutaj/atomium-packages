@@ -1,0 +1,26 @@
+{
+  "name": "atomium-language-json",
+  "displayName": "Language JSON",
+  "version": "1.0.0",
+  "description": "JSON language support in Atomium",
+  "engines": {
+    "atomium": "*",
+    "node": "*"
+  },
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-language-json#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-language-json"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
+  },
+  "devDependencies": {
+    "coffeelint": "^1.10.1"
+  },
+  "dependencies": {
+    "tree-sitter-json": "^0.15.1"
+  }
+}

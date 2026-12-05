@@ -1,0 +1,23 @@
+{
+  "name": "atomium-language-mustache",
+  "displayName": "Language Mustache",
+  "version": "1.0.0",
+  "description": "Mustache language support in Atomium",
+  "license": "MIT",
+  "engines": {
+    "atomium": "*",
+    "node": "*"
+  },
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-language-mustache#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-language-mustache"
+  },
+  "bugs": {
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
+  },
+  "devDependencies": {
+    "coffeelint": "^1.10.1"
+  }
+}

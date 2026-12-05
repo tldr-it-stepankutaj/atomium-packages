@@ -1,0 +1,23 @@
+{
+  "name": "atomium-language-ruby-on-rails",
+  "displayName": "Language Ruby On Rails",
+  "version": "1.0.0",
+  "description": "Ruby on Rails language support in Atomium",
+  "license": "MIT",
+  "engines": {
+    "atomium": "*",
+    "node": "*"
+  },
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-language-ruby-on-rails#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-language-ruby-on-rails"
+  },
+  "bugs": {
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
+  },
+  "devDependencies": {
+    "coffeelint": "^1.10.1"
+  }
+}

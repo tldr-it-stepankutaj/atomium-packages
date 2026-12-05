@@ -1,0 +1,25 @@
+{
+  "name": "atomium-exception-reporting",
+  "displayName": "Exception Reporting",
+  "main": "./lib/main",
+  "version": "1.0.0",
+  "description": "Reports uncaught Atomium exceptions to the Atomium team via bugsnag.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-exception-reporting"
+  },
+  "license": "MIT",
+  "engines": {
+    "atomium": ">0.48.0"
+  },
+  "dependencies": {
+    "fs-plus": "^3.1.1",
+    "node-uuid": "~1.4.8",
+    "stack-trace": "0.0.10",
+    "underscore-plus": "^1.7.0"
+  },
+  "devDependencies": {
+    "semver": "^7.8.6"
+  }
+}

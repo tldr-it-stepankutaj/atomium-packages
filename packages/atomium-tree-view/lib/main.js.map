@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../src/main.ts"],
+  "sourcesContent": ["// @ts-nocheck\nconst TreeViewPackage = require('./tree-view-package')\n\nmodule.exports = new TreeViewPackage()\n"],
+  "mappings": "AACA,MAAM,kBAAkB,QAAQ,qBAAqB;AAErD,OAAO,UAAU,IAAI,gBAAgB;",
+  "names": []
+}

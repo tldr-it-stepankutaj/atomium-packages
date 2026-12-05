@@ -1,0 +1,23 @@
+{
+  "name": "atomium-language-clojure",
+  "displayName": "Language Clojure",
+  "version": "1.0.0",
+  "description": "Clojure language support in Atomium",
+  "engines": {
+    "atomium": "*",
+    "node": "*"
+  },
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-language-clojure#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-language-clojure"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
+  },
+  "devDependencies": {
+    "coffeelint": "^1.10.1"
+  }
+}

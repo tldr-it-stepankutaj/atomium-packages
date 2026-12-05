@@ -1,0 +1,22 @@
+{
+  "name": "atomium-bookmarks",
+  "displayName": "Bookmarks",
+  "version": "1.0.0",
+  "main": "./lib/main",
+  "description": "Can mark lines, then jump back to them",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-bookmarks"
+  },
+  "engines": {
+    "atomium": "*"
+  },
+  "dependencies": {
+    "atom-select-list": "^0.7.0"
+  },
+  "devDependencies": {
+    "coffeelint": "^1.9.7"
+  }
+}

@@ -1,0 +1,531 @@
+const path = require('path')
+const fs = require('fs-plus')
+const temp = require('temp')
+const {it, fit, ffit, beforeEach} = require('./async-spec-helpers') // eslint-disable-line
+
+describe('Whitespace', () => {
+  let editor, buffer, workspaceElement
+
+  beforeEach(async () => {
+    const directory = temp.mkdirSync()
+    atomium.project.setPaths([directory])
+    workspaceElement = atomium.views.getView(atomium.workspace)
+    const filePath = path.join(directory, 'atomium-whitespace.txt')
+    fs.writeFileSync(filePath, '')
+    fs.writeFileSync(path.join(directory, 'sample.txt'), 'Some text.\n')
+
+    editor = await atomium.workspace.open(filePath)
+    buffer = editor.getBuffer()
+    await atomium.packages.activatePackage('atomium-whitespace')
+  })
+
+  describe('when the editor is destroyed', () => {
+    beforeEach(() => editor.destroy())
+
+    it('does not leak subscriptions', async () => {
+      const {whitespace} = atomium.packages.getActivePackage('atomium-whitespace').mainModule
+      expect(whitespace.subscriptions.disposables.size).toBe(2)
+
+      await atomium.packages.deactivatePackage('atomium-whitespace')
+      expect(whitespace.subscriptions.disposables).toBeNull()
+    })
+  })
+
+  describe("when 'atomium-whitespace.removeTrailingWhitespace' is true", () => {
+    beforeEach(() => atomium.config.set('atomium-whitespace.removeTrailingWhitespace', true))
+
+    it('strips trailing whitespace before an editor saves a buffer', async () => {
+      // works for buffers that are already open when package is initialized
+      editor.insertText('foo   \nbar\t   \n\nbaz\n')
+      await editor.save()
+      expect(editor.getText()).toBe('foo\nbar\n\nbaz\n')
+
+      editor = await atomium.workspace.open('sample.txt')
+
+      editor.moveToEndOfLine()
+      editor.insertText('           ')
+
+      // move cursor to next line to avoid ignoreWhitespaceOnCurrentLine
+      editor.moveToBottom()
+
+      await editor.save()
+      expect(editor.getText()).toBe('Some text.\n')
+    })
+
+    it('works for files with CRLF line endings', async () => {
+      editor.insertText('foo   \r\nbar\t   \r\n\r\nbaz\r\n')
+      await editor.save()
+      expect(editor.getText()).toBe('foo\r\nbar\r\n\r\nbaz\r\n')
+    })
+
+    it('clears blank lines when the editor inserts a newline', () => {
+      // Need autoIndent to be true
+      editor.update({autoIndent: true})
+
+      // Create an indent level and insert a newline
+      editor.setIndentationForBufferRow(0, 1)
+      editor.insertText('\n')
+      expect(editor.getText()).toBe('\n  ')
+
+      // Undo the newline insert and redo it
+      editor.undo()
+      expect(editor.getText()).toBe('  ')
+      editor.redo()
+      expect(editor.getText()).toBe('\n  ')
+
+      // Test for multiple cursors, possibly without blank lines
+      editor.insertText('foo')
+      editor.insertText('\n')
+      editor.setCursorBufferPosition([1, 5])    // Cursor after 'foo'
+      editor.addCursorAtBufferPosition([2, 2])  // Cursor on the next line (blank)
+      editor.insertText('\n')
+      expect(editor.getText()).toBe('\n  foo\n  \n\n  ')
+    })
+  })
+
+  describe("when 'atomium-whitespace.removeTrailingWhitespace' is false", () => {
+    beforeEach(() => atomium.config.set('atomium-whitespace.removeTrailingWhitespace', false))
+
+    it('does not trim trailing whitespace', async () => {
+      editor.insertText("don't trim me \n\n")
+      await editor.save()
+      expect(editor.getText()).toBe("don't trim me \n")
+    })
+
+    describe('when the setting is set scoped to the grammar', () => {
+      beforeEach(() => {
+        atomium.config.set('atomium-whitespace.removeTrailingWhitespace', true)
+        atomium.config.set('atomium-whitespace.removeTrailingWhitespace', false, {scopeSelector: '.text.plain'})
+      })
+
+      it('does not trim trailing whitespace', async () => {
+        editor.insertText("don't trim me \n\n")
+        await editor.save()
+        expect(editor.getText()).toBe("don't trim me \n")
+      })
+    })
+  })
+
+  describe("when 'atomium-whitespace.ignoreWhitespaceOnCurrentLine' is true", () => {
+    beforeEach(() => atomium.config.set('atomium-whitespace.ignoreWhitespaceOnCurrentLine', true))
+
+    describe('respects multiple cursors', () => {
+      it('removes the whitespace from all lines, excluding the current lines', async () => {
+        editor.insertText('1  \n2  \n3  \n')
+        editor.setCursorBufferPosition([1, 3])
+        editor.addCursorAtBufferPosition([2, 3])
+        await editor.save()
+        expect(editor.getText()).toBe('1\n2  \n3  \n')
+      })
+    })
+
+    describe('when buffer is opened in multiple editors', () => {
+      let editor2
+      beforeEach(async () => {
+        editor2 = atomium.workspace.buildTextEditor({buffer: editor.buffer})
+        await atomium.workspace.open(editor2)
+      })
+
+      it('[editor is activeEditor] remove WS with excluding active editor\'s cursor line', async () => {
+        editor.insertText('1  \n2  \n3  \n')
+        editor.setCursorBufferPosition([1, 3])
+        editor2.setCursorBufferPosition([2, 3])
+
+        atomium.workspace.getActivePane().activateItem(editor)
+        expect(atomium.workspace.getActiveTextEditor()).toBe(editor)
+        await editor.save()
+        expect(editor.getText()).toBe('1\n2  \n3\n')
+      })
+
+      it('[editor2 is activeEditor] remove WS with excluding active editor\'s cursor line', async () => {
+        editor.insertText('1  \n2  \n3  \n')
+        editor.setCursorBufferPosition([1, 3])
+        editor2.setCursorBufferPosition([2, 3])
+
+        atomium.workspace.getActivePane().activateItem(editor2)
+        expect(atomium.workspace.getActiveTextEditor()).toBe(editor2)
+        await editor2.save()
+        expect(editor.getText()).toBe('1\n2\n3  \n')
+      })
+
+      it('[either editor nor editor2 is activeEditor] remove WS but doesn\'t exclude cursor line for non active editor', async () => {
+        editor.insertText('1  \n2  \n3  \n')
+        editor.setCursorBufferPosition([1, 3])
+        editor2.setCursorBufferPosition([1, 3])
+
+        const editor3 = await atomium.workspace.open()
+        expect(atomium.workspace.getActiveTextEditor()).toBe(editor3)
+        await editor.save()
+        expect(editor.getText()).toBe('1\n2\n3\n') // all trainling-WS were removed
+      })
+    })
+  })
+
+  describe("when 'atomium-whitespace.ignoreWhitespaceOnCurrentLine' is false", () => {
+    beforeEach(() => atomium.config.set('atomium-whitespace.ignoreWhitespaceOnCurrentLine', false))
+
+    it('removes the whitespace from all lines, including the current lines', async () => {
+      editor.insertText('1  \n2  \n3  \n')
+      editor.setCursorBufferPosition([1, 3])
+      editor.addCursorAtBufferPosition([2, 3])
+      await editor.save()
+      expect(editor.getText()).toBe('1\n2\n3\n')
+    })
+  })
+
+  describe("when 'atomium-whitespace.ignoreWhitespaceOnlyLines' is false", () => {
+    beforeEach(() => atomium.config.set('atomium-whitespace.ignoreWhitespaceOnlyLines', false))
+
+    it('removes the whitespace from all lines, including the whitespace-only lines', async () => {
+      editor.insertText('1  \n2\t  \n\t \n3\n')
+
+      // move cursor to bottom for preventing effect of whitespace.ignoreWhitespaceOnCurrentLine
+      editor.moveToBottom()
+      await editor.save()
+      expect(editor.getText()).toBe('1\n2\n\n3\n')
+    })
+  })
+
+  describe("when 'atomium-whitespace.ignoreWhitespaceOnlyLines' is true", () => {
+    beforeEach(() => atomium.config.set('atomium-whitespace.ignoreWhitespaceOnlyLines', true))
+
+    it('removes the whitespace from all lines, excluding the whitespace-only lines', async () => {
+      editor.insertText('1  \n2\t  \n\t \n3\n')
+
+      // move cursor to bottom for preventing effect of whitespace.ignoreWhitespaceOnCurrentLine
+      editor.moveToBottom()
+      await editor.save()
+      expect(editor.getText()).toBe('1\n2\n\t \n3\n')
+    })
+  })
+
+  describe("when 'atomium-whitespace.ensureSingleTrailingNewline' is true", () => {
+    beforeEach(() => atomium.config.set('atomium-whitespace.ensureSingleTrailingNewline', true))
+
+    it('adds a trailing newline when there is no trailing newline', async () => {
+      editor.insertText('foo')
+      await editor.save()
+      expect(editor.getText()).toBe('foo\n')
+    })
+
+    it('removes extra trailing newlines and only keeps one', async () => {
+      editor.insertText('foo\n\n\n\n')
+      await editor.save()
+      expect(editor.getText()).toBe('foo\n')
+    })
+
+    it('leaves a buffer with a single trailing newline untouched', async () => {
+      editor.insertText('foo\nbar\n')
+      await editor.save()
+      expect(editor.getText()).toBe('foo\nbar\n')
+    })
+
+    it('leaves an empty buffer untouched', () => {
+      editor.insertText('')
+      editor.save()
+      expect(editor.getText()).toBe('')
+    })
+
+    it('leaves a buffer that is a single newline untouched', () => {
+      editor.insertText('\n')
+      editor.save()
+      expect(editor.getText()).toBe('\n')
+    })
+
+    it('does not move the cursor when the new line is added', async () => {
+      editor.insertText('foo\nboo')
+      editor.setCursorBufferPosition([0, 3])
+      await editor.save()
+      expect(editor.getText()).toBe('foo\nboo\n')
+      expect(editor.getCursorBufferPosition()).toEqual([0, 3])
+    })
+
+    it('preserves selections when saving on last line', async () => {
+      editor.insertText('foo')
+      editor.setCursorBufferPosition([0, 0])
+      editor.selectToEndOfLine()
+      const originalSelectionRange = editor.getLastSelection().getBufferRange()
+      await editor.save()
+      const newSelectionRange = editor.getLastSelection().getBufferRange()
+      expect(originalSelectionRange).toEqual(newSelectionRange)
+    })
+  })
+
+  describe("when 'atomium-whitespace.ensureSingleTrailingNewline' is false", () => {
+    beforeEach(() => atomium.config.set('atomium-whitespace.ensureSingleTrailingNewline', false))
+
+    it('does not add trailing newline if ensureSingleTrailingNewline is false', () => {
+      editor.insertText('no trailing newline')
+      editor.save()
+      expect(editor.getText()).toBe('no trailing newline')
+    })
+  })
+
+  describe('GFM whitespace trimming', () => {
+    describe('when keepMarkdownLineBreakWhitespace is true', () => {
+      beforeEach(() => {
+        atomium.config.set('atomium-whitespace.removeTrailingWhitespace', true)
+        atomium.config.set('atomium-whitespace.ignoreWhitespaceOnCurrentLine', false)
+        atomium.config.set('atomium-whitespace.keepMarkdownLineBreakWhitespace', true)
+
+        waitsForPromise(() => atomium.packages.activatePackage('atomium-language-gfm'))
+
+        runs(() => editor.setGrammar(atomium.grammars.grammarForScopeName('source.gfm')))
+      })
+
+      it('trims GFM text with a single space', async () => {
+        editor.insertText('foo \nline break!')
+        await editor.save()
+        expect(editor.getText()).toBe('foo\nline break!\n')
+      })
+
+      it('leaves GFM text with double spaces alone', async () => {
+        editor.insertText('foo  \nline break!')
+        await editor.save()
+        expect(editor.getText()).toBe('foo  \nline break!\n')
+      })
+
+      it('leaves GFM text with a more than two spaces', async () => {
+        editor.insertText('foo   \nline break!')
+        await editor.save()
+        expect(editor.getText()).toBe('foo   \nline break!\n')
+      })
+
+      it('trims empty lines', async () => {
+        editor.insertText('foo\n  ')
+        await editor.save()
+        expect(editor.getText()).toBe('foo\n')
+
+        editor.setText('foo\n ')
+        await editor.save()
+        expect(editor.getText()).toBe('foo\n')
+      })
+
+      it("respects 'atomium-whitespace.ignoreWhitespaceOnCurrentLine' setting", async () => {
+        atomium.config.set('atomium-whitespace.ignoreWhitespaceOnCurrentLine', true)
+
+        editor.insertText('foo \nline break!')
+        editor.setCursorBufferPosition([0, 4])
+        await editor.save()
+        expect(editor.getText()).toBe('foo \nline break!\n')
+      })
+
+      it("respects 'atomium-whitespace.ignoreWhitespaceOnlyLines' setting", async () => {
+        atomium.config.set('atomium-whitespace.ignoreWhitespaceOnlyLines', true)
+
+        editor.insertText('\t \nline break!')
+        await editor.save()
+        expect(editor.getText()).toBe('\t \nline break!\n')
+      })
+    })
+
+    describe('when keepMarkdownLineBreakWhitespace is false', () => {
+      beforeEach(() => {
+        atomium.config.set('atomium-whitespace.ignoreWhitespaceOnCurrentLine', false)
+        atomium.config.set('atomium-whitespace.keepMarkdownLineBreakWhitespace', false)
+
+        waitsForPromise(() => atomium.packages.activatePackage('atomium-language-gfm'))
+
+        runs(() => editor.setGrammar(atomium.grammars.grammarForScopeName('source.gfm')))
+      })
+
+      it('trims GFM text with a single space', async () => {
+        editor.insertText('foo \nline break!')
+        await editor.save()
+        expect(editor.getText()).toBe('foo\nline break!\n')
+      })
+
+      it('trims GFM text with two spaces', async () => {
+        editor.insertText('foo  \nline break!')
+        await editor.save()
+        expect(editor.getText()).toBe('foo\nline break!\n')
+      })
+
+      it('trims GFM text with a more than two spaces', async () => {
+        editor.insertText('foo   \nline break!')
+        await editor.save()
+        expect(editor.getText()).toBe('foo\nline break!\n')
+      })
+
+      it('trims empty lines', async () => {
+        editor.insertText('foo\n  ')
+        await editor.save()
+        expect(editor.getText()).toBe('foo\n')
+
+        editor.setText('foo\n ')
+        await editor.save()
+        expect(editor.getText()).toBe('foo\n')
+      })
+
+      it("respects 'atomium-whitespace.ignoreWhitespaceOnCurrentLine' setting", async () => {
+        atomium.config.set('atomium-whitespace.ignoreWhitespaceOnCurrentLine', true)
+
+        editor.insertText('foo \nline break!')
+        editor.setCursorBufferPosition([0, 4])
+        await editor.save()
+        expect(editor.getText()).toBe('foo \nline break!\n')
+      })
+
+      it("respects 'atomium-whitespace.ignoreWhitespaceOnlyLines' setting", async () => {
+        atomium.config.set('atomium-whitespace.ignoreWhitespaceOnlyLines', true)
+
+        editor.insertText('\t \nline break!')
+        await editor.save()
+        expect(editor.getText()).toBe('\t \nline break!\n')
+      })
+    })
+  })
+
+  describe('when the editor is split', () =>
+    it('does not throw exceptions when the editor is saved after the split is closed (regression)', async () => {
+      atomium.workspace.getActivePane().splitRight({copyActiveItem: true})
+      atomium.workspace.getPanes()[0].destroyItems()
+
+      editor = atomium.workspace.getActivePaneItem()
+      editor.setText('test')
+      await editor.save()
+      expect(editor.getText()).toBe('test\n')
+    })
+  )
+
+  describe('when deactivated', () =>
+    it('does not remove trailing whitespace from editors opened after deactivation', async () => {
+      atomium.config.set('atomium-whitespace.removeTrailingWhitespace', true)
+      await atomium.packages.deactivatePackage('atomium-whitespace')
+
+      editor.setText('foo \n')
+      await editor.save()
+      expect(editor.getText()).toBe('foo \n')
+
+      await atomium.workspace.open('sample2.txt')
+
+      editor = atomium.workspace.getActiveTextEditor()
+      editor.setText('foo \n')
+      await editor.save()
+      expect(editor.getText()).toBe('foo \n')
+    })
+  )
+
+  describe("when the 'whitespace:remove-trailing-whitespace' command is run", () => {
+    beforeEach(() => buffer.setText('foo   \nbar\t   \n\nbaz'))
+
+    it('removes the trailing whitespace in the active editor', () => {
+      atomium.commands.dispatch(workspaceElement, 'whitespace:remove-trailing-whitespace')
+      expect(buffer.getText()).toBe('foo\nbar\n\nbaz')
+    })
+
+    it('does not attempt to remove whitespace when the package is deactivated', async () => {
+      await atomium.packages.deactivatePackage('atomium-whitespace')
+      expect(buffer.getText()).toBe('foo   \nbar\t   \n\nbaz')
+    })
+  })
+
+  describe("when the 'whitespace:save-with-trailing-whitespace' command is run", () => {
+    beforeEach(() => {
+      atomium.config.set('atomium-whitespace.removeTrailingWhitespace', true)
+      atomium.config.set('atomium-whitespace.ensureSingleTrailingNewline', false)
+      buffer.setText('foo   \nbar\t   \n\nbaz')
+    })
+
+    it('saves the file without removing any trailing whitespace', () =>
+      waitsFor((done) => {
+        buffer.onDidSave(() => {
+          expect(buffer.getText()).toBe('foo   \nbar\t   \n\nbaz')
+          expect(buffer.isModified()).toBe(false)
+          done()
+        })
+        atomium.commands.dispatch(workspaceElement, 'whitespace:save-with-trailing-whitespace')
+      })
+    )
+  })
+
+  describe("when the 'whitespace:save-without-trailing-whitespace' command is run", () => {
+    beforeEach(() => {
+      atomium.config.set('atomium-whitespace.removeTrailingWhitespace', false)
+      atomium.config.set('atomium-whitespace.ensureSingleTrailingNewline', false)
+      buffer.setText('foo   \nbar\t   \n\nbaz')
+    })
+
+    it('saves the file and removes any trailing whitespace', () =>
+      waitsFor(function (done) {
+        buffer.onDidSave(() => {
+          expect(buffer.getText()).toBe('foo\nbar\n\nbaz')
+          expect(buffer.isModified()).toBe(false)
+          done()
+        })
+        atomium.commands.dispatch(workspaceElement, 'whitespace:save-without-trailing-whitespace')
+      })
+    )
+  })
+
+  describe("when the 'whitespace:convert-tabs-to-spaces' command is run", () => {
+    it('removes leading \\t characters and replaces them with spaces using the configured tab length', () => {
+      editor.setTabLength(2)
+      buffer.setText('\ta\n\t\nb\t\nc\t\td')
+      atomium.commands.dispatch(workspaceElement, 'whitespace:convert-tabs-to-spaces')
+      expect(buffer.getText()).toBe('  a\n  \nb\t\nc\t\td')
+
+      editor.setTabLength(3)
+      buffer.setText('\ta\n\t\nb\t\nc\t\td')
+      atomium.commands.dispatch(workspaceElement, 'whitespace:convert-tabs-to-spaces')
+      expect(buffer.getText()).toBe('   a\n   \nb\t\nc\t\td')
+    })
+
+    it('changes the tab type to soft tabs', () => {
+      atomium.commands.dispatch(workspaceElement, 'whitespace:convert-tabs-to-spaces')
+      expect(editor.getSoftTabs()).toBe(true)
+    })
+  })
+
+  describe("when the 'whitespace:convert-spaces-to-tabs' command is run", () => {
+    it('removes leading space characters and replaces them with hard tabs', () => {
+      editor.setTabLength(2)
+      buffer.setText('   a\n  \nb  \nc    d')
+      atomium.commands.dispatch(workspaceElement, 'whitespace:convert-spaces-to-tabs')
+      expect(buffer.getText()).toBe('\t a\n\t\nb  \nc    d')
+
+      editor.setTabLength(3)
+      buffer.setText('     a\n   \nb   \nc      d')
+      atomium.commands.dispatch(workspaceElement, 'whitespace:convert-spaces-to-tabs')
+      expect(buffer.getText()).toBe('\t  a\n\t\nb   \nc      d')
+    })
+
+    it('handles mixed runs of tabs and spaces correctly', () => {
+      editor.setTabLength(4)
+      buffer.setText('     \t    \t\ta   ')
+      atomium.commands.dispatch(workspaceElement, 'whitespace:convert-spaces-to-tabs')
+      expect(buffer.getText()).toBe('\t\t\t\t\ta   ')
+    })
+
+    it('changes the tab type to hard tabs', () => {
+      atomium.commands.dispatch(workspaceElement, 'whitespace:convert-spaces-to-tabs')
+      expect(editor.getSoftTabs()).toBe(false)
+    })
+
+    it("changes the tab length to user's tab-size", () => {
+      editor.setTabLength(4)
+      buffer.setText('    ')
+      atomium.commands.dispatch(workspaceElement, 'whitespace:convert-spaces-to-tabs')
+      expect(editor.getTabLength()).toBe(2)
+    })
+  })
+
+  describe("when the 'whitespace:convert-all-tabs-to-spaces' command is run", () => {
+    it('removes all \\t characters and replaces them with spaces using the configured tab length', () => {
+      editor.setTabLength(2)
+      buffer.setText('\ta\n\t\nb\t\nc\t\td')
+      atomium.commands.dispatch(workspaceElement, 'whitespace:convert-all-tabs-to-spaces')
+      expect(buffer.getText()).toBe('  a\n  \nb  \nc    d')
+
+      editor.setTabLength(3)
+      buffer.setText('\ta\n\t\nb\t\nc\t\td')
+      atomium.commands.dispatch(workspaceElement, 'whitespace:convert-all-tabs-to-spaces')
+      expect(buffer.getText()).toBe('   a\n   \nb   \nc      d')
+    })
+
+    it('changes the tab type to soft tabs', () => {
+      atomium.commands.dispatch(workspaceElement, 'whitespace:convert-all-tabs-to-spaces')
+      expect(editor.getSoftTabs()).toBe(true)
+    })
+  })
+})

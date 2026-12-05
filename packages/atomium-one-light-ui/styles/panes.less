@@ -1,0 +1,22 @@
+
+atomium-pane-container {
+
+  atomium-pane {
+    position: relative;
+    border-right: 1px solid @base-border-color;
+    border-bottom: 1px solid @base-border-color;
+
+    .item-views {
+      // prevent atomium-text-editor from leaking ouside might improve performance
+      overflow: hidden;
+    }
+  }
+
+}
+
+// Hide right-most border
+atomium-pane:only-child,
+atomium-pane-axis.pane-row > atomium-pane:last-child,
+atomium-pane-axis.pane-column:last-child > atomium-pane {
+  border-right: none;
+}

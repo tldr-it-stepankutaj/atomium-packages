@@ -1,0 +1,19 @@
+{
+  "name": "atomium-dev-live-reload",
+  "displayName": "Dev Live Reload",
+  "main": "./lib/main",
+  "version": "1.0.0",
+  "description": "Live reload atomium themes and packages.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-dev-live-reload"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "fs-plus": "^3.1.1"
+  },
+  "engines": {
+    "atomium": "*"
+  }
+}

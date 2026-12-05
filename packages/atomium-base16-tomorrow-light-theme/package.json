@@ -1,0 +1,21 @@
+{
+  "name": "atomium-base16-tomorrow-light-theme",
+  "displayName": "Base16 Tomorrow Light Theme",
+  "theme": "syntax",
+  "version": "1.0.0",
+  "description": "Base16 light theme for Atomium",
+  "keywords": [
+    "base16",
+    "light",
+    "syntax"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-base16-tomorrow-light-theme"
+  },
+  "license": "MIT",
+  "engines": {
+    "atomium": ">0.49.0"
+  }
+}

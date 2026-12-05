@@ -1,0 +1,2 @@
+'atomium-text-editor:not([mini])':
+  'tab': 'snippets:expand'

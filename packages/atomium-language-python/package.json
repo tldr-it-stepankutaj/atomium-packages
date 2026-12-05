@@ -1,0 +1,30 @@
+{
+  "name": "atomium-language-python",
+  "displayName": "Language Python",
+  "version": "1.0.0",
+  "engines": {
+    "atomium": "*",
+    "node": "*"
+  },
+  "description": "Python language support in Atomium",
+  "keywords": [
+    "tree-sitter"
+  ],
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-language-python#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-language-python"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
+  },
+  "dependencies": {
+    "atom-grammar-test": "^0.6.4",
+    "tree-sitter-python": "^0.17.0"
+  },
+  "devDependencies": {
+    "coffeelint": "^1.10.1"
+  }
+}

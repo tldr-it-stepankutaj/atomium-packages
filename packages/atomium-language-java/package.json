@@ -1,0 +1,26 @@
+{
+  "name": "atomium-language-java",
+  "displayName": "Language Java",
+  "version": "1.0.0",
+  "description": "Java language support in Atomium",
+  "engines": {
+    "atomium": "*",
+    "node": "*"
+  },
+  "homepage": "https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-language-java#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-language-java"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/tldr-it-stepankutaj/atomium-packages/issues"
+  },
+  "dependencies": {
+    "tree-sitter-java-dev": "^0.16.0-dev2"
+  },
+  "devDependencies": {
+    "coffeelint": "^1.10.1"
+  }
+}
