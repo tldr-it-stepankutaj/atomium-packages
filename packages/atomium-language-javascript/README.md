@@ -10,7 +10,7 @@
 
 Adds syntax highlighting and snippets for JavaScript in Atomium.
 
-Originally [converted](http://flight-manual.atomium.app/hacking-atomium/sections/converting-from-textmate)
+Originally [converted](https://atomium.app/docs)
 from the [JavaScript TextMate bundle](https://github.com/textmate/javascript.tmbundle).
 
 Contributions are greatly appreciated. Please fork this repository and open a

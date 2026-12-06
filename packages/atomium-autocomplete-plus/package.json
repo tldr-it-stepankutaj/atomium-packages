@@ -1,7 +1,7 @@
 {
   "name": "atomium-autocomplete-plus",
   "displayName": "Autocomplete Plus",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "main": "./lib/main",
   "description": "Display possible completions in the editor while typing",
   "author": {
@@ -116,7 +116,7 @@
     },
     "scopeBlacklist": {
       "title": "Scope Blacklist",
-      "description": "Suggestions will not be provided for scopes matching this list. See: http://flight-manual.atomium.app/behind-atomium/sections/scoped-settings-scopes-and-scope-descriptors/",
+      "description": "Suggestions will not be provided for scopes matching this list. See: https://atomium.app/docs",
       "type": "array",
       "default": [],
       "items": {

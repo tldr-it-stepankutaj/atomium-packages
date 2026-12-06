@@ -10,6 +10,6 @@
 
 Adds syntax highlighting and snippets to CoffeeScript files in Atomium.
 
-Originally [converted](http://flight-manual.atomium.app/hacking-atomium/sections/converting-from-textmate) from the [CoffeeScript TextMate bundle](https://github.com/jashkenas/coffee-script-tmbundle).
+Originally [converted](https://atomium.app/docs) from the [CoffeeScript TextMate bundle](https://github.com/jashkenas/coffee-script-tmbundle).
 
 Contributions are greatly appreciated. Please fork this repository and open a pull request to add snippets, make grammar tweaks, etc.

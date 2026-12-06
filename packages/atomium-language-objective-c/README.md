@@ -10,6 +10,6 @@
 
 Adds syntax highlighting and snippets to Objective-C files in Atomium.
 
-Originally [converted](http://flight-manual.atomium.app/hacking-atomium/sections/converting-from-textmate) from the [Objective-C TextMate bundle](https://github.com/textmate/objective-c.tmbundle).
+Originally [converted](https://atomium.app/docs) from the [Objective-C TextMate bundle](https://github.com/textmate/objective-c.tmbundle).
 
 Contributions are greatly appreciated. Please fork this repository and open a pull request to add snippets, make grammar tweaks, etc.
