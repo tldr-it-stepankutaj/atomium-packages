@@ -16,6 +16,10 @@ Per-package versions are in each `packages/<name>/package.json`.
   `dist/`, built by `npm run build` (run by `npm run pack`).
 
 ### Added
+- Five new language packages (version 1.0.0), TextMate grammars that need no native module: `atomium-language-docker`
+  (Dockerfile, Containerfile), `atomium-language-kotlin`, `atomium-language-zig`, `atomium-language-terraform` and
+  `atomium-language-vue` (with embedded TypeScript/JavaScript and CSS). Grammars come from the Moby, VS Code Kotlin,
+  Zig, HashiCorp and Vue projects; the licenses are in each package's `LICENSE.md`.
 - `atomium-editorconfig` 1.0.0: applies `.editorconfig` rules (indent style and size, line endings, trailing
   whitespace, final newline) to open editors.
 - Five new syntax themes (version 1.0.0): `atomium-catppuccin-mocha-syntax`, `atomium-tokyo-night-syntax`,
