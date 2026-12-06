@@ -1,7 +1,7 @@
 {
   "name": "atomium-language-rust-bundled",
   "displayName": "Language Rust Bundled",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Rust support for Atomium",
   "author": {
     "name": "Stepan Kutaj",
@@ -21,7 +21,7 @@
   },
   "license": "MIT",
   "dependencies": {
-    "tree-sitter-rust": "^0.24.0"
+    "tree-sitter-rust": "0.17.0"
   },
   "engines": {
     "atomium": ">=1.0.0 <2.0.0"

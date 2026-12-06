@@ -8,6 +8,11 @@ Per-package versions are in each `packages/<name>/package.json`.
 ## [Unreleased]
 
 ### Fixed
+- `atomium-language-rust-bundled` 1.0.3: `tree-sitter-rust` is pinned to 0.17.0. Version 0.24 produces parsers with language ABI
+  14/15, but the editor's Tree-sitter core only accepts ABI 9-12, so Rust files got no syntax highlighting
+  ("Incompatible language version"). The scope mapping in `grammars/tree-sitter-rust.cson` matches the 0.17 node types.
+
+### Fixed
 - `atomium-editorconfig` 1.0.1: the published package contained only TypeScript sources, which the installed
   editor cannot transpile at runtime ("Failed to construct 'Worker'" on activation). It now ships compiled output in
   `dist/`, built by `npm run build` (run by `npm run pack`).
