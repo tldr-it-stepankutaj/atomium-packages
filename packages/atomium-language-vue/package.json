@@ -1,0 +1,26 @@
+{
+  "name": "atomium-language-vue",
+  "displayName": "Language Vue",
+  "version": "1.0.0",
+  "description": "Syntax highlighting for Vue single-file components (.vue).",
+  "keywords": [
+    "language",
+    "grammar",
+    "syntax",
+    "vue"
+  ],
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-language-vue"
+  },
+  "license": "MIT",
+  "engines": {
+    "atomium": "*"
+  }
+}
