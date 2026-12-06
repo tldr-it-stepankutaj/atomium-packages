@@ -37,7 +37,7 @@ Rules for packages:
 1. Make your change and add a line to `CHANGELOG.md` (*Unreleased*).
 2. **Bump `version`** in the package's `package.json` (and `package-lock.json`) – GitHub Packages refuses to
    republish an existing version, and Atomium picks packages up by version.
-3. Push to `main`. `.github/workflows/build-publish.yml` packs everything and publishes the versions that do not
+3. Merge the pull request into `main`. `.github/workflows/build-publish.yml` packs everything and publishes the versions that do not
    exist yet to GitHub Packages (`@tldr-it-stepankutaj/atomium-<name>`) and the registry.
 4. In the Atomium repository bump the alias and `packageDependencies` entry of the package, then run
    `npm install --package-lock-only --ignore-scripts` and commit `package.json` and `package-lock.json`.

@@ -36,6 +36,8 @@ Per-package versions are in each `packages/<name>/package.json`.
   Syntax stylesheets with the palette moved to `styles/colors.less`; the One UI themes adapt to their background.
 
 ### Changed
+- `README.md` and `CONTRIBUTING.md` describe the current package set (101 packages), the release flow without the old
+  rsync secrets, and the registry API served for `atomium.app`.
 - `atomium-whitespace` 1.0.3: `trim_trailing_whitespace` and `insert_final_newline` from `.editorconfig` take
   precedence over its own settings.
 
