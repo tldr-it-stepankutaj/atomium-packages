@@ -6,9 +6,9 @@ The more debugging information you can provide, the easier it will be for us to 
 
 ## Atomium debugging guide
 
-Be sure to look over the [Atomium debugging guide](https://flight-manual.atomium.app/hacking-atomium/sections/debugging/), as everything written there also applies here.
+Be sure to look over the [Atomium debugging guide](https://atomium.app/docs), as everything written there also applies here.
 
-Take special note of the [section on the developer tools](https://flight-manual.atomium.app/hacking-atomium/sections/debugging/#check-for-errors-in-the-developer-tools). Any time that the package "crashes" (git and GitHub status bar buttons vanish, tabs go blank, commands are no longer present in the command palette) there's almost certainly a stack trace waiting for you in the developer tools. Copy and paste that into your issue within a triple-backtick code block and it will give us worlds more information about what's going on. For many problems, having a stack trace to work with almost single-handedly makes the difference between us not being able to do anything and us being able to land a fix.
+Take special note of the [section on the developer tools](https://atomium.app/docs). Any time that the package "crashes" (git and GitHub status bar buttons vanish, tabs go blank, commands are no longer present in the command palette) there's almost certainly a stack trace waiting for you in the developer tools. Copy and paste that into your issue within a triple-backtick code block and it will give us worlds more information about what's going on. For many problems, having a stack trace to work with almost single-handedly makes the difference between us not being able to do anything and us being able to land a fix.
 
 ## Git diagnostics
 
@@ -16,7 +16,7 @@ If your problem is related to specific git operations or interactions - like pro
 
 To enable git diagnostic collection:
 
-* Open your [Settings tab](https://flight-manual.atomium.app/getting-started/sections/atomium-basics/#settings-and-preferences).
+* Open your [Settings tab](https://atomium.app/docs).
 * Navigate to the "Packages" section on the lefthand side.
 * Search for "github" in the search box.
 * Click "settings" on the "github" package result.

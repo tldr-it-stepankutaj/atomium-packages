@@ -10,7 +10,7 @@
 
 Adds syntax highlighting and snippets to HTML files in Atomium.
 
-Originally [converted](http://flight-manual.atomium.app/hacking-atomium/sections/converting-from-textmate)
+Originally [converted](https://atomium.app/docs)
 from the [HTML TextMate bundle](https://github.com/textmate/html.tmbundle).
 
 Contributions are greatly appreciated. Please fork this repository and open a

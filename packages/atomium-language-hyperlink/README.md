@@ -11,7 +11,7 @@
 Adds syntax highlighting to hyperlinks embedded in strings, comments, and plain
 text in Atomium.
 
-Originally [converted](http://flight-manual.atomium.app/hacking-atomium/sections/converting-from-textmate)
+Originally [converted](https://atomium.app/docs)
 from the [Hyperlink Helper TextMate bundle](https://github.com/textmate/hyperlink-helper.tmbundle).
 
 Contributions are greatly appreciated. Please fork this repository and open a

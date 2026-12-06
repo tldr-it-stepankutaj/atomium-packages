@@ -8,6 +8,15 @@ Per-package versions are in each `packages/<name>/package.json`.
 ## [Unreleased]
 
 ### Fixed
+- Links point to pages that exist. `atomium-about` 1.0.6, `atomium-welcome` 1.0.5 and the documentation links in the
+  README, CONTRIBUTING and issue templates use `https://atomium.app/docs` instead of the unreachable
+  `flight-manual.atomium.app` and `atomium.app/docs/latest/...`.
+- `atomium-settings-view` 1.0.4: the author link of a package card opens the GitHub owner (`atomium.app/users/<owner>`
+  does not exist), and core packages without a repository link to their folder in `atomium-packages` instead of
+  `github.com/atom/<name>`.
+- `atomium-autocomplete-atomium-api` 1.0.3: the 1011 `descriptionMoreURL` links to a non-existent API reference were
+  removed (and `update.coffee` no longer generates them).
+- `atomium-notifications` 1.0.3, `atomium-autocomplete-plus` 1.0.3 and `atomium-styleguide` 1.0.3: documentation links.
 - `atomium-welcome` 1.0.4: the logo wordmark now reads "Atomium", identical to the About page.
 - `atomium-about` 1.0.5: the "Support Atomium" block with the Buy-me-a-coffee QR code is shown again (it had
   disappeared from the About page).

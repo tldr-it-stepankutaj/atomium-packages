@@ -65,18 +65,13 @@ convertMethodToSuggestion = (className, method) ->
 
   returnValue = returnValues?[0]?.type
   description = summary
-  descriptionMoreURL = getDocLink(className, name)
-  {name, text, snippet, description, descriptionMoreURL, leftLabel: returnValue, type: 'method'}
+  {name, text, snippet, description, leftLabel: returnValue, type: 'method'}
 
 convertPropertyToSuggestion = (className, {name, summary}) ->
   text = name
   returnValue = summary?.match(/\{(\w+)\}/)?[1]
   description = summary
-  descriptionMoreURL = getDocLink(className, name)
-  {name, text, description, descriptionMoreURL, leftLabel: returnValue, type: 'property'}
-
-getDocLink = (className, instanceName) ->
-  "https://atomium.app/docs/api/latest/#{className}#instance-#{instanceName}"
+  {name, text, description, leftLabel: returnValue, type: 'property'}
 
 textComparator = (a, b) ->
   return 1 if a.name > b.name
