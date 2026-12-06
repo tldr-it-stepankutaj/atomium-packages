@@ -8,16 +8,18 @@ Per-package versions are in each `packages/<name>/package.json`.
 ## [Unreleased]
 
 ### Fixed
-- `atomium-language-rust-bundled` 1.0.3: `tree-sitter-rust` is pinned to 0.17.0. Version 0.24 produces parsers with language ABI
-  14/15, but the editor's Tree-sitter core only accepts ABI 9-12, so Rust files got no syntax highlighting
-  ("Incompatible language version"). The scope mapping in `grammars/tree-sitter-rust.cson` matches the 0.17 node types.
-
-### Fixed
+- `atomium-welcome` 1.0.4: the logo wordmark now reads "Atomium", identical to the About page.
+- `atomium-about` 1.0.5: the "Support Atomium" block with the Buy-me-a-coffee QR code is shown again (it had
+  disappeared from the About page).
 - `atomium-editorconfig` 1.0.1: the published package contained only TypeScript sources, which the installed
   editor cannot transpile at runtime ("Failed to construct 'Worker'" on activation). It now ships compiled output in
   `dist/`, built by `npm run build` (run by `npm run pack`).
 
 ### Added
+- Five new language packages (version 1.0.0), TextMate grammars that need no native module: `atomium-language-docker`
+  (Dockerfile, Containerfile), `atomium-language-kotlin`, `atomium-language-zig`, `atomium-language-terraform` and
+  `atomium-language-vue` (with embedded TypeScript/JavaScript and CSS). Grammars come from the Moby, VS Code Kotlin,
+  Zig, HashiCorp and Vue projects; the licenses are in each package's `LICENSE.md`.
 - `atomium-editorconfig` 1.0.0: applies `.editorconfig` rules (indent style and size, line endings, trailing
   whitespace, final newline) to open editors.
 - Five new syntax themes (version 1.0.0): `atomium-catppuccin-mocha-syntax`, `atomium-tokyo-night-syntax`,

@@ -67,7 +67,7 @@ export default class WelcomeView {
                   font-weight="600"
                   letter-spacing="1"
                 >
-                  atomium
+                  Atomium
                 </text>
               </svg>
               <h1 className="welcome-title">
