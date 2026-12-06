@@ -8,6 +8,9 @@ Per-package versions are in each `packages/<name>/package.json`.
 ## [Unreleased]
 
 ### Fixed
+- `atomium-welcome` 1.0.4: the logo wordmark now reads "Atomium", identical to the About page.
+- `atomium-about` 1.0.5: the "Support Atomium" block with the Buy-me-a-coffee QR code is shown again (it had
+  disappeared from the About page).
 - `atomium-editorconfig` 1.0.1: the published package contained only TypeScript sources, which the installed
   editor cannot transpile at runtime ("Failed to construct 'Worker'" on activation). It now ships compiled output in
   `dist/`, built by `npm run build` (run by `npm run pack`).
