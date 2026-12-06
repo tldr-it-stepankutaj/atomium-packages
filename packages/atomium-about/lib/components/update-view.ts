@@ -105,24 +105,9 @@ module.exports = class UpdateView extends EtchComponent {
         updateStatus = $.div(
           { className: 'about-updates-item app-unsupported' },
           $.span(
-            { className: 'about-updates-label is-strong' },
-            'Support Atomium'
-          ),
-          $.p(
-            { className: 'about-support-text' },
-            'Atomium is a free, open-source editor developed in my spare time. ' +
-              'If it saves you time, a small coffee helps pay for build servers, ' +
-              'domain and hosting, and keeps new releases, security fixes and ' +
-              'bundled packages coming. Scan the code with your phone to support ' +
-              'the project. Thank you!'
-          ),
-          $.img({
-            className: 'about-support-qr',
-            src: 'atomium://atomium-about/resources/support-qr.png',
-            alt: 'Buy me a coffee (QR code)',
-            width: '160',
-            height: '160'
-          })
+            { className: 'about-updates-label' },
+            'Automatic updates are not available for this installation.'
+          )
         );
         break;
       case UpdateManager.State.Error:
@@ -138,6 +123,30 @@ module.exports = class UpdateView extends EtchComponent {
     }
 
     return updateStatus;
+  }
+
+  // Shown in every update state (it used to be part of the "unsupported" state only, which no longer occurs now that
+  // updates come from GitHub Releases).
+  renderSupport() {
+    return $.div(
+      { className: 'about-support' },
+      $.span({ className: 'about-updates-label is-strong' }, 'Support Atomium'),
+      $.p(
+        { className: 'about-support-text' },
+        'Atomium is a free, open-source editor developed in my spare time. ' +
+          'If it saves you time, a small coffee helps pay for build servers, ' +
+          'domain and hosting, and keeps new releases, security fixes and ' +
+          'bundled packages coming. Scan the code with your phone to support ' +
+          'the project. Thank you!'
+      ),
+      $.img({
+        className: 'about-support-qr',
+        src: 'atomium://atomium-about/resources/support-qr.png',
+        alt: 'Buy me a coffee (QR code)',
+        width: '160',
+        height: '160'
+      })
+    );
   }
 
   render() {
@@ -184,7 +193,8 @@ module.exports = class UpdateView extends EtchComponent {
           }),
           $.span({}, 'Automatically download updates')
         )
-      )
+      ),
+      this.renderSupport()
     );
   }
 };
