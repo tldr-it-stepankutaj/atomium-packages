@@ -1,0 +1,3 @@
+'.source.hcl.terraform':
+  'editor':
+    'commentStart': '# '
