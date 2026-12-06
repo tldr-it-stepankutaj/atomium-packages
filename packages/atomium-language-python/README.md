@@ -10,6 +10,6 @@
 
 Adds syntax highlighting and snippets to Python files in Atomium.
 
-Originally [converted](http://flight-manual.atomium.app/hacking-atomium/sections/converting-from-textmate) from the [Python TextMate bundle](https://github.com/textmate/python.tmbundle).
+Originally [converted](https://atomium.app/docs) from the [Python TextMate bundle](https://github.com/textmate/python.tmbundle).
 
 Contributions are greatly appreciated. Please fork this repository and open a pull request to add snippets, make grammar tweaks, etc.

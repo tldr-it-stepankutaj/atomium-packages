@@ -1,6 +1,6 @@
 # Installation
 
-The GitHub package is bundled as a core package within Atomium. This means that you don't have to install it separately - download Atomium from [the website](https://atomium.app) and it's included automatically. This carries a number of benefits. For example, because it's included in the [v8 snapshot](https://flight-manual.atomium.app/behind-atomium/sections/how-atomium-uses-chromium-snapshots/) produced during each Atomium build, it boots extremely quickly and pays very little penalty for things like requiring and bootstrapping React.
+The GitHub package is bundled as a core package within Atomium. This means that you don't have to install it separately - download Atomium from [the website](https://atomium.app) and it's included automatically. This carries a number of benefits. For example, because it's included in the [v8 snapshot](https://atomium.app/docs) produced during each Atomium build, it boots extremely quickly and pays very little penalty for things like requiring and bootstrapping React.
 
 However! The downside of this is that it can take a while for new work in this repository to make its way into your editor. Here's the full lifecycle of a change:
 
@@ -35,7 +35,7 @@ That gives us a chance to respond to the issue, determine if it's serious enough
 
 If you're using nightly builds, you can have access to fixes and improvements (often) within a few weeks to a month. But, it can take me some time to tag releases and get them into Atomium core sometimes. If you're really can't wait, and you want to live on the very, very edge, you can run the absolute latest code as soon as it's merged.
 
-1. First, install Atomium's build requirements. You don't have to clone, bootstrap and build all of Atomium to do this - just install the packages and dependencies listed in the "Building" section on [the flight manual documentation](https://flight-manual.atomium.app/hacking-atomium/sections/hacking-on-atomium-core/) for your operating system.
+1. First, install Atomium's build requirements. You don't have to clone, bootstrap and build all of Atomium to do this - just install the packages and dependencies listed in the "Building" section on [the flight manual documentation](https://atomium.app/docs) for your operating system.
 2. Second, run the following command at your terminal or command line prompt:
    ```
    apm install atom/github

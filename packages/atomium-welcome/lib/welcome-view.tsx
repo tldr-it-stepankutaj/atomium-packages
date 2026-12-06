@@ -82,7 +82,7 @@ export default class WelcomeView {
               <li>
                 The{' '}
                 <a
-                  href="https://www.atomium.app/docs"
+                  href="https://atomium.app/docs"
                   dataset={{ event: 'atomium-docs' }}
                 >
                   Atomium docs

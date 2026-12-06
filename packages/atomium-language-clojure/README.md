@@ -10,7 +10,7 @@
 
 Adds syntax highlighting to Clojure files in Atomium.
 
-Originally [converted](http://flight-manual.atomium.app/hacking-atomium/sections/converting-from-textmate)
+Originally [converted](https://atomium.app/docs)
 from the [Clojure TextMate bundle](https://github.com/mmcgrana/textmate-clojure).
 
 Contributions are greatly appreciated. Please fork this repository and open a pull request to add snippets, make grammar tweaks, etc.

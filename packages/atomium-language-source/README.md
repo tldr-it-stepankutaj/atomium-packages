@@ -11,7 +11,7 @@
 Adds basic comment, indent, and outdent patterns used as a fallback by all
 source files in Atomium.
 
-Originally [converted](http://atomium.app/docs/latest/converting-a-text-mate-bundle)
+Originally [converted](https://atomium.app/docs)
 from the [Source TextMate bundle](https://github.com/textmate/source.tmbundle).
 
 Contributions are greatly appreciated. Please fork this repository and open a
