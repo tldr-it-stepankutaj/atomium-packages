@@ -89,7 +89,7 @@ describe "Atomium API autocompletions", ->
     expect(getCompletions()[6].snippet).toBe 'confirm(${1:options})'
     expect(getCompletions()[6].type).toBe 'method'
     expect(getCompletions()[6].leftLabel).toBe 'Number'
-    expect(getCompletions()[6].descriptionMoreURL).toBe 'https://atomium.app/docs/api/latest/AtomiumEnvironment#instance-confirm'
+    expect(getCompletions()[6].descriptionMoreURL).toBeUndefined()
 
   it "includes methods on atomium global properties", ->
     editor.setText('atomium.clipboard.')

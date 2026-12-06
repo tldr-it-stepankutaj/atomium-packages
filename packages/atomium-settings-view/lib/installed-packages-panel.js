@@ -164,7 +164,7 @@ export default class InstalledPackagesPanel extends CollapsibleSectionPanel {
 
     for (let pack of packages.core) {
       if (pack.repository == null) {
-        pack.repository = `https://github.com/atom/${pack.name}`
+        pack.repository = `https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/${pack.name}`
       }
     }
 

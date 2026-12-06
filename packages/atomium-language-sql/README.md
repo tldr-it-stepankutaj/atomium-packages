@@ -10,6 +10,6 @@
 
 Adds syntax highlighting to SQL files in Atomium.
 
-Originally [converted](http://flight-manual.atomium.app/hacking-atomium/sections/converting-from-textmate) from the [SQL TextMate bundle](https://github.com/textmate/sql.tmbundle).
+Originally [converted](https://atomium.app/docs) from the [SQL TextMate bundle](https://github.com/textmate/sql.tmbundle).
 
 Contributions are greatly appreciated. Please fork this repository and open a pull request to add snippets, make grammar tweaks, etc.

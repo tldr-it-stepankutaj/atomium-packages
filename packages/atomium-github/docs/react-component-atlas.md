@@ -186,23 +186,23 @@ This is a high-level overview of the structure of the React component tree that 
 > [`<MultiFilePatchView>`](/lib/views/multi-file-patch-view.js)
 > > [`<AtomiumTextEditor>`](lib/atomium/atomium-text-editor.js)
 > >
-> > React wrapper of an [Atomium TextEditor](https://atomium.app/docs/api/latest/TextEditor). Each `MultiFilePatchView` contains one `AtomiumTextEditor`, regardless of the number of file patch.
+> > React wrapper of an [Atomium TextEditor](https://atomium.app/docs). Each `MultiFilePatchView` contains one `AtomiumTextEditor`, regardless of the number of file patch.
 > >
 > > > [`<Gutter>`](lib/atomium/gutter.js)
 > > >
-> > > React wrapper of Atomium's [Gutter](https://atomium.app/docs/api/latest/Gutter) class.
+> > > React wrapper of Atomium's [Gutter](https://atomium.app/docs) class.
 > >
 > > > [`<MarkerLayer>`](lib/atomium/marker-layer.js)
 > > > >
-> > > > React wrapper of Atomium's [MarkerLayer](https://atomium.app/docs/api/latest/MarkerLayer) class.
+> > > > React wrapper of Atomium's [MarkerLayer](https://atomium.app/docs) class.
 > > > >
 > > > > [`<Marker>`](lib/atomium/marker.js)
 > > > >
-> > > > React wrapper of Atomium's [DisplayMarker](https://atomium.app/docs/api/latest/DisplayMarker) class.
+> > > > React wrapper of Atomium's [DisplayMarker](https://atomium.app/docs) class.
 > > > >
 > > > > > [`<Decoration>`](lib/atomium/decoration.js)
 > > > > >
-> > > > > React wrapper of Atomium's [Decoration](https://atomium.app/docs/api/latest/Decoration) class.
+> > > > > React wrapper of Atomium's [Decoration](https://atomium.app/docs) class.
 > > > > >
 > > > > > > [`<FilePatchHeaderView>`](lib/views/file-patch-header-view.js)
 > > > > > >

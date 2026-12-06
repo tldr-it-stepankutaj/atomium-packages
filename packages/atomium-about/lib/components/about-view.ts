@@ -52,7 +52,7 @@ module.exports = class AboutView extends EtchComponent {
   handleHowToUpdateClick(e) {
     e.preventDefault();
     shell.openExternal(
-      'https://flight-manual.atomium.app/getting-started/sections/installing-atomium/'
+      'https://atomium.app/docs'
     );
   }
 
