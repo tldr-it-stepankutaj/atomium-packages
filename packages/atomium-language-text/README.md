@@ -10,7 +10,7 @@
 
 Grammar and snippets for plain text files in Atomium.
 
-Originally [converted](http://flight-manual.atomium.app/hacking-atomium/sections/converting-from-textmate)
+Originally [converted](https://atomium.app/docs)
 from the [Text TextMate bundle](https://github.com/textmate/text.tmbundle).
 
 Contributions are greatly appreciated. Please fork this repository and open a

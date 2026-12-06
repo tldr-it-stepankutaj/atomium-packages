@@ -117,4 +117,4 @@ Including a literal closing brace inside the text provided by a snippet's tab st
 
 ### Multiple snippets for the same scope
 
-Snippets for the same scope must be placed within the same key. See [this section of the Atomium Flight Manual](http://flight-manual.atomium.app/using-atomium/sections/basic-customization/#configuring-with-cson) for more information.
+Snippets for the same scope must be placed within the same key. See [this section of the Atomium Flight Manual](https://atomium.app/docs) for more information.

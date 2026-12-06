@@ -10,6 +10,6 @@
 
 Adds syntax highlighting and snippets to Ruby files in Atomium.
 
-Originally [converted](http://flight-manual.atomium.app/hacking-atomium/sections/converting-from-textmate) from the [Ruby TextMate bundle](https://github.com/textmate/ruby.tmbundle).
+Originally [converted](https://atomium.app/docs) from the [Ruby TextMate bundle](https://github.com/textmate/ruby.tmbundle).
 
 Contributions are greatly appreciated. Please fork this repository and open a pull request to add snippets, make grammar tweaks, etc.

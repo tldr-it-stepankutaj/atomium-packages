@@ -10,6 +10,6 @@
 
 Adds syntax highlighting and snippets to Go files in Atomium.
 
-Originally [converted](http://flight-manual.atomium.app/hacking-atomium/sections/converting-from-textmate) from the [Go TextMate bundle](https://github.com/rsms/Go.tmbundle).
+Originally [converted](https://atomium.app/docs) from the [Go TextMate bundle](https://github.com/rsms/Go.tmbundle).
 
 Contributions are greatly appreciated. Please fork this repository and open a pull request to add snippets, make grammar tweaks, etc.
