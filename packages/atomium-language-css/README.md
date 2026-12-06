@@ -10,7 +10,7 @@
 
 Adds syntax highlighting, completions, and snippets to CSS files in Atomium.
 
-Originally [converted](http://flight-manual.atomium.app/hacking-atomium/sections/converting-from-textmate)
+Originally [converted](https://atomium.app/docs)
 from the [CSS TextMate bundle](https://github.com/textmate/css.tmbundle).
 
 Contributions are greatly appreciated. Please fork this repository and open a

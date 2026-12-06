@@ -13,8 +13,8 @@ Do you want to ask a question? Are you looking for support? The Atomium message 
 * Have you checked the FAQs on the [message board][message-board] for common solutions?
 * Have you checked that your issue [isn't already filed][already-filed]?
 
-[safe-mode]: http://flight-manual.atomium.app/hacking-atomium/sections/debugging/#using-safe-mode
-[debugging-guide]: http://flight-manual.atomium.app/hacking-atomium/sections/debugging/
+[safe-mode]: https://atomium.app/docs
+[debugging-guide]: https://atomium.app/docs
 [message-board]: https://discuss.atomium.app/c/faq
 [already-filed]: https://github.com/tldr-it-stepankutaj/atomium-packages/issues
 

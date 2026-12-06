@@ -32,6 +32,6 @@ diff part of `git commit --verbose` messages is highlighted as well.
 
 ## Background
 
-Originally [converted](http://flight-manual.atomium.app/hacking-atomium/sections/converting-from-textmate) from the [Git TextMate bundle](https://github.com/textmate/git.tmbundle).
+Originally [converted](https://atomium.app/docs) from the [Git TextMate bundle](https://github.com/textmate/git.tmbundle).
 
 Contributions are greatly appreciated. Please fork this repository and open a pull request to add snippets, make grammar tweaks, etc.

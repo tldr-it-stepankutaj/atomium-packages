@@ -13,4 +13,4 @@
 ### Docs
 
 Notifications are available for use in your Atomium packages via the `atomium.notifications` `NotificationManager` object. See
-https://atomium.app/docs/api/latest/NotificationManager and https://atomium.app/docs/api/latest/Notification for documentation.
+https://atomium.app/docs and https://atomium.app/docs for documentation.
