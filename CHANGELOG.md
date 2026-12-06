@@ -8,6 +8,9 @@ Per-package versions are in each `packages/<name>/package.json`.
 ## [Unreleased]
 
 ### Fixed
+- `atomium-language-rust-bundled` 1.0.3: `tree-sitter-rust` is pinned to 0.17.0. Version 0.24 produces parsers with
+  language ABI 14/15, but the editor's Tree-sitter core only accepts ABI 9-12, so Rust files got no syntax highlighting
+  ("Incompatible language version"). The scope mapping in `grammars/tree-sitter-rust.cson` matches the 0.17 node types.
 - `atomium-welcome` 1.0.4: the logo wordmark now reads "Atomium", identical to the About page.
 - `atomium-about` 1.0.5: the "Support Atomium" block with the Buy-me-a-coffee QR code is shown again (it had
   disappeared from the About page).
@@ -27,6 +30,8 @@ Per-package versions are in each `packages/<name>/package.json`.
   Syntax stylesheets with the palette moved to `styles/colors.less`; the One UI themes adapt to their background.
 
 ### Changed
+- `README.md` and `CONTRIBUTING.md` describe the current package set (101 packages), the release flow without the old
+  rsync secrets, and the registry API served for `atomium.app`.
 - `atomium-whitespace` 1.0.3: `trim_trailing_whitespace` and `insert_final_newline` from `.editorconfig` take
   precedence over its own settings.
 

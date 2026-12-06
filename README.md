@@ -6,12 +6,16 @@
 
 All packages bundled with [Atomium](https://github.com/tldr-it-stepankutaj/atomium), one folder per package in `packages/`.
 
+- 101 packages: 39 language grammars, 17 themes (UI and syntax) and 45 tools (`tree-view`, `settings-view`, `welcome`,
+  `about`, `autocomplete-*`, ...). Browse them on [atomium.app/packages](https://atomium.app/packages).
 - Every folder is named `atomium-<name>` (same for the `name` in its `package.json`); author: Stepan Kutaj, original authors in `contributors`.
-- 28 first-party packages (themes, `about`, `git-diff`, `welcome`, ...) copied from `atomium/packages`.
-- `github`, `tree-view`: our modernized forks (from `atomium-github`, `atomium-tree-view`).
-- 63 former `atomium/*` packages, source taken at the commit pinned in Atomium's `package.json`
-  (listed in `UPSTREAM.txt`: name, upstream repo, commit). History was not kept.
-- Packages are versioned independently (most are at `1.0.2`; see `npm run list`); `engines.atomium` was lowered to `>=1.0.0` where needed.
+- Most packages come from Atom's bundled set, with the source taken at the commit pinned in Atomium's `package.json`
+  (listed in `UPSTREAM.txt`: name, upstream repo, commit; history was not kept). `github` and `tree-view` are our
+  modernized forks.
+- Written for Atomium: `atomium-editorconfig`, the syntax themes Catppuccin Mocha, Tokyo Night, Dracula, GitHub Dark and
+  Nord, and the language packages for Dockerfile, Kotlin, Zig, Terraform and Vue (TextMate grammars from the projects named in
+  each package's `LICENSE.md`).
+- Packages are versioned independently (see `npm run list`); `engines.atomium` was lowered to `>=1.0.0` where needed.
 
 ## Development
     npm install            # typescript, oxlint, oxfmt
@@ -20,23 +24,23 @@ All packages bundled with [Atomium](https://github.com/tldr-it-stepankutaj/atomi
 
 Packages are TypeScript. A package is *typed* when it has a `tsconfig.json` (extends `tsconfig.base.json`,
 types for the `atomium` global/module live in `types/atomium.d.ts`) and its files have no `// @ts-nocheck`.
-Typed so far: `atomium-go-to-line`, `atomium-autoflow`, `atomium-update-package-dependencies`, `atomium-link`,
-`atomium-one-dark-ui`, `atomium-one-light-ui`, `atomium-language-rust-bundled`. To type another package: remove `// @ts-nocheck`, add the
+Typed so far: `atomium-autoflow`, `atomium-editorconfig`, `atomium-go-to-line`, `atomium-language-rust-bundled`,
+`atomium-link`, `atomium-one-dark-ui`, `atomium-one-light-ui`, `atomium-tree-view` and `atomium-update-package-dependencies`. To type another package: remove `// @ts-nocheck`, add the
 `tsconfig.json`, fix what `npm run typecheck` reports (extend `types/atomium.d.ts` as needed).
-`npm run pack` builds packages that define a `build` script (tree-view) before packing.
+`npm run pack` builds packages that define a `build` script (`tree-view`, `editorconfig`) before packing. A package installed with
+`apm` runs without the editor's build step, so it has to ship compiled JavaScript (as `editorconfig` does in `dist/`).
 
 ## Release
-Bump `version` in the package's `package.json` and push to `main`; `.github/workflows/build-publish.yml`
-packs every package and uploads versions the registry does not have yet.
+Bump `version` in the package's `package.json` (and `package-lock.json`), add a line to `CHANGELOG.md`, and merge the pull request
+into `main`; `.github/workflows/build-publish.yml` packs every package and uploads versions the registry does not have yet.
 
     npm run list                                   # packages and versions
-    npm run check                                  # name/engines sanity check
-    REGISTRY_DIR=../apm/registry npm run publish-registry
-    REGISTRY_RSYNC=user@host:/srv/registry/ npm run publish-registry   # what CI does
+    npm run check                                  # name/engines sanity check (CI runs it too)
 
-Secrets needed in GitHub: `REGISTRY_RSYNC`, `REGISTRY_SSH_KEY`.
+No secrets are needed beyond the workflow's own `GITHUB_TOKEN`. (`script/publish-registry.js` can still copy tarballs to a local
+registry directory with `REGISTRY_DIR`, or to a host with `REGISTRY_RSYNC`; CI only uses its `--check` mode.)
 
-A release of the tarballs themselves: `git tag v1.0.2 && git push --tags` attaches `dist/*.tgz` to a GitHub Release.
+A release of the tarballs themselves: `git tag vX.Y.Z && git push --tags` attaches `dist/*.tgz` to a GitHub Release.
 
 ## GitHub Packages (npm)
 Every push to `main` also publishes the packages to https://github.com/orgs/tldr-it-stepankutaj/packages as
@@ -54,8 +58,8 @@ and `displayName` keeps the readable title. Use a package from another project l
 
 apm gets packages from `https://api.atomium.app/api` (`packages?q=`, `packages/search?q=`, `packages/<name>`, `packages/featured`,
 `themes/featured`). It is `script/registry-server.js` (repo `apm`, image `ghcr.io/<owner>/atomium-registry`) running in the
-Kubernetes cluster (definition: repo `code-sentinel-aws`, `gitops/charts/atomium-registry`). The apex `atomium.app` is reserved
-for a future website.
+Kubernetes cluster (definition: repo `code-sentinel-aws`, `gitops/charts/atomium-registry`). The apex `atomium.app` is the project website; it
+generates its package pages (`/packages/<name>`) from the same `registry.json`.
 
 How a release flows (`build-publish.yml`, push to `main`):
 1. `release-assets` uploads new `dist/*.tgz` to the Release `packages` (existing assets are never overwritten or deleted),
@@ -72,7 +76,8 @@ list only the latest version of each package, `packages/<name>` has all versions
 `apm install <name>@<old version>` keeps working. Never delete Release assets. If the previous index is unreachable, history starts
 again from the current versions.
 
-GitHub Pages are no longer used (no custom domain needed, Settings > Pages can be turned off).
+GitHub Pages are not used. An old copy of the registry that may still be served from `tldr-it-stepankutaj.github.io/atomium-packages`
+is stale (turn Pages off in Settings > Pages); apm and the site use `api.atomium.app` and the Release.
 
 ## Contributing, changelog, license
 
