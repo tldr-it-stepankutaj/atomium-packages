@@ -7,6 +7,9 @@ Per-package versions are in each `packages/<name>/package.json`.
 
 ## [Unreleased]
 
+### Added
+- Add a Terminal submenu with toggle and new terminal commands, plus a workspace shortcut.
+
 ### Fixed
 - `atomium-git` 1.0.2: implements `dispose()` so Atomium's `CompositeDisposable` can clean up the Git panel.
 - `atomium-github` 1.0.3: uses the maintained `atomium-superstring` fork with the macOS `iconv` fix instead of compiling upstream `superstring@2.4.4`.

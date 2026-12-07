@@ -16,7 +16,6 @@ module.exports = {
     subscriptions.add(terminal);
     subscriptions.add(atomium.commands.add('atomium-workspace', 'terminal:toggle', () => terminal.toggle()));
     subscriptions.add(atomium.commands.add('atomium-workspace', 'terminal:new', () => terminal.start()));
-    subscriptions.add(atomium.keymaps.add('atomium-workspace', { 'ctrl-`': 'terminal:toggle' }));
   },
 
   deactivate() {
