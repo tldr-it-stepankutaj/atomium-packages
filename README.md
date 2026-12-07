@@ -6,7 +6,7 @@
 
 All packages bundled with [Atomium](https://github.com/tldr-it-stepankutaj/atomium), one folder per package in `packages/`.
 
-- 101 packages: 39 language grammars, 17 themes (UI and syntax) and 45 tools (`tree-view`, `settings-view`, `welcome`,
+- 105 packages: 39 language grammars, 17 themes (UI and syntax) and 49 tools (`tree-view`, `settings-view`, `welcome`,
   `about`, `autocomplete-*`, ...). Browse them on [atomium.app/packages](https://atomium.app/packages).
 - Every folder is named `atomium-<name>` (same for the `name` in its `package.json`); author: Stepan Kutaj, original authors in `contributors`.
 - Most packages come from Atom's bundled set, with the source taken at the commit pinned in Atomium's `package.json`

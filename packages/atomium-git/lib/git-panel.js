@@ -1,10 +1,45 @@
 const { execFile } = require('child_process');
+const { spawn } = require('child_process');
 const { promisify } = require('util');
 const path = require('path');
 const run = promisify(execFile);
 
 function git(cwd, args) {
   return run('git', args, { cwd, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 }).then(({ stdout }) => stdout.trimEnd());
+}
+
+function gitWithInput(cwd, args, input) {
+  return new Promise((resolve, reject) => {
+    const child = spawn('git', args, { cwd, env: process.env });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.setEncoding('utf8').on('data', chunk => { stdout += chunk; });
+    child.stderr.setEncoding('utf8').on('data', chunk => { stderr += chunk; });
+    child.on('error', reject);
+    child.on('close', code => code === 0 ? resolve(stdout) : reject(new Error(stderr.trim() || `git exited with status ${code}`)));
+    child.stdin.end(input);
+  });
+}
+
+async function getHunks(cwd, filePath) {
+  const diff = await git(cwd, ['diff', '--no-ext-diff', '--no-color', '--unified=3', '--', filePath]);
+  if (!diff) return [];
+  const lines = diff.split('\n');
+  const firstHunk = lines.findIndex(line => line.startsWith('@@ '));
+  if (firstHunk < 0) return [];
+  const prefix = lines.slice(0, firstHunk);
+  const hunks = [];
+  let current = null;
+  for (const line of lines.slice(firstHunk)) {
+    if (line.startsWith('@@ ')) {
+      if (current) hunks.push(current);
+      current = { header: line, lines: [line] };
+    } else if (current) {
+      current.lines.push(line);
+    }
+  }
+  if (current) hunks.push(current);
+  return hunks.map(hunk => ({ ...hunk, patch: `${prefix.join('\n')}\n${hunk.lines.join('\n')}\n` }));
 }
 
 function element(tag, className, text) {
@@ -53,7 +88,9 @@ module.exports = class GitPanel {
     if (this.refreshing) return;
     this.refreshing = true;
     try {
-      const [root] = atomium.project.getPaths();
+      const roots = atomium.project.getPaths();
+      const activePath = atomium.workspace.getActiveTextEditor()?.getPath();
+      const root = (activePath && roots.filter(candidate => activePath === candidate || activePath.startsWith(candidate + path.sep)).sort((a, b) => b.length - a.length)[0]) || roots[0];
       if (!root) {
         this.repoPath = null;
         this.branch.textContent = 'No project open';
@@ -82,7 +119,43 @@ module.exports = class GitPanel {
         const action = element('button', 'btn atomium-git-stage', staged ? (unstaged ? 'Stage' : 'Unstage') : 'Stage');
         action.addEventListener('click', () => this.stage(filePath, staged && !unstaged));
         item.append(label, action);
+        let hunkDetails = null;
+        if (unstaged && !row.startsWith('??')) {
+          hunkDetails = element('details', 'atomium-git-hunks');
+          const summary = element('summary', '', 'Stage individual hunks');
+          const hunkList = element('div', 'atomium-git-hunk-list');
+          hunkDetails.append(summary, hunkList);
+          hunkDetails.addEventListener('toggle', async () => {
+            if (!hunkDetails.open || hunkDetails.dataset.loaded) return;
+            hunkDetails.dataset.loaded = 'true';
+            try {
+              const hunks = await getHunks(this.repoPath, filePath);
+              if (!hunks.length) hunkList.append(element('div', 'atomium-git-empty', 'No unstaged text hunks.'));
+              hunks.forEach(hunk => {
+                const hunkRow = element('div', 'atomium-git-hunk');
+                hunkRow.append(element('code', '', hunk.header));
+                const stageButton = element('button', 'btn', 'Stage hunk');
+                stageButton.addEventListener('click', async () => {
+                  stageButton.disabled = true;
+                  try {
+                    await gitWithInput(this.repoPath, ['apply', '--cached', '--whitespace=nowarn'], hunk.patch);
+                    hunkDetails.dataset.loaded = '';
+                    await this.refresh();
+                  } catch (error) {
+                    stageButton.disabled = false;
+                    atomium.notifications.addError('Could not stage hunk', { detail: error.message });
+                  }
+                });
+                hunkRow.append(stageButton);
+                hunkList.append(hunkRow);
+              });
+            } catch (error) {
+              hunkList.append(element('div', 'atomium-git-error', error.message));
+            }
+          });
+        }
         this.status.append(item);
+        if (hunkDetails) this.status.append(hunkDetails);
       }
       this.commitButton.disabled = !rows.some(row => row[0] !== ' ' && row[0] !== '?');
     } catch (error) {

@@ -2,6 +2,7 @@
 const fs = require('fs-plus')
 const {CompositeDisposable, Emitter} = require('atomium')
 const {repoForPath} = require('./helpers')
+const getSystemGitStatus = require('./system-git-status')
 
 module.exports =
 class File {
@@ -50,6 +51,8 @@ class File {
 
   // Subscribe to the project's repo for changes to the Git status of this file.
   subscribeToRepo () {
+    const systemGitStatus = getSystemGitStatus()
+    this.subscriptions.add(systemGitStatus.onDidChange(() => this.updateStatus()))
     const repo = repoForPath(this.path)
     if (repo == null) return
 
@@ -66,6 +69,14 @@ class File {
   // Update the status property of this directory using the repo.
   updateStatus () {
     const repo = repoForPath(this.path)
+    const systemStatus = getSystemGitStatus().statusForPath(this.path)
+    if (systemStatus !== undefined) {
+      let status = systemStatus
+      if (repo && repo.isPathIgnored(this.path)) status = 'ignored'
+      else if (this.ignoredNames.matches(this.path)) status = 'ignored-name'
+      this.setStatus(status)
+      return
+    }
     if (repo == null) return
 
     let newStatus = null
@@ -82,6 +93,10 @@ class File {
       }
     }
 
+    this.setStatus(newStatus)
+  }
+
+  setStatus (newStatus) {
     if (newStatus !== this.status) {
       this.status = newStatus
       this.emitter.emit('did-status-change', newStatus)

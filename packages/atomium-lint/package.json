@@ -1,0 +1,15 @@
+{
+  "name": "atomium-lint",
+  "displayName": "Lint",
+  "version": "1.0.0",
+  "main": "./lib/main",
+  "description": "Run configured linters and show file diagnostics in the editor gutter and panel.",
+  "author": { "name": "Stepan Kutaj", "email": "stepan.kutaj@tldr-it.com", "url": "https://www.tldr-it.com" },
+  "repository": { "type": "git", "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git", "directory": "packages/atomium-lint" },
+  "license": "MIT",
+  "engines": { "atomium": "*" },
+  "configSchema": {
+    "linters": { "type": "object", "default": {}, "description": "Linter commands keyed by grammar scope name. Each entry has command, args, and parser (eslint-json, ruff-json, or gcc)." },
+    "lintOnSave": { "type": "boolean", "default": true, "description": "Run the configured linter after saving a file." }
+  }
+}

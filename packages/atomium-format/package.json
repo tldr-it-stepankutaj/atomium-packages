@@ -1,0 +1,18 @@
+{
+  "name": "atomium-format",
+  "displayName": "Format",
+  "version": "1.0.0",
+  "main": "./lib/main",
+  "description": "Run configured code formatters by language using system executables.",
+  "author": { "name": "Stepan Kutaj", "email": "stepan.kutaj@tldr-it.com", "url": "https://www.tldr-it.com" },
+  "repository": { "type": "git", "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git", "directory": "packages/atomium-format" },
+  "license": "MIT",
+  "engines": { "atomium": "*" },
+  "configSchema": {
+    "formatters": {
+      "type": "object",
+      "default": {},
+      "description": "Formatter commands keyed by grammar scope name. Each entry has command, args, and optional stdin (default true)."
+    }
+  }
+}

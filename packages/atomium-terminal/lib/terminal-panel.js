@@ -1,11 +1,11 @@
 const os = require('os');
 const path = require('path');
-const pty = require('node-pty');
-const { Terminal } = require('@xterm/xterm');
-const { FitAddon } = require('@xterm/addon-fit');
 
 module.exports = class TerminalPanel {
   constructor() {
+    this.pty = require('node-pty');
+    const { Terminal } = require('@xterm/xterm');
+    const { FitAddon } = require('@xterm/addon-fit');
     this.element = document.createElement('div');
     this.element.className = 'atomium-terminal-panel';
     this.terminalElement = document.createElement('div');
@@ -92,7 +92,7 @@ module.exports = class TerminalPanel {
     this.terminal.clear();
     this.terminal.writeln(`Atomium terminal · ${cwd}`);
     try {
-      const child = pty.spawn(shell, args, {
+      const child = this.pty.spawn(shell, args, {
         name: 'xterm-256color',
         cols: this.terminal.cols || 80,
         rows: this.terminal.rows || 24,
