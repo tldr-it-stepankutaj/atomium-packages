@@ -1,7 +1,7 @@
 {
   "name": "atomium-terminal",
   "displayName": "Terminal",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "./lib/main",
   "description": "An integrated terminal for running shell commands in Atomium projects.",
   "author": {

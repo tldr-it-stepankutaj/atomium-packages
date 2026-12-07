@@ -84,6 +84,10 @@ module.exports = class GitPanel {
     this.panel?.destroy();
   }
 
+  dispose() {
+    this.destroy();
+  }
+
   async refresh() {
     if (this.refreshing) return;
     this.refreshing = true;

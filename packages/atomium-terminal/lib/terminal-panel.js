@@ -129,4 +129,8 @@ module.exports = class TerminalPanel {
     this.panel?.destroy();
     if (this.ownsStyle) document.querySelector('#atomium-xterm-styles')?.remove();
   }
+
+  dispose() {
+    this.destroy();
+  }
 };
