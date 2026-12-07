@@ -1,0 +1,22 @@
+@import "ui-variables";
+
+.atomium-terminal-tool-panel {
+  .atomium-terminal-panel {
+    display: flex;
+    flex-direction: column;
+    height: 260px;
+    color: @text-color;
+    background: @tool-panel-background-color;
+  }
+
+  .atomium-terminal-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 8px;
+    border-bottom: 1px solid @base-border-color;
+  }
+
+  .atomium-terminal-screen { flex: 1; min-height: 0; padding: 6px; }
+  .atomium-terminal-screen .xterm { height: 100%; }
+}
