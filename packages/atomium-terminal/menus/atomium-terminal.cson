@@ -1,0 +1,12 @@
+'menu': [
+  {
+    'label': 'Packages'
+    'submenu': [
+      'label': 'Terminal'
+      'submenu': [
+        { 'label': 'Toggle Terminal', 'command': 'terminal:toggle' }
+        { 'label': 'New Terminal', 'command': 'terminal:new' }
+      ]
+    ]
+  }
+]
