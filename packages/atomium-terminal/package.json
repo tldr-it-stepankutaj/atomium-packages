@@ -1,0 +1,24 @@
+{
+  "name": "atomium-terminal",
+  "displayName": "Terminal",
+  "version": "1.0.0",
+  "main": "./lib/main",
+  "description": "An integrated terminal for running shell commands in Atomium projects.",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-terminal"
+  },
+  "license": "MIT",
+  "engines": { "atomium": "*" },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "node-pty": "^1.1.0"
+  }
+}

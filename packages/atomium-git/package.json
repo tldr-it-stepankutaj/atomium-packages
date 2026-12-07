@@ -1,0 +1,27 @@
+{
+  "name": "atomium-git",
+  "displayName": "Git",
+  "version": "1.0.0",
+  "main": "./lib/main",
+  "description": "Git status and commit tools backed by the system Git executable.",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldr-it-stepankutaj/atomium-packages.git",
+    "directory": "packages/atomium-git"
+  },
+  "license": "MIT",
+  "engines": { "atomium": "*" },
+  "configSchema": {
+    "refreshInterval": {
+      "type": "integer",
+      "default": 3000,
+      "minimum": 1000,
+      "description": "How often the Git panel refreshes repository status, in milliseconds."
+    }
+  }
+}
