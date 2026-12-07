@@ -1,0 +1,19 @@
+@import "syntax-variables";
+@import "ui-variables";
+
+atomium-text-editor {
+  .line.atomium-lint-error { box-shadow: inset 0 -1px 0 @syntax-color-removed; }
+  .line.atomium-lint-warning { box-shadow: inset 0 -1px 0 @syntax-color-modified; }
+  .gutter .line-number.atomium-lint-error { border-left: 2px solid @syntax-color-removed; }
+  .gutter .line-number.atomium-lint-warning { border-left: 2px solid @syntax-color-modified; }
+}
+
+.atomium-lint-tool-panel {
+  .atomium-lint-panel { display: flex; flex-direction: column; max-height: 220px; color: @text-color; background: @tool-panel-background-color; }
+  .atomium-lint-heading { padding: 6px 10px; border-bottom: 1px solid @base-border-color; font-weight: 600; }
+  .atomium-lint-list { overflow: auto; }
+  .atomium-lint-diagnostic { display: block; width: 100%; padding: 5px 10px; border: 0; color: @text-color; background: transparent; text-align: left; cursor: pointer; }
+  .atomium-lint-diagnostic:hover { background: @background-color-highlight; }
+  .atomium-lint-diagnostic.is-error { color: @text-color-error; }
+  .atomium-lint-diagnostic.is-warning { color: @text-color-warning; }
+}

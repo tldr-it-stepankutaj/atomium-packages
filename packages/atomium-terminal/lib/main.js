@@ -7,7 +7,12 @@ let subscriptions;
 module.exports = {
   activate() {
     subscriptions = new CompositeDisposable();
-    terminal = new TerminalPanel();
+    try {
+      terminal = new TerminalPanel();
+    } catch (error) {
+      atomium.notifications.addError('Terminal could not initialize', { detail: error.message, dismissable: true });
+      return;
+    }
     subscriptions.add(terminal);
     subscriptions.add(atomium.commands.add('atomium-workspace', 'terminal:toggle', () => terminal.toggle()));
     subscriptions.add(atomium.commands.add('atomium-workspace', 'terminal:new', () => terminal.start()));

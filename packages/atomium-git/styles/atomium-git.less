@@ -37,8 +37,28 @@
   }
   .atomium-git-file.is-staged .atomium-git-file-name { color: @text-color-success; }
   .atomium-git-commit-message { flex: 1; }
+  .atomium-git-hunks { padding: 4px 10px 8px 26px; }
+  .atomium-git-hunks summary { cursor: pointer; color: @text-color-subtle; }
+  .atomium-git-hunk { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+  .atomium-git-hunk code { flex: 1; overflow: hidden; color: @text-color-info; text-overflow: ellipsis; white-space: nowrap; }
   .atomium-git-empty,
   .atomium-git-clean,
   .atomium-git-error { padding: 12px; color: @text-color-subtle; }
   .atomium-git-error { color: @text-color-error; }
+}
+
+atomium-text-editor .gutter.git-blame-gutter {
+  width: 128px;
+  min-width: 128px;
+  overflow: hidden;
+  text-align: right;
+
+  .line-number {
+    overflow: hidden;
+    padding: 0 6px;
+    color: @text-color-subtle;
+    font-size: 0.85em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }

@@ -1,7 +1,7 @@
 {
   "name": "atomium-git",
   "displayName": "Git",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "./lib/main",
   "description": "Git status and commit tools backed by the system Git executable.",
   "author": {

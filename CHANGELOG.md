@@ -25,6 +25,9 @@ Per-package versions are in each `packages/<name>/package.json`.
   `dist/`, built by `npm run build` (run by `npm run pack`).
 
 ### Added
+- `atomium-git` 1.0.1: system-Git status in Tree View, file and hunk staging, commits, and optional per-line blame.
+- `atomium-format` 1.0.0 and `atomium-lint` 1.0.0: configurable per-grammar formatter and linter commands, with clickable diagnostics in the editor gutter and panel.
+- `atomium-terminal` 1.0.0: an interactive xterm.js terminal backed by node-pty, launched in the project directory.
 - Five new language packages (version 1.0.0), TextMate grammars that need no native module: `atomium-language-docker`
   (Dockerfile, Containerfile), `atomium-language-kotlin`, `atomium-language-zig`, `atomium-language-terraform` and
   `atomium-language-vue` (with embedded TypeScript/JavaScript and CSS). Grammars come from the Moby, VS Code Kotlin,
@@ -36,7 +39,8 @@ Per-package versions are in each `packages/<name>/package.json`.
   Syntax stylesheets with the palette moved to `styles/colors.less`; the One UI themes adapt to their background.
 
 ### Changed
-- `README.md` and `CONTRIBUTING.md` describe the current package set (101 packages), the release flow without the old
+- `atomium-tree-view` 1.0.3: file and directory status is refreshed from the system Git executable, including untracked files.
+- `README.md` and `CONTRIBUTING.md` describe the current package set (105 packages), the release flow without the old
   rsync secrets, and the registry API served for `atomium.app`.
 - `atomium-whitespace` 1.0.3: `trim_trailing_whitespace` and `insert_final_newline` from `.editorconfig` take
   precedence over its own settings.
